@@ -891,7 +891,7 @@
     },
     "support": {
       "title": "Bitsocial を支援する",
-      "body": "寄付は Bitsocial プロジェクト全体のために使われます。",
+      "body": "寄付はまずサーバーとドメインの費用に充てられ、残りはコアチームによる Bitsocial の開発資金になります。",
       "donate": "寄付する",
       "comingSoon": "寄付リンクは近日公開予定"
     },

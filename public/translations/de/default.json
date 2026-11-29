@@ -899,7 +899,7 @@
     },
     "support": {
       "title": "Bitsocial unterstützen",
-      "body": "Spenden gehen an das Bitsocial-Projekt als Ganzes.",
+      "body": "Spenden decken zuerst Server und Domains, der Rest finanziert die Arbeit des Kernteams an Bitsocial.",
       "donate": "Spenden",
       "comingSoon": "Spendenlink folgt in Kürze"
     },

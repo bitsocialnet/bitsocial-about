@@ -891,7 +891,7 @@
     },
     "support": {
       "title": "Bitsocial 후원하기",
-      "body": "후원금은 Bitsocial 프로젝트 전체를 위해 쓰입니다.",
+      "body": "후원금은 먼저 서버와 도메인 비용에 쓰이고, 나머지는 핵심 팀의 Bitsocial 작업에 쓰입니다.",
       "donate": "후원하기",
       "comingSoon": "후원 링크 준비 중"
     },

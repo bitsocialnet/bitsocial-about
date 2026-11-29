@@ -891,7 +891,7 @@
     },
     "support": {
       "title": "支持 Bitsocial",
-      "body": "捐款将用于整个 Bitsocial 项目。",
+      "body": "捐款首先用于支付服务器和域名费用，其余部分用于资助核心团队在 Bitsocial 上的工作。",
       "donate": "捐款",
       "comingSoon": "捐款链接即将上线"
     },
