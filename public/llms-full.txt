@@ -350,7 +350,7 @@ Details:
 - Community rules: Farcaster's storage registry makes spam more costly and clients can filter or moderate channels, but the rule is not owned by each forum-style community as a pre-post gate. Bitsocial lets each community choose the gate for posting, such as account age, reputation, captcha, whitelist, payment, or another challenge.
 - Scaling costs: Farcaster avoids putting every social action on Ethereum, but every Snapchain full node keeps the whole network's data, and APIs and indexers serve a large public social graph on top. Popularity increases those operator costs. Bitsocial uses routers only to find peers; readers can help carry the content they read.
 - Data hosting: Farcaster keeps account identity and storage payments on OP Mainnet, while casts, follows, reactions, and profile updates are signed messages that Snapchain validators order into blocks and every full node replicates. That keeps social actions off Ethereum, but the data layer is still a validator-run server network. Bitsocial starts with peer-to-peer content sharing instead of chain-ordered social state.
-- Censorship points: Farcaster messages are valid if they satisfy protocol rules, but what users actually see is shaped by clients, APIs, channels, indexers, and moderation systems around the protocol. Underneath, Snapchain's validator set is permissioned: its whitepaper says censorship becomes hard with about ten globally distributed validators, and in October 2026 it had fewer, most of them run by Neynar. Bitsocial keeps reach closer to the community and the peers still sharing it.
+- Censorship points: Farcaster messages are valid if they satisfy protocol rules, but what users actually see is shaped by clients, APIs, channels, indexers, and moderation systems around the protocol. Underneath, Snapchain's validator set is permissioned: its whitepaper says censorship becomes hard with about ten globally distributed validators, and in December 2026 it had seven. Bitsocial keeps reach closer to the community and the peers still sharing it.
 - Who accepts posts?: Farcaster's base protocol stores user messages and relationships. Channels and community-like spaces are client or app conventions layered on top, so the posting gate depends on the app and indexing path users choose. Bitsocial treats the community as the addressed object: its node validates posts and publishes the accepted state.
 - First post: Farcaster's user experience is easiest through a client that manages account setup, app keys, storage, and access to a Snapchain node or API provider. Running your own data path is possible, but not the first-post path for normal users. Bitsocial can create the user's key locally and let the user post through direct P2P or optional hosted access without routing the first post through app-managed signer and storage infrastructure.
 - What your browser is: A Farcaster web app reads and writes over HTTP through a Snapchain node or a managed provider such as Neynar. A browser can call a node's HTTP API directly, but it is always a client of a node, never a peer. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
@@ -3010,7 +3010,9 @@ Description: How Farcaster, with onchain accounts, storage rent and the Snapchai
 Accounts, app keys and storage payments live in contracts on OP Mainnet, an Ethereum layer 2. Posts,
 called casts, along with follows and reactions, are signed messages stored by
 [Snapchain](https://snapchain.farcaster.xyz/), a blockchain-like network that replaced Farcaster's
-earlier Hub network in 2025.
+earlier Hub network in 2025. In October 2026 Neynar
+[transferred](https://farcaster.xyz/rish/0x5d479754) the Farcaster client, protocol repositories and
+related products to Network School.
 
 ## How Farcaster works
 
@@ -3029,17 +3031,18 @@ earlier Hub network in 2025.
 - **Channels.** Topic channels are an experimental feature of the Farcaster client. Casts in a
   channel are protocol data, but channel metadata, follows and moderation are
   [stored in the client](https://docs.farcaster.xyz/learn/what-is-farcaster/channels).
-- **Reading.** Apps read through a Snapchain node they run or a managed provider, usually Neynar.
+- **Reading.** Apps read through a Snapchain node they run or a managed provider such as Neynar.
 
 ## Where they differ
 
 ### Blockchains and validators
 
 Farcaster depends on OP Mainnet for accounts and payments, and on Snapchain, a blockchain-like
-network, for ordering all social data. Snapchain's validator set is permissioned. Its whitepaper says
-censorship becomes hard with about ten globally distributed validators; in October 2026 its
-[validator list](https://snapchain.farcaster.xyz/validators) was smaller, and most keys belonged to
-Neynar, which [acquired Farcaster](https://neynar.com/blog/neynar-is-acquiring-farcaster) in January 2026. Bitsocial has no chain, validators or consensus.
+network, for ordering all social data. Snapchain's validator set is permissioned: validators are trusted
+keys listed in a config registry contract on Ethereum. Its whitepaper says censorship becomes hard
+with about ten globally distributed validators; in December 2026 its
+[validator set](https://snapchain.farcaster.xyz/validators) had seven. Bitsocial has no chain,
+validators or consensus.
 
 ### Paying to post
 
