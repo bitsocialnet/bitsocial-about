@@ -97,7 +97,6 @@ type DeepComparisonRowKey =
   | "moderation";
 type DeepComparisonSourceId =
   | "activityPubSpec"
-  | "atprotoDataRepos"
   | "atprotoFeeds"
   | "atprotoIdentity"
   | "atprotoModeration"
@@ -106,11 +105,26 @@ type DeepComparisonSourceId =
   | "atprotoRepository"
   | "atprotoSelfHosting"
   | "atprotoSync"
-  | "bitsocialBsoDocs"
+  | "bitsocialBrowserP2pDocs"
+  | "bitsocialChallengesDocs"
+  | "bitsocialDiscoveryDocs"
+  | "bitsocialDocs"
+  | "bitsocialIdentityDocs"
+  | "bitsocialModerationDocs"
+  | "bitsocialPersistenceDocs"
   | "bsip02"
   | "bsip03"
   | "bsip04"
   | "bsip05"
+  | "bsip08"
+  | "bsip10"
+  | "bsip11"
+  | "bsip13"
+  | "bsip15"
+  | "bsip16"
+  | "bsip17"
+  | "bsip19"
+  | "bsip20"
   | "fep1b12"
   | "lemmyCensorship"
   | "lemmyFederation"
@@ -140,7 +154,6 @@ type DeepComparisonSourceId =
   | "desoSocialTransactions"
   | "desoTokenomics"
   | "desoValidator"
-  | "desoVision"
   | "farcasterArchitecture"
   | "farcasterChannels"
   | "farcasterDocs"
@@ -161,8 +174,7 @@ type DeepComparisonSourceId =
   | "steemHome"
   | "steemResourceCredits"
   | "steemWhitepaper"
-  | "gossipsubSeqno"
-  | "bitsocialDocs";
+  | "gossipsubSeqno";
 type DeepComparisonRow = {
   bitsocial: string;
   detail: string;
@@ -237,7 +249,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
   DeepComparisonRowKey,
   {
     bitsocial: string;
-    bitsocialSources?: DeepComparisonSourceId[];
+    bitsocialSources: DeepComparisonSourceId[];
     detail: string;
     bitsocialByService?: Partial<Record<DeepComparisonServiceId, string>>;
     detailByService?: Partial<Record<DeepComparisonServiceId, string>>;
@@ -259,7 +271,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.dataLayer.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.dataLayer.bitsocial",
-    bitsocialSources: ["bsip02", "bsip03"],
+    bitsocialSources: ["bitsocialDocs", "bsip02", "bsip03", "bsip16"],
     detail: "sanctuary.deepComparison.rows.dataLayer.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.dataLayer.detailBluesky",
@@ -269,14 +281,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.dataLayer.detailDeso",
       steemit: "sanctuary.deepComparison.rows.dataLayer.detailSteemit",
     },
-    sources: ["nip01", "bitsocialDocs"],
+    sources: ["nip01"],
     sourcesByService: {
-      bluesky: ["atprotoRepository", "atprotoSync", "atprotoOverview", "bitsocialDocs"],
-      mastodon: ["activityPubSpec", "mastodonActivityPub", "bitsocialDocs"],
-      farcaster: ["snapchainWhitepaper", "farcasterArchitecture", "bitsocialDocs"],
-      lens: ["lensV3", "lensMetadata", "lensReactions", "lensMask", "bitsocialDocs"],
-      deso: ["desoOnChainData", "desoSocialTransactions", "bitsocialDocs"],
-      steemit: ["steemHome", "steemGithub", "bitsocialDocs"],
+      bluesky: ["atprotoRepository", "atprotoSync", "atprotoOverview"],
+      mastodon: ["activityPubSpec", "mastodonActivityPub"],
+      farcaster: ["snapchainWhitepaper", "farcasterArchitecture"],
+      lens: ["lensV3", "lensMetadata", "lensReactions", "lensMask"],
+      deso: ["desoOnChainData", "desoSocialTransactions"],
+      steemit: ["steemHome", "steemGithub"],
     },
   },
   browserMobile: {
@@ -291,7 +303,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.browserMobile.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.browserMobile.bitsocial",
-    bitsocialSources: ["bsip02", "bsip04"],
+    bitsocialSources: ["bitsocialIdentityDocs", "bsip02", "bsip16", "bsip17"],
     detail: "sanctuary.deepComparison.rows.browserMobile.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.browserMobile.detailBluesky",
@@ -301,14 +313,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.browserMobile.detailDeso",
       steemit: "sanctuary.deepComparison.rows.browserMobile.detailSteemit",
     },
-    sources: ["nip01", "bitsocialDocs"],
+    sources: ["nip01"],
     sourcesByService: {
-      bluesky: ["atprotoOverview", "blueskyRateLimits", "bitsocialDocs"],
-      mastodon: ["mastodonRunServer", "mastodonScaling", "bitsocialDocs"],
-      farcaster: ["farcasterDocs", "snapchainHttpApi", "farcasterStorage", "bitsocialDocs"],
-      lens: ["lensFaq", "lensNews", "bitsocialDocs"],
-      deso: ["desoIdentity", "desoOnboarding", "desoSocialTransactions", "bitsocialDocs"],
-      steemit: ["steemDeveloperCommunities", "steemGithub", "bitsocialDocs"],
+      bluesky: ["atprotoOverview", "blueskyRateLimits"],
+      mastodon: ["mastodonRunServer", "mastodonScaling"],
+      farcaster: ["farcasterDocs", "snapchainHttpApi", "farcasterStorage"],
+      lens: ["lensFaq", "lensNews"],
+      deso: ["desoIdentity", "desoOnboarding", "desoSocialTransactions"],
+      steemit: ["steemDeveloperCommunities", "steemGithub"],
     },
   },
   browserRuntime: {
@@ -323,7 +335,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.browserRuntime.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.browserRuntime.bitsocial",
-    bitsocialSources: ["gossipsubSeqno"],
+    bitsocialSources: ["bitsocialBrowserP2pDocs", "gossipsubSeqno", "bsip04", "bsip16"],
     detail: "sanctuary.deepComparison.rows.browserRuntime.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.browserRuntime.detailBluesky",
@@ -333,14 +345,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.browserRuntime.detailDeso",
       steemit: "sanctuary.deepComparison.rows.browserRuntime.detailSteemit",
     },
-    sources: ["nip01", "bitsocialDocs"],
+    sources: ["nip01"],
     sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoFeeds", "bitsocialDocs"],
-      mastodon: ["mastodonActivityPub", "mastodonRunServer", "bitsocialDocs"],
-      farcaster: ["snapchainHttpApi", "farcasterArchitecture", "bitsocialDocs"],
-      lens: ["lensV3", "lensFaq", "bitsocialDocs"],
-      deso: ["desoIdentity", "desoSocialTransactions", "bitsocialDocs"],
-      steemit: ["steemGithub", "steemHome", "bitsocialDocs"],
+      bluesky: ["atprotoOverview", "atprotoFeeds"],
+      mastodon: ["mastodonActivityPub", "mastodonRunServer"],
+      farcaster: ["snapchainHttpApi", "farcasterArchitecture"],
+      lens: ["lensV3", "lensFaq"],
+      deso: ["desoIdentity", "desoSocialTransactions"],
+      steemit: ["steemGithub", "steemHome"],
     },
   },
   identity: {
@@ -355,7 +367,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.identity.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.identity.bitsocial",
-    bitsocialSources: ["bsip02", "bsip03"],
+    bitsocialSources: ["bitsocialIdentityDocs", "bsip10", "bsip13"],
     detail: "sanctuary.deepComparison.rows.identity.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.identity.detailBluesky",
@@ -365,14 +377,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.identity.detailDeso",
       steemit: "sanctuary.deepComparison.rows.identity.detailSteemit",
     },
-    sources: ["nip01", "bitsocialDocs"],
+    sources: ["nip01"],
     sourcesByService: {
-      bluesky: ["atprotoIdentity", "atprotoOverview", "bitsocialBsoDocs"],
-      mastodon: ["mastodonWebFinger", "mastodonAccountMigration", "bitsocialBsoDocs"],
-      farcaster: ["farcasterUsernames", "farcasterArchitecture", "bitsocialBsoDocs"],
-      lens: ["lensFaq", "lensV3", "bitsocialBsoDocs"],
-      deso: ["desoIdentity", "desoOnChainData", "bitsocialBsoDocs"],
-      steemit: ["steemGithub", "steemWhitepaper", "bitsocialBsoDocs"],
+      bluesky: ["atprotoIdentity", "atprotoOverview"],
+      mastodon: ["mastodonWebFinger", "mastodonAccountMigration"],
+      farcaster: ["farcasterUsernames", "farcasterArchitecture"],
+      lens: ["lensFaq", "lensV3"],
+      deso: ["desoIdentity", "desoOnChainData"],
+      steemit: ["steemGithub", "steemWhitepaper"],
     },
   },
   communityModel: {
@@ -387,7 +399,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.communityModel.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.communityModel.bitsocial",
-    bitsocialSources: ["bsip03", "bsip04"],
+    bitsocialSources: ["bitsocialDocs", "bsip03", "bsip04", "bsip11"],
     detail: "sanctuary.deepComparison.rows.communityModel.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.communityModel.detailBluesky",
@@ -397,14 +409,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.communityModel.detailDeso",
       steemit: "sanctuary.deepComparison.rows.communityModel.detailSteemit",
     },
-    sources: ["nip29", "bitsocialDocs"],
+    sources: ["nip29"],
     sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoFeeds", "bitsocialDocs"],
-      mastodon: ["fep1b12", "lemmyFederation", "lemmyCensorship", "bitsocialDocs"],
-      farcaster: ["farcasterChannels", "farcasterDocs", "bitsocialDocs"],
-      lens: ["lensV3", "lensNews", "bitsocialDocs"],
-      deso: ["desoFeeds", "desoOnChainData", "bitsocialDocs"],
-      steemit: ["steemDeveloperCommunities", "steemHome", "bitsocialDocs"],
+      bluesky: ["atprotoOverview", "atprotoFeeds"],
+      mastodon: ["fep1b12", "lemmyFederation", "lemmyCensorship"],
+      farcaster: ["farcasterChannels", "farcasterDocs"],
+      lens: ["lensV3", "lensNews"],
+      deso: ["desoFeeds", "desoOnChainData"],
+      steemit: ["steemDeveloperCommunities", "steemHome"],
     },
   },
   antiSpam: {
@@ -419,7 +431,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.antiSpam.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.antiSpam.bitsocial",
-    bitsocialSources: ["bsip03", "bsip04"],
+    bitsocialSources: ["bitsocialChallengesDocs", "bsip03", "bsip04"],
     detail: "sanctuary.deepComparison.rows.antiSpam.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.antiSpam.detailBluesky",
@@ -429,19 +441,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.antiSpam.detailDeso",
       steemit: "sanctuary.deepComparison.rows.antiSpam.detailSteemit",
     },
-    sources: ["nip13", "nip42", "nip29", "bitsocialDocs"],
+    sources: ["nip13", "nip42", "nip29"],
     sourcesByService: {
-      bluesky: ["atprotoModeration", "blueskyRateLimits", "bitsocialDocs"],
-      mastodon: [
-        "mastodonModeration",
-        "mastodonUserModeration",
-        "activityPubSpec",
-        "bitsocialDocs",
-      ],
-      farcaster: ["farcasterStorage", "farcasterArchitecture", "bitsocialDocs"],
-      lens: ["lensV3", "lensFaq", "bitsocialDocs"],
-      deso: ["desoModeration", "desoSocialTransactions", "bitsocialDocs"],
-      steemit: ["steemResourceCredits", "steemDeveloperCommunities", "bitsocialDocs"],
+      bluesky: ["atprotoModeration", "blueskyRateLimits"],
+      mastodon: ["mastodonModeration", "mastodonUserModeration", "activityPubSpec"],
+      farcaster: ["farcasterStorage", "farcasterArchitecture"],
+      lens: ["lensV3", "lensFaq"],
+      deso: ["desoModeration", "desoSocialTransactions"],
+      steemit: ["steemResourceCredits", "steemDeveloperCommunities"],
     },
   },
   replies: {
@@ -456,7 +463,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.replies.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.replies.bitsocial",
-    bitsocialSources: ["bsip02", "bsip04", "bsip05"],
+    bitsocialSources: ["bitsocialChallengesDocs", "bsip02", "bsip04", "bsip05"],
     detail: "sanctuary.deepComparison.rows.replies.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.replies.detailBluesky",
@@ -466,14 +473,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.replies.detailDeso",
       steemit: "sanctuary.deepComparison.rows.replies.detailSteemit",
     },
-    sources: ["nip01", "nip10", "nip29", "bitsocialDocs"],
+    sources: ["nip01", "nip10", "nip29"],
     sourcesByService: {
-      bluesky: ["blueskyRateLimits", "blueskyThreadgate", "atprotoModeration", "bitsocialDocs"],
-      mastodon: ["activityPubSpec", "mastodonSignup", "mastodonModeration", "bitsocialDocs"],
-      farcaster: ["farcasterStorage", "farcasterArchitecture", "bitsocialDocs"],
-      lens: ["lensV3", "lensFaq", "bitsocialDocs"],
-      deso: ["desoOnChainData", "desoSocialTransactions", "bitsocialDocs"],
-      steemit: ["steemResourceCredits", "steemDeveloperCommunities", "bitsocialDocs"],
+      bluesky: ["blueskyRateLimits", "blueskyThreadgate", "atprotoModeration"],
+      mastodon: ["activityPubSpec", "mastodonSignup", "mastodonModeration"],
+      farcaster: ["farcasterStorage", "farcasterArchitecture"],
+      lens: ["lensV3", "lensFaq"],
+      deso: ["desoOnChainData", "desoSocialTransactions"],
+      steemit: ["steemResourceCredits", "steemDeveloperCommunities"],
     },
   },
   contentDiscovery: {
@@ -488,6 +495,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.contentDiscovery.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.contentDiscovery.bitsocial",
+    bitsocialSources: ["bitsocialDiscoveryDocs", "bsip15", "bsip16", "bsip19"],
     detail: "sanctuary.deepComparison.rows.contentDiscovery.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.contentDiscovery.detailBluesky",
@@ -497,14 +505,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.contentDiscovery.detailDeso",
       steemit: "sanctuary.deepComparison.rows.contentDiscovery.detailSteemit",
     },
-    sources: ["nip65", "nip50", "bitsocialDocs"],
+    sources: ["nip65", "nip50"],
     sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoFeeds", "bitsocialDocs"],
-      mastodon: ["activityPubSpec", "mastodonUserModeration", "bitsocialDocs"],
-      farcaster: ["farcasterDocs", "farcasterArchitecture", "bitsocialDocs"],
-      lens: ["lensFaq", "lensV3", "bitsocialDocs"],
-      deso: ["desoFeeds", "desoValidator", "bitsocialDocs"],
-      steemit: ["steemHome", "steemDeveloperCommunities", "bitsocialDocs"],
+      bluesky: ["atprotoOverview", "atprotoFeeds"],
+      mastodon: ["activityPubSpec", "mastodonUserModeration"],
+      farcaster: ["farcasterDocs", "farcasterArchitecture"],
+      lens: ["lensFaq", "lensV3"],
+      deso: ["desoFeeds", "desoValidator"],
+      steemit: ["steemHome", "steemDeveloperCommunities"],
     },
   },
   scalingEconomics: {
@@ -519,6 +527,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.scalingEconomics.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.scalingEconomics.bitsocial",
+    bitsocialSources: ["bitsocialPersistenceDocs", "bsip16", "bsip20"],
     detail: "sanctuary.deepComparison.rows.scalingEconomics.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.scalingEconomics.detailBluesky",
@@ -528,14 +537,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.scalingEconomics.detailDeso",
       steemit: "sanctuary.deepComparison.rows.scalingEconomics.detailSteemit",
     },
-    sources: ["nip11", "bitsocialDocs"],
+    sources: ["nip11"],
     sourcesByService: {
-      bluesky: ["atprotoSelfHosting", "atprotoSyncV11", "atprotoFeeds", "bitsocialDocs"],
-      mastodon: ["mastodonRunServer", "mastodonScaling", "bitsocialDocs"],
-      farcaster: ["snapchainWhitepaper", "farcasterStorage", "bitsocialDocs"],
-      lens: ["lensFaq", "lensV3", "bitsocialDocs"],
-      deso: ["desoValidator", "desoSocialTransactions", "desoTokenomics", "bitsocialDocs"],
-      steemit: ["steemGithub", "steemWhitepaper", "bitsocialDocs"],
+      bluesky: ["atprotoSelfHosting", "atprotoSyncV11", "atprotoFeeds"],
+      mastodon: ["mastodonRunServer", "mastodonScaling"],
+      farcaster: ["snapchainWhitepaper", "farcasterStorage"],
+      lens: ["lensFaq", "lensV3"],
+      deso: ["desoValidator", "desoSocialTransactions", "desoTokenomics"],
+      steemit: ["steemGithub", "steemWhitepaper"],
     },
   },
   moderation: {
@@ -550,7 +559,7 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       steemit: "sanctuary.deepComparison.rows.moderation.steemit",
     },
     bitsocial: "sanctuary.deepComparison.rows.moderation.bitsocial",
-    bitsocialSources: ["bsip03", "bsip05"],
+    bitsocialSources: ["bitsocialModerationDocs", "bsip03", "bsip08", "bsip11", "bsip16"],
     detail: "sanctuary.deepComparison.rows.moderation.detail",
     detailByService: {
       bluesky: "sanctuary.deepComparison.rows.moderation.detailBluesky",
@@ -560,14 +569,14 @@ const DEEP_COMPARISON_ROW_I18N: Record<
       deso: "sanctuary.deepComparison.rows.moderation.detailDeso",
       steemit: "sanctuary.deepComparison.rows.moderation.detailSteemit",
     },
-    sources: ["nip01", "nip65", "nip29", "bitsocialDocs"],
+    sources: ["nip01", "nip65", "nip29"],
     sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoModeration", "atprotoSelfHosting", "bitsocialDocs"],
-      mastodon: ["mastodonModeration", "mastodonUserModeration", "bitsocialDocs"],
-      farcaster: ["snapchainValidators", "snapchainWhitepaper", "farcasterDocs", "bitsocialDocs"],
-      lens: ["lensModeration", "lensV3", "bitsocialDocs"],
-      deso: ["desoModeration", "desoFeeds", "bitsocialDocs"],
-      steemit: ["steemDeveloperCommunities", "steemHome", "bitsocialDocs"],
+      bluesky: ["atprotoOverview", "atprotoModeration", "atprotoSelfHosting"],
+      mastodon: ["mastodonModeration", "mastodonUserModeration"],
+      farcaster: ["snapchainValidators", "snapchainWhitepaper", "farcasterDocs"],
+      lens: ["lensModeration", "lensV3"],
+      deso: ["desoModeration", "desoFeeds"],
+      steemit: ["steemDeveloperCommunities", "steemHome"],
     },
   },
 };
@@ -589,12 +598,6 @@ const DEEP_COMPARISON_SOURCE_LINKS: DeepComparisonSource[] = [
     label: "AT Protocol overview",
     shortLabel: "ATProto Overview",
     href: "https://atproto.com/guides/overview",
-  },
-  {
-    id: "atprotoDataRepos",
-    label: "AT Protocol data repositories",
-    shortLabel: "ATProto Repos",
-    href: "https://atproto.com/guides/data-repos",
   },
   {
     id: "atprotoRepository",
@@ -700,15 +703,45 @@ const DEEP_COMPARISON_SOURCE_LINKS: DeepComparisonSource[] = [
   },
   {
     id: "bitsocialDocs",
-    label: "Bitsocial Docs",
+    label: "Bitsocial Docs: Peer-to-Peer Protocol",
     shortLabel: "Bitsocial Docs",
     href: DOCS_LINKS.peerToPeerProtocol,
   },
   {
-    id: "bitsocialBsoDocs",
-    label: "Bitsocial Docs: BSO Resolver",
+    id: "bitsocialBrowserP2pDocs",
+    label: "Bitsocial Docs: Browser Peer-to-Peer",
     shortLabel: "Bitsocial Docs",
-    href: DOCS_LINKS.bsoResolver,
+    href: DOCS_LINKS.browserP2P,
+  },
+  {
+    id: "bitsocialChallengesDocs",
+    label: "Bitsocial Docs: Custom Anti-Spam Challenges",
+    shortLabel: "Bitsocial Docs",
+    href: DOCS_LINKS.customChallenges,
+  },
+  {
+    id: "bitsocialDiscoveryDocs",
+    label: "Bitsocial Docs: Content Discovery",
+    shortLabel: "Bitsocial Docs",
+    href: DOCS_LINKS.contentDiscovery,
+  },
+  {
+    id: "bitsocialIdentityDocs",
+    label: "Bitsocial Docs: Identity and Community Ownership",
+    shortLabel: "Bitsocial Docs",
+    href: DOCS_LINKS.identityAndOwnership,
+  },
+  {
+    id: "bitsocialModerationDocs",
+    label: "Bitsocial Docs: Local Moderation",
+    shortLabel: "Bitsocial Docs",
+    href: DOCS_LINKS.localModeration,
+  },
+  {
+    id: "bitsocialPersistenceDocs",
+    label: "Bitsocial Docs: Where Posts Live and How Long They Last",
+    shortLabel: "Bitsocial Docs",
+    href: DOCS_LINKS.contentPersistence,
   },
   {
     id: "bsip02",
@@ -733,6 +766,60 @@ const DEEP_COMPARISON_SOURCE_LINKS: DeepComparisonSource[] = [
     label: "BSIP-5: Comment Updates",
     shortLabel: "BSIP-5",
     href: "https://bsips.bitsocial.net/bsip-5",
+  },
+  {
+    id: "bsip08",
+    label: "BSIP-8: Comment Moderation",
+    shortLabel: "BSIP-8",
+    href: "https://bsips.bitsocial.net/bsip-8",
+  },
+  {
+    id: "bsip10",
+    label: "BSIP-10: Names and Addresses",
+    shortLabel: "BSIP-10",
+    href: "https://bsips.bitsocial.net/bsip-10",
+  },
+  {
+    id: "bsip11",
+    label: "BSIP-11: Delegated Communities",
+    shortLabel: "BSIP-11",
+    href: "https://bsips.bitsocial.net/bsip-11",
+  },
+  {
+    id: "bsip13",
+    label: "BSIP-13: Interim .bso Name Registry",
+    shortLabel: "BSIP-13",
+    href: "https://bsips.bitsocial.net/bsip-13",
+  },
+  {
+    id: "bsip15",
+    label: "BSIP-15: Community Lists",
+    shortLabel: "BSIP-15",
+    href: "https://bsips.bitsocial.net/bsip-15",
+  },
+  {
+    id: "bsip16",
+    label: "BSIP-16: Fetching Records",
+    shortLabel: "BSIP-16",
+    href: "https://bsips.bitsocial.net/bsip-16",
+  },
+  {
+    id: "bsip17",
+    label: "BSIP-17: RPC Protocol",
+    shortLabel: "BSIP-17",
+    href: "https://bsips.bitsocial.net/bsip-17",
+  },
+  {
+    id: "bsip19",
+    label: "BSIP-19: Directories",
+    shortLabel: "BSIP-19",
+    href: "https://bsips.bitsocial.net/bsip-19",
+  },
+  {
+    id: "bsip20",
+    label: "BSIP-20: Protocol Overview",
+    shortLabel: "BSIP-20",
+    href: "https://bsips.bitsocial.net/bsip-20",
   },
   {
     id: "mastodonActivityPub",
@@ -891,12 +978,6 @@ const DEEP_COMPARISON_SOURCE_LINKS: DeepComparisonSource[] = [
     href: "https://lens.xyz/news/mask-network-to-steward-the-next-chapter-of-lens",
   },
   {
-    id: "desoVision",
-    label: "DeSo vision documentation",
-    shortLabel: "DeSo Vision",
-    href: "https://docs.deso.org/",
-  },
-  {
     id: "desoOnChainData",
     label: "DeSo on-chain data documentation",
     shortLabel: "DeSo On-chain Data",
@@ -1008,7 +1089,7 @@ function getSanctuaryDeepComparisons(t: TFunction): DeepComparison[] {
       const detailKey = keys.detailByService?.[serviceId] ?? keys.detail;
       const sourceIds = [
         ...(keys.sourcesByService?.[serviceId] ?? keys.sources),
-        ...(keys.bitsocialSources ?? []),
+        ...keys.bitsocialSources,
       ];
 
       return {
