@@ -57,7 +57,8 @@
     "privacy": "कभी भी स्पैम नहीं। जब चाहें सदस्यता समाप्त करें।",
     "error": "सदस्यता विफल रही। कृपया पुनः प्रयास करें।",
     "unavailable": "न्यूज़लेटर साइनअप अस्थाई रूप से अनुपलब्ध है।",
-    "confirmationSent": "अपनी सदस्यता की पुष्टि करने के लिए अपना ईमेल देखें।"
+    "confirmationSent": "अपनी सदस्यता की पुष्टि करने के लिए अपना ईमेल देखें।",
+    "verificationFailed": "हम पुष्टि नहीं कर सके कि यह साइनअप किसी व्यक्ति ने किया है। कृपया पुनः प्रयास करें, या कोई दूसरा ब्राउज़र आज़माएँ।"
   },
   "languageSelector": {
     "title": "भाषा चुनें",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net बहुत कम डेटा एकत्र करता है।",
           "bitsocial.net का कोड मुक्त और ओपन सोर्स है और सार्वजनिक bitsocial-about repository में मौजूद है।",
-          "यदि आप newsletter के लिए sign up करते हैं, तो आपके द्वारा दर्ज किया गया email address site के लिए configured mailing-list service को भेजा जाता है।",
+          "यदि आप newsletter के लिए sign up करते हैं, तो पहले एक Cloudflare Turnstile check चलता है, फिर आपके द्वारा दर्ज किया गया email address site के लिए configured mailing-list service को भेजा जाता है।",
           "इसके अलावा, bitsocial.net privacy-focused traffic और performance measurement का उपयोग करता है, आपकी language preference को browser storage में संग्रहीत करता है, और Google Fonts से fonts लोड करता है।"
         ]
       },
@@ -753,6 +754,7 @@
         "title": "bitsocial.net क्या उपयोग करता है",
         "body": [
           "Newsletter signup आपका email address केवल तब configured mailing-list endpoint को भेजता है जब आप form submit करते हैं।",
+          "जब आप bitsocial.net या chain.bitsocial.net पर किसी newsletter signup form में type करना शुरू करते हैं, तो page Cloudflare Turnstile लोड करता है ताकि bots addresses को sign up न कर सकें। इसके बाद आपका browser Cloudflare से जुड़ता है, जो आपके IP address और browser details जैसे signals का उपयोग करके तय करता है कि signup किसी व्यक्ति की ओर से है या नहीं। जिन pages पर आप form का उपयोग नहीं करते, वे Turnstile को कभी लोड नहीं करतीं।",
           "Vercel Web Analytics और Speed Insights, bitsocial.net और chain.bitsocial.net पर aggregate traffic और performance को मापते हैं। Web Analytics कोई cookies set नहीं करता: Vercel request के एक hash से visitors की गिनती करता है और उस hash को 24 घंटे बाद हटा देता है।",
           "हर page view में page का address दर्ज होता है, उसके # fragment के बिना और utm_ campaign tags को छोड़कर किसी भी query parameter के बिना। साथ ही referring page और वह अनुमानित location, browser, operating system और device type भी दर्ज होते हैं जिन्हें Vercel request से निकालता है। जो addresses site के pages नहीं हैं, उन्हें एक ही not-found page के रूप में दर्ज किया जाता है।",
           "ये sites newsletter signups भी गिनते हैं, जिन्हें केवल सफल या विफल के रूप में दर्ज किया जाता है, और bitsocial.net पर किसी project को खोलने या download करने वाले clicks भी, जिन्हें project और platform के साथ दर्ज किया जाता है। इन records में कभी भी आपका email address, wallet addresses, या आपके द्वारा type की गई कोई भी चीज़ शामिल नहीं होती।",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "आपके विकल्प",
         "body": [
-          "आप signup form submit न करके newsletter processing से बच सकते हैं।",
+          "आप signup form का उपयोग न करके newsletter processing और Cloudflare Turnstile check से बच सकते हैं।",
           "आप अपने browser में site storage साफ़ करके किसी भी समय language preference हटा सकते हैं।",
           "आप browser या network controls से remote font requests block कर सकते हैं, हालांकि ऐसा करने से site का रूप बदल सकता है।",
           "यदि public site अतिरिक्त tracking, embeds, या signup flows का उपयोग शुरू करता है, तो हम इस page को अपडेट करेंगे।",
-          "यह संस्करण अंतिम बार 7 नवंबर 2026 को अपडेट किया गया था।"
+          "यह संस्करण अंतिम बार 4 दिसंबर 2026 को अपडेट किया गया था।"
         ]
       }
     },

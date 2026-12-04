@@ -57,7 +57,8 @@
     "privacy": "Ingen skräppost, någonsin. Avsluta prenumerationen när som helst.",
     "error": "Prenumerationen misslyckades. Försök igen.",
     "unavailable": "Nyhetsbrevsprenumeration är tillfälligt otillgänglig.",
-    "confirmationSent": "Kolla din e-post för att bekräfta prenumerationen."
+    "confirmationSent": "Kolla din e-post för att bekräfta prenumerationen.",
+    "verificationFailed": "Vi kunde inte bekräfta att den här anmälan kom från en person. Försök igen, eller prova en annan webbläsare."
   },
   "languageSelector": {
     "title": "Välj språk",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net samlar in mycket lite data.",
           "Koden för bitsocial.net är fri och öppen källkod och finns i det publika bitsocial-about-repot.",
-          "Om du anmäler dig till nyhetsbrevet skickas den e-postadress du anger till den e-postlistetjänst som är konfigurerad för webbplatsen.",
+          "Om du anmäler dig till nyhetsbrevet körs först en kontroll med Cloudflare Turnstile, och sedan skickas den e-postadress du anger till den e-postlistetjänst som är konfigurerad för webbplatsen.",
           "Utöver det använder bitsocial.net integritetsfokuserad trafik- och prestandamätning, lagrar ditt språkval i webbläsarens lagring och laddar typsnitt från Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Vad bitsocial.net använder",
         "body": [
           "Nyhetsbrevsanmälan skickar din e-postadress till den konfigurerade e-postliste-slutpunkten endast när du skickar formuläret.",
+          "När du börjar skriva i ett anmälningsformulär för nyhetsbrevet på bitsocial.net eller chain.bitsocial.net laddar sidan Cloudflare Turnstile för att hindra bottar från att anmäla adresser. Din webbläsare ansluter sedan till Cloudflare, som använder signaler som din IP-adress och uppgifter om din webbläsare för att avgöra om anmälan kommer från en person. Sidor där du inte använder formuläret laddar aldrig Cloudflare Turnstile.",
           "Vercel Web Analytics och Speed Insights mäter aggregerad trafik och prestanda på bitsocial.net och chain.bitsocial.net. Web Analytics sätter inga cookies: Vercel räknar besökare med hjälp av en hash av förfrågan, som kasseras efter 24 timmar.",
           "Varje sidvisning registrerar sidans adress utan #-fragment och utan frågeparametrar förutom utm_-kampanjtaggar, samt den hänvisande sidan och den ungefärliga platsen, webbläsaren, operativsystemet och enhetstypen som Vercel härleder ur förfrågan. Adresser som inte är sidor på webbplatsen registreras som en enda ”hittades inte”-sida.",
           "Webbplatserna räknar också nyhetsbrevsanmälningar, som bara registreras som lyckade eller misslyckade, och klick som öppnar eller laddar ned ett projekt på bitsocial.net, som registreras tillsammans med projekt och plattform. Dessa poster innehåller aldrig din e-postadress, plånboksadresser eller något du skriver.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Dina val",
         "body": [
-          "Du kan undvika nyhetsbrevsbehandling genom att inte skicka anmälningsformuläret.",
+          "Du kan undvika nyhetsbrevsbehandling och kontrollen med Cloudflare Turnstile genom att inte använda anmälningsformuläret.",
           "Du kan rensa språkvalet när som helst genom att tömma webbplatslagringen i din webbläsare.",
           "Du kan blockera fjärranrop för typsnitt med webbläsar- eller nätverkskontroller, även om det kan ändra webbplatsens utseende.",
           "Vi uppdaterar den här sidan om den offentliga webbplatsen börjar använda ytterligare spårning, inbäddningar eller anmälningsflöden.",
-          "Den här versionen uppdaterades senast den 7 november 2026."
+          "Den här versionen uppdaterades senast den 4 december 2026."
         ]
       }
     },

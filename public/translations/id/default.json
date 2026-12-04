@@ -57,7 +57,8 @@
     "privacy": "Tak ada spam, selamanya. Berhenti berlangganan kapan saja.",
     "error": "Langganan gagal. Silakan coba lagi.",
     "unavailable": "Pendaftaran newsletter sementara tidak tersedia.",
-    "confirmationSent": "Periksa email Anda untuk mengonfirmasi langganan Anda."
+    "confirmationSent": "Periksa email Anda untuk mengonfirmasi langganan Anda.",
+    "verificationFailed": "Kami tidak dapat memastikan pendaftaran ini berasal dari manusia. Silakan coba lagi, atau coba browser lain."
   },
   "languageSelector": {
     "title": "Pilih bahasa",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net mengumpulkan sangat sedikit data.",
           "Kode untuk bitsocial.net bersifat bebas dan sumber terbuka dan berada di repository publik bitsocial-about.",
-          "Jika Anda mendaftar newsletter, alamat email yang Anda masukkan akan dikirim ke layanan milis yang dikonfigurasi untuk situs ini.",
+          "Jika Anda mendaftar newsletter, pemeriksaan Cloudflare Turnstile dijalankan terlebih dahulu, lalu alamat email yang Anda masukkan akan dikirim ke layanan milis yang dikonfigurasi untuk situs ini.",
           "Selain itu, bitsocial.net menggunakan pengukuran trafik dan performa yang berfokus pada privasi, menyimpan preferensi bahasa Anda di penyimpanan browser, dan memuat font dari Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Apa yang digunakan bitsocial.net",
         "body": [
           "Pendaftaran newsletter mengirim alamat email Anda ke endpoint milis yang dikonfigurasi hanya saat Anda mengirim formulir.",
+          "Saat Anda mulai mengetik di formulir pendaftaran newsletter di bitsocial.net atau chain.bitsocial.net, halaman memuat Cloudflare Turnstile untuk mencegah bot mendaftarkan alamat. Browser Anda kemudian terhubung ke Cloudflare, yang menggunakan sinyal seperti alamat IP dan detail browser Anda untuk menentukan apakah pendaftaran berasal dari manusia. Halaman tempat Anda tidak menggunakan formulir tidak pernah memuat Turnstile.",
           "Vercel Web Analytics dan Speed Insights mengukur trafik dan performa agregat di bitsocial.net dan chain.bitsocial.net. Web Analytics tidak memasang cookie: Vercel menghitung pengunjung menggunakan hash dari permintaan, lalu membuang hash tersebut setelah 24 jam.",
           "Setiap tampilan halaman mencatat alamat halaman tanpa fragmen # dan tanpa parameter kueri apa pun kecuali tag kampanye utm_, ditambah halaman perujuk serta perkiraan lokasi, browser, sistem operasi, dan jenis perangkat yang disimpulkan Vercel dari permintaan. Alamat yang bukan halaman di situs dicatat sebagai satu halaman “tidak ditemukan”.",
           "Situs-situs ini juga menghitung pendaftaran newsletter, yang hanya dicatat sebagai berhasil atau gagal, serta klik yang membuka atau mengunduh proyek di bitsocial.net, yang dicatat bersama proyek dan platformnya. Catatan ini tidak pernah mencakup alamat email Anda, alamat dompet, atau apa pun yang Anda ketik.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Pilihan Anda",
         "body": [
-          "Anda dapat menghindari pemrosesan newsletter dengan tidak mengirim formulir pendaftaran.",
+          "Anda dapat menghindari pemrosesan newsletter dan pemeriksaan Cloudflare Turnstile dengan tidak menggunakan formulir pendaftaran.",
           "Anda dapat menghapus preferensi bahasa kapan saja dengan membersihkan penyimpanan situs di browser Anda.",
           "Anda dapat memblokir permintaan font jarak jauh dengan kontrol browser atau jaringan, meskipun hal itu dapat mengubah tampilan situs.",
           "Kami akan memperbarui halaman ini jika situs publik mulai menggunakan pelacakan tambahan, embed, atau alur pendaftaran.",
-          "Versi ini terakhir diperbarui pada 7 November 2026."
+          "Versi ini terakhir diperbarui pada 4 Desember 2026."
         ]
       }
     },

@@ -57,7 +57,8 @@
     "privacy": "Ei koskaan roskapostia. Voit perua tilauksen milloin tahansa.",
     "error": "Tilaus epäonnistui. Yritä uudelleen.",
     "unavailable": "Uutiskirjeen tilaus ei ole tilapäisesti käytettävissä.",
-    "confirmationSent": "Tarkista sähköpostisi vahvistaaksesi tilauksesi."
+    "confirmationSent": "Tarkista sähköpostisi vahvistaaksesi tilauksesi.",
+    "verificationFailed": "Emme pystyneet varmistamaan, että tämä tilaus tuli ihmiseltä. Yritä uudelleen tai kokeile toista selainta."
   },
   "languageSelector": {
     "title": "Valitse kieli",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net kerää hyvin vähän tietoja.",
           "bitsocial.netin koodi on vapaata ja avointa lähdekoodia, ja se löytyy julkisesta bitsocial-about-repositoriosta.",
-          "Jos ilmoittaudut uutiskirjeeseen, syöttämäsi sähköpostiosoite lähetetään sivustolle määritettyyn postituslistapalveluun.",
+          "Jos ilmoittaudut uutiskirjeeseen, ensin suoritetaan Cloudflare Turnstile -tarkistus, minkä jälkeen syöttämäsi sähköpostiosoite lähetetään sivustolle määritettyyn postituslistapalveluun.",
           "Muuten bitsocial.net käyttää yksityisyyttä korostavaa liikenne- ja suorituskykymittausta, tallentaa kieliasetuksesi selaimen tallennustilaan ja lataa fontit Google Fontsista."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Mitä bitsocial.net käyttää",
         "body": [
           "Uutiskirjeen tilaus lähettää sähköpostiosoitteesi määritettyyn postituslistan päätepisteeseen vain, kun lähetät lomakkeen.",
+          "Kun alat kirjoittaa uutiskirjeen tilauslomakkeeseen sivustolla bitsocial.net tai chain.bitsocial.net, sivu lataa Cloudflare Turnstilen, jotta botit eivät voi lisätä osoitteita postituslistalle. Selaimesi yhdistyy sitten Cloudflareen, joka käyttää signaaleja, kuten IP-osoitettasi ja selaimesi tietoja, päättääkseen, tuleeko tilaus ihmiseltä. Sivut, joilla et käytä lomaketta, eivät koskaan lataa Turnstilea.",
           "Vercel Web Analytics ja Speed Insights tekevät liikenteen ja suorituskyvyn koontimittausta sivustoilla bitsocial.net ja chain.bitsocial.net. Web Analytics ei aseta evästeitä: Vercel laskee kävijät pyynnöstä muodostetulla tiivisteellä, jonka se hävittää 24 tunnin kuluttua.",
           "Jokainen sivun katselu tallentaa sivun osoitteen ilman #-fragmenttia ja ilman kyselyparametreja utm_-kampanjatunnisteita lukuun ottamatta sekä viittaavan sivun ja likimääräisen sijainnin, selaimen, käyttöjärjestelmän ja laitetyypin, jotka Vercel päättelee pyynnöstä. Osoitteet, jotka eivät ole sivuston sivuja, tallennetaan yhtenä ”ei löytynyt” -sivuna.",
           "Sivustot laskevat myös uutiskirjeen tilaukset, jotka tallennetaan vain onnistuneina tai epäonnistuneina, sekä bitsocial.netissä projektin avaavat tai lataavat klikkaukset, joiden yhteydessä tallennetaan projekti ja alusta. Nämä merkinnät eivät koskaan sisällä sähköpostiosoitettasi, lompakko-osoitteita tai mitään kirjoittamaasi.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Valintasi",
         "body": [
-          "Voit välttää uutiskirjeen käsittelyn jättämällä tilauslomakkeen lähettämättä.",
+          "Voit välttää uutiskirjeen käsittelyn ja Cloudflare Turnstile -tarkistuksen jättämällä tilauslomakkeen käyttämättä.",
           "Voit tyhjentää kieliasetuksen milloin tahansa poistamalla sivuston tallennustiedot selaimestasi.",
           "Voit estää etäfonttipyynnöt selaimen tai verkon hallintakeinoilla, vaikka se saattaa muuttaa sivuston ulkoasua.",
           "Päivitämme tämän sivun, jos julkinen sivusto alkaa käyttää lisäseurantaa, upotuksia tai rekisteröitymisvirtoja.",
-          "Tämä versio päivitettiin viimeksi 7. marraskuuta 2026."
+          "Tämä versio päivitettiin viimeksi 4. joulukuuta 2026."
         ]
       }
     },

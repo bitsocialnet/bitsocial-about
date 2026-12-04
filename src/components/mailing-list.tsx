@@ -10,16 +10,19 @@ import {
   NewsletterConfigurationError,
   newsletterRequiresConfirmation,
   newsletterSubscribeAction,
+  NewsletterVerificationError,
   subscribeToNewsletter,
 } from "@/lib/newsletter";
+import { TurnstileError, useTurnstile } from "@/lib/turnstile";
 import { cn } from "@/lib/utils";
 
-type FormState = "idle" | "submitting" | "success" | "error";
+type FormState = "idle" | "submitting" | "success" | "error" | "verificationError";
 
 export default function MailingList() {
   const { t, i18n } = useTranslation();
   const [email, setEmail] = useState("");
   const [formState, setFormState] = useState<FormState>("idle");
+  const turnstile = useTurnstile();
   const normalizedEmail = email.trim();
   const locale = normalizeLanguageCode(i18n.resolvedLanguage ?? i18n.language);
   const isValid = normalizedEmail.includes("@") && normalizedEmail.includes(".");
@@ -39,14 +42,20 @@ export default function MailingList() {
     setFormState("submitting");
 
     try {
-      await subscribeToNewsletter(normalizedEmail, { locale });
+      const turnstileToken = await turnstile.getToken();
+      await subscribeToNewsletter(normalizedEmail, { locale, turnstileToken });
       setFormState("success");
       setEmail("");
       trackNewsletterSignup("success");
     } catch (error) {
       console.error("Newsletter signup failed", error);
+      turnstile.reset();
       const isConfigurationError = error instanceof NewsletterConfigurationError;
-      setFormState(isConfigurationError ? "idle" : "error");
+      const isVerificationError =
+        error instanceof TurnstileError || error instanceof NewsletterVerificationError;
+      setFormState(
+        isConfigurationError ? "idle" : isVerificationError ? "verificationError" : "error",
+      );
       if (!isConfigurationError) {
         trackNewsletterSignup("failure");
       }
@@ -56,9 +65,11 @@ export default function MailingList() {
   const statusMessage =
     formState === "error"
       ? t("mailingList.error")
-      : !isNewsletterConfigured
-        ? t("mailingList.unavailable")
-        : null;
+      : formState === "verificationError"
+        ? t("mailingList.verificationFailed")
+        : !isNewsletterConfigured
+          ? t("mailingList.unavailable")
+          : null;
   const successMessage = newsletterRequiresConfirmation
     ? t("mailingList.confirmationSent")
     : t("mailingList.success");
@@ -120,7 +131,8 @@ export default function MailingList() {
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
-                    if (formState === "error") {
+                    turnstile.prepare();
+                    if (formState === "error" || formState === "verificationError") {
                       setFormState("idle");
                     }
                   }}
@@ -165,12 +177,23 @@ export default function MailingList() {
             </form>
           )}
 
+          <div
+            ref={turnstile.containerRef}
+            className={cn(
+              "flex justify-center",
+              turnstile.interactive && "mt-4",
+              formState === "success" && "hidden",
+            )}
+          />
+
           {statusMessage ? (
             <p
               aria-live="polite"
               className={cn(
                 "mt-4 text-sm font-display",
-                formState === "error" ? "text-destructive" : "text-muted-foreground",
+                formState === "error" || formState === "verificationError"
+                  ? "text-destructive"
+                  : "text-muted-foreground",
               )}
             >
               {statusMessage}

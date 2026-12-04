@@ -57,7 +57,8 @@
     "privacy": "ఎప్పుడూ స్పామ్ కాదు. ఎప్పుడైనా సభ్యత్వాన్ని రద్దు చేసుకోవచ్చు.",
     "error": "సబ్‌స్క్రిప్షన్ విఫలమైంది. దయచేసి మళ్లీ ప్రయత్నించండి.",
     "unavailable": "న్యూస్‌లెటర్ సైన్‌అప్ తాత్కాలికంగా అందుబాటులో లేదు.",
-    "confirmationSent": "మీ సభ్యత్వాన్ని నిర్ధారించడానికి మీ ఇమెయిల్‌ను చూడండి."
+    "confirmationSent": "మీ సభ్యత్వాన్ని నిర్ధారించడానికి మీ ఇమెయిల్‌ను చూడండి.",
+    "verificationFailed": "ఈ సైన్‌అప్ ఒక వ్యక్తి నుండి వచ్చిందని మేము నిర్ధారించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి, లేదా వేరే బ్రౌజర్‌ను ప్రయత్నించండి."
   },
   "languageSelector": {
     "title": "భాషను ఎంచుకోండి",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net చాలా తక్కువ డేటాను సేకరిస్తుంది.",
           "bitsocial.net కోసం ఉన్న కోడ్ ఉచితం మరియు open source, మరియు ఇది public bitsocial-about repositoryలో ఉంటుంది.",
-          "మీరు newsletter కోసం sign up చేస్తే, మీరు నమోదు చేసిన email address site కోసం configured mailing-list serviceకు పంపబడుతుంది.",
+          "మీరు newsletter కోసం sign up చేస్తే, ముందుగా Cloudflare Turnstile check జరుగుతుంది, ఆ తర్వాత మీరు నమోదు చేసిన email address site కోసం configured mailing-list serviceకు పంపబడుతుంది.",
           "దీనికి మించి, bitsocial.net privacy-focused traffic మరియు performance measurementను ఉపయోగిస్తుంది, మీ language preferenceను browser storageలో నిల్వ చేస్తుంది, మరియు Google Fonts నుండి fontsను లోడ్ చేస్తుంది."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "bitsocial.net ఏమి ఉపయోగిస్తుంది",
         "body": [
           "Newsletter signup మీరు form submit చేసినప్పుడు మాత్రమే మీ email addressను configured mailing-list endpointకు పంపుతుంది.",
+          "మీరు bitsocial.net లేదా chain.bitsocial.netలోని newsletter signup formలో type చేయడం ప్రారంభించినప్పుడు, bots addressesను sign up చేయకుండా ఆపడానికి page Cloudflare Turnstileను లోడ్ చేస్తుంది. తర్వాత మీ browser Cloudflareకు కలుస్తుంది, మరియు signup ఒక వ్యక్తి నుండి వస్తోందో లేదో నిర్ణయించడానికి Cloudflare మీ IP address, browser details వంటి signalsను ఉపయోగిస్తుంది. మీరు formను ఉపయోగించని pages Cloudflare Turnstileను ఎప్పుడూ లోడ్ చేయవు.",
           "Vercel Web Analytics మరియు Speed Insights bitsocial.net మరియు chain.bitsocial.netలో మొత్తం traffic మరియు performanceను కొలుస్తాయి. Web Analytics ఎలాంటి cookiesను set చేయదు: Vercel request యొక్క hashతో visitorsను లెక్కిస్తుంది, ఆ hashను 24 గంటల తర్వాత తొలగిస్తుంది.",
           "ప్రతి page view page addressను దాని # fragment లేకుండా, utm_ campaign tags తప్ప ఇతర query parameters ఏవీ లేకుండా నమోదు చేస్తుంది. దానితో పాటు referring pageను, అలాగే Vercel request నుండి గుర్తించే సుమారు location, browser, operating system మరియు device typeను కూడా నమోదు చేస్తుంది. Siteలో pages కాని addresses అన్నీ ఒకే not-found pageగా నమోదు చేయబడతాయి.",
           "Sites newsletter signupsను కూడా లెక్కిస్తాయి, అవి విజయవంతమైంది లేదా విఫలమైంది అని మాత్రమే నమోదు చేయబడతాయి; అలాగే bitsocial.netలో ఒక projectను open లేదా download చేసే clicksను కూడా లెక్కిస్తాయి, అవి project మరియు platformతో పాటు నమోదు చేయబడతాయి. ఈ records మీ email address, wallet addresses, లేదా మీరు type చేసే దేనినీ ఎప్పుడూ కలిగి ఉండవు.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "మీ ఎంపికలు",
         "body": [
-          "Signup formను submit చేయకపోతే మీరు newsletter processingను నివారించవచ్చు.",
+          "Signup formను ఉపయోగించకపోతే మీరు newsletter processingను మరియు Cloudflare Turnstile checkను నివారించవచ్చు.",
           "మీ browserలో site storageను clear చేసి మీరు ఎప్పుడైనా language preferenceను తొలగించవచ్చు.",
           "Browser లేదా network controlsతో remote font requestsను block చేయవచ్చు, అయితే అలా చేస్తే site రూపం మారవచ్చు.",
           "Public site అదనపు tracking, embeds, లేదా signup flowsను ఉపయోగించడం ప్రారంభిస్తే మేము ఈ pageను update చేస్తాము.",
-          "ఈ version చివరిసారిగా 7 నవంబర్ 2026న updated చేయబడింది."
+          "ఈ version చివరిసారిగా 4 డిసెంబర్ 2026న updated చేయబడింది."
         ]
       }
     },

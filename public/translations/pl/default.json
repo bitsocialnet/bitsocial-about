@@ -57,7 +57,8 @@
     "privacy": "Nigdy spamu. Możesz zrezygnować w dowolnym momencie.",
     "error": "Subskrypcja nie powiodła się. Spróbuj ponownie.",
     "unavailable": "Zapisanie się do newslettera jest tymczasowo niedostępne.",
-    "confirmationSent": "Sprawdź swoją skrzynkę e-mail, aby potwierdzić subskrypcję."
+    "confirmationSent": "Sprawdź swoją skrzynkę e-mail, aby potwierdzić subskrypcję.",
+    "verificationFailed": "Nie udało nam się potwierdzić, że ten zapis pochodzi od człowieka. Spróbuj ponownie lub użyj innej przeglądarki."
   },
   "languageSelector": {
     "title": "Wybierz język",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net zbiera bardzo mało danych.",
           "Kod bitsocial.net jest wolny i otwartoźródłowy i znajduje się w publicznym repozytorium bitsocial-about.",
-          "Jeśli zapiszesz się do newslettera, podany adres e-mail zostanie wysłany do usługi listy mailingowej skonfigurowanej dla witryny.",
+          "Jeśli zapiszesz się do newslettera, najpierw zostanie przeprowadzona weryfikacja Cloudflare Turnstile, a następnie podany adres e-mail zostanie wysłany do usługi listy mailingowej skonfigurowanej dla witryny.",
           "Poza tym bitsocial.net korzysta z pomiarów ruchu i wydajności z naciskiem na prywatność, zapisuje preferencję językową w pamięci przeglądarki i wczytuje czcionki z Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Z czego korzysta bitsocial.net",
         "body": [
           "Zapis do newslettera wysyła Twój adres e-mail do skonfigurowanego punktu końcowego listy mailingowej tylko po przesłaniu formularza.",
+          "Gdy zaczynasz pisać w formularzu zapisu do newslettera na bitsocial.net lub chain.bitsocial.net, strona wczytuje Cloudflare Turnstile, aby boty nie mogły zapisywać adresów. Następnie Twoja przeglądarka łączy się z Cloudflare, który na podstawie sygnałów takich jak Twój adres IP i dane przeglądarki ocenia, czy zapis pochodzi od człowieka. Strony, na których nie korzystasz z formularza, nigdy nie wczytują Turnstile.",
           "Vercel Web Analytics i Speed Insights mierzą zbiorczy ruch i wydajność na bitsocial.net i chain.bitsocial.net. Web Analytics nie ustawia plików cookie: Vercel zlicza odwiedzających na podstawie skrótu (hash) żądania, który usuwa po 24 godzinach.",
           "Przy każdym wyświetleniu strony zapisywane są: adres strony bez fragmentu # i bez żadnych parametrów zapytania poza tagami kampanii utm_, strona odsyłająca oraz przybliżona lokalizacja, przeglądarka, system operacyjny i typ urządzenia, które Vercel ustala na podstawie żądania. Adresy, które nie są stronami witryny, są zapisywane jako jedna wspólna strona „nie znaleziono”.",
           "Witryny zliczają też zapisy do newslettera, rejestrowane wyłącznie jako udane lub nieudane, oraz kliknięcia otwierające lub pobierające projekt na bitsocial.net, rejestrowane wraz z projektem i platformą. Te dane nigdy nie obejmują Twojego adresu e-mail, adresów portfeli ani niczego, co wpisujesz.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Twoje wybory",
         "body": [
-          "Możesz uniknąć przetwarzania newslettera, nie wysyłając formularza zapisu.",
+          "Możesz uniknąć przetwarzania newslettera i weryfikacji Cloudflare Turnstile, nie korzystając z formularza zapisu.",
           "Możesz w dowolnym momencie usunąć preferencję językową, czyszcząc pamięć witryny w przeglądarce.",
           "Możesz blokować zdalne żądania czcionek za pomocą ustawień przeglądarki lub sieci, choć może to zmienić wygląd witryny.",
           "Zaktualizujemy tę stronę, jeśli publiczna witryna zacznie korzystać z dodatkowego śledzenia, osadzanych treści lub formularzy zapisu.",
-          "Ta wersja została ostatnio zaktualizowana 7 listopada 2026 r."
+          "Ta wersja została ostatnio zaktualizowana 4 grudnia 2026 r."
         ]
       }
     },

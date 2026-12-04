@@ -31,7 +31,7 @@ const PRIVACY_FALLBACK: PrivacyCopy = {
       body: [
         "bitsocial.net collects very little data.",
         "The code for bitsocial.net is free and open source and lives in the public bitsocial-about repository.",
-        "If you sign up for the newsletter, the email address you enter is sent to the mailing-list service configured for the site.",
+        "If you sign up for the newsletter, a Cloudflare Turnstile check runs first, then the email address you enter is sent to the mailing-list service configured for the site.",
         "Other than that, bitsocial.net uses privacy-focused traffic and performance measurement, stores your language preference in browser storage, and loads fonts from Google Fonts.",
       ],
     },
@@ -39,6 +39,7 @@ const PRIVACY_FALLBACK: PrivacyCopy = {
       title: "What bitsocial.net uses",
       body: [
         "Newsletter signup sends your email address to the configured mailing-list endpoint only when you submit the form.",
+        "When you start typing in a newsletter signup form on bitsocial.net or chain.bitsocial.net, the page loads Cloudflare Turnstile to keep bots from signing up addresses. Your browser then connects to Cloudflare, which uses signals such as your IP address and browser details to decide whether the signup comes from a person. Pages where you don't use the form never load it.",
         "Vercel Web Analytics and Speed Insights measure aggregate traffic and performance on bitsocial.net and chain.bitsocial.net. Web Analytics sets no cookies: Vercel counts visitors with a hash of the request that it discards after 24 hours.",
         "Each page view records the page address without its # fragment or any query parameters except utm_ campaign tags, plus the referring page and the approximate location, browser, operating system, and device type that Vercel derives from the request. Addresses that are not pages on the site are recorded as a single not-found page.",
         "The sites also count newsletter signups, recorded only as succeeded or failed, and clicks that open or download a project on bitsocial.net, recorded with the project and platform. These records never include your email address, wallet addresses, or anything you type.",
@@ -58,11 +59,11 @@ const PRIVACY_FALLBACK: PrivacyCopy = {
     choices: {
       title: "Your choices",
       body: [
-        "You can avoid newsletter processing by not submitting the signup form.",
+        "You can avoid newsletter processing and the Cloudflare Turnstile check by not using the signup form.",
         "You can clear the language preference at any time by clearing site storage in your browser.",
         "You can block remote font requests with browser or network controls, although doing so may change the site's appearance.",
         "We will update this page if the public site starts using additional tracking, embeds, or signup flows.",
-        "This version was last updated on November 7, 2026.",
+        "This version was last updated on December 4, 2026.",
       ],
     },
   },

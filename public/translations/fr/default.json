@@ -57,7 +57,8 @@
     "privacy": "Jamais de spam. Désabonnez-vous à tout moment.",
     "error": "L'inscription a échoué. Veuillez réessayer.",
     "unavailable": "L'inscription à la newsletter est temporairement indisponible.",
-    "confirmationSent": "Consultez votre e-mail pour confirmer votre inscription."
+    "confirmationSent": "Consultez votre e-mail pour confirmer votre inscription.",
+    "verificationFailed": "Nous n'avons pas pu confirmer que cette inscription provenait d'une personne. Veuillez réessayer ou utiliser un autre navigateur."
   },
   "languageSelector": {
     "title": "Sélectionner la langue",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net collecte très peu de données.",
           "Le code de bitsocial.net est libre et open source et se trouve dans le dépôt public bitsocial-about.",
-          "Si vous vous inscrivez à la newsletter, l'adresse e-mail que vous saisissez est envoyée au service de liste de diffusion configuré pour le site.",
+          "Si vous vous inscrivez à la newsletter, une vérification Cloudflare Turnstile s'exécute d'abord, puis l'adresse e-mail que vous saisissez est envoyée au service de liste de diffusion configuré pour le site.",
           "À part cela, bitsocial.net utilise des mesures de trafic et de performance axées sur la confidentialité, stocke votre préférence de langue dans le stockage du navigateur et charge des polices depuis Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Ce que bitsocial.net utilise",
         "body": [
           "L'inscription à la newsletter envoie votre adresse e-mail au point de terminaison de la liste de diffusion configuré uniquement lorsque vous soumettez le formulaire.",
+          "Lorsque vous commencez à écrire dans un formulaire d'inscription à la newsletter sur bitsocial.net ou chain.bitsocial.net, la page charge Cloudflare Turnstile pour empêcher les robots d'inscrire des adresses. Votre navigateur se connecte alors à Cloudflare, qui utilise des signaux comme votre adresse IP et des informations sur votre navigateur pour déterminer si l'inscription provient d'une personne. Les pages où vous n'utilisez pas le formulaire ne chargent jamais Turnstile.",
           "Vercel Web Analytics et Speed Insights mesurent de façon agrégée le trafic et les performances sur bitsocial.net et chain.bitsocial.net. Web Analytics ne dépose aucun cookie : Vercel compte les visiteurs à l'aide d'un hachage de la requête qu'il supprime au bout de 24 heures.",
           "Chaque page vue enregistre l'adresse de la page sans son fragment # ni aucun paramètre de requête, à l'exception des balises de campagne utm_, ainsi que la page référente et la localisation approximative, le navigateur, le système d'exploitation et le type d'appareil que Vercel déduit de la requête. Les adresses qui ne sont pas des pages du site sont enregistrées comme une seule page « introuvable ».",
           "Les sites comptent aussi les inscriptions à la newsletter, enregistrées uniquement comme réussies ou échouées, et les clics qui ouvrent ou téléchargent un projet sur bitsocial.net, enregistrés avec le projet et la plateforme. Ces enregistrements n'incluent jamais votre adresse e-mail, ni d'adresses de portefeuille, ni rien de ce que vous saisissez.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Vos choix",
         "body": [
-          "Vous pouvez éviter le traitement de la newsletter en n'envoyant pas le formulaire d'inscription.",
+          "Vous pouvez éviter le traitement de la newsletter et la vérification Cloudflare Turnstile en n'utilisant pas le formulaire d'inscription.",
           "Vous pouvez effacer la préférence de langue à tout moment en vidant le stockage du site dans votre navigateur.",
           "Vous pouvez bloquer les requêtes de polices distantes avec les contrôles du navigateur ou du réseau, même si cela peut modifier l'apparence du site.",
           "Nous mettrons cette page à jour si le site public commence à utiliser un suivi supplémentaire, des intégrations ou des flux d'inscription.",
-          "Cette version a été mise à jour pour la dernière fois le 7 novembre 2026."
+          "Cette version a été mise à jour pour la dernière fois le 4 décembre 2026."
         ]
       }
     },

@@ -57,7 +57,8 @@
     "privacy": "Kein Spam, versprochen. Jederzeit abmelden.",
     "error": "Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "unavailable": "Die Newsletter-Anmeldung ist vorübergehend nicht verfügbar.",
-    "confirmationSent": "Prüfen Sie Ihre E-Mails, um Ihr Abonnement zu bestätigen."
+    "confirmationSent": "Prüfen Sie Ihre E-Mails, um Ihr Abonnement zu bestätigen.",
+    "verificationFailed": "Wir konnten nicht bestätigen, dass diese Anmeldung von einem Menschen stammt. Bitte versuchen Sie es erneut oder nutzen Sie einen anderen Browser."
   },
   "languageSelector": {
     "title": "Sprache auswählen",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net erhebt nur sehr wenige Daten.",
           "Der Code von bitsocial.net ist frei und Open Source und liegt im öffentlichen Repository bitsocial-about.",
-          "Wenn du dich für den Newsletter anmeldest, wird die von dir eingegebene E-Mail-Adresse an den für die Website konfigurierten Mailinglisten-Dienst gesendet.",
+          "Wenn du dich für den Newsletter anmeldest, läuft zuerst eine Prüfung durch Cloudflare Turnstile, danach wird die von dir eingegebene E-Mail-Adresse an den für die Website konfigurierten Mailinglisten-Dienst gesendet.",
           "Ansonsten verwendet bitsocial.net datenschutzorientierte Messungen für Traffic und Leistung, speichert deine Sprachauswahl im Browser-Speicher und lädt Schriftarten von Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Was bitsocial.net verwendet",
         "body": [
           "Die Anmeldung zum Newsletter sendet deine E-Mail-Adresse nur dann an den konfigurierten Mailinglisten-Endpunkt, wenn du das Formular absendest.",
+          "Sobald du anfängst, in ein Newsletter-Anmeldeformular auf bitsocial.net oder chain.bitsocial.net zu tippen, lädt die Seite Cloudflare Turnstile, damit Bots keine Adressen anmelden können. Dein Browser stellt dann eine Verbindung zu Cloudflare her, das anhand von Signalen wie deiner IP-Adresse und Angaben zu deinem Browser entscheidet, ob die Anmeldung von einem Menschen stammt. Seiten, auf denen du das Formular nicht nutzt, laden Turnstile nie.",
           "Vercel Web Analytics und Speed Insights messen aggregiert Traffic und Leistung auf bitsocial.net und chain.bitsocial.net. Web Analytics setzt keine Cookies: Vercel zählt Besucher anhand eines Hashs der Anfrage, der nach 24 Stunden verworfen wird.",
           "Jeder Seitenaufruf erfasst die Seitenadresse ohne ihr #-Fragment und ohne Abfrageparameter mit Ausnahme von utm_-Kampagnen-Tags, dazu die verweisende Seite sowie den ungefähren Standort, den Browser, das Betriebssystem und den Gerätetyp, die Vercel aus der Anfrage ableitet. Adressen, die keine Seiten der Website sind, werden als eine einzige „Nicht gefunden“-Seite erfasst.",
           "Die Websites zählen außerdem Newsletter-Anmeldungen, die nur als erfolgreich oder fehlgeschlagen erfasst werden, sowie Klicks, die auf bitsocial.net ein Projekt öffnen oder herunterladen und mit Projekt und Plattform erfasst werden. Diese Einträge enthalten niemals deine E-Mail-Adresse, Wallet-Adressen oder irgendetwas, das du eingibst.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Deine Wahlmöglichkeiten",
         "body": [
-          "Du kannst die Verarbeitung für den Newsletter vermeiden, indem du das Anmeldeformular nicht absendest.",
+          "Du kannst die Verarbeitung für den Newsletter und die Prüfung durch Cloudflare Turnstile vermeiden, indem du das Anmeldeformular nicht nutzt.",
           "Du kannst die Sprachpräferenz jederzeit löschen, indem du den Website-Speicher in deinem Browser leerst.",
           "Du kannst entfernte Schriftanfragen mit Browser- oder Netzwerkkontrollen blockieren, auch wenn sich dadurch das Erscheinungsbild der Website ändern kann.",
           "Wir werden diese Seite aktualisieren, wenn die öffentliche Website zusätzliche Nachverfolgung, Einbettungen oder Anmeldeflows verwendet.",
-          "Diese Version wurde zuletzt am 7. November 2026 aktualisiert."
+          "Diese Version wurde zuletzt am 4. Dezember 2026 aktualisiert."
         ]
       }
     },

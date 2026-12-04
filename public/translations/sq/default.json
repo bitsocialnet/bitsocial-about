@@ -57,7 +57,8 @@
     "privacy": "Pa spam, asnjëherë. Çregjistrohu kur të duash.",
     "error": "Abonimi dështoi. Ju lutemi provoni përsëri.",
     "unavailable": "Regjistrimi në buletinin e lajmeve nuk është i disponueshëm përkohësisht.",
-    "confirmationSent": "Kontrollo email-in për të konfirmuar abonimin."
+    "confirmationSent": "Kontrollo email-in për të konfirmuar abonimin.",
+    "verificationFailed": "Nuk arritëm të konfirmojmë që ky regjistrim vjen nga një person. Ju lutemi provoni përsëri ose përdorni një shfletues tjetër."
   },
   "languageSelector": {
     "title": "Zgjidh gjuhën",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net mbledh shumë pak të dhëna.",
           "Kodi i bitsocial.net është i lirë dhe me burim të hapur dhe ndodhet në repository-n publik bitsocial-about.",
-          "Nëse regjistrohesh për buletinin, adresa e emailit që futet dërgohet te shërbimi i listës së postës i konfiguruar për sitin.",
+          "Nëse regjistrohesh për buletinin, fillimisht kryhet një kontroll Cloudflare Turnstile, pastaj adresa e emailit që fut dërgohet te shërbimi i listës së postës i konfiguruar për sitin.",
           "Përndryshe, bitsocial.net përdor matje të trafikut dhe performancës me fokus privatësinë, ruan preferencën tënde të gjuhës në storage-in e shfletuesit dhe ngarkon fontet nga Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Çfarë përdor bitsocial.net",
         "body": [
           "Regjistrimi për buletinin e dërgon adresën tënde të emailit te endpoint-i i listës së postës vetëm kur dorëzon formularin.",
+          "Kur fillon të shkruash në një formular regjistrimi për buletinin në bitsocial.net ose chain.bitsocial.net, faqja ngarkon Cloudflare Turnstile për të penguar botët të regjistrojnë adresa. Më pas shfletuesi yt lidhet me Cloudflare, i cili përdor sinjale si adresa jote IP dhe të dhënat e shfletuesit për të vendosur nëse regjistrimi vjen nga një person. Faqet ku nuk e përdor formularin nuk e ngarkojnë kurrë Cloudflare Turnstile.",
           "Vercel Web Analytics dhe Speed Insights masin trafikun dhe performancën në mënyrë të përmbledhur në bitsocial.net dhe chain.bitsocial.net. Web Analytics nuk vendos asnjë cookie: Vercel i numëron vizitorët me një hash të kërkesës, të cilin e fshin pas 24 orësh.",
           "Çdo shikim faqeje regjistron adresën e faqes pa fragmentin # dhe pa asnjë parametër query, përveç etiketave të fushatës utm_, si dhe faqen nga e cila ke ardhur dhe vendndodhjen e përafërt, shfletuesin, sistemin operativ dhe llojin e pajisjes që Vercel i nxjerr nga kërkesa. Adresat që nuk janë faqe të sitit regjistrohen si një faqe e vetme „nuk u gjet“.",
           "Sitet numërojnë gjithashtu regjistrimet për buletinin, të ruajtura vetëm si të suksesshme ose të dështuara, si dhe klikimet që hapin ose shkarkojnë një projekt në bitsocial.net, të ruajtura bashkë me projektin dhe platformën. Këto të dhëna nuk përfshijnë kurrë adresën tënde të emailit, adresat e portofolit apo çfarëdo që shkruan.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Zgjedhjet e tua",
         "body": [
-          "Mund ta shmangësh përpunimin e buletinit duke mos dorëzuar formularin e regjistrimit.",
+          "Mund ta shmangësh përpunimin e buletinit dhe kontrollin Cloudflare Turnstile duke mos përdorur formularin e regjistrimit.",
           "Mund ta pastrosh preferencën e gjuhës në çdo kohë duke pastruar storage-in e sitit në shfletuesin tënd.",
           "Mund të bllokosh kërkesat e fonteve në distancë me kontrolle të shfletuesit ose të rrjetit, megjithëse kjo mund të ndryshojë pamjen e sitit.",
           "Do ta përditësojmë këtë faqe nëse siti publik fillon të përdorë gjurmim shtesë, embed-e ose rrjedha regjistrimi.",
-          "Ky version u përditësua për herë të fundit më 7 nëntor 2026."
+          "Ky version u përditësua për herë të fundit më 4 dhjetor 2026."
         ]
       }
     },

@@ -57,7 +57,8 @@
     "privacy": "Walang spam, kailanman. Maaari kang mag-unsubscribe anumang oras.",
     "error": "Hindi nagtagumpay ang subscription. Pakisubukang muli.",
     "unavailable": "Pansamantalang hindi available ang pag-sign up sa newsletter.",
-    "confirmationSent": "Tingnan ang email mo para kumpirmahin ang subscription mo."
+    "confirmationSent": "Tingnan ang email mo para kumpirmahin ang subscription mo.",
+    "verificationFailed": "Hindi namin nakumpirma na galing sa isang tao ang signup na ito. Pakisubukang muli, o gumamit ng ibang browser."
   },
   "languageSelector": {
     "title": "Pumili ng wika",
@@ -745,7 +746,7 @@
         "body": [
           "Napakakaunti ng kinokolektang data ng bitsocial.net.",
           "Ang code ng bitsocial.net ay libre at open source at nasa pampublikong bitsocial-about repository.",
-          "Kung mag-sign up ka sa newsletter, ipapadala ang email address na ilalagay mo sa mailing-list service na naka-configure para sa site.",
+          "Kung mag-sign up ka sa newsletter, may tatakbong Cloudflare Turnstile check muna, saka ipapadala ang email address na ilalagay mo sa mailing-list service na naka-configure para sa site.",
           "Bukod doon, gumagamit ang bitsocial.net ng privacy-focused na pagsukat ng trapiko at performance, iniimbak ang iyong language preference sa browser storage, at naglo-load ng mga font mula sa Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Ano ang ginagamit ng bitsocial.net",
         "body": [
           "Ang pag-sign up sa newsletter ay nagpapadala ng iyong email address sa configured mailing-list endpoint lamang kapag isinumite mo ang form.",
+          "Kapag nagsimula kang mag-type sa isang newsletter signup form sa bitsocial.net o chain.bitsocial.net, ilo-load ng page ang Cloudflare Turnstile para hindi makapag-sign up ng mga address ang mga bot. Pagkatapos, kumokonekta ang iyong browser sa Cloudflare, na gumagamit ng mga signal gaya ng iyong IP address at mga detalye ng iyong browser para matukoy kung galing sa tao ang signup. Hindi kailanman naglo-load ng Turnstile ang mga page kung saan hindi mo ginagamit ang form.",
           "Sinusukat ng Vercel Web Analytics at Speed Insights ang pinagsama-samang trapiko at performance sa bitsocial.net at chain.bitsocial.net. Walang itinatakdang cookie ang Web Analytics: binibilang ng Vercel ang mga bisita gamit ang hash ng request na itinatapon nito pagkalipas ng 24 na oras.",
           "Itinatala ng bawat page view ang address ng page nang walang # fragment nito o anumang query parameter maliban sa mga utm_ campaign tag, kasama ang referring page at ang tinatayang lokasyon, browser, operating system, at uri ng device na hinuhango ng Vercel mula sa request. Ang mga address na hindi page sa site ay itinatala bilang iisang not-found page.",
           "Binibilang din ng mga site ang mga pag-sign up sa newsletter, na itinatala lamang bilang nagtagumpay o nabigo, at ang mga click na nagbubukas o nagda-download ng isang proyekto sa bitsocial.net, na itinatala kasama ang proyekto at platform. Hindi kailanman kasama sa mga talang ito ang iyong email address, mga wallet address, o anumang tina-type mo.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Iyong mga pagpipilian",
         "body": [
-          "Maaari mong iwasan ang pagproseso ng newsletter sa pamamagitan ng hindi pagsusumite ng signup form.",
+          "Maaari mong iwasan ang pagproseso ng newsletter at ang Cloudflare Turnstile check sa pamamagitan ng hindi paggamit ng signup form.",
           "Maaari mong burahin ang language preference anumang oras sa pamamagitan ng pag-clear ng site storage sa iyong browser.",
           "Maaari mong i-block ang remote font requests gamit ang browser o network controls, bagama't maaari nitong baguhin ang hitsura ng site.",
           "Ia-update namin ang pahinang ito kung magsimulang gumamit ang pampublikong site ng karagdagang tracking, embeds, o signup flows.",
-          "Huling na-update ang bersyong ito noong Nobyembre 7, 2026."
+          "Huling na-update ang bersyong ito noong Disyembre 4, 2026."
         ]
       }
     },

@@ -57,7 +57,8 @@
     "privacy": "Žádný spam, nikdy. Odhlásit se můžete kdykoli.",
     "error": "Přihlášení k odběru se nezdařilo. Zkuste to prosím znovu.",
     "unavailable": "Přihlášení k odběru novinek je dočasně nedostupné.",
-    "confirmationSent": "Zkontrolujte svůj e-mail a potvrďte přihlášení k odběru."
+    "confirmationSent": "Zkontrolujte svůj e-mail a potvrďte přihlášení k odběru.",
+    "verificationFailed": "Nepodařilo se nám ověřit, že toto přihlášení k odběru pochází od člověka. Zkuste to prosím znovu, nebo použijte jiný prohlížeč."
   },
   "languageSelector": {
     "title": "Vyberte jazyk",
@@ -738,7 +739,7 @@
         "body": [
           "bitsocial.net shromažďuje jen velmi málo dat.",
           "Kód bitsocial.net je zdarma a otevřený a je uložen ve veřejném repozitáři bitsocial-about.",
-          "Pokud se přihlásíte k odběru newsletteru, zadaná e-mailová adresa se odešle do služby mailing listu nastavené pro tento web.",
+          "Pokud se přihlásíte k odběru newsletteru, nejprve proběhne kontrola Cloudflare Turnstile a poté se zadaná e-mailová adresa odešle do služby mailing listu nastavené pro tento web.",
           "Kromě toho bitsocial.net používá měření provozu a výkonu se zaměřením na soukromí, ukládá vaši jazykovou preference do úložiště prohlížeče a načítá písma z Google Fonts."
         ]
       },
@@ -746,6 +747,7 @@
         "title": "Co bitsocial.net používá",
         "body": [
           "Přihlášení k newsletteru odešle vaši e-mailovou adresu do nakonfigurovaného koncového bodu mailing listu pouze při odeslání formuláře.",
+          "Když začnete psát do registračního formuláře newsletteru na bitsocial.net nebo chain.bitsocial.net, stránka načte Cloudflare Turnstile, aby boti nemohli přihlašovat adresy k odběru. Váš prohlížeč se pak připojí ke Cloudflare, který podle signálů, jako jsou vaše IP adresa a údaje o vašem prohlížeči, rozhodne, zda přihlášení pochází od člověka. Stránky, na kterých formulář nepoužijete, Turnstile nikdy nenačtou.",
           "Vercel Web Analytics a Speed Insights měří souhrnný provoz a výkon na bitsocial.net a chain.bitsocial.net. Web Analytics nenastavuje žádné cookies: Vercel počítá návštěvníky pomocí hashe požadavku, který po 24 hodinách zahodí.",
           "Každé zobrazení stránky zaznamená adresu stránky bez fragmentu # a bez jakýchkoli parametrů dotazu kromě značek kampaní utm_, dále odkazující stránku a přibližnou polohu, prohlížeč, operační systém a typ zařízení, které Vercel odvodí z požadavku. Adresy, které nejsou stránkami webu, se zaznamenávají jako jediná stránka „nenalezeno“.",
           "Weby také počítají přihlášení k newsletteru, zaznamenaná pouze jako úspěšná nebo neúspěšná, a kliknutí, která otevřou nebo stáhnou projekt na bitsocial.net, zaznamenaná spolu s projektem a platformou. Tyto záznamy nikdy neobsahují vaši e-mailovou adresu, adresy peněženek ani nic, co napíšete.",
@@ -765,11 +767,11 @@
       "choices": {
         "title": "Vaše volby",
         "body": [
-          "Zpracování newsletteru můžete obejít tím, že neodešlete registrační formulář.",
+          "Zpracování newsletteru a kontrolu Cloudflare Turnstile můžete obejít tím, že registrační formulář nepoužijete.",
           "Jazykovou preferenci můžete kdykoli smazat vymazáním úložiště webu ve svém prohlížeči.",
           "Můžete blokovat vzdálené požadavky na písma pomocí ovládání prohlížeče nebo sítě, i když tím se může změnit vzhled webu.",
           "Tuto stránku aktualizujeme, pokud veřejný web začne používat další sledování, vložený obsah nebo registrační toky.",
-          "Tato verze byla naposledy aktualizována 7. listopadu 2026."
+          "Tato verze byla naposledy aktualizována 4. prosince 2026."
         ]
       }
     },

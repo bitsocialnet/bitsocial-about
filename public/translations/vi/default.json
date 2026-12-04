@@ -57,7 +57,8 @@
     "privacy": "Không bao giờ có spam. Bạn có thể hủy đăng ký bất cứ lúc nào.",
     "error": "Đăng ký không thành công. Vui lòng thử lại.",
     "unavailable": "Đăng ký nhận bản tin tạm thời không khả dụng.",
-    "confirmationSent": "Kiểm tra email để xác nhận đăng ký của bạn."
+    "confirmationSent": "Kiểm tra email để xác nhận đăng ký của bạn.",
+    "verificationFailed": "Chúng tôi không thể xác nhận lượt đăng ký này do một người thực hiện. Vui lòng thử lại hoặc thử một trình duyệt khác."
   },
   "languageSelector": {
     "title": "Chọn ngôn ngữ",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net thu thập rất ít dữ liệu.",
           "Mã nguồn của bitsocial.net là miễn phí và mã nguồn mở và nằm trong repository công khai bitsocial-about.",
-          "Nếu bạn đăng ký nhận bản tin, địa chỉ email bạn nhập sẽ được gửi đến dịch vụ mailing-list được cấu hình cho trang web.",
+          "Nếu bạn đăng ký nhận bản tin, một bước kiểm tra Cloudflare Turnstile sẽ chạy trước, sau đó địa chỉ email bạn nhập sẽ được gửi đến dịch vụ mailing-list được cấu hình cho trang web.",
           "Ngoài ra, bitsocial.net sử dụng đo lường lưu lượng và hiệu năng tập trung vào quyền riêng tư, lưu tùy chọn ngôn ngữ của bạn trong bộ nhớ trình duyệt, và tải phông chữ từ Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "bitsocial.net sử dụng gì",
         "body": [
           "Đăng ký bản tin sẽ chỉ gửi địa chỉ email của bạn đến đầu cuối mailing-list đã được cấu hình khi bạn gửi biểu mẫu.",
+          "Khi bạn bắt đầu nhập vào biểu mẫu đăng ký nhận bản tin trên bitsocial.net hoặc chain.bitsocial.net, trang sẽ tải Cloudflare Turnstile để ngăn bot đăng ký các địa chỉ email. Sau đó trình duyệt của bạn kết nối tới Cloudflare, và Cloudflare dùng các tín hiệu như địa chỉ IP và thông tin trình duyệt của bạn để xác định xem lượt đăng ký có phải do một người thực hiện hay không. Những trang mà bạn không dùng biểu mẫu sẽ không bao giờ tải Cloudflare Turnstile.",
           "Vercel Web Analytics và Speed Insights đo lường tổng hợp lưu lượng và hiệu năng trên bitsocial.net và chain.bitsocial.net. Web Analytics không đặt cookie nào: Vercel đếm khách truy cập bằng một mã băm (hash) của yêu cầu và xóa mã này sau 24 giờ.",
           "Mỗi lượt xem trang ghi lại địa chỉ trang, không kèm phần # (fragment) và không kèm bất kỳ tham số truy vấn nào ngoại trừ các thẻ chiến dịch utm_, cùng với trang đã dẫn bạn đến và vị trí gần đúng, trình duyệt, hệ điều hành và loại thiết bị mà Vercel suy ra từ yêu cầu. Những địa chỉ không phải là trang của trang web được ghi lại chung thành một trang “không tìm thấy” duy nhất.",
           "Các trang web cũng đếm lượt đăng ký bản tin, chỉ được ghi lại là thành công hay thất bại, và các lượt nhấp để mở hoặc tải xuống một dự án trên bitsocial.net, được ghi lại kèm dự án và nền tảng. Những bản ghi này không bao giờ chứa địa chỉ email của bạn, địa chỉ ví hay bất cứ nội dung nào bạn nhập.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Lựa chọn của bạn",
         "body": [
-          "Bạn có thể tránh việc xử lý bản tin bằng cách không gửi biểu mẫu đăng ký.",
+          "Bạn có thể tránh việc xử lý bản tin và bước kiểm tra Cloudflare Turnstile bằng cách không sử dụng biểu mẫu đăng ký.",
           "Bạn có thể xóa tùy chọn ngôn ngữ bất cứ lúc nào bằng cách xóa bộ nhớ trang web trong trình duyệt.",
           "Bạn có thể chặn các yêu cầu phông chữ từ xa bằng điều khiển của trình duyệt hoặc mạng, dù làm vậy có thể thay đổi giao diện trang web.",
           "Chúng tôi sẽ cập nhật trang này nếu trang công khai bắt đầu dùng thêm theo dõi, nội dung nhúng hoặc luồng đăng ký.",
-          "Phiên bản này được cập nhật lần cuối vào ngày 7 tháng 11 năm 2026."
+          "Phiên bản này được cập nhật lần cuối vào ngày 4 tháng 12 năm 2026."
         ]
       }
     },

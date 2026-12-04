@@ -57,7 +57,8 @@
     "privacy": "Nunca enviamos spam. Puedes darte de baja en cualquier momento.",
     "error": "La suscripción ha fallado. Inténtelo de nuevo.",
     "unavailable": "El registro al boletín no está disponible temporalmente.",
-    "confirmationSent": "Revisa tu correo para confirmar tu suscripción."
+    "confirmationSent": "Revisa tu correo para confirmar tu suscripción.",
+    "verificationFailed": "No pudimos confirmar que este registro viniera de una persona. Inténtelo de nuevo o pruebe con otro navegador."
   },
   "languageSelector": {
     "title": "Seleccionar idioma",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net recopila muy pocos datos.",
           "El código de bitsocial.net es libre y de código abierto y vive en el repositorio público bitsocial-about.",
-          "Si te suscribes al boletín, la dirección de correo que introduzcas se envía al servicio de lista de correo configurado para el sitio.",
+          "Si te suscribes al boletín, primero se ejecuta una verificación de Cloudflare Turnstile y después la dirección de correo que introduzcas se envía al servicio de lista de correo configurado para el sitio.",
           "Fuera de eso, bitsocial.net usa medición de tráfico y rendimiento centrada en la privacidad, guarda tu preferencia de idioma en el almacenamiento del navegador y carga fuentes desde Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Qué usa bitsocial.net",
         "body": [
           "El registro al boletín envía tu dirección de correo al punto final de la lista de correo configurado solo cuando envías el formulario.",
+          "Cuando empiezas a escribir en un formulario de registro al boletín en bitsocial.net o chain.bitsocial.net, la página carga Cloudflare Turnstile para evitar que los bots registren direcciones. Después, tu navegador se conecta a Cloudflare, que usa señales como tu dirección IP y datos de tu navegador para decidir si el registro viene de una persona. Las páginas en las que no usas el formulario nunca cargan Turnstile.",
           "Vercel Web Analytics y Speed Insights miden de forma agregada el tráfico y el rendimiento en bitsocial.net y chain.bitsocial.net. Web Analytics no instala cookies: Vercel cuenta a los visitantes con un hash de la solicitud que descarta pasadas 24 horas.",
           "Cada vista de página registra la dirección de la página sin su fragmento # ni ningún parámetro de consulta salvo las etiquetas de campaña utm_, además de la página de referencia y la ubicación aproximada, el navegador, el sistema operativo y el tipo de dispositivo que Vercel deduce de la solicitud. Las direcciones que no son páginas del sitio se registran como una única página «no encontrada».",
           "Los sitios también cuentan las suscripciones al boletín, que solo se registran como exitosas o fallidas, y los clics que abren o descargan un proyecto en bitsocial.net, que se registran con el proyecto y la plataforma. Estos registros nunca incluyen tu dirección de correo, direcciones de cartera ni nada de lo que escribas.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Tus opciones",
         "body": [
-          "Puedes evitar el procesamiento del boletín no enviando el formulario de registro.",
+          "Puedes evitar el procesamiento del boletín y la verificación de Cloudflare Turnstile no usando el formulario de registro.",
           "Puedes borrar la preferencia de idioma en cualquier momento eliminando el almacenamiento del sitio en tu navegador.",
           "Puedes bloquear las solicitudes remotas de fuentes con los controles del navegador o de la red, aunque hacerlo puede cambiar la apariencia del sitio.",
           "Actualizaremos esta página si el sitio público empieza a usar seguimiento adicional, incrustaciones o flujos de registro.",
-          "Esta versión se actualizó por última vez el 7 de noviembre de 2026."
+          "Esta versión se actualizó por última vez el 4 de diciembre de 2026."
         ]
       }
     },

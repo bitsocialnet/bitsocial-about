@@ -57,7 +57,8 @@
     "privacy": "Geen spam, nooit. U kunt zich op elk moment uitschrijven.",
     "error": "Abonnement mislukt. Probeer het opnieuw.",
     "unavailable": "Aanmelden voor de nieuwsbrief is tijdelijk niet beschikbaar.",
-    "confirmationSent": "Controleer je e-mail om je aanmelding te bevestigen."
+    "confirmationSent": "Controleer je e-mail om je aanmelding te bevestigen.",
+    "verificationFailed": "We konden niet bevestigen dat deze aanmelding van een persoon komt. Probeer het opnieuw of probeer een andere browser."
   },
   "languageSelector": {
     "title": "Taal selecteren",
@@ -745,7 +746,7 @@
         "body": [
           "bitsocial.net verzamelt zeer weinig gegevens.",
           "De code van bitsocial.net is vrij en open source en staat in de openbare bitsocial-about-repository.",
-          "Als je je aanmeldt voor de nieuwsbrief, wordt het e-mailadres dat je invoert verzonden naar de geconfigureerde mailinglijstservice voor de site.",
+          "Als je je aanmeldt voor de nieuwsbrief, wordt eerst een Cloudflare Turnstile-controle uitgevoerd en wordt daarna het e-mailadres dat je invoert verzonden naar de geconfigureerde mailinglijstservice voor de site.",
           "Verder gebruikt bitsocial.net privacygerichte metingen voor verkeer en prestaties, slaat het je taalvoorkeur op in browseropslag en laadt het lettertypen van Google Fonts."
         ]
       },
@@ -753,6 +754,7 @@
         "title": "Wat bitsocial.net gebruikt",
         "body": [
           "Aanmelding voor de nieuwsbrief stuurt je e-mailadres alleen naar het geconfigureerde mailinglijst-eindpunt wanneer je het formulier verzendt.",
+          "Wanneer je begint te typen in een aanmeldformulier voor de nieuwsbrief op bitsocial.net of chain.bitsocial.net, laadt de pagina Cloudflare Turnstile om te voorkomen dat bots adressen aanmelden. Je browser maakt dan verbinding met Cloudflare, dat signalen zoals je IP-adres en browsergegevens gebruikt om te bepalen of de aanmelding van een persoon komt. Pagina's waar je het formulier niet gebruikt, laden Turnstile nooit.",
           "Vercel Web Analytics en Speed Insights meten verkeer en prestaties in geaggregeerde vorm op bitsocial.net en chain.bitsocial.net. Web Analytics plaatst geen cookies: Vercel telt bezoekers met een hash van het verzoek en verwijdert die hash na 24 uur.",
           "Elke paginaweergave legt het paginaadres vast zonder het #-fragment en zonder queryparameters, behalve utm_-campagnetags, plus de verwijzende pagina en de geschatte locatie, de browser, het besturingssysteem en het apparaattype die Vercel uit het verzoek afleidt. Adressen die geen pagina's op de site zijn, worden vastgelegd als één enkele niet-gevonden-pagina.",
           "De sites tellen ook aanmeldingen voor de nieuwsbrief, die alleen als geslaagd of mislukt worden vastgelegd, en klikken die een project op bitsocial.net openen of downloaden, die samen met het project en het platform worden vastgelegd. Deze gegevens bevatten nooit je e-mailadres, walletadressen of iets wat je typt.",
@@ -772,11 +774,11 @@
       "choices": {
         "title": "Je keuzes",
         "body": [
-          "Je kunt nieuwsbriefverwerking vermijden door het aanmeldformulier niet te verzenden.",
+          "Je kunt nieuwsbriefverwerking en de Cloudflare Turnstile-controle vermijden door het aanmeldformulier niet te gebruiken.",
           "Je kunt de taalvoorkeur op elk moment wissen door de site-opslag in je browser te wissen.",
           "Je kunt verzoeken om externe lettertypen blokkeren met browser- of netwerkcontroles, hoewel dat het uiterlijk van de site kan veranderen.",
           "We zullen deze pagina bijwerken als de openbare site extra tracking, embeds of aanmeldflows gaat gebruiken.",
-          "Deze versie is voor het laatst bijgewerkt op 7 november 2026."
+          "Deze versie is voor het laatst bijgewerkt op 4 december 2026."
         ]
       }
     },
