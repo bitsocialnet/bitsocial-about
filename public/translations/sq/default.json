@@ -916,7 +916,24 @@
     "founder": {
       "title": "Themeluesi",
       "role": "Nisi Bitsocial në vitin 2021 dhe <farewellLink>u largua nga projekti në vitin 2026 për arsye shëndetësore</farewellLink>.",
-      "heading": "Falënderim i veçantë për"
+      "heading": "Falënderim i veçantë për",
+      "donations": {
+        "line": "E financoi Bitsocial me kursimet e tij personale: më shumë se <amount>{{amount}}</amount> në dhurime.",
+        "showAll": "Shiko të gjitha {{paymentCount}} pagesat",
+        "method": "Të gjitha pagesat që arritëm të gjurmojmë prej tij te njerëzit që ndërtuan Bitsocial, si dhe reklamat, ilustrimet dhe shpërblimet në <accountingLink>kontabilitetin e tij të viteve 2021–2022</accountingLink>, të vlerësuara në dollarë amerikanë me kursin e ditës kur u dërguan. Shumica erdhën nga <walletLink>estebanabaroa.eth</walletLink> në Ethereum dhe Avalanche. Që nga viti 2025 ai pagoi kryesisht përmes një platforme këmbimi, prandaj ato transaksione nuk e tregojnë adresën e tij si dërgues. Nuk përfshihen: Monero, token-at PLEB, transfertat që nuk arritëm t’i lidhnim me një kontribues dhe vitet e tij të punës me kohë të plotë. Ai i quajti gjithmonë këto pagesa <quoteLink>dhurime</quoteLink>.",
+        "tableCaption": "Pagesat e bëra nga Esteban, më të rejat në krye",
+        "columns": {
+          "date": "Data",
+          "sent": "Shuma e dërguar",
+          "value": "Vlera në atë kohë",
+          "from": "Nga",
+          "transaction": "Transaksioni"
+        },
+        "sources": {
+          "wallet": "Portofoli i tij",
+          "exchange": "Platformë këmbimi"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

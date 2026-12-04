@@ -925,7 +925,24 @@
     "founder": {
       "title": "Fundador",
       "role": "Va iniciar Bitsocial el 2021 i <farewellLink>va deixar el projecte el 2026 per motius de salut</farewellLink>.",
-      "heading": "Un agraïment especial a"
+      "heading": "Un agraïment especial a",
+      "donations": {
+        "line": "Va finançar Bitsocial amb els seus propis estalvis: més de <amount>{{amount}}</amount> en donatius.",
+        "showAll": "Mostra els {{paymentCount}} pagaments",
+        "method": "Tots els pagaments que hem pogut rastrejar d'ell a les persones que han construït Bitsocial, més els anuncis, l'art i les recompenses de la seva <accountingLink>comptabilitat del 2021–2022</accountingLink>, valorats en dòlars nord-americans al canvi del dia de l'enviament. La majoria van sortir de <walletLink>estebanabaroa.eth</walletLink> a Ethereum i Avalanche. Des del 2025 va pagar sobretot a través d'una plataforma d'intercanvi, de manera que aquestes transaccions no mostren la seva adreça com a remitent. No s'hi compten: Monero, els tokens PLEB, les transferències que no hem pogut associar a cap col·laborador i els seus propis anys de feina a temps complet. Sempre va anomenar aquests pagaments <quoteLink>donatius</quoteLink>.",
+        "tableCaption": "Pagaments d'Esteban, del més recent al més antic",
+        "columns": {
+          "date": "Data",
+          "sent": "Enviat",
+          "value": "Valor aleshores",
+          "from": "Origen",
+          "transaction": "Transacció"
+        },
+        "sources": {
+          "wallet": "La seva cartera",
+          "exchange": "Plataforma d'intercanvi"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

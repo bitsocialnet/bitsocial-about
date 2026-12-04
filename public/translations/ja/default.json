@@ -907,7 +907,24 @@
     "founder": {
       "title": "創設者",
       "role": "2021年に Bitsocial を始動し、<farewellLink>2026年に健康上の理由でプロジェクトを離れました</farewellLink>。",
-      "heading": "特別な感謝を"
+      "heading": "特別な感謝を",
+      "donations": {
+        "line": "自身の貯蓄で Bitsocial の資金を出し、寄付の総額は <amount>{{amount}}</amount> を超えます。",
+        "showAll": "全 {{paymentCount}} 件の支払いを見る",
+        "method": "本人から Bitsocial を作った人々への支払いのうち、追跡できたものすべてに加え、本人の<accountingLink>2021–2022年の会計記録</accountingLink>にある広告、アート、バウンティの費用を含みます。いずれも送金当日の米ドル換算です。大半は Ethereum と Avalanche 上の <walletLink>estebanabaroa.eth</walletLink> から送られました。2025年以降は主に取引所を通じて支払っていたため、それらのトランザクションには送信者として本人のアドレスが表示されません。集計に含めていないもの：Monero、PLEB トークン、どのコントリビューターとも照合できなかった送金、そして本人が何年にもわたってフルタイムで取り組んだ仕事。本人はこれらの支払いを一貫して「<quoteLink>寄付</quoteLink>」と呼んでいました。",
+        "tableCaption": "Esteban の支払い（新しい順）",
+        "columns": {
+          "date": "日付",
+          "sent": "送金額",
+          "value": "当時の価値",
+          "from": "送金元",
+          "transaction": "トランザクション"
+        },
+        "sources": {
+          "wallet": "本人のウォレット",
+          "exchange": "取引所"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

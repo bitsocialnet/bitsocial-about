@@ -907,7 +907,24 @@
     "founder": {
       "title": "Nhà sáng lập",
       "role": "Khởi xướng Bitsocial vào năm 2021 và <farewellLink>rời dự án vào năm 2026 vì lý do sức khỏe</farewellLink>.",
-      "heading": "Lời cảm ơn đặc biệt gửi đến"
+      "heading": "Lời cảm ơn đặc biệt gửi đến",
+      "donations": {
+        "line": "Anh ấy đã tự bỏ tiền tiết kiệm để tài trợ cho Bitsocial: hơn <amount>{{amount}}</amount> tiền quyên góp.",
+        "showAll": "Xem toàn bộ {{paymentCount}} khoản thanh toán",
+        "method": "Bảng này gồm mọi khoản anh ấy chi cho những người xây dựng Bitsocial mà chúng tôi lần ra được, cùng chi phí quảng cáo, tác phẩm nghệ thuật và tiền thưởng bounty trong <accountingLink>sổ sách kế toán 2021–2022</accountingLink> của anh, tất cả quy đổi sang đô la Mỹ theo giá ngày gửi. Phần lớn được gửi từ <walletLink>estebanabaroa.eth</walletLink> trên Ethereum và Avalanche. Từ năm 2025, anh chủ yếu thanh toán qua sàn giao dịch, nên các giao dịch đó không hiển thị địa chỉ của anh là người gửi. Không tính: Monero, token PLEB, các khoản chuyển mà chúng tôi không khớp được với người đóng góp nào, và công sức nhiều năm làm việc toàn thời gian của chính anh. Anh luôn gọi các khoản này là <quoteLink>quyên góp</quoteLink>.",
+        "tableCaption": "Các khoản thanh toán của Esteban, mới nhất trước",
+        "columns": {
+          "date": "Ngày",
+          "sent": "Đã gửi",
+          "value": "Giá trị lúc đó",
+          "from": "Nguồn",
+          "transaction": "Giao dịch"
+        },
+        "sources": {
+          "wallet": "Ví của anh ấy",
+          "exchange": "Sàn giao dịch"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

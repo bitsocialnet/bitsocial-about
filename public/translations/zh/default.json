@@ -907,7 +907,24 @@
     "founder": {
       "title": "创始人",
       "role": "于 2021 年创立 Bitsocial，<farewellLink>2026 年因健康原因离开项目</farewellLink>。",
-      "heading": "特别感谢"
+      "heading": "特别感谢",
+      "donations": {
+        "line": "他用自己的积蓄资助了 Bitsocial：捐款总额超过 <amount>{{amount}}</amount>。",
+        "showAll": "查看全部 {{paymentCount}} 笔付款",
+        "method": "这里列出了我们能追溯到的、他付给 Bitsocial 建设者的每一笔款项，以及他 <accountingLink>2021–2022 年账目</accountingLink>中的广告、美术和悬赏支出，均按付款当天的美元价值计算。大部分款项来自 Ethereum 和 Avalanche 上的 <walletLink>estebanabaroa.eth</walletLink>。从 2025 年起，他主要通过交易所付款，因此这些交易显示的发送方并不是他的地址。未计入：Monero、PLEB 代币、无法对应到具体贡献者的转账，以及他本人多年的全职工作。他一直把这些付款称为“<quoteLink>捐款</quoteLink>”。",
+        "tableCaption": "Esteban 的付款，最新的在前",
+        "columns": {
+          "date": "日期",
+          "sent": "发送金额",
+          "value": "当时价值",
+          "from": "来源",
+          "transaction": "交易"
+        },
+        "sources": {
+          "wallet": "他的钱包",
+          "exchange": "交易所"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

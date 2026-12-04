@@ -916,7 +916,24 @@
     "founder": {
       "title": "Tagapagtatag",
       "role": "Sinimulan ang Bitsocial noong 2021 at <farewellLink>umalis sa proyekto noong 2026 dahil sa kalusugan</farewellLink>.",
-      "heading": "Espesyal na pasasalamat kay"
+      "heading": "Espesyal na pasasalamat kay",
+      "donations": {
+        "line": "Pinondohan niya ang Bitsocial mula sa sarili niyang ipon: mahigit <amount>{{amount}}</amount> na donasyon.",
+        "showAll": "Tingnan ang lahat ng {{paymentCount}} bayad",
+        "method": "Kasama rito ang bawat bayad na natunton namin mula sa kanya papunta sa mga taong bumuo ng Bitsocial, pati ang mga ad, artwork at bounty sa <accountingLink>accounting niya para sa 2021–2022</accountingLink>, na kinuwenta sa halaga nito sa US dollar noong araw na ipinadala ito. Karamihan ay galing sa <walletLink>estebanabaroa.eth</walletLink> sa Ethereum at Avalanche. Mula 2025, kadalasan ay sa pamamagitan ng exchange siya nagbabayad, kaya hindi lumalabas ang address niya bilang nagpadala sa mga transaksyong iyon. Hindi binilang: Monero, mga PLEB token, mga transfer na hindi namin naitugma sa isang contributor, at ang ilang taon ng sarili niyang full-time na trabaho. Palagi niyang tinatawag na <quoteLink>donasyon</quoteLink> ang mga bayad na ito.",
+        "tableCaption": "Mga bayad ni Esteban, pinakabago muna",
+        "columns": {
+          "date": "Petsa",
+          "sent": "Ipinadala",
+          "value": "Halaga noon",
+          "from": "Mula sa",
+          "transaction": "Transaksyon"
+        },
+        "sources": {
+          "wallet": "Wallet niya",
+          "exchange": "Exchange"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

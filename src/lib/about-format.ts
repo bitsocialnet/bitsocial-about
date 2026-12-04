@@ -40,6 +40,18 @@ export function useAboutFormatters() {
       year: "numeric",
       timeZone: "UTC",
     });
+    const shortDay = new Intl.DateTimeFormat(dateLocale, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+    const usdFormat = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+    const decimalFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 4 });
 
     return {
       number: (value: number) => numberFormat.format(value),
@@ -48,6 +60,10 @@ export function useAboutFormatters() {
       shortMonth: (month: string) => shortMonth.format(monthDate(month)),
       shortMonthYear: (month: string) => shortMonthYear.format(monthDate(month)),
       longMonthYear: (month: string) => longMonthYear.format(monthDate(month)),
+      /** A `YYYY-MM-DD` day, read as UTC. */
+      day: (date: string) => shortDay.format(Date.parse(`${date}T00:00:00Z`)),
+      usd: (value: number) => usdFormat.format(value),
+      decimal: (value: number) => decimalFormat.format(value),
     };
   }, [locale]);
 }

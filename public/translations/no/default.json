@@ -916,7 +916,24 @@
     "founder": {
       "title": "Grunnlegger",
       "role": "Startet Bitsocial i 2021 og <farewellLink>forlot prosjektet i 2026 av helsemessige årsaker</farewellLink>.",
-      "heading": "En spesiell takk til"
+      "heading": "En spesiell takk til",
+      "donations": {
+        "line": "Han finansierte Bitsocial med egne sparepenger: mer enn <amount>{{amount}}</amount> i donasjoner.",
+        "showAll": "Se alle {{paymentCount}} betalinger",
+        "method": "Alle betalinger vi har kunnet spore fra ham til folkene som bygde Bitsocial, pluss annonser, kunst og dusører fra <accountingLink>regnskapet hans for 2021–2022</accountingLink>, omregnet til amerikanske dollar etter kursen den dagen de ble sendt. De fleste kom fra <walletLink>estebanabaroa.eth</walletLink> på Ethereum og Avalanche. Fra 2025 betalte han stort sett via en kryptobørs, så de transaksjonene viser ikke adressen hans som avsender. Ikke medregnet: Monero, PLEB-tokens, overføringer vi ikke kunne knytte til en bidragsyter, og årene han selv jobbet fulltid med prosjektet. Han kalte alltid disse betalingene <quoteLink>donasjoner</quoteLink>.",
+        "tableCaption": "Estebans betalinger, nyeste først",
+        "columns": {
+          "date": "Dato",
+          "sent": "Sendt",
+          "value": "Verdi da",
+          "from": "Fra",
+          "transaction": "Transaksjon"
+        },
+        "sources": {
+          "wallet": "Lommeboken hans",
+          "exchange": "Børs"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

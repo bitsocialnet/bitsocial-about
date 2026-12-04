@@ -916,7 +916,24 @@
     "founder": {
       "title": "Alapító",
       "role": "2021-ben indította el a Bitsocialt, és <farewellLink>2026-ban egészségügyi okokból távozott a projektből</farewellLink>.",
-      "heading": "Külön köszönet"
+      "heading": "Külön köszönet",
+      "donations": {
+        "line": "A saját megtakarításaiból finanszírozta a Bitsocialt: több mint <amount>{{amount}}</amount> értékben adományozott.",
+        "showAll": "Mind a {{paymentCount}} kifizetés megtekintése",
+        "method": "Minden kifizetés, amelyet sikerült nyomon követnünk tőle a Bitsocialt építő emberekig, valamint a <accountingLink>2021–2022-es könyvelésében</accountingLink> szereplő hirdetések, grafikák és bounty-jutalmak, az elküldés napján érvényes árfolyamon, amerikai dollárban számolva. Nagy részüket az <walletLink>estebanabaroa.eth</walletLink> címről küldte az Ethereum és az Avalanche hálózatán. 2025-től többnyire kriptotőzsdén keresztül fizetett, ezért ezeknél a tranzakcióknál nem az ő címe látszik feladóként. Nem számít bele: a Monero, a PLEB tokenek, azok az átutalások, amelyeket nem tudtunk egyetlen közreműködőhöz sem kötni, és a saját, több évnyi teljes munkaidős munkája. Ezeket a kifizetéseket mindig <quoteLink>adományoknak</quoteLink> nevezte.",
+        "tableCaption": "Esteban kifizetései, a legújabbal kezdve",
+        "columns": {
+          "date": "Dátum",
+          "sent": "Elküldve",
+          "value": "Akkori érték",
+          "from": "Forrás",
+          "transaction": "Tranzakció"
+        },
+        "sources": {
+          "wallet": "Saját tárcája",
+          "exchange": "Tőzsde"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

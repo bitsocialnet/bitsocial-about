@@ -907,7 +907,24 @@
     "founder": {
       "title": "Pendiri",
       "role": "Memulai Bitsocial pada 2021 dan <farewellLink>meninggalkan proyek ini pada 2026 karena alasan kesehatan</farewellLink>.",
-      "heading": "Terima kasih khusus kepada"
+      "heading": "Terima kasih khusus kepada",
+      "donations": {
+        "line": "Ia mendanai Bitsocial dari tabungannya sendiri: lebih dari <amount>{{amount}}</amount> dalam bentuk donasi.",
+        "showAll": "Lihat semua {{paymentCount}} pembayaran",
+        "method": "Mencakup setiap pembayaran yang dapat kami telusuri darinya kepada orang-orang yang membangun Bitsocial, ditambah iklan, karya seni, dan bounty dalam <accountingLink>pembukuannya untuk 2021–2022</accountingLink>, dinilai dalam dolar AS pada hari pembayaran itu dikirim. Sebagian besar dikirim dari <walletLink>estebanabaroa.eth</walletLink> di Ethereum dan Avalanche. Sejak 2025 ia lebih banyak membayar lewat exchange kripto, sehingga transaksi tersebut tidak menampilkan alamatnya sebagai pengirim. Tidak dihitung: Monero, token PLEB, transfer yang tidak bisa kami cocokkan dengan kontributor mana pun, serta kerja penuh waktunya sendiri selama bertahun-tahun. Ia selalu menyebut pembayaran ini <quoteLink>donasi</quoteLink>.",
+        "tableCaption": "Pembayaran Esteban, terbaru lebih dulu",
+        "columns": {
+          "date": "Tanggal",
+          "sent": "Dikirim",
+          "value": "Nilai saat itu",
+          "from": "Dari",
+          "transaction": "Transaksi"
+        },
+        "sources": {
+          "wallet": "Dompetnya",
+          "exchange": "Exchange"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

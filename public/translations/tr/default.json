@@ -916,7 +916,24 @@
     "founder": {
       "title": "Kurucu",
       "role": "Bitsocial'ı 2021'de başlattı ve <farewellLink>2026'da sağlık nedenleriyle projeden ayrıldı</farewellLink>.",
-      "heading": "Özel teşekkür"
+      "heading": "Özel teşekkür",
+      "donations": {
+        "line": "Bitsocial'ı kendi birikimleriyle finanse etti ve <amount>{{amount}}</amount> üzerinde bağışta bulundu.",
+        "showAll": "{{paymentCount}} ödemenin tümünü gör",
+        "method": "Hesaba katılanlar: kendisinden Bitsocial'ı geliştiren kişilere giden ve izini sürebildiğimiz her ödeme ile <accountingLink>2021–2022 muhasebesindeki</accountingLink> reklam, sanat ve ödül (bounty) harcamaları; her biri gönderildiği günkü ABD doları değeriyle. Çoğu Ethereum ve Avalanche üzerinde <walletLink>estebanabaroa.eth</walletLink> adresinden gönderildi. 2025'ten itibaren ödemeleri çoğunlukla bir borsa üzerinden yaptığı için bu işlemlerde gönderen olarak onun adresi görünmüyor. Hesaba katılmayanlar: Monero, PLEB token'ları, katkıda bulunan biriyle eşleştiremediğimiz transferler ve kendisinin yıllarca tam zamanlı olarak verdiği emek. Bu ödemelere hep <quoteLink>bağış</quoteLink> derdi.",
+        "tableCaption": "Esteban'ın ödemeleri, en yeniden eskiye",
+        "columns": {
+          "date": "Tarih",
+          "sent": "Gönderilen",
+          "value": "O günkü değeri",
+          "from": "Kaynak",
+          "transaction": "İşlem"
+        },
+        "sources": {
+          "wallet": "Kendi cüzdanı",
+          "exchange": "Borsa"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

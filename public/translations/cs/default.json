@@ -927,7 +927,24 @@
     "founder": {
       "title": "Zakladatel",
       "role": "Založil Bitsocial v roce 2021 a <farewellLink>v roce 2026 projekt ze zdravotních důvodů opustil</farewellLink>.",
-      "heading": "Zvláštní poděkování"
+      "heading": "Zvláštní poděkování",
+      "donations": {
+        "line": "Bitsocial financoval z vlastních úspor: na darech věnoval více než <amount>{{amount}}</amount>.",
+        "showAll": "Zobrazit všech {{paymentCount}} plateb",
+        "method": "Každá platba, kterou se nám podařilo dohledat od něj k lidem, kteří Bitsocial budovali, a navíc reklamy, grafika a bounty z jeho <accountingLink>účetnictví za roky 2021–2022</accountingLink>, vše přepočteno na americké dolary podle kurzu ze dne odeslání. Většina šla z adresy <walletLink>estebanabaroa.eth</walletLink> na sítích Ethereum a Avalanche. Od roku 2025 platil většinou přes kryptoměnovou burzu, takže u těchto transakcí není jako odesílatel vidět jeho adresa. Nezapočítáno: Monero, tokeny PLEB, převody, které se nám nepodařilo přiřadit žádnému přispěvateli, a jeho vlastní roky práce na plný úvazek. Sám tyto platby vždy nazýval <quoteLink>dary</quoteLink>.",
+        "tableCaption": "Estebanovy platby, od nejnovějších",
+        "columns": {
+          "date": "Datum",
+          "sent": "Odesláno",
+          "value": "Tehdejší hodnota",
+          "from": "Zdroj",
+          "transaction": "Transakce"
+        },
+        "sources": {
+          "wallet": "Jeho peněženka",
+          "exchange": "Burza"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

@@ -925,7 +925,24 @@
     "founder": {
       "title": "מייסד",
       "role": "הקים את Bitsocial ב-2021 ו<farewellLink>עזב את הפרויקט ב-2026 מסיבות בריאותיות</farewellLink>.",
-      "heading": "תודה מיוחדת"
+      "heading": "תודה מיוחדת",
+      "donations": {
+        "line": "הוא מימן את Bitsocial מחסכונותיו האישיים: יותר מ-<amount>{{amount}}</amount> בתרומות.",
+        "showAll": "הצגת כל {{paymentCount}} התשלומים",
+        "method": "כל תשלום שהצלחנו להתחקות אחריו ממנו אל האנשים שבנו את Bitsocial, וכן מודעות, עבודות אמנות ו-bounties מתוך <accountingLink>הנהלת החשבונות שלו לשנים 2021–2022</accountingLink>, כשהשווי מחושב בדולרים אמריקאיים לפי יום השליחה. רובם נשלחו מ-<walletLink>estebanabaroa.eth</walletLink> ברשתות Ethereum ו-Avalanche. מ-2025 הוא שילם בעיקר דרך בורסה, ולכן הכתובת שלו אינה מופיעה כשולח בטרנזקציות האלה. לא נכללו: Monero, טוקני PLEB, העברות שלא הצלחנו לשייך למשתתף בפרויקט, והשנים שבהן עבד בעצמו במשרה מלאה. הוא תמיד קרא לתשלומים האלה <quoteLink>תרומות</quoteLink>.",
+        "tableCaption": "התשלומים של Esteban, מהחדש לישן",
+        "columns": {
+          "date": "תאריך",
+          "sent": "סכום שנשלח",
+          "value": "שווי בזמנו",
+          "from": "מקור",
+          "transaction": "טרנזקציה"
+        },
+        "sources": {
+          "wallet": "הארנק שלו",
+          "exchange": "בורסה"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

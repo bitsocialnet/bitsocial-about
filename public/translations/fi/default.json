@@ -916,7 +916,24 @@
     "founder": {
       "title": "Perustaja",
       "role": "Aloitti Bitsocialin vuonna 2021 ja <farewellLink>jätti projektin vuonna 2026 terveyssyistä</farewellLink>.",
-      "heading": "Erityiskiitos"
+      "heading": "Erityiskiitos",
+      "donations": {
+        "line": "Hän rahoitti Bitsocialia omilla säästöillään: yli <amount>{{amount}}</amount> lahjoituksina.",
+        "showAll": "Näytä kaikki {{paymentCount}} maksua",
+        "method": "Kaikki maksut, jotka pystyimme jäljittämään häneltä Bitsocialia rakentaneille ihmisille, sekä mainokset, taide ja bountyt hänen <accountingLink>vuosien 2021–2022 kirjanpidostaan</accountingLink>, muunnettuina Yhdysvaltain dollareiksi lähetyspäivän kurssilla. Suurin osa lähti osoitteesta <walletLink>estebanabaroa.eth</walletLink> Ethereumissa ja Avalanchessa. Vuodesta 2025 lähtien hän maksoi enimmäkseen kryptopörssin kautta, joten noissa transaktioissa lähettäjänä ei näy hänen osoitteensa. Mukaan ei ole laskettu Moneroa, PLEB-tokeneita, siirtoja, joita emme pystyneet yhdistämään kehenkään osallistujaan, eikä hänen omaa monivuotista kokopäivätyötään. Hän kutsui näitä maksuja aina <quoteLink>lahjoituksiksi</quoteLink>.",
+        "tableCaption": "Estebanin maksut, uusimmat ensin",
+        "columns": {
+          "date": "Päivämäärä",
+          "sent": "Lähetetty",
+          "value": "Arvo tuolloin",
+          "from": "Lähde",
+          "transaction": "Transaktio"
+        },
+        "sources": {
+          "wallet": "Hänen lompakkonsa",
+          "exchange": "Pörssi"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

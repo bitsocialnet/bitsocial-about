@@ -8,6 +8,7 @@ import {
   XIcon,
   type AboutLink,
 } from "@/components/about-link-pill";
+import { FounderDonationLine, FounderDonationPayments } from "@/components/about-founder-donations";
 import AboutSectionHeader from "@/components/about-section-header";
 import { ABOUT_FOUNDER, getGithubAvatarUrl } from "@/lib/about-team";
 
@@ -82,8 +83,10 @@ export default function AboutFounder() {
                 }}
               />
             </p>
+            <FounderDonationLine />
           </div>
         </div>
+        <FounderDonationPayments className="md:ps-[5.75rem]" />
         <div className="flex flex-wrap gap-2 md:ps-[5.75rem]">
           {FOUNDER_LINKS.map((link) => (
             <ExternalLinkPill key={link.href} {...link} />

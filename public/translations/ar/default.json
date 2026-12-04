@@ -952,7 +952,24 @@
     "founder": {
       "title": "المؤسس",
       "role": "أطلق Bitsocial في عام 2021 و<farewellLink>غادر المشروع في عام 2026 لأسباب صحية</farewellLink>.",
-      "heading": "شكر خاص إلى"
+      "heading": "شكر خاص إلى",
+      "donations": {
+        "line": "موّل Bitsocial من مدخراته الخاصة: أكثر من <amount>{{amount}}</amount> من التبرعات.",
+        "showAll": "عرض كل الدفعات ({{paymentCount}})",
+        "method": "يشمل المجموع كل دفعة استطعنا تتبّعها منه إلى الأشخاص الذين بنوا Bitsocial، إضافةً إلى الإعلانات والأعمال الفنية والمكافآت الواردة في <accountingLink>سجلاته المحاسبية لعامَي 2021–2022</accountingLink>، مقوّمةً بالدولار الأمريكي بسعر يوم إرسالها. جاء معظمها من <walletLink>estebanabaroa.eth</walletLink> على Ethereum وAvalanche. ومنذ عام 2025 صار يدفع في الغالب عبر منصة تداول، لذا لا تُظهر تلك المعاملات عنوانه بصفته المُرسِل. لم يُحتسب: Monero، ورموز PLEB، والتحويلات التي لم نتمكن من ربطها بأحد المساهمين، وسنوات عمله هو نفسه بدوام كامل. وكان يسمّي هذه الدفعات دائمًا <quoteLink>تبرعات</quoteLink>.",
+        "tableCaption": "دفعات Esteban، الأحدث أولًا",
+        "columns": {
+          "date": "التاريخ",
+          "sent": "المبلغ المُرسَل",
+          "value": "القيمة حينها",
+          "from": "المصدر",
+          "transaction": "المعاملة"
+        },
+        "sources": {
+          "wallet": "محفظته",
+          "exchange": "منصة تداول"
+        }
+      }
     }
   },
   "arbitraryChallenges": {

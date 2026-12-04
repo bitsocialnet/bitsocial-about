@@ -925,7 +925,24 @@
     "founder": {
       "title": "Fondator",
       "role": "A pornit Bitsocial în 2021 și <farewellLink>a părăsit proiectul în 2026 din motive de sănătate</farewellLink>.",
-      "heading": "Mulțumiri speciale"
+      "heading": "Mulțumiri speciale",
+      "donations": {
+        "line": "A finanțat Bitsocial din propriile economii: peste <amount>{{amount}}</amount> în donații.",
+        "showAll": "Vezi toate cele {{paymentCount}} de plăți",
+        "method": "Toate plățile pe care le-am putut urmări de la el către oamenii care au construit Bitsocial, plus reclamele, grafica și recompensele din <accountingLink>contabilitatea lui din 2021–2022</accountingLink>, evaluate în dolari americani la cursul din ziua trimiterii. Cele mai multe au venit de la <walletLink>estebanabaroa.eth</walletLink> pe Ethereum și Avalanche. Din 2025 a plătit mai ales printr-un exchange, așa că acele tranzacții nu arată adresa lui ca expeditor. Nu sunt incluse: Monero, tokenurile PLEB, transferurile pe care nu le-am putut asocia unui contributor și anii lui de muncă cu normă întreagă. A numit mereu aceste plăți <quoteLink>donații</quoteLink>.",
+        "tableCaption": "Plățile lui Esteban, cele mai recente primele",
+        "columns": {
+          "date": "Data",
+          "sent": "Sumă trimisă",
+          "value": "Valoarea de atunci",
+          "from": "De la",
+          "transaction": "Tranzacție"
+        },
+        "sources": {
+          "wallet": "Portofelul lui",
+          "exchange": "Exchange"
+        }
+      }
     }
   },
   "arbitraryChallenges": {
