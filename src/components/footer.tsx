@@ -217,15 +217,14 @@ export default function Footer() {
               {t("footer.contribute")}
             </a>
             <span className="text-border/50">&bull;</span>
-            <a
-              href="https://bitsocialforge.com"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/about"
+              onClick={handleInternalRouteClick("/about")}
               dir="ltr"
               className="touch-target inline-flex items-center transition-colors hover:text-foreground"
             >
               &copy; {new Date().getFullYear()} Bitsocial contributors
-            </a>
+            </Link>
           </div>
         </div>
       </div>
