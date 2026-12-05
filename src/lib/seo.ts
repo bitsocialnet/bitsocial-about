@@ -233,7 +233,6 @@ function buildOrganizationSchema(): StructuredDataValue {
     "@type": "Organization",
     "@id": `${SITE_ORIGIN}/#organization`,
     name: SITE_NAME,
-    legalName: "Bitsocial Forge, Inc.",
     alternateName: "Bitsocial Protocol",
     url: SITE_ORIGIN,
     description: SITE_DESCRIPTION,

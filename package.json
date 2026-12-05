@@ -4,7 +4,7 @@
   "private": true,
   "description": "Bitsocial public landing and ecosystem site.",
   "license": "AGPL-3.0-only",
-  "author": "Bitsocial Forge",
+  "author": "Bitsocial contributors",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bitsocialnet/bitsocial-about.git"
