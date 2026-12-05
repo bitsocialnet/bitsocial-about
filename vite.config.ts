@@ -99,6 +99,10 @@ function subdomainRedirectPlugin(): Plugin {
  */
 const syncedAppLogos = [
   {
+    file: "forge-images.svg",
+    source: "bitsocialforge/forge-images/master/site/public/favicon.svg",
+  },
+  {
     file: "gitcommons.svg",
     source: "bitsocialnet/gitcommons/master/design/logo/gitcommons-mark-on-light.svg",
   },

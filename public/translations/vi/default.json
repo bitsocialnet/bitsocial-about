@@ -546,7 +546,10 @@
         "predictionMarkets": "Thị trường dự đoán",
         "socialGraph": "Đồ thị xã hội",
         "tips": "Tiền tip",
-        "chat": "Trò chuyện"
+        "chat": "Trò chuyện",
+        "archives": "Kho lưu trữ",
+        "hosting": "Lưu trữ",
+        "voting": "Bỏ phiếu"
       },
       "linkLabels": {
         "androidApk": "APK Android",
@@ -559,7 +562,8 @@
         "openWebsite": "Mở trang web",
         "windows": "Windows",
         "windowsPortable": "Phiên bản di động cho Windows",
-        "openTelegramBot": "Mở bot Telegram"
+        "openTelegramBot": "Mở bot Telegram",
+        "openLiveDemo": "Mở bản demo trực tiếp"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat là kế hoạch xây dựng tính năng trò chuyện dựa trên các danh tính và nút mà Bitsocial đã có, để mỗi người dùng giữ một danh tính và một hộp thư đến duy nhất trong mọi ứng dụng. Bước đầu sẽ là trò chuyện trực tiếp công khai trong các cộng đồng và bên cạnh bài đăng hoặc buổi phát trực tiếp, được gửi qua pubsub và không được lưu trữ. Tiếp theo sẽ là tin nhắn riêng: một-một, được mã hóa đầu cuối và lưu dưới dạng bản mã trên nút hồ sơ của người nhận cho đến khi được đọc, điều này cũng sẽ mang lại modmail cho các cộng đồng. Việc tự xây dựng tính năng này hay tái sử dụng một mạng có sẵn như XMTP vẫn còn để ngỏ. Hiện chưa có gì được xây dựng; kho mã nguồn tập hợp phần thiết kế và nghiên cứu.",
           "tagline": "Trò chuyện trực tiếp và tin nhắn riêng ở giai đoạn ý tưởng, hoạt động trên mọi ứng dụng Bitsocial."
+        },
+        "bso-names": {
+          "tagline": "Sổ đăng ký tên .bso on-chain trên Ethereum mainnet cho các cộng đồng và hồ sơ Bitsocial.",
+          "description": "Bitsocial Names là sổ đăng ký bất biến trên Ethereum mainnet dành cho các tên <code>.bso</code> theo đặc tả BSIP-13. Các tên là NFT không có chủ sở hữu hợp đồng, quản trị viên, chức năng tạm dừng hay lộ trình nâng cấp, lưu trữ các bản ghi văn bản và hàm băm nội dung IPFS dùng để phân giải cộng đồng, hồ sơ và trang web. Quá trình đăng ký dùng cơ chế commit-reveal với mức phí phân bậc theo độ dài ký tự, và tên cấp cao nhất phải dài tối thiểu ba ký tự."
+        },
+        "bso-website-gateway": {
+          "tagline": "Cổng HTTPS phục vụ các trang web IPFS được trỏ tới bởi tên .bso.",
+          "description": "Cổng trang web .bso triển khai BSIP-21, phân giải bản ghi contenthash của tên <code>.bso</code> trên Ethereum mainnet và phục vụ trang IPFS tương ứng qua HTTPS, chẳng hạn như <code>5chan.bso.limo</code>. Cổng chỉ đọc sổ đăng ký mà không kiểm soát tên hay nội dung, vận hành một phiên bản công khai trực tiếp tại <code>bso.limo</code> và bất kỳ người vận hành nào cũng có thể tự lưu trữ cùng với Kubo."
+        },
+        "pubsub-voting": {
+          "tagline": "Bỏ phiếu không cần tin cậy và không có nút điều phối qua libp2p pubsub cho các cuộc thi danh mục Bitsocial.",
+          "description": "Pubsub Voting cho phép các ứng dụng khách Bitsocial tổ chức bầu chọn danh mục giới hạn cho người nắm giữ mà không cần máy chủ kiểm phiếu trung tâm. Các phiếu bầu đã ký EIP-712 được truyền qua libp2p gossipsub trên một chủ đề suy ra từ thể lệ cuộc thi, mỗi nút ngang hàng đều xác thực chữ ký và điều kiện hợp lệ trên chuỗi trước khi chuyển tiếp, và các phiếu bầu được hợp nhất thành kết quả kiểm phiếu không xung đột. Bản demo trực tiếp cho nhà phát triển do Rinse12 xây dựng cho phép bạn thử bỏ phiếu danh mục bằng thẻ testnet."
+        },
+        "forge-images": {
+          "tagline": "Dịch vụ lưu trữ phương tiện miễn phí, vĩnh viễn và trình khách tải lên cho các ứng dụng Bitsocial.",
+          "description": "Forge Images cung cấp dịch vụ lưu trữ phương tiện ẩn danh, vĩnh viễn không có gói trả phí hay thời hạn hết hạn, và là nhà cung cấp tải lên đứng sau 5chan. Kho mã nguồn công khai của dịch vụ bao gồm trình tải lên trên web, tài liệu API và trình khách tải lên bằng JavaScript không có phụ thuộc dành cho các bên tích hợp. Forge Images là dịch vụ lưu trữ tập trung do Bitsocial Forge vận hành, không phải Bitsocial; máy chủ lưu trữ và quy trình kiểm duyệt là riêng tư."
+        },
+        "5archive": {
+          "tagline": "Kho lưu trữ công khai vĩnh viễn và công cụ tìm kiếm toàn văn cho các board của 5chan.",
+          "description": "5archive liên tục thu thập dữ liệu các board của 5chan bằng Bitsocial Indexer để các chủ đề vẫn có thể đọc và tìm kiếm được ngay cả sau khi board lưu trữ và xóa chúng. Dịch vụ cung cấp các trang kết xuất phía máy chủ cho liên kết công khai và vận hành board tìm kiếm ngay trong ứng dụng 5chan. 5archive là dịch vụ tập trung mã nguồn mở do Bitsocial Forge vận hành, không phải Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Kho lưu trữ công khai vĩnh viễn và công cụ tìm kiếm toàn văn cho các cộng đồng Seedit.",
+          "description": "Seedit Archive liên tục thu thập dữ liệu các cộng đồng trong danh mục Seedit được duy trì bằng Bitsocial Indexer, giúp bài đăng và phản hồi vẫn có thể tìm kiếm được sau khi rời khỏi các trang cộng đồng đang hoạt động. Dịch vụ phục vụ các trang kết xuất phía máy chủ cho các liên kết bền vững và vận hành thanh tìm kiếm ngay trong ứng dụng Seedit. Seedit Archive là dịch vụ tập trung mã nguồn mở do Bitsocial Forge vận hành, không phải Bitsocial."
         }
       }
     },

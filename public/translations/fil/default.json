@@ -546,7 +546,10 @@
         "predictionMarkets": "Mga prediction market",
         "socialGraph": "Social graph",
         "tips": "Mga tip",
-        "chat": "Chat"
+        "chat": "Chat",
+        "archives": "Mga archive",
+        "hosting": "Pagho-host",
+        "voting": "Pagboto"
       },
       "linkLabels": {
         "androidApk": "APK ng Android",
@@ -559,7 +562,8 @@
         "openWebsite": "Buksan ang website",
         "windows": "Windows",
         "windowsPortable": "Portable na Windows",
-        "openTelegramBot": "Buksan ang Telegram bot"
+        "openTelegramBot": "Buksan ang Telegram bot",
+        "openLiveDemo": "Buksan ang live demo"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Ang Bitsocial Chat ay isang plano para sa chat na nakabatay sa mga identity at node na mayroon na ang Bitsocial, para iisang identity at iisang inbox lang ang gamit ng user sa bawat app. Magsisimula ito sa pampublikong live chat sa mga komunidad at sa tabi ng mga post o stream, na ipapadala sa pamamagitan ng pubsub at hindi iimbakin. Susunod ang mga pribadong mensahe: isa-sa-isa, end-to-end encrypted, at nakaimbak bilang ciphertext sa profile node ng tatanggap hanggang mabasa, na magbibigay rin ng modmail sa mga komunidad. Bukas pa ang tanong kung bubuuin ito nang native o gagamitin muli ang isang umiiral na network gaya ng XMTP. Wala pang nabubuo; tinitipon ng repository ang disenyo at ang pananaliksik.",
           "tagline": "Live chat at mga pribadong mensahe na ideya pa lang, na gumagana sa bawat Bitsocial app."
+        },
+        "bso-names": {
+          "tagline": "On-chain na rehistro ng pangalang .bso sa Ethereum mainnet para sa mga komunidad at profile ng Bitsocial.",
+          "description": "Ang Bitsocial Names ay ang hindi mababagong rehistro sa Ethereum mainnet para sa mga pangalang <code>.bso</code> na tinukoy sa BSIP-13. Ang mga pangalan ay mga NFT na walang may-ari, admin, pause, o upgrade path, at nag-iimbak ng mga text record at IPFS content hash na nagre-resolve ng mga komunidad, profile, at website. Gumagamit ang pagpaparehistro ng commit-reveal na may bayaring nakabatay sa haba ng karakter, at ang mga top-level na pangalan ay dapat may hindi bababa sa tatlong karakter."
+        },
+        "bso-website-gateway": {
+          "tagline": "HTTPS gateway na naghahatid ng mga IPFS website na tinuturo ng mga pangalang .bso.",
+          "description": "Ipinatutupad ng .bso Website Gateway ang BSIP-21 sa pamamagitan ng pag-resolve ng contenthash record ng pangalang <code>.bso</code> sa Ethereum mainnet at paghahatid ng IPFS site nito sa HTTPS, tulad ng <code>5chan.bso.limo</code>. Binabasa nito ang rehistro nang hindi kinokontrol ang mga pangalan o nilalaman, nagpapatakbo ng live na pampublikong instance sa <code>bso.limo</code>, at maaaring i-self-host kasama ng Kubo ng sinumang operator."
+        },
+        "pubsub-voting": {
+          "tagline": "Trustless at walang lider na pagboto sa pamamagitan ng libp2p pubsub para sa mga patimpalak ng direktoryo ng Bitsocial.",
+          "description": "Pinapayagan ng Pubsub Voting ang mga kliyente ng Bitsocial na magpatakbo ng mga halalan ng direktoryo na para lamang sa mga may hawak ng pass nang walang sentral na tally server. Dumaraan ang mga nilagdaang EIP-712 na balota sa libp2p gossipsub sa isang paksang hango sa mga patakaran ng patimpalak, bawat peer ay nagbeberipika ng mga lagda at on-chain na pagiging karapat-dapat bago ipasa, at pinagsasama ang mga boto sa isang tally na walang tunggalian. May live na developer demo na ginawa ni Rinse12 upang masubukan mo ang pagboto sa direktoryo gamit ang mga testnet pass."
+        },
+        "forge-images": {
+          "tagline": "Libre at permanenteng media hosting at upload client para sa mga Bitsocial app.",
+          "description": "Nagbibigay ang Forge Images ng anonymous at permanenteng media hosting na walang bayad na tier o expiration, at ito ang upload provider sa likod ng 5chan. Kasama sa pampublikong repository nito ang web uploader, dokumentasyon ng API, at isang JavaScript upload client na walang dependency para sa mga integrator. Ang Forge Images ay isang sentralisadong hosted na serbisyo na pinatatakbo ng Bitsocial Forge, hindi ng Bitsocial; pribado ang hosted server at ang moderation pipeline."
+        },
+        "5archive": {
+          "tagline": "Permanenteng pampublikong archive at full-text search engine para sa mga board ng 5chan.",
+          "description": "Patuloy na nag-crawl ang 5archive sa mga board ng 5chan gamit ang Bitsocial Indexer upang manatiling nababasa at mahahanap ang mga thread kahit matapos itong i-archive at alisin ng mga board. Nagbibigay ito ng mga server-rendered na page para sa mga pampublikong link at nagpapatakbo sa in-app search board ng 5chan. Ang 5archive ay isang open-source na sentralisadong serbisyo na pinatatakbo ng Bitsocial Forge, hindi ng Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Permanenteng pampublikong archive at full-text search engine para sa mga komunidad ng Seedit.",
+          "description": "Patuloy na nag-crawl ang Seedit Archive sa mga pinapanatiling komunidad sa direktoryo ng Seedit gamit ang Bitsocial Indexer, kaya nananatiling mahahanap ang mga post at tugon kahit matapos itong mawala sa mga aktibong page ng komunidad. Naghahatid ito ng mga server-rendered na page para sa mga pangmatagalang link at nagpapatakbo sa in-app search bar ng Seedit. Ang Seedit Archive ay isang open-source na sentralisadong serbisyo na pinatatakbo ng Bitsocial Forge, hindi ng Bitsocial."
         }
       }
     },

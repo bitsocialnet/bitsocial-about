@@ -546,7 +546,10 @@
         "predictionMarkets": "Forudsigelsesmarkeder",
         "socialGraph": "Social graf",
         "tips": "Drikkepenge",
-        "chat": "Chat"
+        "chat": "Chat",
+        "archives": "Arkiver",
+        "hosting": "Hosting",
+        "voting": "Afstemning"
       },
       "linkLabels": {
         "androidApk": "Android APK",
@@ -559,7 +562,8 @@
         "openWebsite": "Åbn webstedet",
         "windows": "Windows",
         "windowsPortable": "Bærbar version til Windows",
-        "openTelegramBot": "Åbn Telegram-bot"
+        "openTelegramBot": "Åbn Telegram-bot",
+        "openLiveDemo": "Åbn livedemoen"
       },
       "items": {
         "5chan-board-manager": {
@@ -710,6 +714,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat er en plan for chat bygget på de identiteter og noder, Bitsocial allerede har, så en bruger beholder én identitet og én indbakke i alle apps. Den ville begynde med offentlig livechat i fællesskaber og ved siden af opslag eller streams, sendt via pubsub og ikke gemt. Derefter ville private beskeder følge: én-til-én og end-to-end-krypterede, opbevaret som chiffertekst på modtagerens profilnode, indtil de er læst, hvilket også ville give fællesskaber modmail. Om det skal bygges nativt, eller om et eksisterende netværk som XMTP skal genbruges, er stadig åbent. Intet er bygget endnu; repositoriet samler designet og forskningen.",
           "tagline": "Livechat og private beskeder på idéstadiet, der virker på tværs af alle Bitsocial-apps."
+        },
+        "bso-names": {
+          "tagline": "On-chain .bso-navneregister på Ethereum mainnet til Bitsocial-fællesskaber og -profiler.",
+          "description": "Bitsocial Names er det uforanderlige Ethereum mainnet-register for <code>.bso</code>-navne specificeret i BSIP-13. Navne er NFT'er uden ejer, administrator, pause- eller opgraderingssti, og lagrer tekstposter og IPFS-indholdshashes, der opløser fællesskaber, profiler og websites. Registrering bruger commit-reveal med gebyrer gradueret efter tegnlængde, og topdomænenavne skal være på mindst tre tegn."
+        },
+        "bso-website-gateway": {
+          "tagline": "HTTPS-gateway, der serverer IPFS-websites, som .bso-navne peger på.",
+          "description": ".bso Website Gateway implementerer BSIP-21 ved at opløse et <code>.bso</code>-navns contenthash-post på Ethereum mainnet og servere dets IPFS-site over HTTPS, såsom <code>5chan.bso.limo</code>. Den læser registeret uden at kontrollere navne eller indhold, kører en offentlig instans på <code>bso.limo</code> og kan self-hostes sammen med Kubo af enhver operatør."
+        },
+        "pubsub-voting": {
+          "tagline": "Tillidsløs, lederløs afstemning over libp2p pubsub til Bitsocial-mappekonkurrencer.",
+          "description": "Pubsub Voting gør det muligt for Bitsocial-klienter at afholde mappevalg forbeholdt indehavere uden en central optællingsserver. Signerede EIP-712-stemmesedler sendes over libp2p gossipsub på et emne afledt af konkurrencereglerne, hver peer validerer signaturer og on-chain-berettigelse før videresendelse, og stemmerne samles i en konfliktfri optælling. En live udviklerdemo bygget af Rinse12 lader dig afprøve mappeafstemning med testnet-pas."
+        },
+        "forge-images": {
+          "tagline": "Gratis, permanent mediehosting og uploadklient til Bitsocial-apps.",
+          "description": "Forge Images tilbyder anonym, permanent mediehosting uden betalte niveauer eller udløb og er uploadudbyderen bag 5chan. Det offentlige arkiv indeholder webuploaderen, API-dokumentation og en afhængighedsfri JavaScript-uploadklient til integratorer. Forge Images er en centraliseret hostet tjeneste drevet af Bitsocial Forge, ikke Bitsocial; den hostede server og modereringspipelinen er private."
+        },
+        "5archive": {
+          "tagline": "Permanent offentligt arkiv og fuldtekstsøgemaskine til 5chan-boards.",
+          "description": "5archive crawler løbende 5chan-boards ved hjælp af Bitsocial Indexer, så tråde forbliver læsbare og søgbare, selv efter boards arkiverer og sletter dem. Den leverer server-renderede sider til offentlige links og driver 5chans indbyggede søgeboard. 5archive er en open source-centraliseret tjeneste drevet af Bitsocial Forge, ikke Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Permanent offentligt arkiv og fuldtekstsøgemaskine til Seedit-fællesskaber.",
+          "description": "Seedit Archive crawler løbende fællesskaberne i den vedligeholdte Seedit-fortegnelse ved hjælp af Bitsocial Indexer og holder opslag og svar søgbare, efter de forlader aktive fællesskabssider. Den serverer server-renderede sider til holdbare links og driver Seedits indbyggede søgefelt. Seedit Archive er en open source-centraliseret tjeneste drevet af Bitsocial Forge, ikke Bitsocial."
         }
       }
     },

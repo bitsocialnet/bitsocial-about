@@ -546,7 +546,10 @@
         "predictionMarkets": "Pasar prediksi",
         "socialGraph": "Graf sosial",
         "tips": "Tip",
-        "chat": "Chat"
+        "chat": "Chat",
+        "archives": "Arsip",
+        "hosting": "Hosting",
+        "voting": "Pemungutan suara"
       },
       "linkLabels": {
         "androidApk": "APK Android",
@@ -559,7 +562,8 @@
         "openWebsite": "Buka situs web",
         "windows": "Windows",
         "windowsPortable": "Windows portabel",
-        "openTelegramBot": "Buka bot Telegram"
+        "openTelegramBot": "Buka bot Telegram",
+        "openLiveDemo": "Buka demo langsung"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat adalah rencana untuk chat yang dibangun di atas identitas dan node yang sudah dimiliki Bitsocial, sehingga pengguna tetap memakai satu identitas dan satu kotak masuk di setiap aplikasi. Tahap awalnya adalah live chat publik di dalam komunitas dan di samping postingan atau siaran langsung, yang akan dikirim lewat pubsub dan tidak disimpan. Setelah itu menyusul pesan pribadi: antara dua orang, terenkripsi end-to-end, dan disimpan sebagai ciphertext di node profil penerima sampai dibaca, yang juga akan memberi komunitas modmail. Apakah ini akan dibangun secara native atau memakai ulang jaringan yang sudah ada seperti XMTP masih menjadi pertanyaan terbuka. Belum ada yang dibangun; repositori ini mengumpulkan desain dan risetnya.",
           "tagline": "Live chat dan pesan pribadi yang masih berupa ide, yang bekerja di semua aplikasi Bitsocial."
+        },
+        "bso-names": {
+          "tagline": "Registri nama .bso on-chain di Ethereum mainnet untuk komunitas dan profil Bitsocial.",
+          "description": "Bitsocial Names adalah registri Ethereum mainnet yang tidak dapat diubah untuk nama <code>.bso</code> sesuai spesifikasi BSIP-13. Nama berbentuk NFT tanpa pemilik, admin, jeda, atau jalur pembaruan, serta menyimpan rekaman teks dan hash konten IPFS yang meresolusi komunitas, profil, dan situs web. Pendaftaran menggunakan commit-reveal dengan biaya bertingkat berdasarkan panjang karakter, dan nama tingkat atas harus terdiri dari minimal tiga karakter."
+        },
+        "bso-website-gateway": {
+          "tagline": "Gateway HTTPS yang menyajikan situs web IPFS yang ditunjuk oleh nama .bso.",
+          "description": "Gateway Situs Web .bso mengimplementasikan BSIP-21 dengan meresolusi rekaman contenthash nama <code>.bso</code> di Ethereum mainnet dan menyajikan situs IPFS-nya melalui HTTPS, seperti <code>5chan.bso.limo</code>. Gateway ini membaca registri tanpa mengendalikan nama maupun konten, menjalankan instans publik aktif di <code>bso.limo</code>, dan dapat di-host sendiri bersama Kubo oleh operator mana pun."
+        },
+        "pubsub-voting": {
+          "tagline": "Pemungutan suara tanpa kepercayaan dan tanpa pemimpin melalui libp2p pubsub untuk kontes direktori Bitsocial.",
+          "description": "Pubsub Voting memungkinkan klien Bitsocial menjalankan pemilihan direktori khusus pemegang aset tanpa server penghitungan terpusat. Surat suara EIP-712 bertanda tangan disebarkan melalui libp2p gossipsub pada topik yang diturunkan dari aturan kontes, setiap peer memvalidasi tanda tangan dan kelayakan on-chain sebelum meneruskan, dan suara digabungkan menjadi penghitungan bebas konflik. Demo pengembang langsung yang dibuat oleh Rinse12 memungkinkan Anda mencoba pemungutan suara direktori dengan pass testnet."
+        },
+        "forge-images": {
+          "tagline": "Hosting media gratis dan permanen serta klien unggah untuk aplikasi Bitsocial.",
+          "description": "Forge Images menyediakan hosting media anonim dan permanen tanpa paket berbayar atau masa kedaluwarsa, serta menjadi penyedia unggahan di balik 5chan. Repositori publiknya mencakup pengunggah web, dokumentasi API, dan klien unggah JavaScript tanpa dependensi untuk integrator. Forge Images adalah layanan terkelola terpusat yang dijalankan oleh Bitsocial Forge, bukan Bitsocial; server yang dihosting dan alur moderasinya bersifat privat."
+        },
+        "5archive": {
+          "tagline": "Arsip publik permanen dan mesin pencari teks lengkap untuk board 5chan.",
+          "description": "5archive terus-menerus merayapi board 5chan menggunakan Bitsocial Indexer agar thread tetap dapat dibaca dan dicari meskipun board telah mengarsipkan dan menghapusnya. Layanan ini menyediakan halaman yang dirender di server untuk tautan publik dan mendukung board pencarian dalam aplikasi 5chan. 5archive adalah layanan terpusat sumber terbuka yang dioperasikan oleh Bitsocial Forge, bukan Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Arsip publik permanen dan mesin pencari teks lengkap untuk komunitas Seedit.",
+          "description": "Seedit Archive terus-menerus merayapi komunitas di direktori Seedit yang dikelola menggunakan Bitsocial Indexer, menjaga postingan dan balasan tetap dapat dicari setelah meninggalkan halaman komunitas aktif. Layanan ini menyajikan halaman yang dirender di server untuk tautan yang tahan lama dan mendukung bilah pencarian dalam aplikasi Seedit. Seedit Archive adalah layanan terpusat sumber terbuka yang dioperasikan oleh Bitsocial Forge, bukan Bitsocial."
         }
       }
     },

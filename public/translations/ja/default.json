@@ -546,7 +546,10 @@
         "predictionMarkets": "予測市場",
         "socialGraph": "ソーシャルグラフ",
         "tips": "投げ銭",
-        "chat": "チャット"
+        "chat": "チャット",
+        "archives": "アーカイブ",
+        "hosting": "ホスティング",
+        "voting": "投票"
       },
       "linkLabels": {
         "androidApk": "Android APK",
@@ -559,7 +562,8 @@
         "openWebsite": "ウェブサイトを開く",
         "windows": "Windows",
         "windowsPortable": "Windows ポータブル版",
-        "openTelegramBot": "Telegram ボットを開く"
+        "openTelegramBot": "Telegram ボットを開く",
+        "openLiveDemo": "ライブデモを開く"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat は、Bitsocial がすでに持つアイデンティティとノードの上にチャットを構築する計画で、ユーザーはどのアプリでも一つのアイデンティティと一つの受信箱を使い続けられます。まずはコミュニティ内や、投稿・配信の横で使える公開ライブチャットから始める想定で、メッセージは pubsub で送信され、保存されません。続いてプライベートメッセージを加える予定です。1 対 1 で、エンドツーエンドで暗号化され、読まれるまで受信者のプロフィールノードに暗号文として保管されるもので、これによりコミュニティでは modmail も使えるようになります。ネイティブに構築するか、XMTP のような既存のネットワークを再利用するかは未定です。まだ何も構築されておらず、リポジトリには設計と研究がまとめられています。",
           "tagline": "すべての Bitsocial アプリで使える、構想段階のライブチャットとプライベートメッセージ。"
+        },
+        "bso-names": {
+          "tagline": "Bitsocialのコミュニティおよびプロフィール向けの、Ethereumメインネット上のオンチェーン.bsoネームレジストリ。",
+          "description": "Bitsocial Namesは、BSIP-13で規定された<code>.bso</code>ネーム用のEthereumメインネット上のイミュータブルなレジストリです。各ネームはオーナー、管理者、一時停止、アップグレード経路を持たないNFTであり、コミュニティ、プロフィール、ウェブサイトを名前解決するテキストレコードとIPFSコンテンツハッシュを保存します。登録には文字数に応じた段階制手数料のcommit-reveal方式が用いられ、トップレベルネームは3文字以上である必要があります。"
+        },
+        "bso-website-gateway": {
+          "tagline": ".bsoネームが指すIPFSウェブサイトを配信するHTTPSゲートウェイ。",
+          "description": ".bso Website GatewayはBSIP-21を実装し、Ethereumメインネット上で<code>.bso</code>ネームのcontenthashレコードを解決して、そのIPFSサイトを<code>5chan.bso.limo</code>のようにHTTPS経由で配信します。ネームやコンテンツを制御することなくレジストリを読み取り、<code>bso.limo</code>で公開インスタンスを稼働させており、誰でもKuboと並べてセルフホストできます。"
+        },
+        "pubsub-voting": {
+          "tagline": "Bitsocialディレクトリコンテスト向けの、libp2p pubsubによるトラストレスかつリーダーレスな投票。",
+          "description": "Pubsub Votingを使うと、Bitsocialクライアントは中央集計サーバーなしでホルダー限定のディレクトリ選挙を実施できます。署名済みのEIP-712投票データはコンテスト規則から導出されたトピック上のlibp2p gossipsubで伝播し、各ピアが転送前に署名とオンチェーン資格を検証して、競合のない集計結果に統合されます。Rinse12が作成したライブ開発者デモでは、テストネットパスでディレクトリ投票を試せます。"
+        },
+        "forge-images": {
+          "tagline": "Bitsocialアプリ向けの無料・永続メディアホスティングおよびアップロードクライアント。",
+          "description": "Forge Imagesは、有料プランや有効期限のない匿名かつ永続的なメディアホスティングを提供しており、5chanのアップロードプロバイダーとして利用されています。公開リポジトリには、Webアップローダー、APIドキュメント、統合者向けの依存関係のないJavaScriptアップロードクライアントが含まれています。Forge ImagesはBitsocialではなくBitsocial Forgeが運営する中央集権型のホスティングサービスであり、ホストサーバーとモデレーションパイプラインは非公開です。"
+        },
+        "5archive": {
+          "tagline": "5chan のボード向けの永続的な公開アーカイブおよび全文検索エンジン。",
+          "description": "5archive は Bitsocial Indexer を使って 5chan のボードを継続的にクロールし、ボード側でアーカイブ・削除された後でもスレッドを閲覧・検索できる状態に保ちます。公開リンク向けにサーバーサイドでレンダリングされたページを提供し、5chan アプリ内の検索ボードを支えています。5archive は Bitsocial ではなく Bitsocial Forge が運営するオープンソースの中央集権型サービスです。"
+        },
+        "seeditarchive": {
+          "tagline": "Seedit のコミュニティ向けの永続的な公開アーカイブおよび全文検索エンジン。",
+          "description": "Seedit Archive は Bitsocial Indexer を使って、保守されている Seedit ディレクトリのコミュニティを継続的にクロールし、アクティブなコミュニティページから外れた後も投稿や返信を検索可能に保ちます。永続的なリンク向けにサーバーサイドでレンダリングされたページを配信し、Seedit アプリ内の検索バーを支えています。Seedit Archive は Bitsocial ではなく Bitsocial Forge が運営するオープンソースの中央集権型サービスです。"
         }
       }
     },

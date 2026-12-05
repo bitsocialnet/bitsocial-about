@@ -546,7 +546,10 @@
         "predictionMarkets": "Piețe de predicție",
         "socialGraph": "Graf social",
         "tips": "Bacșișuri",
-        "chat": "Chat"
+        "chat": "Chat",
+        "archives": "Arhive",
+        "hosting": "Găzduire",
+        "voting": "Votare"
       },
       "linkLabels": {
         "androidApk": "APK Android",
@@ -559,7 +562,8 @@
         "openWebsite": "Deschide site-ul",
         "windows": "Windows",
         "windowsPortable": "Versiune portabilă pentru Windows",
-        "openTelegramBot": "Deschide botul Telegram"
+        "openTelegramBot": "Deschide botul Telegram",
+        "openLiveDemo": "Deschide demo-ul live"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat este un plan pentru un chat construit pe identitățile și nodurile pe care Bitsocial le are deja, astfel încât un utilizator să păstreze o singură identitate și o singură căsuță de mesaje în fiecare aplicație. Ar începe cu un chat live public în comunități și lângă postări sau transmisiuni, trimis prin pubsub și nestocat. Ar urma mesajele private: unu-la-unu, criptate end-to-end și păstrate ca text cifrat pe nodul de profil al destinatarului până la citire, ceea ce le-ar oferi comunităților și modmail. Rămâne încă deschisă întrebarea dacă acesta va fi construit nativ sau dacă va fi reutilizată o rețea existentă precum XMTP. Încă nu s-a construit nimic; repository-ul adună designul și cercetarea.",
           "tagline": "Chat live și mesaje private în stadiu de idee, care funcționează în fiecare aplicație Bitsocial."
+        },
+        "bso-names": {
+          "tagline": "Registru on-chain de nume .bso pe rețeaua principală Ethereum pentru comunități și profiluri Bitsocial.",
+          "description": "Bitsocial Names este registrul imuabil de pe rețeaua principală Ethereum pentru nume <code>.bso</code>, specificat în BSIP-13. Numele sunt NFT-uri fără proprietar, administrator, pauză sau cale de upgrade și stochează înregistrările text și hash-urile de conținut IPFS care rezolvă comunități, profiluri și site-uri web. Înregistrarea folosește commit-reveal cu taxe diferențiate în funcție de lungimea în caractere, iar numele de nivel superior trebuie să aibă cel puțin trei caractere."
+        },
+        "bso-website-gateway": {
+          "tagline": "Gateway HTTPS care servește site-uri IPFS indicate de nume .bso.",
+          "description": "Gateway-ul web .bso implementează BSIP-21, rezolvând înregistrarea contenthash a unui nume <code>.bso</code> pe rețeaua principală Ethereum și servind site-ul său IPFS prin HTTPS, cum ar fi <code>5chan.bso.limo</code>. Citește registrul fără a controla numele sau conținutul, rulează o instanță publică activă la <code>bso.limo</code> și poate fi găzduit propriu alături de Kubo de către orice operator."
+        },
+        "pubsub-voting": {
+          "tagline": "Vot fără necesitate de încredere și fără lider central prin libp2p pubsub pentru concursurile de directoare Bitsocial.",
+          "description": "Pubsub Voting permite clienților Bitsocial să desfășoare alegeri pentru directoare rezervate deținătorilor, fără un server central de numărare. Buletinele de vot semnate EIP-712 circulă prin libp2p gossipsub pe un subiect derivat din regulile concursului, fiecare nod validează semnăturile și eligibilitatea on-chain înainte de redirecționare, iar voturile fuzionează într-o numărare fără conflicte. O demonstrație live pentru dezvoltatori creată de Rinse12 îți permite să încerci votul pentru directoare cu permise de testnet."
+        },
+        "forge-images": {
+          "tagline": "Găzduire media gratuită și permanentă și client de încărcare pentru aplicațiile Bitsocial.",
+          "description": "Forge Images oferă găzduire media anonimă și permanentă, fără planuri plătite sau expirare, și este furnizorul de încărcare din spatele 5chan. Depozitul său public include instrumentul web de încărcare, documentația API și un client de încărcare JavaScript fără dependențe pentru integratori. Forge Images este un serviciu găzduit centralizat administrat de Bitsocial Forge, nu de Bitsocial; serverul găzduit și fluxul de moderare sunt private."
+        },
+        "5archive": {
+          "tagline": "Arhivă publică permanentă și motor de căutare full-text pentru boardurile 5chan.",
+          "description": "5archive indexează continuu boardurile 5chan folosind Bitsocial Indexer, astfel încât firele de discuție să rămână lizibile și ușor de căutat chiar și după ce boardurile le arhivează și le elimină. Oferă pagini randate pe server pentru linkuri publice și alimentează boardul de căutare integrat din 5chan. 5archive este un serviciu centralizat open-source operat de Bitsocial Forge, nu de Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Arhivă publică permanentă și motor de căutare full-text pentru comunitățile Seedit.",
+          "description": "Seedit Archive indexează continuu comunitățile din directorul întreținut Seedit folosind Bitsocial Indexer, păstrând postările și răspunsurile ușor de căutat după ce părăsesc paginile active ale comunității. Servește pagini randate pe server pentru linkuri durabile și alimentează bara de căutare integrată din Seedit. Seedit Archive este un serviciu centralizat open-source operat de Bitsocial Forge, nu de Bitsocial."
         }
       }
     },

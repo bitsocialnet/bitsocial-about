@@ -546,7 +546,10 @@
         "predictionMarkets": "预测市场",
         "socialGraph": "社交图谱",
         "tips": "打赏",
-        "chat": "聊天"
+        "chat": "聊天",
+        "archives": "归档",
+        "hosting": "托管",
+        "voting": "投票"
       },
       "linkLabels": {
         "androidApk": "Android APK",
@@ -559,7 +562,8 @@
         "openWebsite": "打开网站",
         "windows": "Windows",
         "windowsPortable": "Windows 便携版",
-        "openTelegramBot": "打开 Telegram 机器人"
+        "openTelegramBot": "打开 Telegram 机器人",
+        "openLiveDemo": "打开在线演示"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat 是一项聊天计划，构建在 Bitsocial 已有的身份和节点之上，让用户在每个应用中都保留同一个身份和同一个收件箱。它将首先推出社区内以及帖子或直播旁的公开实时聊天，消息通过 pubsub 发送且不会被存储。随后是私信：一对一、端到端加密，并以密文形式保存在接收者的个人资料节点上，直到被阅读，这也将为社区带来 modmail。究竟是原生构建，还是复用 XMTP 等现有网络，目前仍未确定。目前尚未构建任何内容；该代码仓库汇集了设计方案和研究成果。",
           "tagline": "处于构想阶段的实时聊天和私信，可在所有 Bitsocial 应用中使用。"
+        },
+        "bso-names": {
+          "tagline": "基于 Ethereum 主网的链上 .bso 域名注册表，用于 Bitsocial 社区和个人资料。",
+          "description": "Bitsocial Names 是 BSIP-13 规范定义的、部署在 Ethereum 主网上的不可变 <code>.bso</code> 域名注册表。每个域名都是无所有者、无管理员、不可暂停且不可升级的 NFT，存储用于解析社区、个人资料和网站的文本记录与 IPFS 内容哈希。注册采用按字符长度分档收费的 commit-reveal 机制，且顶级名称至少须包含三个字符。"
+        },
+        "bso-website-gateway": {
+          "tagline": "通过 HTTPS 提供由 .bso 域名指向的 IPFS 网站的网关。",
+          "description": ".bso Website Gateway 实现了 BSIP-21，可在 Ethereum 主网上解析 <code>.bso</code> 域名的 contenthash 记录，并通过 HTTPS 提供其 IPFS 站点（例如 <code>5chan.bso.limo</code>）。它仅读取注册表而不控制域名或内容，在 <code>bso.limo</code> 运行公开实例，且任何运维人员均可配合 Kubo 自托管部署。"
+        },
+        "pubsub-voting": {
+          "tagline": "基于 libp2p pubsub 的去信任、无主节点投票，用于 Bitsocial 目录竞赛。",
+          "description": "Pubsub Voting 让 Bitsocial 客户端无需中心计票服务器即可运行面向持有者的目录选举。经过 EIP-712 签名的选票通过 libp2p gossipsub 在由竞赛规则派生的主题上传播，每个节点在转发前都会验证签名和链上资格，所有选票最终合并为无冲突的计票结果。由 Rinse12 构建的在线开发者演示支持使用测试网通行证体验目录投票。"
+        },
+        "forge-images": {
+          "tagline": "面向 Bitsocial 应用的免费永久媒体托管与上传客户端。",
+          "description": "Forge Images 提供匿名、永久的媒体托管服务，无付费档位也无过期限制，同时也是 5chan 背后的上传服务提供商。其公开代码库包含网页上传器、API 文档，以及面向集成方的无依赖 JavaScript 上传客户端。Forge Images 是由 Bitsocial Forge 而非 Bitsocial 运营的中心化托管服务；其托管服务器和审核流水线均为私有。"
+        },
+        "5archive": {
+          "tagline": "面向 5chan 版面的永久公开存档和全文搜索引擎。",
+          "description": "5archive 使用 Bitsocial Indexer 持续抓取 5chan 版面，使帖子在被版面归档和清除后依然可读、可搜索。它为公开链接提供服务端渲染页面，并为 5chan 应用内搜索版面提供支持。5archive 是由 Bitsocial Forge 而非 Bitsocial 运营的开源中心化服务。"
+        },
+        "seeditarchive": {
+          "tagline": "面向 Seedit 社区的永久公开存档和全文搜索引擎。",
+          "description": "Seedit Archive 使用 Bitsocial Indexer 持续抓取维护中的 Seedit 目录社区，使帖子和回复离开活跃社区页面后依然可搜索。它为持久链接提供服务端渲染页面，并为 Seedit 应用内搜索栏提供支持。Seedit Archive 是由 Bitsocial Forge 而非 Bitsocial 运营的开源中心化服务。"
         }
       }
     },

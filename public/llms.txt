@@ -42,12 +42,18 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [EVM Contract Call](https://bitsocial.net/projects/evm-contract-call): Requires posters to pass an on-chain check, such as holding a token.
 - [MintPass](https://bitsocial.net/projects/mintpass): Paid, non-transferable Ethereum passes for directory voting and captcha-free posting.
 - [Flags Challenge](https://bitsocial.net/projects/flags-challenge): Verified country and board flags on posts, signed by an issuer the community trusts.
+- [Bitsocial Names](https://bitsocial.net/projects/bso-names): On-chain .bso name registry on Ethereum mainnet for Bitsocial communities and profiles.
 - [Bitsocial CLI](https://bitsocial.net/projects/bitsocial-cli): Run a Bitsocial node and manage communities from the terminal.
 - [Bitsocial Seeder](https://bitsocial.net/projects/bitsocial-seeder): Keeps Bitsocial communities fast and reachable by re-hosting their content, via Docker or npm.
 - [Pubsub Provider](https://bitsocial.net/projects/pubsub-provider): Fallback pubsub relay and routing provider for Bitsocial operators.
 - [Bitsocial Indexer](https://bitsocial.net/projects/bitsocial-indexer): Self-hostable crawler, search index, and web UI for Bitsocial communities.
+- [5archive](https://bitsocial.net/projects/5archive): Permanent public archive and full-text search engine for 5chan boards.
+- [Seedit Archive](https://bitsocial.net/projects/seeditarchive): Permanent public archive and full-text search engine for Seedit communities.
 - [Bitsocial Discovery](https://bitsocial.net/projects/bitsocial-discovery): Finds Bitsocial communities that no list carries yet and checks which ones are alive.
 - [Bitsocial Previewer](https://bitsocial.net/projects/bitsocial-previewer): Link-preview and redirect server that renders share cards for Bitsocial posts.
+- [.bso Website Gateway](https://bitsocial.net/projects/bso-website-gateway): HTTPS gateway that serves IPFS websites pointed to by .bso names.
+- [Forge Images](https://bitsocial.net/projects/forge-images): Free, permanent media hosting and upload client for Bitsocial apps.
+- [Pubsub Voting](https://bitsocial.net/projects/pubsub-voting): Trustless, leaderless voting over libp2p pubsub for Bitsocial directory contests.
 - [Challenge Composer](https://bitsocial.net/projects/challenge-composer): Offline-first editor for a community's anti-spam challenge settings.
 - [Bitsocial Telegram Bots](https://bitsocial.net/projects/telegram-bots): Feed bots that relay new Bitsocial posts into Telegram channels or groups.
 - [Bitsocial GitHub Alerts](https://bitsocial.net/projects/bitsocial-github-alerts): Telegram bot that posts compact GitHub activity for Bitsocial repositories.

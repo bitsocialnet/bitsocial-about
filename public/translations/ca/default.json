@@ -546,7 +546,10 @@
         "predictionMarkets": "Mercats de predicció",
         "socialGraph": "Graf social",
         "tips": "Propines",
-        "chat": "Xat"
+        "chat": "Xat",
+        "archives": "Arxius",
+        "hosting": "Allotjament",
+        "voting": "Votació"
       },
       "linkLabels": {
         "androidApk": "APK d'Android",
@@ -559,7 +562,8 @@
         "openWebsite": "Obre el lloc web",
         "windows": "Windows",
         "windowsPortable": "Windows portable",
-        "openTelegramBot": "Obre el bot de Telegram"
+        "openTelegramBot": "Obre el bot de Telegram",
+        "openLiveDemo": "Obre la demostració en directe"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat és un pla per a un xat construït sobre les identitats i els nodes que Bitsocial ja té, de manera que un usuari conserva una sola identitat i una sola safata d'entrada a totes les aplicacions. Començaria amb un xat públic en directe a les comunitats i al costat de publicacions o emissions, enviat per pubsub i sense emmagatzemar-se. Després vindrien els missatges privats: d'un a un, xifrats d'extrem a extrem i desats com a text xifrat al node de perfil del destinatari fins que es llegeixin, cosa que també donaria modmail a les comunitats. Queda per decidir si construir-ho de manera nativa o reutilitzar una xarxa existent com ara XMTP. Encara no hi ha res construït; el repositori recull el disseny i la recerca.",
           "tagline": "Xat en directe i missatges privats en fase d'idea que funcionen a totes les aplicacions de Bitsocial."
+        },
+        "bso-names": {
+          "tagline": "Registre on-chain de noms .bso a la xarxa principal d'Ethereum per a comunitats i perfils de Bitsocial.",
+          "description": "Bitsocial Names és el registre immutable a la xarxa principal d'Ethereum per a noms <code>.bso</code> especificat a BSIP-13. Els noms són NFT sense propietari, administrador, pausa ni via d'actualització, i emmagatzemen els registres de text i els hashes de contingut IPFS que resolen comunitats, perfils i llocs web. El registre fa servir commit-reveal amb tarifes esglaonades segons la longitud en caràcters, i els noms de nivell superior han de tenir almenys tres caràcters."
+        },
+        "bso-website-gateway": {
+          "tagline": "Passarel·la HTTPS que serveix llocs web IPFS als quals apunten els noms .bso.",
+          "description": "La passarel·la web .bso implementa BSIP-21, resolent el registre contenthash d'un nom <code>.bso</code> a la xarxa principal d'Ethereum i servint el seu lloc IPFS per HTTPS, com ara <code>5chan.bso.limo</code>. Llegeix el registre sense controlar noms ni contingut, manté una instància pública activa a <code>bso.limo</code> i qualsevol operador la pot autoallotjar juntament amb Kubo."
+        },
+        "pubsub-voting": {
+          "tagline": "Votació sense confiança prèvia ni líder a través de libp2p pubsub per als concursos de directoris de Bitsocial.",
+          "description": "Pubsub Voting permet als clients de Bitsocial organitzar eleccions de directoris reservades a titulars sense cap servidor central de recompte. Les paperetes signades amb EIP-712 circulen per libp2p gossipsub en un tema derivat de les regles del concurs, cada parell valida les signatures i l'elegibilitat en cadena abans de reenviar-les, i els vots es fusionen en un recompte sense conflictes. Una demostració en directe per a desenvolupadors creada per Rinse12 permet provar la votació de directoris amb passis de xarxa de proves."
+        },
+        "forge-images": {
+          "tagline": "Allotjament multimèdia gratuït i permanent i client de càrrega per a les aplicacions de Bitsocial.",
+          "description": "Forge Images ofereix allotjament multimèdia anònim i permanent sense plans de pagament ni caducitat, i és el proveïdor de càrrega darrere de 5chan. El seu repositori públic inclou el carregador web, la documentació de l'API i un client de càrrega en JavaScript sense dependències per a integradors. Forge Images és un servei allotjat centralitzat operat per Bitsocial Forge, no per Bitsocial; el servidor allotjat i el sistema de moderació són privats."
+        },
+        "5archive": {
+          "tagline": "Arxiu públic permanent i motor de cerca de text complet per als taulers de 5chan.",
+          "description": "5archive rastreja contínuament els taulers de 5chan mitjançant Bitsocial Indexer perquè els fils continuïn sent llegibles i cercables fins i tot després que els taulers els arxivin i els purguin. Ofereix pàgines renderitzades al servidor per a enllaços públics i impulsa el tauler de cerca integrat de 5chan. 5archive és un servei centralitzat de codi obert operat per Bitsocial Forge, no per Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Arxiu públic permanent i motor de cerca de text complet per a les comunitats de Seedit.",
+          "description": "Seedit Archive rastreja contínuament les comunitats del directori mantingut de Seedit mitjançant Bitsocial Indexer, mantenint les publicacions i respostes cercables després que surtin de les pàgines actives de la comunitat. Serveix pàgines renderitzades al servidor per a enllaços duradors i impulsa la barra de cerca integrada de Seedit. Seedit Archive és un servei centralitzat de codi obert operat per Bitsocial Forge, no per Bitsocial."
         }
       }
     },

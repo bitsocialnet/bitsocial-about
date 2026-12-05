@@ -546,7 +546,10 @@
         "predictionMarkets": "Ennustemarkkinat",
         "socialGraph": "Sosiaalinen graafi",
         "tips": "Tipit",
-        "chat": "Chat"
+        "chat": "Chat",
+        "archives": "Arkistot",
+        "hosting": "Isännöinti",
+        "voting": "Äänestys"
       },
       "linkLabels": {
         "androidApk": "Android APK",
@@ -559,7 +562,8 @@
         "openWebsite": "Avaa verkkosivusto",
         "windows": "Windows",
         "windowsPortable": "Windowsin kannettava versio",
-        "openTelegramBot": "Avaa Telegram-botti"
+        "openTelegramBot": "Avaa Telegram-botti",
+        "openLiveDemo": "Avaa live-demo"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat on suunnitelma chatista, joka rakentuu Bitsocialin jo olemassa olevien identiteettien ja solmujen varaan, jotta käyttäjällä on jokaisessa sovelluksessa yksi identiteetti ja yksi postilaatikko. Se alkaisi julkisella live-chatilla yhteisöissä sekä julkaisujen tai striimien rinnalla, ja sitä välitettäisiin pubsubin kautta tallentamatta. Sen jälkeen tulisivat yksityisviestit: kahdenkeskiset, päästä päähän salatut ja vastaanottajan profiilisolmuun salatekstinä tallennetut, kunnes ne luetaan, mikä antaisi yhteisöille myös modmailin. On edelleen avoinna, rakennetaanko tämä natiivisti vai käytetäänkö uudelleen olemassa olevaa verkkoa, kuten XMTP:tä. Mitään ei ole vielä rakennettu; repositorio kokoaa suunnitelman ja tutkimuksen.",
           "tagline": "Ideavaiheen live-chat ja yksityisviestit, jotka toimivat jokaisessa Bitsocial-sovelluksessa."
+        },
+        "bso-names": {
+          "tagline": "Lohkoketjupohjainen .bso-nimirekisteri Ethereum-pääverkossa Bitsocial-yhteisöille ja -profiileille.",
+          "description": "Bitsocial Names on BSIP-13:ssä määritelty muuttumaton Ethereum-pääverkon rekisteri <code>.bso</code>-nimille. Nimet ovat NFT:itä, joilla ei ole omistajaa, ylläpitäjää, keskeytystoimintoa tai päivityspolkua, ja ne tallentavat tekstitietueet sekä IPFS-sisältötiivisteet, jotka selvittävät yhteisöt, profiilit ja verkkosivustot. Rekisteröinti käyttää commit-reveal-menetelmää merkkipituuden mukaan porrastetuilla maksuilla, ja ylätason nimien on oltava vähintään kolmen merkin pituisia."
+        },
+        "bso-website-gateway": {
+          "tagline": "HTTPS-yhdyskäytävä, joka tarjoilee .bso-nimien osoittamia IPFS-verkkosivustoja.",
+          "description": ".bso Website Gateway toteuttaa BSIP-21-määrityksen selvittämällä <code>.bso</code>-nimen contenthash-tietueen Ethereum-pääverkosta ja tarjoilemalla sen IPFS-sivuston HTTPS:n yli, kuten <code>5chan.bso.limo</code>. Se lukee rekisteriä hallitsematta nimiä tai sisältöä, ylläpitää julkista instanssia osoitteessa <code>bso.limo</code> ja kuka tahansa ylläpitäjä voi isännöidä sitä itse Kubon rinnalla."
+        },
+        "pubsub-voting": {
+          "tagline": "Luottamukseton ja johtajaton äänestys libp2p pubsubin kautta Bitsocial-hakemistokilpailuihin.",
+          "description": "Pubsub Voting antaa Bitsocial-asiakasohjelmien järjestää omistajuuteen perustuvia hakemistovaaleja ilman keskitettyä ääntenlaskupalvelinta. Allekirjoitetut EIP-712-äänestysliput kulkevat libp2p gossipsubin kautta kilpailun säännöistä johdetussa aiheessa, jokainen vertainen tarkistaa allekirjoitukset ja lohkoketjukelpoisuuden ennen edelleenlähetystä, ja äänet yhdistyvät ristiriidattomaksi tulokseksi. Rinse12:n rakentama reaaliaikainen kehittäjädemo antaa sinun kokeilla hakemistoäänestystä testiverkon passeilla."
+        },
+        "forge-images": {
+          "tagline": "Maksuton, pysyvä median isännöinti ja latausasiakas Bitsocial-sovelluksille.",
+          "description": "Forge Images tarjoaa anonyymin ja pysyvän median isännöinnin ilman maksullisia tasoja tai vanhenemista, ja se toimii 5chanin latauspalveluntarjoajana. Sen julkinen koodivarasto sisältää verkkolataustyökalun, API-dokumentaation sekä riippuvuudettoman JavaScript-latausasiakkaan integroijille. Forge Images on keskitetty isännöity palvelu, jota ylläpitää Bitsocial Forge, ei Bitsocial; isännöity palvelin ja moderointiputki ovat suljettuja."
+        },
+        "5archive": {
+          "tagline": "Pysyvä julkinen arkisto ja kokotekstihakukone 5chanin laudoille.",
+          "description": "5archive indeksoi jatkuvasti 5chanin lautoja Bitsocial Indexerilla, jotta langat pysyvät luettavina ja haettavina silloinkin, kun laudat arkistoivat ja poistavat ne. Se tarjoaa palvelinpuolella renderöityjä sivuja julkisia linkkejä varten ja pyörittää 5chanin sovelluksen sisäistä hakulautaa. 5archive on avoimen lähdekoodin keskitetty palvelu, jota ylläpitää Bitsocial Forge, ei Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Pysyvä julkinen arkisto ja kokotekstihakukone Seeditin yhteisöille.",
+          "description": "Seedit Archive indeksoi jatkuvasti ylläpidetyn Seedit-hakemiston yhteisöjä Bitsocial Indexerilla ja pitää julkaisut ja vastaukset haettavina sen jälkeen, kun ne poistuvat aktiivisilta yhteisösivuilta. Se tarjoilee palvelinpuolella renderöityjä sivuja pysyviä linkkejä varten ja pyörittää Seeditin sovelluksen sisäistä hakupalkkia. Seedit Archive on avoimen lähdekoodin keskitetty palvelu, jota ylläpitää Bitsocial Forge, ei Bitsocial."
         }
       }
     },

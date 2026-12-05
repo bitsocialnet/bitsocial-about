@@ -533,7 +533,7 @@ function buildSoftwareApplicationSchema(app: AppData): StructuredDataValue {
     operatingSystem: getOperatingSystem(app),
     keywords: app.tags.join(", "),
     author: app.author
-      ? { "@type": "Person", name: app.author.name, url: app.author.url }
+      ? { "@type": app.author.type ?? "Person", name: app.author.name, url: app.author.url }
       : { "@id": `${SITE_ORIGIN}/#organization` },
     publisher: app.author ? undefined : { "@id": `${SITE_ORIGIN}/#organization` },
     codeRepository: `https://github.com/${app.githubRepo}`,

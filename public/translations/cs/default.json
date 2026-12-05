@@ -546,7 +546,10 @@
         "predictionMarkets": "Predikční trhy",
         "socialGraph": "Sociální graf",
         "tips": "Spropitné",
-        "chat": "Chat"
+        "chat": "Chat",
+        "archives": "Archivy",
+        "hosting": "Hosting",
+        "voting": "Hlasování"
       },
       "linkLabels": {
         "androidApk": "APK pro Android",
@@ -559,7 +562,8 @@
         "openWebsite": "Otevřít web",
         "windows": "Windows",
         "windowsPortable": "Přenosná verze pro Windows",
-        "openTelegramBot": "Otevřít bota Telegram"
+        "openTelegramBot": "Otevřít bota Telegram",
+        "openLiveDemo": "Otevřít živé demo"
       },
       "items": {
         "5chan-board-manager": {
@@ -710,6 +714,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat je plán chatu postaveného na identitách a uzlech, které Bitsocial už má, takže si uživatel v každé aplikaci ponechá jednu identitu a jednu schránku. Začínal by veřejným živým chatem v komunitách a vedle příspěvků či streamů, který by se posílal přes pubsub a neukládal. Následovaly by soukromé zprávy: mezi dvěma lidmi, koncově šifrované a uložené jako šifrový text na profilovém uzlu příjemce, dokud je nepřečte, což by komunitám přineslo i modmail. Zda to postavit nativně, nebo znovu využít existující síť, jako je XMTP, zůstává otevřenou otázkou. Zatím není nic postaveno; repozitář shromažďuje návrh a výzkum.",
           "tagline": "Živý chat a soukromé zprávy ve fázi nápadu, které fungují ve všech aplikacích Bitsocial."
+        },
+        "bso-names": {
+          "tagline": "On-chain registr jmen .bso na hlavní síti Ethereum pro komunity a profily Bitsocial.",
+          "description": "Bitsocial Names je neměnný registr na hlavní síti Ethereum pro jména <code>.bso</code> specifikovaný v BSIP-13. Jména jsou NFT bez vlastníka, správce, možnosti pozastavení či cesty k upgradu a ukládají textové záznamy a IPFS hashe obsahu, které překládají komunity, profily a webové stránky. Registrace využívá schéma commit-reveal s poplatky odstupňovanými podle délky znaků a jména nejvyšší úrovně musí mít alespoň tři znaky."
+        },
+        "bso-website-gateway": {
+          "tagline": "HTTPS brána, která zpřístupňuje webové stránky IPFS odkazované jmény .bso.",
+          "description": "Brána .bso Website Gateway implementuje BSIP-21: překládá záznam contenthash jména <code>.bso</code> na hlavní síti Ethereum a zpřístupňuje jeho IPFS web přes HTTPS, například <code>5chan.bso.limo</code>. Čte registr bez kontroly nad jmény či obsahem, provozuje veřejnou instanci na <code>bso.limo</code> a kdokoli ji může hostovat samostatně vedle Kubo."
+        },
+        "pubsub-voting": {
+          "tagline": "Hlasování bez nutnosti důvěry a bez centrálního koordinátora přes libp2p pubsub pro soutěže adresářů Bitsocial.",
+          "description": "Pubsub Voting umožňuje klientům Bitsocial pořádat volby adresářů vyhrazené držitelům bez centrálního serveru pro sčítání hlasů. Podepsané hlasovací lístky EIP-712 se šíří přes libp2p gossipsub v tématu odvozeném z pravidel soutěže, každý uzel před přeposláním ověří podpisy a způsobilost na blockchainu a hlasy se sloučí do bezkonfliktního výsledku. Živá vývojářská ukázka od Rinse12 vám umožní vyzkoušet hlasování o adresářích pomocí pasů na testovací síti."
+        },
+        "forge-images": {
+          "tagline": "Bezplatný trvalý hosting médií a klient pro nahrávání pro aplikace Bitsocial.",
+          "description": "Forge Images poskytuje anonymní, trvalý hosting médií bez placených tarifů či expirace a funguje jako poskytovatel nahrávání pro 5chan. Jeho veřejný repozitář obsahuje webový nástroj pro nahrávání, dokumentaci API a JavaScript klienta pro nahrávání bez závislostí pro integrátory. Forge Images je centralizovaná hostovaná služba provozovaná týmem Bitsocial Forge, nikoli Bitsocial; hostovaný server i moderační pipeline jsou neveřejné."
+        },
+        "5archive": {
+          "tagline": "Trvalý veřejný archiv a fulltextový vyhledávač pro boardy 5chan.",
+          "description": "5archive průběžně prochází boardy 5chan pomocí Bitsocial Indexer, takže vlákna zůstávají čitelná a vyhledatelná i poté, co je boardy archivují a odstraní. Poskytuje serverově vykreslované stránky pro veřejné odkazy a pohání vyhledávací board přímo v aplikaci 5chan. 5archive je open-source centralizovaná služba provozovaná Bitsocial Forge, nikoli Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Trvalý veřejný archiv a fulltextový vyhledávač pro komunity Seedit.",
+          "description": "Seedit Archive průběžně prochází komunity spravovaného adresáře Seedit pomocí Bitsocial Indexer, takže příspěvky a odpovědi zůstávají vyhledatelné i poté, co opustí aktivní stránky komunity. Poskytuje serverově vykreslované stránky pro trvalé odkazy a pohání vyhledávací lištu přímo v aplikaci Seedit. Seedit Archive je open-source centralizovaná služba provozovaná Bitsocial Forge, nikoli Bitsocial."
         }
       }
     },

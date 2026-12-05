@@ -546,7 +546,10 @@
         "predictionMarkets": "Tahmin piyasaları",
         "socialGraph": "Sosyal grafik",
         "tips": "Bahşişler",
-        "chat": "Sohbet"
+        "chat": "Sohbet",
+        "archives": "Arşivler",
+        "hosting": "Barındırma",
+        "voting": "Oylama"
       },
       "linkLabels": {
         "androidApk": "Android APK",
@@ -559,7 +562,8 @@
         "openWebsite": "Web sitesini aç",
         "windows": "Windows",
         "windowsPortable": "Windows taşınabilir sürüm",
-        "openTelegramBot": "Telegram botunu aç"
+        "openTelegramBot": "Telegram botunu aç",
+        "openLiveDemo": "Canlı demoyu aç"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat, Bitsocial'ın zaten sahip olduğu kimlikler ve düğümler üzerine kurulu bir sohbet planıdır; böylece kullanıcı her uygulamada tek bir kimlik ve tek bir gelen kutusu kullanır. İlk adım, topluluklarda ve gönderilerin ya da yayınların yanında yer alan, pubsub üzerinden iletilen ve saklanmayan herkese açık canlı sohbet olacaktır. Ardından özel mesajlar gelecektir: bire bir, uçtan uca şifrelenmiş ve okunana kadar alıcının profil düğümünde şifreli metin olarak tutulan mesajlar; bu da topluluklara modmail de kazandıracaktır. Bunun yerel olarak mı geliştirileceği yoksa XMTP gibi mevcut bir ağın mı yeniden kullanılacağı henüz belli değil. Henüz hiçbir şey geliştirilmedi; depo tasarımı ve araştırmayı bir araya getiriyor.",
           "tagline": "Her Bitsocial uygulamasında çalışan, fikir aşamasında canlı sohbet ve özel mesajlar."
+        },
+        "bso-names": {
+          "tagline": "Bitsocial toplulukları ve profilleri için Ethereum mainnet üzerinde zincir üstü .bso ad kayıt defteri.",
+          "description": "Bitsocial Names, BSIP-13'te tanımlanan <code>.bso</code> adları için Ethereum mainnet üzerindeki değiştirilemez kayıt defteridir. Adlar; sahibi, yöneticisi, duraklatma veya yükseltme yolu olmayan NFT'lerdir ve toplulukları, profilleri ve web sitelerini çözümleyen metin kayıtları ile IPFS içerik karmalarını saklar. Kayıt işlemi karakter uzunluğuna göre kademeli ücretlerle commit-reveal kullanır ve üst düzey adlar en az üç karakter uzunluğunda olmalıdır."
+        },
+        "bso-website-gateway": {
+          "tagline": ".bso adlarının işaret ettiği IPFS web sitelerini sunan HTTPS ağ geçidi.",
+          "description": ".bso Website Gateway, BSIP-21'i uygular; Ethereum mainnet üzerinde bir <code>.bso</code> adının contenthash kaydını çözümler ve <code>5chan.bso.limo</code> örneğindeki gibi IPFS sitesini HTTPS üzerinden sunar. Adları veya içeriği kontrol etmeden kayıt defterini okur, <code>bso.limo</code> adresinde herkese açık bir örnek çalıştırır ve herhangi bir operatör tarafından Kubo ile birlikte kendi sunucusunda barındırılabilir."
+        },
+        "pubsub-voting": {
+          "tagline": "Bitsocial dizin yarışmaları için libp2p pubsub üzerinden güven gerektirmeyen, lidersiz oylama.",
+          "description": "Pubsub Voting, Bitsocial istemcilerinin merkezi bir sayım sunucusu olmadan yalnızca hak sahiplerine açık dizin seçimleri yürütmesini sağlar. İmzalı EIP-712 oy pusulaları, yarışma kurallarından türetilen bir başlıkta libp2p gossipsub üzerinden iletilir; her eş, iletmeden önce imzaları ve zincir üstü uygunluğu doğrular ve oylar çakışmasız bir sayımda birleşir. Rinse12 tarafından geliştirilen canlı geliştirici demosu, testnet kartlarıyla dizin oylamasını denemenize olanak tanır."
+        },
+        "forge-images": {
+          "tagline": "Bitsocial uygulamaları için ücretsiz, kalıcı medya barındırma ve yükleme istemcisi.",
+          "description": "Forge Images, ücretli katmanlar veya son kullanma süresi olmaksızın anonim ve kalıcı medya barındırma sunar ve 5chan'in arkasındaki yükleme sağlayıcısıdır. Herkese açık deposu web yükleyicisini, API belgelerini ve entegratörler için bağımlılıksız bir JavaScript yükleme istemcisini içerir. Forge Images, Bitsocial tarafından değil Bitsocial Forge tarafından işletilen merkezi bir barındırılan hizmettir; barındırılan sunucu ve moderasyon hattı gizlidir."
+        },
+        "5archive": {
+          "tagline": "5chan panoları için kalıcı herkese açık arşiv ve tam metin arama motoru.",
+          "description": "5archive, Bitsocial Indexer kullanarak 5chan panolarını sürekli olarak tarar; böylece başlıklar panolar tarafından arşivlenip silindikten sonra bile okunabilir ve aranabilir kalır. Herkese açık bağlantılar için sunucu tarafında işlenmiş sayfalar sunar ve 5chan'in uygulama içi arama panosunu destekler. 5archive, Bitsocial tarafından değil Bitsocial Forge tarafından işletilen açık kaynaklı merkezi bir hizmettir."
+        },
+        "seeditarchive": {
+          "tagline": "Seedit toplulukları için kalıcı herkese açık arşiv ve tam metin arama motoru.",
+          "description": "Seedit Archive, Bitsocial Indexer kullanarak bakımı yapılan Seedit dizinindeki toplulukları sürekli olarak tarar; böylece gönderiler ve yanıtlar aktif topluluk sayfalarından ayrıldıktan sonra da aranabilir kalır. Kalıcı bağlantılar için sunucu tarafında işlenmiş sayfalar sunar ve Seedit'in uygulama içi arama çubuğunu destekler. Seedit Archive, Bitsocial tarafından değil Bitsocial Forge tarafından işletilen açık kaynaklı merkezi bir hizmettir."
         }
       }
     },

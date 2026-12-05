@@ -546,7 +546,10 @@
         "predictionMarkets": "Előrejelző piacok",
         "socialGraph": "Közösségi gráf",
         "tips": "Borravaló",
-        "chat": "Csevegés"
+        "chat": "Csevegés",
+        "archives": "Archívumok",
+        "hosting": "Tárhely",
+        "voting": "Szavazás"
       },
       "linkLabels": {
         "androidApk": "Android APK",
@@ -559,7 +562,8 @@
         "openWebsite": "Webhely megnyitása",
         "windows": "Windows",
         "windowsPortable": "Hordozható Windows-verzió",
-        "openTelegramBot": "Telegram bot megnyitása"
+        "openTelegramBot": "Telegram bot megnyitása",
+        "openLiveDemo": "Élő demó megnyitása"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "A Bitsocial Chat egy terv a Bitsocial meglévő identitásaira és csomópontjaira épülő csevegésre, hogy a felhasználónak minden alkalmazásban egyetlen identitása és egyetlen postafiókja legyen. Először nyilvános élő csevegés indulna a közösségekben, valamint bejegyzések vagy streamek mellett; ezt pubsubon keresztül küldenék, és nem tárolnák. Ezt követnék a privát üzenetek: négyszemközti, végponttól végpontig titkosított üzenetek, amelyeket titkosított szövegként a címzett profilcsomópontján tárolnának, amíg el nem olvassák; ez a közösségeknek modmailt is adna. Nyitott kérdés, hogy natívan építsék-e meg, vagy egy meglévő hálózatot, például az XMTP-t használják újra. Még semmi sem készült el; a repository a terveket és a kutatást gyűjti.",
           "tagline": "Ötletszakaszban lévő élő csevegés és privát üzenetek, amelyek minden Bitsocial-alkalmazásban működnek."
+        },
+        "bso-names": {
+          "tagline": "On-chain .bso névregiszter az Ethereum főhálózaton Bitsocial közösségek és profilok számára.",
+          "description": "A Bitsocial Names a BSIP-13-ban meghatározott, megváltoztathatatlan Ethereum főhálózati regiszter a <code>.bso</code> nevekhez. A nevek tulajdonos, admin, szüneteltetés és frissítési útvonal nélküli NFT-k, amelyek a közösségeket, profilokat és webhelyeket feloldó szöveges rekordokat és IPFS tartalom-hasheket tárolják. A regisztráció commit-reveal eljárást használ karakterhossz szerinti sávos díjakkal, a felső szintű neveknek pedig legalább három karakter hosszúnak kell lenniük."
+        },
+        "bso-website-gateway": {
+          "tagline": "HTTPS átjáró, amely a .bso nevek által mutatott IPFS webhelyeket szolgálja ki.",
+          "description": "A .bso Website Gateway a BSIP-21 specifikációt valósítja meg: feloldja egy <code>.bso</code> név contenthash rekordját az Ethereum főhálózaton, és HTTPS-en keresztül kiszolgálja annak IPFS webhelyét, például a <code>5chan.bso.limo</code> címen. A nevek és a tartalom feletti irányítás nélkül olvassa a regisztert, nyilvános példányt futtat a <code>bso.limo</code> címen, és bármely üzemeltető saját maga is futtathatja a Kubo mellett."
+        },
+        "pubsub-voting": {
+          "tagline": "Bizalommentes, központi vezető nélküli szavazás libp2p pubsubon keresztül a Bitsocial címtárversenyeihez.",
+          "description": "A Pubsub Voting lehetővé teszi a Bitsocial kliensek számára, hogy tulajdonosokhoz kötött címtárválasztásokat tartsanak központi szavazatszámláló szerver nélkül. Az aláírt EIP-712 szavazólapok a verseny szabályaiból származtatott témában terjednek a libp2p gossipsub hálózaton, minden csomópont továbbítás előtt ellenőrzi az aláírásokat és az on-chain jogosultságot, a szavazatok pedig ütközésmentes összesítésbe olvadnak össze. A Rinse12 által készített élő fejlesztői demóval teszthálózati bérletekkel próbálhatod ki a címtárszavazást."
+        },
+        "forge-images": {
+          "tagline": "Ingyenes, állandó médiatárhely és feltöltőkliens a Bitsocial alkalmazásokhoz.",
+          "description": "A Forge Images anonim, állandó médiatárhelyet biztosít fizetős csomagok és lejárat nélkül, és ez a 5chan mögötti feltöltési szolgáltató. Nyilvános tárháza tartalmazza a webes feltöltőt, az API-dokumentációt, valamint egy függőségmentes JavaScript feltöltőklienst az integrátorok számára. A Forge Images a Bitsocial Forge, és nem a Bitsocial által üzemeltetett központosított tárhelyszolgáltatás; a kiszolgáló és a moderálási folyamat zárt."
+        },
+        "5archive": {
+          "tagline": "Állandó nyilvános archívum és teljes szöveges keresőmotor az 5chan boardjaihoz.",
+          "description": "Az 5archive a Bitsocial Indexer segítségével folyamatosan feltérképezi az 5chan boardjait, így a szálak akkor is olvashatók és kereshetők maradnak, miután a boardok archiválták és törölték őket. Szerveroldalon renderelt oldalakat biztosít a nyilvános hivatkozásokhoz, és működteti az 5chan alkalmazáson belüli keresőboardját. Az 5archive a Bitsocial Forge által üzemeltetett nyílt forráskódú, központosított szolgáltatás, nem a Bitsocialé."
+        },
+        "seeditarchive": {
+          "tagline": "Állandó nyilvános archívum és teljes szöveges keresőmotor a Seedit közösségeihez.",
+          "description": "A Seedit Archive a Bitsocial Indexer segítségével folyamatosan feltérképezi a karbantartott Seedit-címtár közösségeit, így a bejegyzések és válaszok azután is kereshetők maradnak, hogy lekerültek az aktív közösségi oldalakról. Szerveroldalon renderelt oldalakat szolgál ki tartós hivatkozásokhoz, és működteti a Seedit alkalmazáson belüli keresősávját. A Seedit Archive a Bitsocial Forge által üzemeltetett nyílt forráskódú, központosított szolgáltatás, nem a Bitsocialé."
         }
       }
     },

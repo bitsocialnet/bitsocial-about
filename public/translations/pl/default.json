@@ -546,7 +546,10 @@
         "predictionMarkets": "Rynki predykcyjne",
         "socialGraph": "Graf społecznościowy",
         "tips": "Napiwki",
-        "chat": "Czat"
+        "chat": "Czat",
+        "archives": "Archiwa",
+        "hosting": "Hosting",
+        "voting": "Głosowanie"
       },
       "linkLabels": {
         "androidApk": "APK na Androida",
@@ -559,7 +562,8 @@
         "openWebsite": "Otwórz witrynę",
         "windows": "Windows",
         "windowsPortable": "Przenośna wersja dla Windows",
-        "openTelegramBot": "Otwórz bota Telegram"
+        "openTelegramBot": "Otwórz bota Telegram",
+        "openLiveDemo": "Otwórz demo na żywo"
       },
       "items": {
         "5chan": {
@@ -717,6 +721,30 @@
         "bitsocial-chat": {
           "description": "Bitsocial Chat to plan czatu zbudowanego na tożsamościach i węzłach, które Bitsocial już ma, tak aby użytkownik zachowywał jedną tożsamość i jedną skrzynkę odbiorczą w każdej aplikacji. Na początek byłby to publiczny czat na żywo w społecznościach oraz obok postów lub transmisji, przesyłany przez pubsub i nieprzechowywany. Następnie pojawiłyby się prywatne wiadomości: jeden na jeden, szyfrowane end-to-end i przechowywane jako szyfrogram w węźle profilu odbiorcy do momentu przeczytania, co dałoby społecznościom także modmail. Nadal otwarte pozostaje pytanie, czy zbudować to natywnie, czy ponownie wykorzystać istniejącą sieć, taką jak XMTP. Nic jeszcze nie zostało zbudowane; repozytorium gromadzi projekt i badania.",
           "tagline": "Czat na żywo i prywatne wiadomości na etapie pomysłu, działające w każdej aplikacji Bitsocial."
+        },
+        "bso-names": {
+          "tagline": "Rejestr nazw .bso on-chain w sieci głównej Ethereum dla społeczności i profili Bitsocial.",
+          "description": "Bitsocial Names to niezmienny rejestr w sieci głównej Ethereum dla nazw <code>.bso</code> określony w BSIP-13. Nazwy są NFT bez właściciela, administratora, możliwości wstrzymania czy ścieżki aktualizacji i przechowują rekordy tekstowe oraz hashe treści IPFS rozwiązujące społeczności, profile i strony internetowe. Rejestracja wykorzystuje commit-reveal z opłatami zależnymi od liczby znaków, a nazwy najwyższego poziomu muszą mieć co najmniej trzy znaki."
+        },
+        "bso-website-gateway": {
+          "tagline": "Brama HTTPS udostępniająca strony IPFS wskazywane przez nazwy .bso.",
+          "description": "Brama .bso Website Gateway implementuje BSIP-21, rozwiązując rekord contenthash nazwy <code>.bso</code> w sieci głównej Ethereum i udostępniając jej stronę IPFS przez HTTPS, np. <code>5chan.bso.limo</code>. Odczytuje rejestr bez kontroli nad nazwami czy treścią, utrzymuje publiczną instancję pod adresem <code>bso.limo</code> i może być hostowana samodzielnie obok Kubo przez każdego operatora."
+        },
+        "pubsub-voting": {
+          "tagline": "Głosowanie bez zaufanej trzeciej strony i bez lidera przez libp2p pubsub dla konkursów katalogów Bitsocial.",
+          "description": "Pubsub Voting pozwala klientom Bitsocial przeprowadzać wybory katalogów ograniczone do posiadaczy bez centralnego serwera zliczającego. Podpisane karty do głosowania EIP-712 rozchodzą się przez libp2p gossipsub w temacie wyprowadzonym z zasad konkursu, każdy węzeł weryfikuje podpisy i uprawnienia on-chain przed przekazaniem dalej, a głosy łączą się w bezkonfliktowy wynik. Działające demo deweloperskie stworzone przez Rinse12 pozwala wypróbować głosowanie katalogowe z przepustkami w sieci testowej."
+        },
+        "forge-images": {
+          "tagline": "Darmowy, trwały hosting mediów i klient przesyłania dla aplikacji Bitsocial.",
+          "description": "Forge Images zapewnia anonimowy, trwały hosting mediów bez płatnych planów i daty wygaśnięcia oraz stanowi dostawcę przesyłania stojącego za 5chan. Publiczne repozytorium zawiera webowy uploader, dokumentację API oraz pozbawionego zależności klienta przesyłania w JavaScript dla integratorów. Forge Images to scentralizowana usługa hostowana prowadzona przez Bitsocial Forge, a nie Bitsocial; hostowany serwer i potok moderacji są prywatne."
+        },
+        "5archive": {
+          "tagline": "Trwałe publiczne archiwum i wyszukiwarka pełnotekstowa dla boardów 5chan.",
+          "description": "5archive stale przeszukuje boardy 5chan za pomocą Bitsocial Indexer, dzięki czemu wątki pozostają czytelne i możliwe do wyszukania nawet po ich zarchiwizowaniu i usunięciu przez boardy. Udostępnia strony renderowane po stronie serwera dla publicznych linków oraz zasila wbudowany board wyszukiwania w aplikacji 5chan. 5archive to scentralizowana usługa open-source obsługiwana przez Bitsocial Forge, a nie przez Bitsocial."
+        },
+        "seeditarchive": {
+          "tagline": "Trwałe publiczne archiwum i wyszukiwarka pełnotekstowa dla społeczności Seedit.",
+          "description": "Seedit Archive stale przeszukuje społeczności z utrzymywanego katalogu Seedit za pomocą Bitsocial Indexer, dzięki czemu posty i odpowiedzi pozostają możliwe do wyszukania po opuszczeniu aktywnych stron społeczności. Udostępnia strony renderowane po stronie serwera dla trwałych linków oraz zasila wbudowany pasek wyszukiwania w aplikacji Seedit. Seedit Archive to scentralizowana usługa open-source obsługiwana przez Bitsocial Forge, a nie przez Bitsocial."
         }
       }
     },

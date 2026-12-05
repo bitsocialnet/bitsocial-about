@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import {
+  Archive,
+  AtSign,
   Bell,
   BookOpen,
   Bot,
@@ -10,6 +12,7 @@ import {
   Filter,
   Flag,
   GitBranch,
+  Globe,
   Image as ImageIcon,
   ImageOff,
   Layers,
@@ -29,11 +32,14 @@ import {
   Terminal,
   Ticket,
   TrendingUp,
+  Vote,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AppIconKey } from "@/lib/apps-data";
 
 const iconMap = {
+  archive: Archive,
+  "at-sign": AtSign,
   bell: Bell,
   "book-open": BookOpen,
   bot: Bot,
@@ -44,6 +50,7 @@ const iconMap = {
   filter: Filter,
   flag: Flag,
   "git-branch": GitBranch,
+  globe: Globe,
   image: ImageIcon,
   "image-off": ImageOff,
   layers: Layers,
@@ -63,6 +70,7 @@ const iconMap = {
   terminal: Terminal,
   ticket: Ticket,
   "trending-up": TrendingUp,
+  vote: Vote,
 } satisfies Record<AppIconKey, ComponentType<{ className?: string }>>;
 
 const sizeMap = {

@@ -26,10 +26,13 @@ export interface AppReleaseIntegrityProbe {
 }
 
 export type AppIconKey =
+  | "archive"
+  | "at-sign"
   | "bell"
   | "book-open"
   | "bot"
   | "filter"
+  | "globe"
   | "image"
   | "message-square"
   | "search"
@@ -54,7 +57,8 @@ export type AppIconKey =
   | "network"
   | "radio"
   | "sliders-horizontal"
-  | "trending-up";
+  | "trending-up"
+  | "vote";
 
 export type DesktopVariant =
   | "windows"
@@ -104,8 +108,8 @@ export interface AppData {
   logoDarkSrc?: string;
   logoPixelated?: boolean;
   githubRepo: string;
-  /** Set only for independent projects, so structured data credits this person instead of Bitsocial. */
-  author?: { name: string; url: string };
+  /** Set only for independent projects, so structured data credits this author instead of Bitsocial. */
+  author?: { name: string; url: string; type?: "Person" | "Organization" };
   links: AppLink[];
   relatedSlugs: string[];
   featured?: boolean;
@@ -257,6 +261,7 @@ const APP_TAG_TRANSLATION_KEYS: Record<string, string> = {
   "Access control": "apps.catalog.tags.accessControl",
   AI: "apps.catalog.tags.ai",
   "Anti-repost": "apps.catalog.tags.antiRepost",
+  Archives: "apps.catalog.tags.archives",
   Automation: "apps.catalog.tags.automation",
   "Board admin": "apps.catalog.tags.boardAdmin",
   Bots: "apps.catalog.tags.bots",
@@ -269,6 +274,7 @@ const APP_TAG_TRANSLATION_KEYS: Record<string, string> = {
   Encyclopedia: "apps.catalog.tags.encyclopedia",
   Feeds: "apps.catalog.tags.feeds",
   Forums: "apps.catalog.tags.forums",
+  Hosting: "apps.catalog.tags.hosting",
   "Human checks": "apps.catalog.tags.humanChecks",
   Imageboard: "apps.catalog.tags.imageboard",
   Images: "apps.catalog.tags.images",
@@ -289,6 +295,7 @@ const APP_TAG_TRANSLATION_KEYS: Record<string, string> = {
   Tips: "apps.catalog.tags.tips",
   Verification: "apps.catalog.tags.verification",
   Video: "apps.catalog.tags.video",
+  Voting: "apps.catalog.tags.voting",
 };
 
 const APP_LINK_LABEL_TRANSLATION_KEYS: Record<string, string> = {
@@ -297,6 +304,7 @@ const APP_LINK_LABEL_TRANSLATION_KEYS: Record<string, string> = {
   "Linux ARM": "apps.catalog.linkLabels.linuxArm",
   "Linux x64": "apps.catalog.linkLabels.linuxX64",
   "Open Telegram bot": "apps.catalog.linkLabels.openTelegramBot",
+  "Open live demo": "apps.catalog.linkLabels.openLiveDemo",
   "Open web app": "apps.catalog.linkLabels.openWebApp",
   "Open website": "apps.catalog.linkLabels.openWebsite",
   Windows: "apps.catalog.linkLabels.windows",
@@ -465,6 +473,30 @@ const APP_COPY_TRANSLATION_KEYS: Record<string, { tagline: string; description: 
   "bitsocial-chain": {
     tagline: "apps.catalog.items.bitsocial-chain.tagline",
     description: "apps.catalog.items.bitsocial-chain.description",
+  },
+  "bso-names": {
+    tagline: "apps.catalog.items.bso-names.tagline",
+    description: "apps.catalog.items.bso-names.description",
+  },
+  "bso-website-gateway": {
+    tagline: "apps.catalog.items.bso-website-gateway.tagline",
+    description: "apps.catalog.items.bso-website-gateway.description",
+  },
+  "pubsub-voting": {
+    tagline: "apps.catalog.items.pubsub-voting.tagline",
+    description: "apps.catalog.items.pubsub-voting.description",
+  },
+  "forge-images": {
+    tagline: "apps.catalog.items.forge-images.tagline",
+    description: "apps.catalog.items.forge-images.description",
+  },
+  "5archive": {
+    tagline: "apps.catalog.items.5archive.tagline",
+    description: "apps.catalog.items.5archive.description",
+  },
+  seeditarchive: {
+    tagline: "apps.catalog.items.seeditarchive.tagline",
+    description: "apps.catalog.items.seeditarchive.description",
   },
 };
 
@@ -1098,6 +1130,32 @@ export const APPS: AppData[] = [
     searchTerms: ["flags", "country", "memeflags", "pony", "flair", "5chan", "issuer"],
   },
   {
+    slug: "bso-names",
+    name: "Bitsocial Names",
+    tagline:
+      "On-chain .bso name registry on Ethereum mainnet for Bitsocial communities and profiles.",
+    description:
+      "Bitsocial Names is the immutable Ethereum mainnet registry for <code>.bso</code> names specified in BSIP-13. Names are NFTs with no owner, admin, pause or upgrade path, and store the text records and IPFS content hashes that resolve communities, profiles and websites. Registration uses commit-reveal with fees tiered by character length, and top-level names must be at least three characters long.",
+    categories: ["identity"],
+    tags: ["Names", "On-chain"],
+    icon: "at-sign",
+    githubRepo: "bitsocialnet/bso-names",
+    links: [],
+    relatedSlugs: ["bso-website-gateway", "bitsocial-chain", "evm-contract-call", "mintpass"],
+    status: "ready",
+    searchTerms: [
+      ".bso",
+      "bso",
+      "names",
+      "registry",
+      "domains",
+      "bsip-13",
+      "ethereum",
+      "nft",
+      "naming",
+    ],
+  },
+  {
     slug: "bitsocial-cli",
     name: "Bitsocial CLI",
     tagline: "Run a Bitsocial node and manage communities from the terminal.",
@@ -1178,15 +1236,94 @@ export const APPS: AppData[] = [
     description:
       "Bitsocial Indexer connects to a Bitsocial CLI daemon over RPC, indexes the communities an operator configures into a local SQLite database, and serves them through a REST and full-text search API with an optional server-rendered web UI. It ships empty: the operator decides what gets indexed.",
     categories: ["tools"],
-    tags: ["Search", "Operator"],
+    tags: ["Search", "Operator", "Archives"],
     icon: "search",
     githubRepo: "bitsocialnet/bitsocial-indexer",
-    links: [
-      { label: "Open web app", url: "https://5archive.org", kind: "launch", platform: "web" },
+    links: [],
+    relatedSlugs: [
+      "5archive",
+      "seeditarchive",
+      "bitsocial-cli",
+      "bitsocial-discovery",
+      "bitsocial-seeder",
     ],
-    relatedSlugs: ["bitsocial-cli", "bitsocial-discovery", "bitsocial-seeder", "5chan", "seedit"],
     status: "ready",
-    searchTerms: ["indexer", "search", "crawler", "archive", "sqlite", "5archive", "self-hosted"],
+    searchTerms: [
+      "indexer",
+      "search",
+      "crawler",
+      "archive",
+      "sqlite",
+      "5archive",
+      "seeditarchive",
+      "self-hosted",
+    ],
+  },
+  {
+    slug: "5archive",
+    name: "5archive",
+    tagline: "Permanent public archive and full-text search engine for 5chan boards.",
+    description:
+      "5archive continuously crawls 5chan boards using Bitsocial Indexer so threads stay readable and searchable even after boards archive and purge them. It provides server-rendered pages for public links and powers 5chan's in-app search board. 5archive is an open-source centralized service operated by Bitsocial Forge, not Bitsocial.",
+    categories: ["tools"],
+    tags: ["Search", "Imageboard", "Archives"],
+    icon: "archive",
+    logoSrc: "https://5archive.org/favicon.ico",
+    githubRepo: "bitsocialforge/5archive",
+    author: { name: "Bitsocial Forge", url: "https://bitsocialforge.com", type: "Organization" },
+    links: [
+      {
+        label: "Open web app",
+        url: "https://5archive.org",
+        kind: "launch",
+        platform: "web",
+      },
+    ],
+    relatedSlugs: ["5chan", "bitsocial-indexer", "seeditarchive", "forge-images"],
+    status: "ready",
+    searchTerms: [
+      "5chan",
+      "archive",
+      "search",
+      "indexer",
+      "threads",
+      "boards",
+      "forge",
+      "bitsocial forge",
+    ],
+  },
+  {
+    slug: "seeditarchive",
+    name: "Seedit Archive",
+    tagline: "Permanent public archive and full-text search engine for Seedit communities.",
+    description:
+      "Seedit Archive continuously crawls the maintained Seedit directory communities using Bitsocial Indexer, keeping posts and replies searchable after they leave active community pages. It serves server-rendered pages for durable links and powers Seedit's in-app search bar. Seedit Archive is an open-source centralized service operated by Bitsocial Forge, not Bitsocial.",
+    categories: ["tools"],
+    tags: ["Search", "Forums", "Archives"],
+    icon: "archive",
+    logoSrc: "https://seeditarchive.org/favicon.ico",
+    githubRepo: "bitsocialforge/seeditarchive",
+    author: { name: "Bitsocial Forge", url: "https://bitsocialforge.com", type: "Organization" },
+    links: [
+      {
+        label: "Open web app",
+        url: "https://seeditarchive.org",
+        kind: "launch",
+        platform: "web",
+      },
+    ],
+    relatedSlugs: ["seedit", "bitsocial-indexer", "5archive", "forge-images"],
+    status: "ready",
+    searchTerms: [
+      "seedit",
+      "archive",
+      "search",
+      "indexer",
+      "communities",
+      "reddit",
+      "forge",
+      "bitsocial forge",
+    ],
   },
   {
     slug: "bitsocial-discovery",
@@ -1239,6 +1376,109 @@ export const APPS: AppData[] = [
     relatedSlugs: ["5chan", "seedit", "bitsocial-seeder"],
     status: "ready",
     searchTerms: ["preview", "opengraph", "share", "redirect", "docker", "embed", "twitter"],
+  },
+  {
+    slug: "bso-website-gateway",
+    name: ".bso Website Gateway",
+    tagline: "HTTPS gateway that serves IPFS websites pointed to by .bso names.",
+    description:
+      "The .bso Website Gateway implements BSIP-21, resolving a <code>.bso</code> name's contenthash record on Ethereum mainnet and serving its IPFS site over HTTPS, such as <code>5chan.bso.limo</code>. It reads the registry without controlling names or content, runs a live public instance at <code>bso.limo</code>, and can be self-hosted alongside Kubo by any operator.",
+    categories: ["tools"],
+    tags: ["Names", "Operator", "Mirrors"],
+    icon: "globe",
+    githubRepo: "bitsocialnet/bso-website-gateway",
+    links: [
+      {
+        label: "Open website",
+        url: "https://bso.limo",
+        kind: "launch",
+        platform: "web",
+      },
+    ],
+    relatedSlugs: ["bso-names", "bitsocial-previewer", "5chan", "seedit"],
+    status: "ready",
+    searchTerms: [
+      ".bso",
+      "bso.limo",
+      "gateway",
+      "bsip-21",
+      "ipfs",
+      "contenthash",
+      "websites",
+      "kubo",
+      "self-hosted",
+    ],
+  },
+  {
+    slug: "forge-images",
+    name: "Forge Images",
+    tagline: "Free, permanent media hosting and upload client for Bitsocial apps.",
+    description:
+      "Forge Images provides anonymous, permanent media hosting with no paid tiers or expiry, and is the upload provider behind 5chan. Its public repository includes the web uploader, API documentation, and a dependency-free JavaScript upload client for integrators. Forge Images is a centralized hosted service run by Bitsocial Forge, not Bitsocial; the hosted server and moderation pipeline are private.",
+    categories: ["tools"],
+    tags: ["Images", "Hosting"],
+    icon: "image",
+    logoSrc: "/assets/apps/forge-images.svg",
+    githubRepo: "bitsocialforge/forge-images",
+    author: { name: "Bitsocial Forge", url: "https://bitsocialforge.com", type: "Organization" },
+    links: [
+      {
+        label: "Open website",
+        url: "https://images.bitsocialforge.com",
+        kind: "launch",
+        platform: "web",
+      },
+    ],
+    relatedSlugs: ["5chan", "seedit", "5archive", "seeditarchive"],
+    status: "ready",
+    searchTerms: [
+      "forge",
+      "bitsocial forge",
+      "images",
+      "media",
+      "hosting",
+      "uploads",
+      "cdn",
+      "5chan",
+    ],
+  },
+  {
+    slug: "pubsub-voting",
+    name: "Pubsub Voting",
+    tagline: "Trustless, leaderless voting over libp2p pubsub for Bitsocial directory contests.",
+    description:
+      "Pubsub Voting lets Bitsocial clients run holder-gated directory elections without a central tally server. Signed EIP-712 ballots travel over libp2p gossipsub on a topic derived from the contest rules, every peer validates signatures and on-chain eligibility before forwarding, and votes merge into a conflict-free tally. A live developer demo built by Rinse12 lets you try directory voting with testnet passes.",
+    categories: ["tools"],
+    tags: ["Voting", "On-chain"],
+    icon: "vote",
+    githubRepo: "bitsocialnet/pubsub-voting",
+    links: [
+      {
+        label: "Open live demo",
+        url: "https://bso-board-vote.netlify.app",
+        kind: "launch",
+        platform: "web",
+      },
+      {
+        label: "@bitsocial/pubsub-voting",
+        url: "https://www.npmjs.com/package/@bitsocial/pubsub-voting",
+        kind: "package",
+      },
+    ],
+    relatedSlugs: ["mintpass", "5chan", "seedit", "bso-names"],
+    status: "experimental",
+    searchTerms: [
+      "voting",
+      "elections",
+      "directories",
+      "pubsub",
+      "gossipsub",
+      "libp2p",
+      "crdt",
+      "demo",
+      "5chan pass",
+      "governance",
+    ],
   },
   {
     slug: "challenge-composer",
