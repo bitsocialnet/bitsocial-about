@@ -663,8 +663,8 @@
           "description": "GitCommons är forskning kring ett GitHub-alternativ som kombinerar ett peer-to-peer-Git-lager i Radicle-stil med Bitsocials profiler, communities, upptäckt och rykte. Varje repositoriums diskussioner skulle vara en Bitsocial-community, utvecklarprofiler skulle vara Bitsocial-profiler, och CI skulle komma från konkurrerande runner-tjänster i stället för en enda obligatorisk leverantör. GitCommons är ett arbetsnamn; projektet har ingen koppling till GitHub, Inc. eller Git-projektet."
         },
         "modelswarm": {
-          "tagline": "Hugging Face-alternativ på idéstadiet där en svärm av peers delar AI-modeller med öppna vikter.",
-          "description": "ModelSwarm är en hubb för AI-modeller med öppna vikter som ingen äger. Utgivare signerar releaser från sin egen Bitsocial-profil, vikterna förs över via BitTorrent och HTTP-speglar, och varje del av varje fil kontrolleras mot den signerade releasen medan den laddas ned. Hubbar är Bitsocial-communities som kurerar releaser och står värd för diskussionen, och filer i format som kan köra kod flaggas före nedladdning. Inget är byggt ännu; repositoriet samlar designen."
+          "tagline": "Hugging Face-alternativ där en svärm av peers delar AI-modeller med öppna vikter.",
+          "description": "ModelSwarm är en hubb för AI-modeller med öppna vikter som ingen äger. Utgivare signerar releaser från sin egen Bitsocial-profil, vikterna förs över via BitTorrent och HTTP-speglar, och varje del av varje fil kontrolleras mot den signerade releasen medan den laddas ned. Hubbar är Bitsocial-communities som kurerar releaser och står värd för diskussionen, och filer i format som kan köra kod flaggas före nedladdning. En live-webbkatalog och en experimentell CLI med verifiering del för del finns att testa."
         },
         "mintpass": {
           "tagline": "Betalda, icke överlåtbara Ethereum-pass för katalogomröstningar och inlägg utan captcha.",

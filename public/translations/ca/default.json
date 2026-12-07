@@ -663,8 +663,8 @@
           "description": "GitCommons és una recerca sobre una alternativa a GitHub que combina una capa Git peer-to-peer a l'estil de Radicle amb els perfils, les comunitats, la descoberta i la reputació de Bitsocial. Les discussions de cada repositori serien una comunitat de Bitsocial, els perfils de desenvolupadors serien perfils de Bitsocial, i la CI vindria de serveis de runners que competeixen entre si en lloc d'un únic proveïdor obligatori. GitCommons és un nom provisional; el projecte no està afiliat a GitHub, Inc. ni al projecte Git."
         },
         "modelswarm": {
-          "tagline": "Alternativa a Hugging Face en fase d'idea on un eixam de peers comparteix models d'IA de pesos oberts.",
-          "description": "ModelSwarm és un hub de models d'IA de pesos oberts que no és de ningú. Els publicadors signen les versions des del seu propi perfil de Bitsocial, els pesos viatgen per BitTorrent i miralls HTTP, i cada fragment de cada fitxer es verifica contra la versió signada mentre es descarrega. Els hubs són comunitats de Bitsocial que seleccionen versions i acullen la discussió, i els fitxers en formats que poden executar codi es marquen abans de descarregar-los. Encara no hi ha res construït; el repositori recull el disseny."
+          "tagline": "Alternativa a Hugging Face on un eixam de peers comparteix models d'IA de pesos oberts.",
+          "description": "ModelSwarm és un hub de models d'IA de pesos oberts que no és de ningú. Els publicadors signen les versions des del seu propi perfil de Bitsocial, els pesos viatgen per BitTorrent i miralls HTTP, i cada fragment de cada fitxer es verifica contra la versió signada mentre es descarrega. Els hubs són comunitats de Bitsocial que seleccionen versions i acullen la discussió, i els fitxers en formats que poden executar codi es marquen abans de descarregar-los. Ja es poden provar un catàleg web en directe i una CLI experimental amb verificació fragment a fragment."
         },
         "mintpass": {
           "tagline": "Passis de pagament i intransferibles a Ethereum per votar als directoris i publicar sense captcha.",

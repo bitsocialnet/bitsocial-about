@@ -663,8 +663,8 @@
           "description": "GitCommons 是一项关于 GitHub 替代方案的研究，它将 Radicle 式的 peer-to-peer Git 层与 Bitsocial 的个人资料、社区、发现机制和声誉相结合。每个仓库的讨论将是一个 Bitsocial 社区，开发者个人资料将是 Bitsocial 个人资料，CI 则来自相互竞争的 runner 服务，而非某一家强制指定的提供商。GitCommons 只是暂定名；本项目与 GitHub, Inc. 及 Git 项目均无关联。"
         },
         "modelswarm": {
-          "tagline": "处于构想阶段的 Hugging Face 替代方案，由一群对等节点共享开放权重 AI 模型。",
-          "description": "ModelSwarm 是一个不归任何人所有的开放权重 AI 模型中心。发布者从自己的 Bitsocial 个人资料签署发布版本，权重通过 BitTorrent 和 HTTP 镜像传输，每个文件的每个分块都会在下载过程中与已签名的发布版本进行校验。各个中心是负责精选发布版本并承载讨论的 Bitsocial 社区，采用可运行代码格式的文件会在下载前被标记。目前尚未构建任何内容；该代码仓库汇集了设计方案。"
+          "tagline": "Hugging Face 替代方案，由一群对等节点共享开放权重 AI 模型。",
+          "description": "ModelSwarm 是一个不归任何人所有的开放权重 AI 模型中心。发布者从自己的 Bitsocial 个人资料签署发布版本，权重通过 BitTorrent 和 HTTP 镜像传输，每个文件的每个分块都会在下载过程中与已签名的发布版本进行校验。各个中心是负责精选发布版本并承载讨论的 Bitsocial 社区，采用可运行代码格式的文件会在下载前被标记。目前已有在线网页目录和一款支持逐块校验的实验性 CLI 可供试用。"
         },
         "mintpass": {
           "tagline": "付费、不可转让的 Ethereum 通行证，用于目录投票和免验证码发帖。",

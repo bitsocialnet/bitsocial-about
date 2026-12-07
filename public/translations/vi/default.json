@@ -663,8 +663,8 @@
           "description": "GitCommons là một nghiên cứu về một giải pháp thay thế GitHub, kết hợp một lớp Git peer-to-peer theo kiểu Radicle với hồ sơ, cộng đồng, khả năng khám phá và danh tiếng của Bitsocial. Phần thảo luận của mỗi kho mã sẽ là một cộng đồng Bitsocial, hồ sơ nhà phát triển sẽ là hồ sơ Bitsocial, và CI sẽ đến từ các dịch vụ runner cạnh tranh nhau thay vì một nhà cung cấp bắt buộc duy nhất. GitCommons chỉ là tên tạm; dự án không liên kết với GitHub, Inc. hay dự án Git."
         },
         "modelswarm": {
-          "tagline": "Giải pháp thay thế Hugging Face ở giai đoạn ý tưởng, nơi các mô hình AI trọng số mở được chia sẻ bởi một bầy peer.",
-          "description": "ModelSwarm là một hub cho các mô hình AI trọng số mở mà không ai sở hữu. Nhà phát hành ký các bản phát hành từ chính hồ sơ Bitsocial của mình, trọng số được truyền qua BitTorrent và các bản sao HTTP, và từng mảnh của từng tệp được kiểm tra với bản phát hành đã ký ngay trong lúc tải xuống. Các hub là những cộng đồng Bitsocial tuyển chọn bản phát hành và là nơi thảo luận, còn các tệp ở định dạng có thể chạy mã sẽ được gắn cờ trước khi tải xuống. Hiện chưa có gì được xây dựng; kho mã nguồn tập hợp phần thiết kế."
+          "tagline": "Giải pháp thay thế Hugging Face, nơi các mô hình AI trọng số mở được chia sẻ bởi một bầy peer.",
+          "description": "ModelSwarm là một hub cho các mô hình AI trọng số mở mà không ai sở hữu. Nhà phát hành ký các bản phát hành từ chính hồ sơ Bitsocial của mình, trọng số được truyền qua BitTorrent và các bản sao HTTP, và từng mảnh của từng tệp được kiểm tra với bản phát hành đã ký ngay trong lúc tải xuống. Các hub là những cộng đồng Bitsocial tuyển chọn bản phát hành và là nơi thảo luận, còn các tệp ở định dạng có thể chạy mã sẽ được gắn cờ trước khi tải xuống. Một danh mục web trực tuyến và một CLI thử nghiệm hỗ trợ xác minh từng mảnh hiện đã có sẵn để dùng thử."
         },
         "mintpass": {
           "tagline": "Thẻ thông hành Ethereum trả phí, không thể chuyển nhượng, dùng để bỏ phiếu trong danh mục và đăng bài không cần captcha.",

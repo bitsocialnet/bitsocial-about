@@ -663,8 +663,8 @@
           "description": "GitCommons to badania nad alternatywą dla GitHub, która łączy warstwę Git peer-to-peer w stylu Radicle z profilami, społecznościami, odkrywaniem i reputacją Bitsocial. Dyskusje każdego repozytorium byłyby społecznością Bitsocial, profile deweloperów byłyby profilami Bitsocial, a CI zapewniałyby konkurujące ze sobą usługi runnerów zamiast jednego obowiązkowego dostawcy. GitCommons to nazwa robocza; projekt nie jest powiązany z GitHub, Inc. ani z projektem Git."
         },
         "modelswarm": {
-          "tagline": "Alternatywa dla Hugging Face na etapie pomysłu, w której rój peerów udostępnia modele AI z otwartymi wagami.",
-          "description": "ModelSwarm to centrum modeli AI z otwartymi wagami, które nie należy do nikogo. Wydawcy podpisują wydania ze swojego własnego profilu Bitsocial, wagi są przesyłane przez BitTorrent i serwery lustrzane HTTP, a każdy fragment każdego pliku jest sprawdzany względem podpisanego wydania już w trakcie pobierania. Centra to społeczności Bitsocial, które wybierają wydania i goszczą dyskusję, a pliki w formatach zdolnych do uruchamiania kodu są oznaczane przed pobraniem. Nic jeszcze nie zostało zbudowane; repozytorium gromadzi projekt."
+          "tagline": "Alternatywa dla Hugging Face, w której rój peerów udostępnia modele AI z otwartymi wagami.",
+          "description": "ModelSwarm to centrum modeli AI z otwartymi wagami, które nie należy do nikogo. Wydawcy podpisują wydania ze swojego własnego profilu Bitsocial, wagi są przesyłane przez BitTorrent i serwery lustrzane HTTP, a każdy fragment każdego pliku jest sprawdzany względem podpisanego wydania już w trakcie pobierania. Centra to społeczności Bitsocial, które wybierają wydania i goszczą dyskusję, a pliki w formatach zdolnych do uruchamiania kodu są oznaczane przed pobraniem. Do wypróbowania dostępne są działający katalog internetowy oraz eksperymentalne CLI z weryfikacją fragment po fragmencie."
         },
         "mintpass": {
           "tagline": "Płatne, nieprzenoszalne przepustki na Ethereum do głosowania w katalogach i publikowania bez captchy.",

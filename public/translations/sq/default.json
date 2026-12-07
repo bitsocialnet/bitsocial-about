@@ -663,8 +663,8 @@
           "description": "GitCommons është një kërkim mbi një alternativë ndaj GitHub që kombinon një shtresë Git peer-to-peer në stilin e Radicle me profilet, komunitetet, zbulimin dhe reputacionin e Bitsocial. Diskutimet e çdo depoje do të ishin një komunitet Bitsocial, profilet e zhvilluesve do të ishin profile Bitsocial, dhe CI do të vinte nga shërbime runner-ash konkurruese në vend të një ofruesi të vetëm të detyrueshëm. GitCommons është emër i përkohshëm; projekti nuk është i lidhur me GitHub, Inc. ose me projektin Git."
         },
         "modelswarm": {
-          "tagline": "Alternativë ndaj Hugging Face në fazën e idesë, ku një tufë peer-ash ndan modele AI me pesha të hapura.",
-          "description": "ModelSwarm është një qendër modelesh AI me pesha të hapura që nuk i përket askujt. Botuesit nënshkruajnë versionet nga profili i tyre Bitsocial, peshat qarkullojnë përmes BitTorrent dhe pasqyrave HTTP, dhe çdo pjesë e çdo skedari kontrollohet kundrejt versionit të nënshkruar ndërsa shkarkohet. Qendrat janë komunitete Bitsocial që përzgjedhin versionet dhe mbajnë diskutimin, dhe skedarët në formate që mund të ekzekutojnë kod shënohen para shkarkimit. Ende nuk është ndërtuar asgjë; repozitori mbledh dizajnin."
+          "tagline": "Alternativë ndaj Hugging Face, ku një tufë peer-ash ndan modele AI me pesha të hapura.",
+          "description": "ModelSwarm është një qendër modelesh AI me pesha të hapura që nuk i përket askujt. Botuesit nënshkruajnë versionet nga profili i tyre Bitsocial, peshat qarkullojnë përmes BitTorrent dhe pasqyrave HTTP, dhe çdo pjesë e çdo skedari kontrollohet kundrejt versionit të nënshkruar ndërsa shkarkohet. Qendrat janë komunitete Bitsocial që përzgjedhin versionet dhe mbajnë diskutimin, dhe skedarët në formate që mund të ekzekutojnë kod shënohen para shkarkimit. Një katalog uebi aktiv dhe një CLI eksperimental me verifikim pjesë pas pjese janë të disponueshëm për t'u provuar."
         },
         "mintpass": {
           "tagline": "Leje me pagesë dhe të patransferueshme në Ethereum për votim në direktori dhe postim pa captcha.",

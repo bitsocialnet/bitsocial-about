@@ -31,6 +31,7 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [5chan](https://bitsocial.net/projects/5chan): Anonymous imageboards on Bitsocial, for web, Android, and desktop.
 - [Seedit](https://bitsocial.net/projects/seedit): Reddit-style communities on Bitsocial, for web, Android, and desktop.
 - [bitbones](https://bitsocial.net/projects/bitbones): A developer client for inspecting Bitsocial protocol data.
+- [ModelSwarm](https://bitsocial.net/projects/modelswarm): Hugging Face alternative where open-weight AI models are shared by a swarm of peers.
 - [AI Moderation Challenge](https://bitsocial.net/projects/ai-moderation-challenge): Checks each post against the community's rules with an AI model the owner chooses.
 - [Image Classifier Bot](https://bitsocial.net/projects/image-classifier-bot): Mod-queue bot that only approves posts whose image matches what the community allows.
 - [SpamBlocker](https://bitsocial.net/projects/spamblocker): Hosted risk-scoring service that helps communities filter spam and ban evasion.
@@ -66,7 +67,6 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [WeTube](https://bitsocial.net/projects/wetube): Idea-stage YouTube alternative where each channel is a Bitsocial community its creator owns.
 - [Infinipedia](https://bitsocial.net/projects/infinipedia): Idea-stage encyclopedia where competing editorial groups publish their own versions of each article.
 - [GitCommons](https://bitsocial.net/projects/gitcommons): Idea-stage code collaboration platform that pairs peer-to-peer Git with Bitsocial's social layer.
-- [ModelSwarm](https://bitsocial.net/projects/modelswarm): Idea-stage Hugging Face alternative where open-weight AI models are shared by a swarm of peers.
 - [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Idea-stage forum client where each section belongs to whichever community wins it.
 - [Bitsocial Chat](https://bitsocial.net/projects/bitsocial-chat): Idea-stage live chat and private messages that work across every Bitsocial app.
 - [Bitsocial Graph](https://bitsocial.net/projects/bitsocial-graph): Idea-stage open crawler that maps which authors and communities are active on Bitsocial.

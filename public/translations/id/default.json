@@ -663,8 +663,8 @@
           "description": "GitCommons adalah riset tentang alternatif GitHub yang menggabungkan lapisan Git peer-to-peer ala Radicle dengan profil, komunitas, discovery, dan reputasi Bitsocial. Diskusi setiap repositori akan menjadi sebuah komunitas Bitsocial, profil developer akan menjadi profil Bitsocial, dan CI akan datang dari layanan runner yang saling bersaing, bukan dari satu penyedia wajib. GitCommons masih nama sementara; proyek ini tidak berafiliasi dengan GitHub, Inc. maupun proyek Git."
         },
         "modelswarm": {
-          "tagline": "Alternatif Hugging Face yang masih berupa ide, tempat model AI open-weight dibagikan oleh sekumpulan peer.",
-          "description": "ModelSwarm adalah hub model AI open-weight yang tidak dimiliki siapa pun. Penerbit menandatangani rilis dari profil Bitsocial mereka sendiri, bobot model berpindah melalui BitTorrent dan mirror HTTP, dan setiap potongan dari setiap file diperiksa terhadap rilis yang ditandatangani selama diunduh. Hub adalah komunitas Bitsocial yang mengkurasi rilis dan menjadi tempat diskusi, dan file dalam format yang dapat menjalankan kode ditandai sebelum diunduh. Belum ada yang dibangun; repositori ini mengumpulkan desainnya."
+          "tagline": "Alternatif Hugging Face tempat model AI open-weight dibagikan oleh sekumpulan peer.",
+          "description": "ModelSwarm adalah hub model AI open-weight yang tidak dimiliki siapa pun. Penerbit menandatangani rilis dari profil Bitsocial mereka sendiri, bobot model berpindah melalui BitTorrent dan mirror HTTP, dan setiap potongan dari setiap file diperiksa terhadap rilis yang ditandatangani selama diunduh. Hub adalah komunitas Bitsocial yang mengkurasi rilis dan menjadi tempat diskusi, dan file dalam format yang dapat menjalankan kode ditandai sebelum diunduh. Katalog web langsung dan CLI eksperimental dengan verifikasi potongan demi potongan tersedia untuk dicoba."
         },
         "mintpass": {
           "tagline": "Pass Ethereum berbayar yang tidak dapat dipindahtangankan untuk voting direktori dan posting tanpa captcha.",

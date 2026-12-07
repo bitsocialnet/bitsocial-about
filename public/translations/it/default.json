@@ -663,8 +663,8 @@
           "description": "GitCommons è una ricerca su un'alternativa a GitHub che combina un livello Git peer-to-peer in stile Radicle con profili, community, scoperta e reputazione di Bitsocial. Le discussioni di ogni repository sarebbero una community Bitsocial, i profili degli sviluppatori sarebbero profili Bitsocial, e la CI arriverebbe da servizi di runner in concorrenza tra loro anziché da un unico provider obbligatorio. GitCommons è un nome provvisorio; il progetto non è affiliato a GitHub, Inc. né al progetto Git."
         },
         "modelswarm": {
-          "tagline": "Alternativa a Hugging Face allo stadio di idea, in cui uno sciame di peer condivide modelli di IA a pesi aperti.",
-          "description": "ModelSwarm è un hub di modelli di IA a pesi aperti che non appartiene a nessuno. I publisher firmano le release dal proprio profilo Bitsocial, i pesi viaggiano su BitTorrent e mirror HTTP, e ogni pezzo di ogni file viene verificato rispetto alla release firmata durante il download. Gli hub sono community Bitsocial che selezionano le release e ospitano la discussione, e i file in formati che possono eseguire codice vengono segnalati prima del download. Non è ancora stato costruito nulla; il repository raccoglie il design."
+          "tagline": "Alternativa a Hugging Face in cui uno sciame di peer condivide modelli di IA a pesi aperti.",
+          "description": "ModelSwarm è un hub di modelli di IA a pesi aperti che non appartiene a nessuno. I publisher firmano le release dal proprio profilo Bitsocial, i pesi viaggiano su BitTorrent e mirror HTTP, e ogni pezzo di ogni file viene verificato rispetto alla release firmata durante il download. Gli hub sono community Bitsocial che selezionano le release e ospitano la discussione, e i file in formati che possono eseguire codice vengono segnalati prima del download. Sono disponibili da provare un catalogo web attivo e una CLI sperimentale con verifica pezzo per pezzo."
         },
         "mintpass": {
           "tagline": "Pass a pagamento e non trasferibili su Ethereum per votare nelle directory e pubblicare senza captcha.",

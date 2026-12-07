@@ -663,8 +663,8 @@
           "description": "A GitCommons egy GitHub-alternatíva kutatása, amely egy Radicle-szerű peer-to-peer Git-réteget ötvöz a Bitsocial profiljaival, közösségeivel, felfedezésével és reputációjával. Minden tároló beszélgetései egy Bitsocial-közösséget alkotnának, a fejlesztői profilok Bitsocial-profilok lennének, a CI pedig egymással versengő runner-szolgáltatásoktól származna egyetlen kötelező szolgáltató helyett. A GitCommons munkanév; a projekt nem áll kapcsolatban a GitHub, Inc. céggel vagy a Git projekttel."
         },
         "modelswarm": {
-          "tagline": "Ötletszakaszban lévő Hugging Face-alternatíva, amelyben nyílt súlyú MI-modelleket egy peerekből álló raj oszt meg.",
-          "description": "A ModelSwarm egy senki által nem birtokolt központ nyílt súlyú MI-modellek számára. A kiadók a saját Bitsocial-profiljukból írják alá a kiadásokat, a súlyok BitTorrenten és HTTP-tükrökön keresztül terjednek, és minden fájl minden darabját letöltés közben ellenőrzik az aláírt kiadáshoz képest. A központok olyan Bitsocial-közösségek, amelyek válogatják a kiadásokat és helyet adnak a beszélgetésnek, a kódfuttatásra képes formátumú fájlokat pedig letöltés előtt megjelölik. Még semmi sem készült el; a repository a terveket gyűjti."
+          "tagline": "Hugging Face-alternatíva, amelyben nyílt súlyú MI-modelleket egy peerekből álló raj oszt meg.",
+          "description": "A ModelSwarm egy senki által nem birtokolt központ nyílt súlyú MI-modellek számára. A kiadók a saját Bitsocial-profiljukból írják alá a kiadásokat, a súlyok BitTorrenten és HTTP-tükrökön keresztül terjednek, és minden fájl minden darabját letöltés közben ellenőrzik az aláírt kiadáshoz képest. A központok olyan Bitsocial-közösségek, amelyek válogatják a kiadásokat és helyet adnak a beszélgetésnek, a kódfuttatásra képes formátumú fájlokat pedig letöltés előtt megjelölik. Egy élő webes katalógus és egy darabonkénti ellenőrzést végző kísérleti CLI már kipróbálható."
         },
         "mintpass": {
           "tagline": "Fizetős, át nem ruházható Ethereum-bérletek címtárszavazáshoz és captcha nélküli posztoláshoz.",

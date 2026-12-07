@@ -663,8 +663,8 @@
           "description": "GitCommons este o cercetare privind o alternativă la GitHub care combină un strat Git peer-to-peer în stilul Radicle cu profilurile, comunitățile, descoperirea și reputația Bitsocial. Discuțiile fiecărui depozit ar fi o comunitate Bitsocial, profilurile dezvoltatorilor ar fi profiluri Bitsocial, iar CI-ul ar veni de la servicii de runner concurente în locul unui singur furnizor obligatoriu. GitCommons este un nume provizoriu; proiectul nu este afiliat cu GitHub, Inc. sau cu proiectul Git."
         },
         "modelswarm": {
-          "tagline": "Alternativă la Hugging Face în stadiu de idee, în care un roi de peeri partajează modele AI cu ponderi deschise.",
-          "description": "ModelSwarm este un hub de modele AI cu ponderi deschise care nu aparține nimănui. Publicatorii semnează versiunile din propriul profil Bitsocial, ponderile circulă prin BitTorrent și oglinzi HTTP, iar fiecare bucată din fiecare fișier este verificată față de versiunea semnată în timpul descărcării. Hub-urile sunt comunități Bitsocial care selectează versiunile și găzduiesc discuția, iar fișierele în formate care pot rula cod sunt semnalate înainte de descărcare. Încă nu s-a construit nimic; repository-ul adună designul."
+          "tagline": "Alternativă la Hugging Face în care un roi de peeri partajează modele AI cu ponderi deschise.",
+          "description": "ModelSwarm este un hub de modele AI cu ponderi deschise care nu aparține nimănui. Publicatorii semnează versiunile din propriul profil Bitsocial, ponderile circulă prin BitTorrent și oglinzi HTTP, iar fiecare bucată din fiecare fișier este verificată față de versiunea semnată în timpul descărcării. Hub-urile sunt comunități Bitsocial care selectează versiunile și găzduiesc discuția, iar fișierele în formate care pot rula cod sunt semnalate înainte de descărcare. Un catalog web activ și un CLI experimental cu verificare bucată cu bucată sunt disponibile pentru a fi încercate."
         },
         "mintpass": {
           "tagline": "Permise plătite și netransferabile pe Ethereum pentru votul în directoare și postarea fără captcha.",

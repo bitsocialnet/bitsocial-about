@@ -663,8 +663,8 @@
           "description": "GitCommons erforscht eine GitHub-Alternative, die eine Peer-to-Peer-Git-Schicht nach dem Vorbild von Radicle mit Profilen, Communities, Entdeckung und Reputation von Bitsocial verbindet. Die Diskussionen jedes Repositorys wären eine Bitsocial-Community, Entwicklerprofile wären Bitsocial-Profile, und CI käme von konkurrierenden Runner-Diensten statt von einem einzigen vorgeschriebenen Anbieter. GitCommons ist ein Arbeitstitel; das Projekt steht in keiner Verbindung zu GitHub, Inc. oder dem Git-Projekt."
         },
         "modelswarm": {
-          "tagline": "Hugging-Face-Alternative im Ideenstadium, bei der ein Schwarm von Peers Open-Weight-KI-Modelle teilt.",
-          "description": "ModelSwarm ist ein Hub für Open-Weight-KI-Modelle, der niemandem gehört. Herausgeber signieren Releases aus ihrem eigenen Bitsocial-Profil, die Gewichte werden über BitTorrent und HTTP-Mirrors übertragen, und jedes Stück jeder Datei wird schon beim Herunterladen gegen das signierte Release geprüft. Hubs sind Bitsocial-Communities, die Releases kuratieren und Diskussionen beherbergen, und Dateien in Formaten, die Code ausführen können, werden vor dem Download markiert. Noch ist nichts gebaut; das Repository sammelt das Design."
+          "tagline": "Hugging-Face-Alternative, bei der ein Schwarm von Peers Open-Weight-KI-Modelle teilt.",
+          "description": "ModelSwarm ist ein Hub für Open-Weight-KI-Modelle, der niemandem gehört. Herausgeber signieren Releases aus ihrem eigenen Bitsocial-Profil, die Gewichte werden über BitTorrent und HTTP-Mirrors übertragen, und jedes Stück jeder Datei wird schon beim Herunterladen gegen das signierte Release geprüft. Hubs sind Bitsocial-Communities, die Releases kuratieren und Diskussionen beherbergen, und Dateien in Formaten, die Code ausführen können, werden vor dem Download markiert. Ein Live-Webkatalog und eine experimentelle CLI mit Stück-für-Stück-Verifizierung stehen zum Ausprobieren bereit."
         },
         "mintpass": {
           "tagline": "Bezahlte, nicht übertragbare Ethereum-Pässe für Verzeichnisabstimmungen und Posten ohne Captcha.",

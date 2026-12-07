@@ -639,8 +639,8 @@
           "description": "GitCommons je výzkum alternativy ke službě GitHub, která kombinuje peer-to-peer vrstvu Git ve stylu Radicle s profily, komunitami, objevováním a reputací Bitsocial. Diskuse každého repozitáře by byly komunitou Bitsocial, vývojářské profily by byly profily Bitsocial a CI by zajišťovaly konkurenční služby runnerů místo jednoho povinného poskytovatele. GitCommons je pracovní název; projekt není spojen se společností GitHub, Inc. ani s projektem Git."
         },
         "modelswarm": {
-          "tagline": "Alternativa k Hugging Face ve fázi nápadu, kde AI modely s otevřenými vahami sdílí roj peerů.",
-          "description": "ModelSwarm je centrum AI modelů s otevřenými vahami, které nikomu nepatří. Vydavatelé podepisují vydání ze svého vlastního profilu Bitsocial, váhy se přenášejí přes BitTorrent a HTTP zrcadla a každý kus každého souboru se během stahování ověřuje proti podepsanému vydání. Centra jsou komunity Bitsocial, které vybírají vydání a hostí diskusi, a soubory ve formátech, které mohou spouštět kód, jsou před stažením označeny. Zatím není nic postaveno; repozitář shromažďuje návrh."
+          "tagline": "Alternativa k Hugging Face, kde AI modely s otevřenými vahami sdílí roj peerů.",
+          "description": "ModelSwarm je centrum AI modelů s otevřenými vahami, které nikomu nepatří. Vydavatelé podepisují vydání ze svého vlastního profilu Bitsocial, váhy se přenášejí přes BitTorrent a HTTP zrcadla a každý kus každého souboru se během stahování ověřuje proti podepsanému vydání. Centra jsou komunity Bitsocial, které vybírají vydání a hostí diskusi, a soubory ve formátech, které mohou spouštět kód, jsou před stažením označeny. K vyzkoušení je k dispozici živý webový katalog a experimentální CLI s ověřováním po jednotlivých kusech."
         },
         "mintpass": {
           "tagline": "Placené, nepřenosné průkazy na Ethereu pro hlasování v adresářích a přispívání bez captchy.",

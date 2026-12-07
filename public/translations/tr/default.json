@@ -663,8 +663,8 @@
           "description": "GitCommons, Radicle tarzı bir peer-to-peer Git katmanını Bitsocial profilleri, toplulukları, keşfi ve itibarıyla birleştiren bir GitHub alternatifi üzerine yapılan bir araştırmadır. Her deponun tartışmaları bir Bitsocial topluluğu olurdu, geliştirici profilleri Bitsocial profilleri olurdu ve CI, tek bir zorunlu sağlayıcı yerine birbiriyle rekabet eden runner hizmetlerinden gelirdi. GitCommons geçici bir çalışma adıdır; proje GitHub, Inc. veya Git projesiyle bağlantılı değildir."
         },
         "modelswarm": {
-          "tagline": "Açık ağırlıklı yapay zekâ modellerinin bir eş sürüsü tarafından paylaşıldığı, fikir aşamasında bir Hugging Face alternatifi.",
-          "description": "ModelSwarm, kimsenin sahibi olmadığı, açık ağırlıklı yapay zekâ modelleri için bir merkezdir. Yayıncılar sürümleri kendi Bitsocial profillerinden imzalar, ağırlıklar BitTorrent ve HTTP aynaları üzerinden taşınır ve her dosyanın her parçası indirilirken imzalı sürüme göre doğrulanır. Merkezler, sürümleri seçen ve tartışmaya ev sahipliği yapan Bitsocial topluluklarıdır; kod çalıştırabilen biçimlerdeki dosyalar ise indirmeden önce işaretlenir. Henüz hiçbir şey geliştirilmedi; depo tasarımı bir araya getiriyor."
+          "tagline": "Açık ağırlıklı yapay zekâ modellerinin bir eş sürüsü tarafından paylaşıldığı bir Hugging Face alternatifi.",
+          "description": "ModelSwarm, kimsenin sahibi olmadığı, açık ağırlıklı yapay zekâ modelleri için bir merkezdir. Yayıncılar sürümleri kendi Bitsocial profillerinden imzalar, ağırlıklar BitTorrent ve HTTP aynaları üzerinden taşınır ve her dosyanın her parçası indirilirken imzalı sürüme göre doğrulanır. Merkezler, sürümleri seçen ve tartışmaya ev sahipliği yapan Bitsocial topluluklarıdır; kod çalıştırabilen biçimlerdeki dosyalar ise indirmeden önce işaretlenir. Canlı bir web kataloğu ve parça parça doğrulama yapan deneysel bir CLI denenmeye hazır."
         },
         "mintpass": {
           "tagline": "Dizin oylaması ve captcha'sız gönderi için ücretli, devredilemez Ethereum geçişleri.",

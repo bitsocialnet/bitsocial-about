@@ -663,8 +663,8 @@
           "description": "O GitCommons é uma pesquisa sobre uma alternativa ao GitHub que combina uma camada Git peer-to-peer no estilo do Radicle com perfis, comunidades, descoberta e reputação do Bitsocial. As discussões de cada repositório seriam uma comunidade do Bitsocial, os perfis de desenvolvedores seriam perfis do Bitsocial, e o CI viria de serviços de runners concorrentes em vez de um único provedor obrigatório. GitCommons é um nome provisório; o projeto não é afiliado ao GitHub, Inc. nem ao projeto Git."
         },
         "modelswarm": {
-          "tagline": "Alternativa ao Hugging Face em fase de ideia, em que um enxame de peers compartilha modelos de IA de pesos abertos.",
-          "description": "O ModelSwarm é um hub de modelos de IA de pesos abertos que não pertence a ninguém. Os publicadores assinam as versões a partir do próprio perfil no Bitsocial, os pesos trafegam por BitTorrent e espelhos HTTP, e cada pedaço de cada arquivo é verificado em relação à versão assinada durante o download. Os hubs são comunidades do Bitsocial que fazem a curadoria das versões e hospedam a discussão, e arquivos em formatos que podem executar código são sinalizados antes do download. Nada foi construído ainda; o repositório reúne o design."
+          "tagline": "Alternativa ao Hugging Face em que um enxame de peers compartilha modelos de IA de pesos abertos.",
+          "description": "O ModelSwarm é um hub de modelos de IA de pesos abertos que não pertence a ninguém. Os publicadores assinam as versões a partir do próprio perfil no Bitsocial, os pesos trafegam por BitTorrent e espelhos HTTP, e cada pedaço de cada arquivo é verificado em relação à versão assinada durante o download. Os hubs são comunidades do Bitsocial que fazem a curadoria das versões e hospedam a discussão, e arquivos em formatos que podem executar código são sinalizados antes do download. Um catálogo web ativo e uma CLI experimental com verificação pedaço por pedaço já estão disponíveis para testar."
         },
         "mintpass": {
           "tagline": "Passes pagos e intransferíveis na Ethereum para votar em diretórios e publicar sem captcha.",
