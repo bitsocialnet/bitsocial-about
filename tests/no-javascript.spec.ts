@@ -26,9 +26,10 @@ test.describe("without JavaScript", () => {
   });
 
   test("scrolls to the last language in short desktop and mobile viewports", async ({ page }) => {
-    await page.goto("/?lang=en");
+    await page.goto("/?lang=en&theme=dark");
     await page.locator(".nojs-language-menu summary").click();
     const panel = page.locator(".nojs-language-panel");
+    await expect(panel).toHaveCSS("background-color", /^rgb\(/);
     const lastLanguage = panel.locator("a").last();
     await expect(lastLanguage).not.toBeInViewport();
     await lastLanguage.focus();

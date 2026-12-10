@@ -406,9 +406,10 @@
     background-color: hsl(var(--background));
   }
 
-  .topbar-nojs .nojs-language-panel {
+  .topbar-nojs .nojs-language-panel.glass-card {
     inset-block-start: calc(100% + 0.75rem);
     inline-size: min(28rem, calc(100vw - 2.5rem));
+    background: var(--glass-card-fill), hsl(var(--background));
   }
 
   .topbar-nojs .nojs-language-menu[open] .nojs-language-summary {
