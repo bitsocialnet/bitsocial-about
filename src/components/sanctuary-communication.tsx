@@ -2249,6 +2249,14 @@ export default function SanctuaryCommunication() {
     open: boolean;
     selectedService: DeepComparisonServiceId;
   }>(() => ({ open: false, selectedService: inlineComparison?.id ?? "nostr" }));
+  const captureNativeComparison = useCallback((select: HTMLSelectElement | null) => {
+    // During hydration the browser can already hold a choice made before JavaScript loaded.
+    const service = DEEP_COMPARISON_SERVICE_IDS.find((id) => id === select?.value);
+    if (!service) return;
+    setDeepComparisonState((current) =>
+      current.selectedService === service ? current : { ...current, selectedService: service },
+    );
+  }, []);
   const selectedDeepService = deepComparisonState.selectedService;
   const deepComparisonOpen = deepComparisonState.open;
   const selectedDeepComparison =
@@ -2441,6 +2449,7 @@ export default function SanctuaryCommunication() {
                   />
                 ) : (
                   <select
+                    ref={captureNativeComparison}
                     id="sanctuary-deep-comparison-service"
                     name={COMPARISON_QUERY}
                     defaultValue={selectedDeepService}

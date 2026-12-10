@@ -46,3 +46,30 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", language!);
   });
 });
+
+test("keeps a native comparison choice when delayed JavaScript loads", async ({ page }) => {
+  let allowScripts!: () => void;
+  const scriptsReady = new Promise<void>((resolve) => {
+    allowScripts = resolve;
+  });
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await scriptsReady;
+    await route.continue();
+  });
+
+  try {
+    await page.goto("/#decentralized", { waitUntil: "commit" });
+    const select = page.locator("select[name=compare]");
+    await expect(select).toHaveValue("nostr");
+    await select.selectOption("bluesky");
+  } finally {
+    allowScripts();
+  }
+
+  const comparison = page.locator("form").filter({
+    has: page.locator("button#sanctuary-deep-comparison-service"),
+  });
+  await expect(comparison.getByRole("combobox")).toContainText("Bluesky");
+  await comparison.locator('button[type="submit"]').click();
+  await expect(page.getByRole("dialog", { name: /Bluesky/ })).toBeVisible();
+});
