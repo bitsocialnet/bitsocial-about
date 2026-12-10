@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { goHomeScrollTop, goRouteScrollTop } from "@/lib/home-nav";
 import { NoJsThemeToggle, ThemeToggle } from "./theme-toggle";
 import HamburgerButton from "./hamburger-button";
+import { useIsHydrated } from "@/lib/initial-render";
 import LanguageSelector, { NoJsLanguageSelector } from "./language-selector";
 import MobileMenu from "./mobile-menu";
 
@@ -187,20 +188,17 @@ function DesktopNavigation({
       />
       {routeLinks.length > 0 ? <div className="h-4 w-px bg-border mx-4" /> : null}
       <div className="topbar-controls flex items-center gap-2">
-        <div className="js-only">
-          <LanguageSelector />
-        </div>
-        <div className="js-only">
-          <ThemeToggle />
-        </div>
         {includeNoJsControls ? (
-          <noscript>
-            <div className="topbar-nojs-controls nojs-inline-flex items-center gap-2">
-              <NoJsLanguageSelector />
-              <NoJsThemeToggle />
-            </div>
-          </noscript>
-        ) : null}
+          <div className="topbar-nojs-controls flex items-center gap-2">
+            <NoJsLanguageSelector />
+            <NoJsThemeToggle />
+          </div>
+        ) : (
+          <>
+            <LanguageSelector />
+            <ThemeToggle />
+          </>
+        )}
       </div>
     </div>
   );
@@ -258,6 +256,7 @@ export default function Topbar() {
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
+  const hydrated = useIsHydrated();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
   const [isLanguageSheetOpen, setIsLanguageSheetOpen] = useState(false);
@@ -411,7 +410,7 @@ export default function Topbar() {
     <>
       <m.nav
         ref={menuContainerRef}
-        initial={{ y: -100 }}
+        initial={hydrated ? { y: -100 } : false}
         animate={{ y: 0 }}
         transition={{
           duration: 0.5,
@@ -424,7 +423,8 @@ export default function Topbar() {
       >
         <div
           className={cn(
-            "relative overflow-hidden topbar-frosted",
+            "relative topbar-frosted",
+            hydrated ? "overflow-hidden" : "topbar-nojs",
             isMenuExpanded ? "rounded-[2rem]" : "rounded-full",
           )}
         >
@@ -464,7 +464,7 @@ export default function Topbar() {
                 </span>
               </Link>
 
-              {usesCompactNavigation ? (
+              {hydrated && usesCompactNavigation ? (
                 <div className="flex h-11 items-center gap-2">
                   <HamburgerButton isOpen={isMobileMenuOpen} onClick={handleMenuToggle} />
                 </div>
@@ -475,12 +475,11 @@ export default function Topbar() {
                   onAppsClick={handleAppsClick}
                   onFaqClick={handleFaqClick}
                   routeLinks={routeLinks}
+                  includeNoJsControls={!hydrated}
                 />
               )}
 
-              <noscript>
-                <NoJsMobileMenu routeLinks={routeLinks} faqLabel={faqLabel} />
-              </noscript>
+              {!hydrated ? <NoJsMobileMenu routeLinks={routeLinks} faqLabel={faqLabel} /> : null}
             </div>
           </div>
           <MobileMenu

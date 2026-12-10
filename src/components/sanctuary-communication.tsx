@@ -14,9 +14,13 @@ import {
 } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import EasterEggOverlay from "@/components/easter-egg-overlay";
 import { closeDeepComparisonHash, openDeepComparisonHash } from "@/lib/deep-comparison-history";
 import { DOCS_LINKS } from "@/lib/docs-links";
+import { useIsHydrated } from "@/lib/initial-render";
+import { LANGUAGE_QUERY_PARAM } from "@/lib/locales";
+import { THEME_QUERY_PARAM } from "@/lib/theme";
 import { loadGsap, type TweenLike } from "@/lib/motion-runtime";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
@@ -2186,15 +2190,73 @@ function DeepComparisonServiceSelect({
   );
 }
 
+const COMPARISON_QUERY = "compare";
+const COMPARISON_RESULT = "deep-comparison-result";
+
+function InlineDeepComparison({ comparison, t }: { comparison: DeepComparison; t: TFunction }) {
+  return (
+    <article
+      id={COMPARISON_RESULT}
+      className="glass-card mx-auto mt-6 max-w-5xl scroll-mt-28 p-5 sm:p-8"
+      aria-labelledby="deep-comparison-title"
+    >
+      <h3 id="deep-comparison-title" className="text-2xl font-display font-semibold">
+        {t("sanctuary.deepComparison.modalTitle", { service: comparison.label })}
+      </h3>
+      <div className="mt-5 space-y-4">
+        {comparison.rows.map((row) => (
+          <section key={row.id} className="rounded-2xl border border-border/60 p-4">
+            <h4 className="mb-3 font-display font-semibold">{row.label}</h4>
+            <dl className="grid gap-2 sm:grid-cols-2">
+              <div className={`rounded-xl border p-3 ${getDeepComparisonCellClass("service")}`}>
+                <dt className="font-semibold">{comparison.label}</dt>
+                <dd className="mt-1 text-sm">{row.service}</dd>
+              </div>
+              <div className={`rounded-xl border p-3 ${getDeepComparisonCellClass("bitsocial")}`}>
+                <dt className="font-semibold">{t("sanctuary.deepComparison.table.bitsocial")}</dt>
+                <dd className="mt-1 text-sm">{row.bitsocial}</dd>
+              </div>
+            </dl>
+            <details className="mt-3 text-sm">
+              <summary className="w-fit cursor-pointer font-semibold">
+                {t("sanctuary.deepComparison.expand")}
+              </summary>
+              <p className="mt-2 leading-relaxed">{row.detail}</p>
+              <DeepComparisonSourceLinks sources={row.sources} t={t} />
+            </details>
+          </section>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export default function SanctuaryCommunication() {
   const { t } = useTranslation();
+  const { search } = useLocation();
+  const hydrated = useIsHydrated();
+  const query = new URLSearchParams(search);
+  const comparisonContext = [LANGUAGE_QUERY_PARAM, THEME_QUERY_PARAM].flatMap((name) => {
+    const value = query.get(name);
+    return value ? [[name, value]] : [];
+  });
+  const compare = query.get(COMPARISON_QUERY);
   const { approaches, rows } = useSanctuaryComparisonData(t);
   const defaultApproachIndex = useDefaultApproachIndex(approaches);
   const deepComparisons = getSanctuaryDeepComparisons(t);
+  const inlineComparison = deepComparisons.find(({ id }) => id === compare);
   const [deepComparisonState, setDeepComparisonState] = useState<{
     open: boolean;
     selectedService: DeepComparisonServiceId;
-  }>(() => ({ open: false, selectedService: "nostr" }));
+  }>(() => ({ open: false, selectedService: inlineComparison?.id ?? "nostr" }));
+  const captureNativeComparison = useCallback((select: HTMLSelectElement | null) => {
+    // During hydration the browser can already hold a choice made before JavaScript loaded.
+    const service = DEEP_COMPARISON_SERVICE_IDS.find((id) => id === select?.value);
+    if (!service) return;
+    setDeepComparisonState((current) =>
+      current.selectedService === service ? current : { ...current, selectedService: service },
+    );
+  }, []);
   const selectedDeepService = deepComparisonState.selectedService;
   const deepComparisonOpen = deepComparisonState.open;
   const selectedDeepComparison =
@@ -2267,7 +2329,7 @@ export default function SanctuaryCommunication() {
           className="scroll-mt-[99px] md:scroll-mt-[103px]"
         >
           <m.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={hydrated ? { opacity: 0, y: 20 } : false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -2285,7 +2347,7 @@ export default function SanctuaryCommunication() {
 
         {/* Hero statement — reads first (biggest, boldest) */}
         <m.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={hydrated ? { opacity: 0, y: 20 } : false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -2296,7 +2358,7 @@ export default function SanctuaryCommunication() {
 
         {/* Supporting text — reads second */}
         <m.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={hydrated ? { opacity: 0, y: 20 } : false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -2305,23 +2367,24 @@ export default function SanctuaryCommunication() {
           {t("sanctuary.supporting")}
         </m.p>
 
-        <div className="js-only md:hidden">
-          <MobileComparisonCarousel
-            approaches={approaches}
-            rows={rows}
-            defaultApproachIndex={defaultApproachIndex}
-          />
-        </div>
-        <noscript>
+        {hydrated ? (
+          <div className="md:hidden">
+            <MobileComparisonCarousel
+              approaches={approaches}
+              rows={rows}
+              defaultApproachIndex={defaultApproachIndex}
+            />
+          </div>
+        ) : (
           <NoJsMobileComparisonList approaches={noJsMobileApproaches} rows={rows} />
-        </noscript>
+        )}
 
         {/* ---- Desktop: three-column grid ---- */}
         <div className="hidden md:grid md:grid-cols-3 gap-5">
           {approaches.map((a, i) => (
             <m.div
               key={a.id}
-              initial={{ y: 20 }}
+              initial={hydrated ? { y: 20 } : false}
               whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
@@ -2334,24 +2397,43 @@ export default function SanctuaryCommunication() {
         {selectedDeepComparison ? (
           <>
             {deepComparisons.map((comparison) => (
-              <span
+              <div
                 key={comparison.id}
                 id={DEEP_COMPARISON_HASH_BY_SERVICE[comparison.id]}
-                className="block scroll-mt-[99px] md:scroll-mt-[103px]"
-                aria-hidden="true"
-              />
+                className="block scroll-mt-[99px] text-center md:scroll-mt-[103px]"
+              >
+                {!hydrated ? (
+                  <a
+                    href={`/?${new URLSearchParams([
+                      ...comparisonContext,
+                      [COMPARISON_QUERY, comparison.id],
+                    ])}#${COMPARISON_RESULT}`}
+                    className="hidden font-semibold underline underline-offset-4 [:target>&]:inline-block"
+                  >
+                    {t("sanctuary.deepComparison.modalTitle", { service: comparison.label })}
+                  </a>
+                ) : null}
+              </div>
             ))}
             <m.form
-              initial={{ opacity: 0, y: 16 }}
+              action={`/#${COMPARISON_RESULT}`}
+              method="get"
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.55 }}
               className="glass-card mx-auto mt-10 flex w-fit max-w-[calc(100vw-3rem)] flex-col items-stretch justify-center gap-3 !rounded-[1.75rem] p-3 text-center sm:flex-row sm:items-center sm:!rounded-full sm:pl-5"
               onSubmit={(event) => {
+                if (!hydrated) return;
                 event.preventDefault();
                 openDeepComparison(selectedDeepService);
               }}
             >
+              {!hydrated
+                ? comparisonContext.map(([name, value]) => (
+                    <input key={name} type="hidden" name={name} value={value} />
+                  ))
+                : null}
               <label
                 htmlFor="sanctuary-deep-comparison-service"
                 className="px-2 text-sm font-display font-semibold text-muted-foreground dark:text-foreground/80 sm:px-0"
@@ -2359,11 +2441,27 @@ export default function SanctuaryCommunication() {
                 {t("sanctuary.deepComparison.prompt")}
               </label>
               <div className="flex flex-row items-center gap-3 sm:contents">
-                <DeepComparisonServiceSelect
-                  comparisons={deepComparisons}
-                  selectedService={selectedDeepService}
-                  onServiceChange={handleSelectedDeepServiceChange}
-                />
+                {hydrated ? (
+                  <DeepComparisonServiceSelect
+                    comparisons={deepComparisons}
+                    selectedService={selectedDeepService}
+                    onServiceChange={handleSelectedDeepServiceChange}
+                  />
+                ) : (
+                  <select
+                    ref={captureNativeComparison}
+                    id="sanctuary-deep-comparison-service"
+                    name={COMPARISON_QUERY}
+                    defaultValue={selectedDeepService}
+                    className="h-11 min-w-0 grow rounded-full border border-border/60 bg-background px-3 font-display text-sm text-foreground"
+                  >
+                    {deepComparisons.map((comparison) => (
+                      <option key={comparison.id} value={comparison.id}>
+                        {comparison.label}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <button
                   type="submit"
                   className="ring-glow cta-glow inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-blue-core/30 bg-blue-core/[0.08] px-5 text-sm font-display font-semibold text-foreground/90 transition-[box-shadow,border-color,background-color,color,opacity] duration-300 hover:border-blue-glow hover:bg-blue-core/[0.14] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-glow focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-blue-core/45 dark:bg-blue-core/[0.18] dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.24] motion-reduce:transition-none"
@@ -2373,9 +2471,10 @@ export default function SanctuaryCommunication() {
                 </button>
               </div>
             </m.form>
-            {/* Plain links so crawlers reach the docs pages; the form above only opens an overlay. */}
+            {inlineComparison ? <InlineDeepComparison comparison={inlineComparison} t={t} /> : null}
+            {/* The extended documentation is available directly from either comparison control. */}
             <m.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={hydrated ? { opacity: 0, y: 16 } : false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.6 }}
@@ -2407,7 +2506,7 @@ export default function SanctuaryCommunication() {
 
         {/* Founder attribution */}
         <m.blockquote
-          initial={{ opacity: 0 }}
+          initial={hydrated ? { opacity: 0 } : false}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.6 }}
