@@ -418,7 +418,7 @@
   }
 
   @media (max-width: 1200px) {
-    .topbar-nojs .topbar-desktop-nav {
+    .topbar-nojs div:not([aria-hidden="true"]) > .topbar-desktop-nav {
       display: none;
     }
 

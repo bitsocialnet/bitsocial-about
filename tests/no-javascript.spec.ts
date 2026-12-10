@@ -38,6 +38,10 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 
     await page.setViewportSize({ width: 390, height: 460 });
+    const measurement = page.locator('.topbar-nojs [aria-hidden="true"] > .topbar-desktop-nav');
+    await expect
+      .poll(() => measurement.evaluate((nav) => nav.getBoundingClientRect().width))
+      .toBeGreaterThan(0);
     await page.locator(".nojs-mobile-menu summary").click();
     const lastMobileLanguage = page.locator(".nojs-mobile-panel a[lang]").last();
     await lastMobileLanguage.focus();
