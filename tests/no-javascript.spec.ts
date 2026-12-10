@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 460 } });
+
+  test("selects and reads a localized comparison with native controls", async ({ page }) => {
+    await page.goto("/?lang=it#decentralized");
+    const select = page.locator("select[name=compare]");
+    await expect(select.locator("option")).toHaveCount(7);
+    await select.selectOption("bluesky");
+    await page.locator('form[action="/#deep-comparison-result"] button[type=submit]').click();
+    await expect(page).toHaveURL(/lang=it&compare=bluesky#deep-comparison-result$/);
+    const result = page.locator("#deep-comparison-result");
+    await expect(result.getByRole("heading", { level: 3 })).toContainText("Bluesky");
+    await result.locator("details summary").first().click();
+    await expect(result.locator("details").first()).toHaveAttribute("open", "");
+    await page.goBack();
+    await expect(select).toBeVisible();
+
+    await page.goto("/#mastodon-comparison");
+    await page.locator("#mastodon-comparison a").press("Enter");
+    await expect(result.getByRole("heading", { level: 3 })).toContainText("ActivityPub");
+  });
+
+  test("scrolls to the last language in short desktop and mobile viewports", async ({ page }) => {
+    await page.goto("/?lang=en");
+    await page.locator(".nojs-language-menu summary").click();
+    const panel = page.locator(".nojs-language-panel");
+    const lastLanguage = panel.locator("a").last();
+    await expect(lastLanguage).not.toBeInViewport();
+    await lastLanguage.focus();
+    await expect(lastLanguage).toBeInViewport();
+    await panel.locator('a[lang="ar"]').click();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+
+    await page.setViewportSize({ width: 390, height: 460 });
+    await page.locator(".nojs-mobile-menu summary").click();
+    const lastMobileLanguage = page.locator(".nojs-mobile-panel a[lang]").last();
+    await lastMobileLanguage.focus();
+    await expect(lastMobileLanguage).toBeInViewport();
+    const language = await lastMobileLanguage.getAttribute("lang");
+    await lastMobileLanguage.click();
+    await expect(page.locator("html")).toHaveAttribute("lang", language!);
+  });
+});

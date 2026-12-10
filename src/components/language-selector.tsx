@@ -68,7 +68,6 @@ function NoJsLanguageLinks({
             )}
           >
             <span className="block truncate">{language.label}</span>
-            <span className="sr-only">{language.label}</span>
           </a>
         );
       })}
