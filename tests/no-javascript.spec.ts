@@ -4,12 +4,13 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 460 } });
 
   test("selects and reads a localized comparison with native controls", async ({ page }) => {
-    await page.goto("/?lang=it#decentralized");
+    await page.goto("/?lang=it&theme=dark#decentralized");
     const select = page.locator("select[name=compare]");
     await expect(select.locator("option")).toHaveCount(7);
     await select.selectOption("bluesky");
     await page.locator('form[action="/#deep-comparison-result"] button[type=submit]').click();
-    await expect(page).toHaveURL(/lang=it&compare=bluesky#deep-comparison-result$/);
+    await expect(page).toHaveURL(/lang=it&theme=dark&compare=bluesky#deep-comparison-result$/);
+    await expect(page.locator("html")).toHaveClass("dark");
     const result = page.locator("#deep-comparison-result");
     await expect(result.getByRole("heading", { level: 3 })).toContainText("Bluesky");
     await result.locator("details summary").first().click();
@@ -17,9 +18,11 @@ test.describe("without JavaScript", () => {
     await page.goBack();
     await expect(select).toBeVisible();
 
-    await page.goto("/#mastodon-comparison");
+    await page.goto("/?theme=dark#mastodon-comparison");
     await page.locator("#mastodon-comparison a").press("Enter");
     await expect(result.getByRole("heading", { level: 3 })).toContainText("ActivityPub");
+    await expect(page).toHaveURL(/theme=dark&compare=mastodon#deep-comparison-result$/);
+    await expect(page.locator("html")).toHaveClass("dark");
   });
 
   test("scrolls to the last language in short desktop and mobile viewports", async ({ page }) => {

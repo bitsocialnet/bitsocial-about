@@ -20,6 +20,7 @@ import { closeDeepComparisonHash, openDeepComparisonHash } from "@/lib/deep-comp
 import { DOCS_LINKS } from "@/lib/docs-links";
 import { useIsHydrated } from "@/lib/initial-render";
 import { LANGUAGE_QUERY_PARAM } from "@/lib/locales";
+import { THEME_QUERY_PARAM } from "@/lib/theme";
 import { loadGsap, type TweenLike } from "@/lib/motion-runtime";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
@@ -2235,7 +2236,10 @@ export default function SanctuaryCommunication() {
   const { search } = useLocation();
   const hydrated = useIsHydrated();
   const query = new URLSearchParams(search);
-  const language = query.get(LANGUAGE_QUERY_PARAM);
+  const comparisonContext = [LANGUAGE_QUERY_PARAM, THEME_QUERY_PARAM].flatMap((name) => {
+    const value = query.get(name);
+    return value ? [[name, value]] : [];
+  });
   const compare = query.get(COMPARISON_QUERY);
   const { approaches, rows } = useSanctuaryComparisonData(t);
   const defaultApproachIndex = useDefaultApproachIndex(approaches);
@@ -2393,7 +2397,7 @@ export default function SanctuaryCommunication() {
                 {!hydrated ? (
                   <a
                     href={`/?${new URLSearchParams([
-                      ...(language ? [[LANGUAGE_QUERY_PARAM, language]] : []),
+                      ...comparisonContext,
                       [COMPARISON_QUERY, comparison.id],
                     ])}#${COMPARISON_RESULT}`}
                     className="hidden font-semibold underline underline-offset-4 [:target>&]:inline-block"
@@ -2417,9 +2421,11 @@ export default function SanctuaryCommunication() {
                 openDeepComparison(selectedDeepService);
               }}
             >
-              {!hydrated && language ? (
-                <input type="hidden" name={LANGUAGE_QUERY_PARAM} value={language} />
-              ) : null}
+              {!hydrated
+                ? comparisonContext.map(([name, value]) => (
+                    <input key={name} type="hidden" name={name} value={value} />
+                  ))
+                : null}
               <label
                 htmlFor="sanctuary-deep-comparison-service"
                 className="px-2 text-sm font-display font-semibold text-muted-foreground dark:text-foreground/80 sm:px-0"
