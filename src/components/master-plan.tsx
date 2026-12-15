@@ -2,6 +2,7 @@ import { m, useInView } from "framer-motion";
 import type { TFunction } from "i18next";
 import { type ReactNode, type RefObject, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import EasterEggOverlay from "@/components/easter-egg-overlay";
 import { CHAIN_SITE_URL, DOCS_LINKS, HOOKS_SITE_URL } from "@/lib/docs-links";
@@ -52,6 +53,7 @@ type PhaseDescription = {
 
 type PhaseItem = {
   ctas: PhaseCta[];
+  figure: ConceptFigureId;
   id: string;
   phase: string;
   status?: string;
@@ -109,6 +111,7 @@ function getPhases(t: TFunction): PhaseItem[] {
         },
       ],
       id: "master-plan-phase-1",
+      figure: "plan-boards",
       phase: t("masterPlan.phases.phase1.phase"),
       status: t("masterPlan.phases.phase1.status"),
       title: t("masterPlan.phases.phase1.title"),
@@ -148,6 +151,7 @@ function getPhases(t: TFunction): PhaseItem[] {
         },
       ],
       id: "master-plan-phase-2",
+      figure: "plan-feed",
       phase: t("masterPlan.phases.phase2.phase"),
       title: t("masterPlan.phases.phase2.title"),
       description: {
@@ -183,6 +187,7 @@ function getPhases(t: TFunction): PhaseItem[] {
         },
       ],
       id: "master-plan-phase-3",
+      figure: "plan-chain",
       phase: t("masterPlan.phases.phase3.phase"),
       title: t("masterPlan.phases.phase3.title"),
       description: {
@@ -201,6 +206,7 @@ function getPhases(t: TFunction): PhaseItem[] {
         },
       ],
       id: "master-plan-phase-4",
+      figure: "plan-providers",
       phase: t("masterPlan.phases.phase4.phase"),
       title: t("masterPlan.phases.phase4.title"),
       description: {
@@ -219,6 +225,7 @@ function getPhases(t: TFunction): PhaseItem[] {
         },
       ],
       id: "master-plan-phase-5",
+      figure: "plan-all",
       phase: t("masterPlan.phases.phase5.phase"),
       title: t("masterPlan.phases.phase5.title"),
       description: {
@@ -339,6 +346,9 @@ function PhaseCardBody({ item }: { item: PhaseItem }) {
 
   return (
     <div className="flex h-full flex-col">
+      <div className="mb-5">
+        <ConceptFigure id={item.figure} />
+      </div>
       <PhaseLabel item={item} />
       <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-foreground/85">
         {item.title}

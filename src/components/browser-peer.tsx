@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
-import { Network, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
+import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
 import { DOCS_LINKS } from "@/lib/docs-links";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
@@ -9,7 +9,7 @@ type ReceiptId = "node" | "unstoppable";
 
 type Receipt = {
   id: ReceiptId;
-  icon: LucideIcon;
+  figure: ConceptFigureId;
   titleKey: string;
   descriptionKey: string;
 };
@@ -17,13 +17,13 @@ type Receipt = {
 const RECEIPTS: Receipt[] = [
   {
     id: "node",
-    icon: Network,
+    figure: "browser-node",
     titleKey: "browserPeer.cards.node.title",
     descriptionKey: "browserPeer.cards.node.description",
   },
   {
     id: "unstoppable",
-    icon: ShieldCheck,
+    figure: "browser-unstoppable",
     titleKey: "browserPeer.cards.unstoppable.title",
     descriptionKey: "browserPeer.cards.unstoppable.description",
   },
@@ -49,18 +49,12 @@ const richTextComponents = {
 
 function ReceiptCard({ receipt }: { receipt: Receipt }) {
   const { t } = useTranslation();
-  const Icon = receipt.icon;
 
   return (
     <article className="glass-card surface-pad flex h-full flex-col">
-      <span
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-core/40 bg-blue-core/[0.08] text-blue-glow dark:border-blue-core/55 dark:bg-blue-core/[0.16]"
-        aria-hidden
-      >
-        <Icon className="h-4 w-4" />
-      </span>
+      <ConceptFigure id={receipt.figure} />
 
-      <h3 className="card-title-fluid mt-4 font-display font-semibold leading-snug text-foreground/90">
+      <h3 className="card-title-fluid mt-5 font-display font-semibold leading-snug text-foreground/90">
         {t(receipt.titleKey)}
       </h3>
 
