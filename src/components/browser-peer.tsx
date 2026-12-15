@@ -56,7 +56,7 @@ function ReceiptCard({ receipt }: { receipt: Receipt }) {
         id={receipt.figure}
         variant="header"
         className="px-5 py-4 md:px-6 md:py-5"
-        svgClassName="max-w-[27rem]"
+        svgClassName="max-w-[22rem]"
       />
 
       <div className="surface-pad flex flex-1 flex-col">

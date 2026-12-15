@@ -160,8 +160,8 @@ export function NoServersFigure() {
       ))}
       <Peer x={284} y={24} />
       <Peer x={284} y={189} />
-      <path d="M245 98v43h78V98l-39-34z" fill={face} stroke={signal} strokeWidth={2} />
-      <path d="M236 103l48-42 48 42" stroke={signal} strokeWidth={3.5} />
+      <path d="M245 95v46h78V95" fill={face} stroke={signal} strokeWidth={2} />
+      <path d="M236 103l48-42 48 42" fill={face} stroke={signal} strokeWidth={2.5} />
       <rect x={260} y={105} width={48} height={23} rx={6} fill={tint} stroke={signal} />
       <path d="M270 116h.1m12 0h15" stroke={signal} strokeWidth={2.5} />
     </>

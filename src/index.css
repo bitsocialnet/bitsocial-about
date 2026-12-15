@@ -653,20 +653,19 @@
   }
 
   .concept-figure {
-    color: hsl(var(--foreground) / 0.83);
-    --line: hsl(var(--muted-foreground));
-    --edge: hsl(var(--foreground) / 0.21);
-    --frame: hsl(var(--foreground) / 0.53);
+    color: hsl(var(--foreground) / 0.68);
+    --line: hsl(var(--muted-foreground) / 0.85);
+    --edge: hsl(var(--foreground) / 0.17);
+    --frame: hsl(var(--foreground) / 0.48);
     --face: hsl(var(--background));
-    --signal: theme(colors.blue-core);
-    --tint: color-mix(in srgb, theme(colors.blue-core) 9%, var(--face));
+    --signal: color-mix(in srgb, theme(colors.blue-core) 60%, hsl(var(--muted-foreground)));
+    --tint: color-mix(in srgb, var(--signal) 8%, var(--face));
   }
 
   .dark .concept-figure {
     --face: color-mix(in srgb, theme(colors.silver-dark) 38%, hsl(var(--background)));
-    --frame: hsl(var(--foreground) / 0.44);
-    --signal: theme(colors.blue.500);
-    --tint: color-mix(in srgb, theme(colors.blue-core) 18%, var(--face));
+    --frame: hsl(var(--foreground) / 0.4);
+    --tint: color-mix(in srgb, var(--signal) 14%, var(--face));
   }
 
   .feature-connector-path {

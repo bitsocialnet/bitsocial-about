@@ -61,9 +61,9 @@ const VARIANT_WRAPPER: Record<ConceptFigureVariant, string> = {
 };
 
 const VARIANT_SVG: Record<ConceptFigureVariant, string> = {
-  header: "mx-auto block h-auto w-full max-w-[22rem]",
-  band: "mx-auto block h-auto w-full max-w-[21rem]",
-  stage: "mx-auto block h-auto w-full",
+  header: "mx-auto block h-auto w-11/12 max-w-[18rem]",
+  band: "mx-auto block h-auto w-11/12 max-w-[17rem]",
+  stage: "mx-auto block h-auto w-5/6",
 };
 
 /** Each drawing restates the adjacent localized copy without adding text or motion. */
@@ -87,7 +87,7 @@ export default function ConceptFigure({
         className={cn("concept-figure", VARIANT_SVG[variant], svgClassName)}
         fill="none"
         stroke="currentColor"
-        strokeWidth={1.7}
+        strokeWidth={1.6}
         strokeLinecap="round"
         strokeLinejoin="round"
       >
