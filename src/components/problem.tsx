@@ -57,27 +57,27 @@ function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
   const keys = PROBLEM_I18N[problem.id];
 
   return (
-    <article className="glass-card surface-pad flex h-full flex-col">
-      <div className="mb-5">
-        <ConceptFigure id={problem.id} />
-      </div>
-      <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/85">
-        {t(keys.title)}
-      </h3>
-      <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
-        {t(keys.description)}
-      </p>
-      {/* Gap lives on the paragraph so the tallest card keeps it; mt-auto only bottom-aligns. */}
-      <div className="mt-auto flex flex-col gap-2 border-t border-border/50 pt-5">
-        <span className="text-micro-fluid pb-[10px] font-display uppercase tracking-[0.18em] text-muted-foreground/70">
-          {t("problem.answerLabel")}
-        </span>
-        <CardInlineCta
-          href={`#${problem.answeredBy}`}
-          onClick={(event) => onAnswerClick(event, problem.answeredBy)}
-        >
-          {t(keys.answer)}
-        </CardInlineCta>
+    <article className="glass-card flex h-full flex-col overflow-hidden">
+      <ConceptFigure id={problem.id} variant="header" />
+      <div className="surface-pad flex flex-1 flex-col">
+        <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/85">
+          {t(keys.title)}
+        </h3>
+        <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
+          {t(keys.description)}
+        </p>
+        {/* Gap lives on the paragraph so the tallest card keeps it; mt-auto only bottom-aligns. */}
+        <div className="mt-auto flex flex-col gap-2 border-t border-border/50 pt-5">
+          <span className="text-micro-fluid pb-[10px] font-display uppercase tracking-[0.18em] text-muted-foreground/70">
+            {t("problem.answerLabel")}
+          </span>
+          <CardInlineCta
+            href={`#${problem.answeredBy}`}
+            onClick={(event) => onAnswerClick(event, problem.answeredBy)}
+          >
+            {t(keys.answer)}
+          </CardInlineCta>
+        </div>
       </div>
     </article>
   );

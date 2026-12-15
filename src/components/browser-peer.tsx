@@ -51,16 +51,23 @@ function ReceiptCard({ receipt }: { receipt: Receipt }) {
   const { t } = useTranslation();
 
   return (
-    <article className="glass-card surface-pad flex h-full flex-col">
-      <ConceptFigure id={receipt.figure} />
+    <article className="glass-card flex h-full flex-col overflow-hidden">
+      <ConceptFigure
+        id={receipt.figure}
+        variant="header"
+        className="px-5 py-4 md:px-6 md:py-5"
+        svgClassName="max-w-[27rem]"
+      />
 
-      <h3 className="card-title-fluid mt-5 font-display font-semibold leading-snug text-foreground/90">
-        {t(receipt.titleKey)}
-      </h3>
+      <div className="surface-pad flex flex-1 flex-col">
+        <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/90">
+          {t(receipt.titleKey)}
+        </h3>
 
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground/85">
-        <Trans i18nKey={receipt.descriptionKey} components={richTextComponents} />
-      </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground/85 md:text-base">
+          <Trans i18nKey={receipt.descriptionKey} components={richTextComponents} />
+        </p>
+      </div>
     </article>
   );
 }
@@ -126,7 +133,7 @@ export default function BrowserPeer() {
           {t("browserPeer.supporting")}
         </m.p>
 
-        <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2 lg:gap-5">
+        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 lg:gap-5">
           {RECEIPTS.map((receipt, index) => (
             <m.div key={receipt.id} {...revealCard(20, 0.3 + index * 0.08)}>
               <ReceiptCard receipt={receipt} />

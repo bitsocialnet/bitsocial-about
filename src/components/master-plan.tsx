@@ -6,6 +6,7 @@ import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import EasterEggOverlay from "@/components/easter-egg-overlay";
 import { CHAIN_SITE_URL, DOCS_LINKS, HOOKS_SITE_URL } from "@/lib/docs-links";
+import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 const EASTER_EGG_GIF = "/spongebob-easter-egg.gif";
 const masterPlanLogoSrcSet = "/logo-small.png 64w, /apple-touch-icon.png 180w, /logo.png 640w";
@@ -238,7 +239,25 @@ function getPhases(t: TFunction): PhaseItem[] {
   ];
 }
 
-function MasterPlanIntro({ subtitle, t }: { subtitle: string; t: TFunction }) {
+function MasterPlanIntro({
+  prefersReducedMotion,
+  subtitle,
+  t,
+}: {
+  prefersReducedMotion: boolean;
+  subtitle: string;
+  t: TFunction;
+}) {
+  const reveal = (delay = 0) =>
+    prefersReducedMotion
+      ? { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
+      : {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration: 0.6, delay },
+        };
+
   return (
     <>
       <div
@@ -247,10 +266,7 @@ function MasterPlanIntro({ subtitle, t }: { subtitle: string; t: TFunction }) {
         className="scroll-mt-[99px] md:scroll-mt-[103px]"
       >
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...reveal(0)}
           className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
         >
           <a
@@ -262,19 +278,13 @@ function MasterPlanIntro({ subtitle, t }: { subtitle: string; t: TFunction }) {
         </m.div>
       </div>
       <m.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.1 }}
+        {...reveal(0.1)}
         className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
       >
         {t("masterPlan.title")}
       </m.h2>
       <m.p
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.2 }}
+        {...reveal(0.2)}
         className="home-section-lede mx-auto mb-16 text-center text-balance text-muted-foreground"
       >
         {subtitle}
@@ -283,12 +293,22 @@ function MasterPlanIntro({ subtitle, t }: { subtitle: string; t: TFunction }) {
   );
 }
 
-function TimelineLine({ showTimeline }: { showTimeline: boolean }) {
+function TimelineLine({
+  prefersReducedMotion,
+  showTimeline,
+}: {
+  prefersReducedMotion: boolean;
+  showTimeline: boolean;
+}) {
   return (
     <m.div
-      initial={{ scaleY: 0, opacity: 0 }}
-      animate={showTimeline ? { scaleY: 1, opacity: 1 } : undefined}
-      transition={{ delay: 0.5, duration: 1.5, ease: [0.4, 0, 0.2, 1] }}
+      initial={prefersReducedMotion ? { scaleY: 1, opacity: 1 } : { scaleY: 0, opacity: 0 }}
+      animate={prefersReducedMotion || showTimeline ? { scaleY: 1, opacity: 1 } : undefined}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { delay: 0.5, duration: 1.5, ease: [0.4, 0, 0.2, 1] }
+      }
       style={{ transformOrigin: "top" }}
       className="pointer-events-none absolute left-1/2 top-0 z-0 flex h-full w-0.5 -translate-x-1/2 flex-col"
       aria-hidden
@@ -346,22 +366,24 @@ function PhaseCardBody({ item }: { item: PhaseItem }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="mb-5">
-        <ConceptFigure id={item.figure} />
+      <div className="md:hidden">
+        <ConceptFigure id={item.figure} variant="header" />
       </div>
-      <PhaseLabel item={item} />
-      <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-foreground/85">
-        {item.title}
-      </h3>
-      {descriptions.map((description, index) => (
-        <p
-          key={`${item.id}-${description.id}`}
-          className={`text-muted-foreground text-sm leading-relaxed ${index > 0 ? "mt-4" : ""}`}
-        >
-          {description.content}
-        </p>
-      ))}
-      <PhaseCtas ctas={item.ctas} />
+      <div className="surface-pad flex flex-1 flex-col">
+        <PhaseLabel item={item} />
+        <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-foreground/85">
+          {item.title}
+        </h3>
+        {descriptions.map((description, index) => (
+          <p
+            key={`${item.id}-${description.id}`}
+            className={`text-muted-foreground text-sm leading-relaxed ${index > 0 ? "mt-4" : ""}`}
+          >
+            {description.content}
+          </p>
+        ))}
+        <PhaseCtas ctas={item.ctas} />
+      </div>
     </div>
   );
 }
@@ -372,39 +394,55 @@ function PhaseStep({
   index,
   isLast,
   item,
+  prefersReducedMotion,
 }: {
   epilogue: string;
   epilogueFinal: string;
   index: number;
   isLast: boolean;
   item: PhaseItem;
+  prefersReducedMotion: boolean;
 }) {
+  const isEven = index % 2 === 0;
   const phaseCardBody = <PhaseCardBody item={item} />;
+  const stepMotion = prefersReducedMotion
+    ? { animate: { x: 0 }, transition: { duration: 0 } }
+    : {
+        initial: { x: isEven ? -40 : 40 },
+        whileInView: { x: 0 },
+        viewport: { once: true },
+        transition: { delay: index * 0.08, duration: 0.5 },
+      };
 
   return (
     <m.div
-      initial={{ x: index % 2 === 0 ? -40 : 40 }}
-      whileInView={{ x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.08, duration: 0.5 }}
-      className={`flex flex-col md:flex-row items-center gap-8 ${
-        index % 2 === 0 ? "md:flex-row-reverse" : ""
-      }`}
+      {...stepMotion}
+      className="flex flex-col items-center gap-6 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center md:gap-10"
     >
-      <div className="relative z-10 flex-shrink-0">
-        <div className="size-10 rounded-full bg-background border border-border flex items-center justify-center">
-          <span className="text-sm font-display font-semibold text-muted-foreground tabular-nums">
+      {/* Center milestone node sitting directly on the vertical timeline spine */}
+      <div className="relative z-10 flex-shrink-0 md:order-2">
+        <div
+          className={`flex size-10 items-center justify-center rounded-full border bg-background ${
+            item.status
+              ? "border-blue-core/60 text-blue-glow shadow-[0_0_20px_rgba(37,99,235,0.22)]"
+              : "border-border text-muted-foreground"
+          }`}
+        >
+          <span className="text-sm font-display font-semibold tabular-nums">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
       </div>
 
+      {/* Phase card column */}
       <div
-        className={isLast ? "flex flex-1 min-w-0 max-w-lg flex-col gap-[10px]" : "flex-1 max-w-lg"}
+        className={`w-full max-w-lg ${
+          isEven ? "md:order-3 md:justify-self-start" : "md:order-1 md:justify-self-end"
+        } ${isLast ? "flex min-w-0 flex-col gap-[10px]" : ""}`}
       >
         {isLast ? (
           <>
-            <div className="glass-card surface-pad">{phaseCardBody}</div>
+            <div className="glass-card overflow-hidden">{phaseCardBody}</div>
             <div className="glass-card surface-pad">
               <p className="text-muted-foreground text-sm leading-relaxed">{epilogue}</p>
               <p className="mt-4 text-muted-foreground text-sm leading-relaxed">
@@ -413,11 +451,18 @@ function PhaseStep({
             </div>
           </>
         ) : (
-          <div className="glass-card surface-pad">{phaseCardBody}</div>
+          <div className="glass-card overflow-hidden">{phaseCardBody}</div>
         )}
       </div>
 
-      <div className="hidden md:block flex-1" />
+      {/* Opposite-axis stage schematic on desktop */}
+      <div
+        className={`hidden md:flex w-full items-center ${
+          isEven ? "md:order-1 justify-end pr-2" : "md:order-3 justify-start pl-2"
+        }`}
+      >
+        <ConceptFigure id={item.figure} variant="stage" className="max-w-[27rem]" />
+      </div>
     </m.div>
   );
 }
@@ -425,25 +470,35 @@ function PhaseStep({
 function EndLogo({
   logoAlt,
   onClick,
+  prefersReducedMotion,
   showTimeline,
 }: {
   logoAlt: string;
   onClick: () => void;
+  prefersReducedMotion: boolean;
   showTimeline: boolean;
 }) {
   return (
     <div className="flex justify-center mt-2">
       <m.button
-        initial={{ opacity: 0, scale: 0.85 }}
-        animate={showTimeline ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }}
-        transition={{
-          delay: showTimeline ? 0.5 + 1.5 : 0,
-          duration: 0.4,
-          ease: [0.4, 0, 0.2, 1],
-        }}
+        initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }}
+        animate={
+          prefersReducedMotion || showTimeline
+            ? { opacity: 1, scale: 1 }
+            : { opacity: 0, scale: 0.85 }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : {
+                delay: showTimeline ? 0.5 + 1.5 : 0,
+                duration: 0.4,
+                ease: [0.4, 0, 0.2, 1],
+              }
+        }
         onClick={onClick}
         className="js-only relative z-10 flex-shrink-0 cursor-pointer transition-all duration-300"
-        whileHover={{ scale: 1.1 }}
+        whileHover={prefersReducedMotion ? undefined : { scale: 1.1 }}
       >
         <MasterPlanLogoImage alt={logoAlt} />
       </m.button>
@@ -467,6 +522,7 @@ function PhaseTimeline({
   logoAlt,
   onEndLogoClick,
   phases,
+  prefersReducedMotion,
   showTimeline,
   timelineRef,
 }: {
@@ -475,13 +531,14 @@ function PhaseTimeline({
   logoAlt: string;
   onEndLogoClick: () => void;
   phases: PhaseItem[];
+  prefersReducedMotion: boolean;
   showTimeline: boolean;
   timelineRef: RefObject<HTMLDivElement | null>;
 }) {
   return (
     <div ref={timelineRef} className="relative w-full">
       <div className="relative w-full">
-        <TimelineLine showTimeline={showTimeline} />
+        <TimelineLine prefersReducedMotion={prefersReducedMotion} showTimeline={showTimeline} />
 
         <div className="space-y-16 md:space-y-20">
           {phases.map((item, index) => (
@@ -492,6 +549,7 @@ function PhaseTimeline({
               index={index}
               isLast={index === phases.length - 1}
               item={item}
+              prefersReducedMotion={prefersReducedMotion}
             />
           ))}
         </div>
@@ -499,13 +557,19 @@ function PhaseTimeline({
         <div aria-hidden className="h-[184px]" />
       </div>
 
-      <EndLogo logoAlt={logoAlt} onClick={onEndLogoClick} showTimeline={showTimeline} />
+      <EndLogo
+        logoAlt={logoAlt}
+        onClick={onEndLogoClick}
+        prefersReducedMotion={prefersReducedMotion}
+        showTimeline={showTimeline}
+      />
     </div>
   );
 }
 
 export default function MasterPlan() {
   const { t } = useTranslation();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [showGif, setShowGif] = useState(false);
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const showTimeline = useInView(timelineRef, {
@@ -523,13 +587,18 @@ export default function MasterPlan() {
   return (
     <section className="home-section">
       <div className="max-w-7xl mx-auto">
-        <MasterPlanIntro subtitle={masterPlanSubtitle} t={t} />
+        <MasterPlanIntro
+          prefersReducedMotion={prefersReducedMotion}
+          subtitle={masterPlanSubtitle}
+          t={t}
+        />
         <PhaseTimeline
           epilogue={masterPlanEpilogue}
           epilogueFinal={masterPlanEpilogueFinal}
           logoAlt={logoAlt}
           onEndLogoClick={() => setShowGif(true)}
           phases={phases}
+          prefersReducedMotion={prefersReducedMotion}
           showTimeline={showTimeline}
           timelineRef={timelineRef}
         />

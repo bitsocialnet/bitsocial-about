@@ -60,18 +60,20 @@ function ConcernCard({ concern }: { concern: Concern }) {
   const { t } = useTranslation();
 
   return (
-    <article className="glass-card surface-pad flex h-full flex-col">
-      <ConceptFigure id={concern.figure} />
+    <article className="glass-card flex h-full flex-col overflow-hidden">
+      <div className="surface-pad pb-5">
+        <p className="text-sm italic text-muted-foreground/55">
+          &ldquo;{t(concern.mythKey)}&rdquo;
+        </p>
 
-      <p className="mt-5 text-sm italic text-muted-foreground/55">
-        &ldquo;{t(concern.mythKey)}&rdquo;
-      </p>
+        <h3 className="card-title-fluid mt-1.5 font-display font-semibold leading-snug text-foreground/90">
+          {t(concern.realityKey)}
+        </h3>
+      </div>
 
-      <h3 className="card-title-fluid mt-1.5 font-display font-semibold leading-snug text-foreground/90">
-        {t(concern.realityKey)}
-      </h3>
+      <ConceptFigure id={concern.figure} variant="band" />
 
-      <ul className="mt-5 space-y-3 border-t border-[var(--glass-border-subtle)] pt-5">
+      <ul className="surface-pad flex flex-1 flex-col space-y-3 pt-5">
         {concern.points.map((point) => {
           const PointIcon = point.icon;
 
