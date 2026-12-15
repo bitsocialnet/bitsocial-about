@@ -1,25 +1,23 @@
 import { m } from "framer-motion";
 import {
-  AppWindow,
   Ban,
   BadgeCheck,
-  Eye,
   FileText,
   Globe,
   Network,
   ShieldCheck,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 type ConcernId = "communities" | "apps" | "media";
 
 type Concern = {
   id: ConcernId;
-  icon: LucideIcon;
+  figure: ConceptFigureId;
   mythKey: string;
   realityKey: string;
   points: Array<{ icon: LucideIcon; key: string }>;
@@ -28,7 +26,7 @@ type Concern = {
 const CONCERNS: Concern[] = [
   {
     id: "communities",
-    icon: Users,
+    figure: "community-rules",
     mythKey: "textOnlyProtocol.communities.myth",
     realityKey: "textOnlyProtocol.communities.reality",
     points: [
@@ -38,7 +36,7 @@ const CONCERNS: Concern[] = [
   },
   {
     id: "apps",
-    icon: AppWindow,
+    figure: "app-filters",
     mythKey: "textOnlyProtocol.apps.myth",
     realityKey: "textOnlyProtocol.apps.reality",
     points: [
@@ -48,7 +46,7 @@ const CONCERNS: Concern[] = [
   },
   {
     id: "media",
-    icon: Eye,
+    figure: "text-only",
     mythKey: "textOnlyProtocol.media.myth",
     realityKey: "textOnlyProtocol.media.reality",
     points: [
@@ -60,26 +58,22 @@ const CONCERNS: Concern[] = [
 
 function ConcernCard({ concern }: { concern: Concern }) {
   const { t } = useTranslation();
-  const Icon = concern.icon;
 
   return (
-    <article className="glass-card surface-pad flex h-full flex-col">
-      <span
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-core/40 bg-blue-core/[0.08] text-blue-glow dark:border-blue-core/55 dark:bg-blue-core/[0.16]"
-        aria-hidden
-      >
-        <Icon className="h-4 w-4" />
-      </span>
+    <article className="glass-card flex h-full flex-col overflow-hidden">
+      <div className="surface-pad pb-5">
+        <p className="text-sm italic text-muted-foreground/55">
+          &ldquo;{t(concern.mythKey)}&rdquo;
+        </p>
 
-      <p className="mt-4 text-sm italic text-muted-foreground/55">
-        &ldquo;{t(concern.mythKey)}&rdquo;
-      </p>
+        <h3 className="card-title-fluid mt-1.5 font-display font-semibold leading-snug text-foreground/90">
+          {t(concern.realityKey)}
+        </h3>
+      </div>
 
-      <h3 className="card-title-fluid mt-1.5 font-display font-semibold leading-snug text-foreground/90">
-        {t(concern.realityKey)}
-      </h3>
+      <ConceptFigure id={concern.figure} variant="band" />
 
-      <ul className="mt-5 space-y-3 border-t border-[var(--glass-border-subtle)] pt-5">
+      <ul className="surface-pad flex flex-1 flex-col space-y-3 pt-5">
         {concern.points.map((point) => {
           const PointIcon = point.icon;
 

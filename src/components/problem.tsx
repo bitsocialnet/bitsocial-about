@@ -1,8 +1,8 @@
 import { m } from "framer-motion";
-import { KeyRound, Scale, ServerCrash } from "lucide-react";
-import { type ComponentType, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CardInlineCta from "@/components/card-inline-cta";
+import ConceptFigure from "@/components/concept-figure";
 import { rememberScrollReturn } from "@/lib/scroll-return";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 import { triggerFeatureGlow } from "@/lib/utils";
@@ -12,7 +12,6 @@ type ProblemId = "rented-identity" | "single-owner" | "one-rulebook";
 interface Problem {
   /** Feature card id this consequence is answered by, mirrored 1:1 in the Core Features order. */
   answeredBy: string;
-  icon: ComponentType<{ className?: string }>;
   id: ProblemId;
 }
 
@@ -36,9 +35,9 @@ const PROBLEM_I18N: Record<ProblemId, { answer: string; description: string; tit
 };
 
 const PROBLEMS: Problem[] = [
-  { id: "rented-identity", icon: KeyRound, answeredBy: "cryptographic-property" },
-  { id: "single-owner", icon: ServerCrash, answeredBy: "no-servers" },
-  { id: "one-rulebook", icon: Scale, answeredBy: "no-global-bans" },
+  { id: "rented-identity", answeredBy: "cryptographic-property" },
+  { id: "single-owner", answeredBy: "no-servers" },
+  { id: "one-rulebook", answeredBy: "no-global-bans" },
 ];
 
 const CARD_FOCUS_TRANSITION = {
@@ -55,34 +54,30 @@ interface ProblemCardProps {
 
 function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
   const { t } = useTranslation();
-  const Icon = problem.icon;
   const keys = PROBLEM_I18N[problem.id];
 
   return (
-    <article className="glass-card surface-pad flex h-full flex-col">
-      <span
-        aria-hidden="true"
-        className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-background/40 text-muted-foreground"
-      >
-        <Icon className="h-5 w-5" />
-      </span>
-      <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/85">
-        {t(keys.title)}
-      </h3>
-      <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
-        {t(keys.description)}
-      </p>
-      {/* Gap lives on the paragraph so the tallest card keeps it; mt-auto only bottom-aligns. */}
-      <div className="mt-auto flex flex-col gap-2 border-t border-border/50 pt-5">
-        <span className="text-micro-fluid pb-[10px] font-display uppercase tracking-[0.18em] text-muted-foreground/70">
-          {t("problem.answerLabel")}
-        </span>
-        <CardInlineCta
-          href={`#${problem.answeredBy}`}
-          onClick={(event) => onAnswerClick(event, problem.answeredBy)}
-        >
-          {t(keys.answer)}
-        </CardInlineCta>
+    <article className="glass-card flex h-full flex-col overflow-hidden">
+      <ConceptFigure id={problem.id} variant="header" />
+      <div className="surface-pad flex flex-1 flex-col">
+        <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/85">
+          {t(keys.title)}
+        </h3>
+        <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
+          {t(keys.description)}
+        </p>
+        {/* Gap lives on the paragraph so the tallest card keeps it; mt-auto only bottom-aligns. */}
+        <div className="mt-auto flex flex-col gap-2 border-t border-border/50 pt-5">
+          <span className="text-micro-fluid pb-[10px] font-display uppercase tracking-[0.18em] text-muted-foreground/70">
+            {t("problem.answerLabel")}
+          </span>
+          <CardInlineCta
+            href={`#${problem.answeredBy}`}
+            onClick={(event) => onAnswerClick(event, problem.answeredBy)}
+          >
+            {t(keys.answer)}
+          </CardInlineCta>
+        </div>
       </div>
     </article>
   );

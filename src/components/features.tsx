@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
+import ConceptFigure from "@/components/concept-figure";
 import { DOCS_LINKS, STATS_LINKS, isDocsPath, isStatsPath } from "@/lib/docs-links";
 import { rememberScrollReturn } from "@/lib/scroll-return";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
@@ -478,36 +479,42 @@ export default function Features() {
                   <div className="flex-1 w-full md:w-1/2">
                     <div
                       ref={setFeatureCardRef(feature.id)}
-                      className="glass-card surface-pad flex h-full flex-col"
+                      className="glass-card flex h-full flex-col overflow-hidden"
                     >
-                      <h3 className="mb-4">
-                        <button
-                          type="button"
-                          onClick={() => handleTitleClick(feature.id)}
-                          className="touch-target js-only interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/85 focus-visible:outline-none"
-                        >
-                          {featureTitleFromTaglineSegments(t, feature.id)}
-                        </button>
-                        <noscript>
-                          <a
-                            href="#hero-tagline"
-                            className="touch-target nojs-inline interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/85 focus-visible:outline-none"
+                      <div className="md:hidden">
+                        <ConceptFigure id={feature.id} variant="header" />
+                      </div>
+                      <div className="surface-pad flex flex-1 flex-col">
+                        <h3 className="mb-4">
+                          <button
+                            type="button"
+                            onClick={() => handleTitleClick(feature.id)}
+                            className="touch-target js-only interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/85 focus-visible:outline-none"
                           >
                             {featureTitleFromTaglineSegments(t, feature.id)}
-                          </a>
-                        </noscript>
-                      </h3>
-                      <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
-                        {feature.description}
-                      </p>
-                      <div className="mt-4 flex justify-end rtl:justify-start md:hidden -mb-2 -mr-2 rtl:-ml-2 rtl:mr-0">
-                        <MobileFeatureCta feature={feature} />
+                          </button>
+                          <noscript>
+                            <a
+                              href="#hero-tagline"
+                              className="touch-target nojs-inline interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/85 focus-visible:outline-none"
+                            >
+                              {featureTitleFromTaglineSegments(t, feature.id)}
+                            </a>
+                          </noscript>
+                        </h3>
+                        <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                          {feature.description}
+                        </p>
+                        <div className="mt-4 flex justify-end rtl:justify-start md:hidden -mb-2 -mr-2 rtl:-ml-2 rtl:mr-0">
+                          <MobileFeatureCta feature={feature} />
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Feature CTA */}
-                  <div className="hidden md:flex flex-1 w-full md:w-1/2 items-center justify-center">
+                  {/* Desktop Stage Schematic + Feature CTA */}
+                  <div className="hidden md:flex flex-1 w-full md:w-1/2 flex-col items-center justify-center gap-6 px-4">
+                    <ConceptFigure id={feature.id} variant="stage" />
                     <FeatureCta feature={feature} className={featureCtaClassName} />
                   </div>
                 </m.div>
