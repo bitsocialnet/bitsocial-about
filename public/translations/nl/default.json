@@ -220,12 +220,12 @@
           "nostr": "Relays leveren berichten af",
           "bluesky": "Apps tonen geïndexeerde berichten",
           "bitsocial": "Lezers kunnen berichten rechtstreeks aan elkaar leveren",
-          "detail": "Je browser kan berichten rechtstreeks bij peers ophalen en verifiëren. Peers kunnen de belasting van het leveren van berichten verdelen.",
+          "detail": "Je browser kan berichten rechtstreeks bij andere peers ophalen en ze verifiëren. Lezers met een kopie kunnen helpen het bericht aan de volgende lezer te leveren.",
           "detailBluesky": "Accountservers slaan berichten op. Apps indexeren ze voor lezers.",
           "mastodon": "Servers wisselen kopieën uit",
-          "detailMastodon": "Posts worden door een instantie gehost en daarna als ActivityPub-objecten gefedereerd.",
+          "detailMastodon": "Je server stuurt kopieën van berichten naar de servers van je volgers.",
           "farcaster": "Apps lezen gegevens van Snapchain-nodes",
-          "detailFarcaster": "Identiteit is on-chain, terwijl casts en andere berichten op Snapchain worden opgeslagen.",
+          "detailFarcaster": "Snapchain-nodes slaan berichten op en stellen ze beschikbaar aan apps.",
           "lens": "Apps halen berichten uit externe opslag",
           "detailLens": "Apps indexeren berichten op de blockchain en halen de tekst uit externe opslag.",
           "deso": "Nodes leveren berichten uit de blockchain",
@@ -233,7 +233,7 @@
           "steemit": "Steem-nodes leveren berichten",
           "detailSteemit": "Steem-nodes slaan berichten en reacties op.",
           "lemmy": "Instanties wisselen kopieën uit",
-          "detailNostr": "Relays houden posts online en bezorgen ze aan lezers.",
+          "detailNostr": "Relays houden berichten online en leveren ze af bij de lezers.",
           "detailLemmy": "De thuisserver stuurt berichten door naar andere servers."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Clients doorzoeken relays en volgen gedeelde links",
           "bluesky": "Zoeken, aangepaste feeds en aanbevelingen",
           "bitsocial": "Overzichten in apps, zoeken en gedeelde links",
-          "detail": "Routers vinden peers voor een bekend communityadres.",
+          "detail": "Op Bitsocial kan een app een lijst met community’s tonen. Heb je al een adres, dan kun je daarmee rechtstreeks peers vinden.",
           "mastodon": "Lokale tijdlijnen, hashtags en de zoekfunctie",
           "farcaster": "Kanalen, accounts die je volgt en aanbevelingen van apps",
           "lens": "Apps bevelen groepen en feeds aan",
@@ -275,7 +275,7 @@
           "nostr": "Relays kunnen groepsberichten beperken",
           "bluesky": "Auteurs kunnen reacties beperken",
           "bitsocial": "Vraag een controle vóór het plaatsen",
-          "detail": "Nieuwkomers kunnen een CAPTCHA krijgen.",
+          "detail": "Je kunt nieuwkomers vragen een CAPTCHA op te lossen voordat hun eerste bericht verschijnt.",
           "detailBluesky": "Auteurs kunnen reacties beperken. In Spaces kun je beperken wie lid mag worden.",
           "mastodon": "Servers kunnen accounts blokkeren bij misbruik",
           "detailMastodon": "De serverregels en de zichtbaarheid van het bericht beperken wie kan reageren.",
@@ -304,15 +304,15 @@
           "steemit": "Berichten verbruiken resourcecredits",
           "costLabel": "Publicatiekosten",
           "noFee": "Geen netwerkkosten per bericht",
-          "detailNostr": "Een NIP-29-groep staat op één relay, die de posts ervan accepteert of weigert.",
-          "detailBluesky": "Accountservers slaan berichten op. Apps indexeren ze voor lezers. Je ID kan meeverhuizen. Je server bewaart meestal de ondertekeningssleutel.",
-          "detailMastodon": "Je server regelt de hosting en het herstel van je account. Het adres van je account bevat de domeinnaam van je server.",
+          "detailNostr": "Een NIP-29-groep heeft een relay nodig om berichten te accepteren en op te slaan. Je kunt een bestaande relay gebruiken of er zelf een draaien.",
+          "detailBluesky": "Om je Bluesky-account zelf te hosten, heb je een publiek bereikbare server en een domeinnaam nodig. Een aanbieder kan beide voor je regelen.",
+          "detailMastodon": "Je kunt je bij een bestaande server aansluiten. Voor een eigen server heb je een domeinnaam nodig en moet de server publiek bereikbaar zijn.",
           "detailFarcaster": "Farcaster deelt berichten tussen apps. Op Bitsocial kan elk forum berichten accepteren zonder opslagruimte op het netwerk te huren.",
-          "detailLens": "Beide kunnen reacties vóór publicatie beperken. Bitsocial voert de controles uit op de node van je community zonder blockchaintransactie.",
+          "detailLens": "Een app kan de gaskosten voor je betalen. Voor een bericht op Bitsocial is geen blockchaintransactie nodig.",
           "detailDeso": "DeSo biedt apps een gedeelde openbare geschiedenis. Met Bitsocial kun je alleen je eigen community hosten en zonder netwerkkosten posten.",
-          "detailSteemit": "Steemit beloont deelname met tokens. Bitsocial-community’s bepalen hun eigen publicatieregels zonder staking te vereisen.",
-          "detailLemmy": "Eén instantie kan veel forums voor haar leden hosten. Het adres van de community is gekoppeld aan de thuisserver.",
-          "detail": "Een thuiscomputer kan een kleine community hosten. Het communityknooppunt moet online zijn om berichten te accepteren."
+          "detailSteemit": "Steem beperkt het plaatsen van berichten met resourcecredits. Bitsocial-community’s kunnen berichten accepteren zonder te controleren hoeveel tokens je hebt vastgezet.",
+          "detailLemmy": "Eén server kan veel forums hosten. Het adres van elk forum bevat de domeinnaam van die server.",
+          "detail": "Je kunt een kleine community op een thuiscomputer hosten. De node van de community moet online zijn om berichten te accepteren."
         },
         "portability": {
           "label": "Je community verhuizen",
@@ -327,7 +327,7 @@
           "steemit": "Compatibele apps delen communitygegevens",
           "detailNostr": "Een andere relay kan de groep of een afsplitsing onder dezelfde ID hosten.",
           "detailBluesky": "Accounts kunnen van host wisselen. Groepen in de bèta hebben hun eigen overdraagbare ID’s.",
-          "detailMastodon": "Je kunt je volgers overzetten naar een nieuw account. Oude berichten blijven op het oude account staan.",
+          "detailMastodon": "Een beheerder kan een server verhuizen met behoud van de domeinnaam. Als je van account wisselt, kun je je volgers meenemen. Oude berichten blijven achter.",
           "detailFarcaster": "Kanaalinstellingen staan in de client. Je account werkt in meerdere apps.",
           "detailLens": "Apps kunnen een groep op Lens Chain delen.",
           "detailDeso": "Apps kunnen gegevens en lidmaatschappen op de blockchain hergebruiken.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Bronnen:",
       "docsLink": "Lees de volledige vergelijking in de documentatie",
       "docsLinksLabel": "Volledige vergelijkingen in de documentatie:"
+    },
+    "result": {
+      "benefit": "Voordeel",
+      "limit": "Beperking",
+      "neutral": "Neutraal"
     }
   },
   "masterPlan": {

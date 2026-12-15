@@ -220,12 +220,12 @@
           "nostr": "Els relays distribueixen les publicacions",
           "bluesky": "Les apps mostren publicacions indexades",
           "bitsocial": "Els lectors poden intercanviar publicacions directament",
-          "detail": "El navegador pot obtenir publicacions directament dels parells i verificar-les. Els iguals es poden repartir la feina de servir les publicacions.",
+          "detail": "El navegador pot obtenir les publicacions directament dels parells i verificar-les. Els lectors que en tenen una còpia poden ajudar a fer-la arribar al lector següent.",
           "detailBluesky": "Els servidors dels comptes desen les publicacions. Les aplicacions les indexen per als lectors.",
           "mastodon": "Els servidors intercanvien còpies",
-          "detailMastodon": "Les publicacions les allotja una instància i després es federen com a objectes d'ActivityPub.",
+          "detailMastodon": "El teu servidor envia còpies de les publicacions als servidors dels teus seguidors.",
           "farcaster": "Les apps llegeixen dades de nodes de Snapchain",
-          "detailFarcaster": "La identitat és a la cadena de blocs, mentre que els casts i els altres missatges es desen a Snapchain.",
+          "detailFarcaster": "Els nodes de Snapchain desen els missatges i els proporcionen a les aplicacions.",
           "lens": "Les apps obtenen publicacions d’un emmagatzematge extern",
           "detailLens": "Les aplicacions indexen les publicacions de la cadena de blocs i en recuperen el text de l’emmagatzematge extern.",
           "deso": "Els nodes serveixen les publicacions de la cadena",
@@ -233,7 +233,7 @@
           "steemit": "Els nodes de Steem serveixen publicacions",
           "detailSteemit": "Els nodes de Steem emmagatzemen publicacions i comentaris.",
           "lemmy": "Les instàncies intercanvien còpies",
-          "detailNostr": "Els relays mantenen les publicacions en línia i les lliuren als lectors.",
+          "detailNostr": "Els relays mantenen les publicacions disponibles en línia i les fan arribar als lectors.",
           "detailLemmy": "El servidor d’origen reenvia les publicacions a altres servidors."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Els clients cerquen als relays i segueixen els enllaços compartits",
           "bluesky": "Cerca, canals personalitzats i recomanacions",
           "bitsocial": "Directoris de les aplicacions, cerca i enllaços compartits",
-          "detail": "Els encaminadors localitzen parells a partir de l’adreça de la comunitat.",
+          "detail": "A Bitsocial, una aplicació pot mostrar una llista de comunitats. Si ja tens una adreça, pots fer-la servir per trobar parells directament.",
           "mastodon": "Cronologies locals, etiquetes i cerca",
           "farcaster": "Canals, comptes que segueixes i recomanacions de les aplicacions",
           "lens": "Les aplicacions recomanen grups i canals de contingut",
@@ -275,7 +275,7 @@
           "nostr": "Els relays poden limitar qui publica al grup",
           "bluesky": "Els autors poden limitar les respostes",
           "bitsocial": "Demana una prova abans de publicar",
-          "detail": "Es pot demanar als nouvinguts que resolguin un CAPTCHA.",
+          "detail": "Pots demanar als nouvinguts que resolguin un CAPTCHA abans que aparegui la seva primera publicació.",
           "detailBluesky": "Els autors poden limitar les respostes. A Spaces es pot restringir l’admissió de membres.",
           "mastodon": "Els servidors poden bloquejar comptes abusius",
           "detailMastodon": "Les normes del servidor i la visibilitat de la publicació limiten les respostes.",
@@ -304,15 +304,15 @@
           "steemit": "Publicar consumeix crèdits de recursos",
           "costLabel": "Cost de publicar",
           "noFee": "Cap comissió de xarxa per publicació",
-          "detailNostr": "Un grup NIP-29 viu en un sol relay, que accepta o rebutja les seves publicacions.",
-          "detailBluesky": "Els servidors dels comptes desen les publicacions. Les aplicacions les indexen per als lectors. Pots traslladar el teu identificador. Normalment el servidor guarda la clau de signatura.",
-          "detailMastodon": "El teu servidor s’encarrega de l’allotjament i de recuperar el compte. L’adreça del teu compte inclou el domini del servidor.",
+          "detailNostr": "Un grup NIP-29 necessita un relay per acceptar i desar les publicacions. En pots fer servir un d’existent o posar en marxa el teu.",
+          "detailBluesky": "Per allotjar tu mateix un compte de Bluesky, et calen un servidor accessible des d’internet i un domini. Un proveïdor se’n pot encarregar per tu.",
+          "detailMastodon": "Et pots unir a un servidor existent. Per gestionar el teu propi servidor, et calen un domini i un servidor accessible des d’internet.",
           "detailFarcaster": "Farcaster comparteix publicacions entre aplicacions. A Bitsocial, cada fòrum pot acceptar publicacions sense pagar pel lloguer d’espai d’emmagatzematge a la xarxa.",
-          "detailLens": "Tots dos poden restringir les respostes abans de publicar-les. Bitsocial fa les comprovacions al node de la teva comunitat sense cap transacció a la cadena de blocs.",
+          "detailLens": "Una aplicació pot pagar la comissió de gas per tu. Publicar a Bitsocial no requereix cap transacció a la cadena de blocs.",
           "detailDeso": "DeSo ofereix a les aplicacions un historial públic compartit. Amb Bitsocial pots allotjar només la teva comunitat i publicar sense comissions de xarxa.",
-          "detailSteemit": "Steemit premia la participació amb tokens. Les comunitats de Bitsocial trien les regles de publicació sense exigir tokens en staking.",
-          "detailLemmy": "Una sola instància pot allotjar molts fòrums per als seus membres. L’adreça de la comunitat està lligada al servidor d’origen.",
-          "detail": "Un ordinador de casa pot allotjar una comunitat petita. El node de la comunitat ha d’estar en línia per acceptar publicacions."
+          "detailSteemit": "Steem fa servir crèdits de recursos per limitar les publicacions. Les comunitats de Bitsocial poden acceptar publicacions sense comprovar quants tokens tens bloquejats en staking.",
+          "detailLemmy": "Un sol servidor pot allotjar molts fòrums. L’adreça de cada fòrum inclou el domini d’aquell servidor.",
+          "detail": "Un ordinador domèstic pot allotjar una comunitat petita. El node de la comunitat ha d’estar connectat per acceptar publicacions."
         },
         "portability": {
           "label": "Traslladar la comunitat",
@@ -327,7 +327,7 @@
           "steemit": "Les apps compatibles comparteixen registres de la comunitat",
           "detailNostr": "Un altre relay pot allotjar el grup o una bifurcació amb el mateix identificador.",
           "detailBluesky": "Els comptes poden canviar d’allotjament. Els grups en beta tenen identificadors propis i transferibles.",
-          "detailMastodon": "Pots traslladar els seguidors a un compte nou. Les publicacions anteriors es queden al compte antic.",
+          "detailMastodon": "Un administrador pot traslladar el servidor i conservar-ne el domini. Si canvies de compte, et pots endur els seguidors. Les publicacions antigues es queden al compte anterior.",
           "detailFarcaster": "La configuració del canal es desa al client. El teu compte funciona en diverses aplicacions.",
           "detailLens": "Les aplicacions poden compartir un grup a Lens Chain.",
           "detailDeso": "Les aplicacions poden reutilitzar els registres i les afiliacions de la cadena de blocs.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Fonts:",
       "docsLink": "Llegeix la comparació completa a la documentació",
       "docsLinksLabel": "Comparacions completes a la documentació:"
+    },
+    "result": {
+      "benefit": "Avantatge",
+      "limit": "Limitació",
+      "neutral": "Neutre"
     }
   },
   "masterPlan": {

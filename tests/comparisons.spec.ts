@@ -32,14 +32,18 @@ test("each comparison opens with its key difference and exposes the evidence", a
 test("marks follow the claim on both sides of the Nostr table", async ({ page }) => {
   await page.goto("/?lang=en#nostr-comparison");
   const table = page.getByRole("dialog").getByRole("table");
-  const cells = (name: string) =>
-    table.getByRole("row").filter({ hasText: name }).locator("[data-result]");
-  await expect(cells("Reader-to-reader sharing").first()).toHaveAttribute("data-result", "limit");
-  await expect(cells("Reader-to-reader sharing").last()).toHaveAttribute("data-result", "benefit");
-  await expect(cells("Moving your community").first()).toHaveAttribute("data-result", "neutral");
-  await expect(cells("Account ownership").first()).toHaveAttribute("data-result", "benefit");
-  await expect(cells("Account ownership").last()).toHaveAttribute("data-result", "benefit");
-  await expect(cells("The tradeoff").last()).toHaveAttribute("data-result", "neutral");
+  const claims = (topic: string) =>
+    table.getByRole("row").filter({ hasText: topic }).getByRole("cell");
+  await expect(claims("Reader-to-reader sharing").first()).toHaveAccessibleName(
+    "Limitation Relays deliver posts",
+  );
+  await expect(claims("Reader-to-reader sharing").last()).toHaveAccessibleName(
+    "Advantage Readers can help deliver posts",
+  );
+  await expect(claims("Moving your community").first()).toHaveAccessibleName(/^Neutral /);
+  await expect(claims("Account ownership").first()).toHaveAccessibleName(/^Advantage /);
+  await expect(claims("Account ownership").last()).toHaveAccessibleName(/^Advantage /);
+  await expect(claims("The tradeoff").last()).toHaveAccessibleName(/^Neutral /);
 });
 
 test.describe("with touch input", () => {

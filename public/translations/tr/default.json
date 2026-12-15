@@ -220,12 +220,12 @@
           "nostr": "Gönderileri relay’ler iletir",
           "bluesky": "Uygulamalar dizine eklenen gönderileri gösterir",
           "bitsocial": "Okurlar gönderileri doğrudan birbirlerine iletebilir",
-          "detail": "Tarayıcınız gönderileri doğrudan eşlerden alıp doğrulayabilir. Eşler, gönderileri okuyuculara iletme yükünü paylaşabilir.",
+          "detail": "Tarayıcınız gönderileri doğrudan eşlerden alıp doğrulayabilir. Bir kopyası olan okurlar gönderiyi bir sonraki okura iletmeye yardımcı olabilir.",
           "detailBluesky": "Hesap sunucuları gönderileri saklar. Uygulamalar bunları okuyucular için dizine ekler.",
           "mastodon": "Sunucular kopyaları paylaşır",
-          "detailMastodon": "Gönderiler bir sunucuda barındırılır, ardından ActivityPub nesneleri olarak federasyonla dağıtılır.",
+          "detailMastodon": "Sunucunuz, gönderilerin kopyalarını takipçilerinizin sunucularına gönderir.",
           "farcaster": "Uygulamalar Snapchain düğümlerinden veri okur",
-          "detailFarcaster": "Kimlik zincir üzerindedir, casts ve diğer mesajlar ise Snapchain'de depolanır.",
+          "detailFarcaster": "Snapchain düğümleri iletileri saklar ve uygulamalara sunar.",
           "lens": "Uygulamalar gönderileri harici depolamadan alır",
           "detailLens": "Uygulamalar zincirdeki gönderileri dizine ekler ve metinlerini harici depolama alanından alır.",
           "deso": "Düğümler zincirdeki gönderileri sunar",
@@ -233,7 +233,7 @@
           "steemit": "Steem düğümleri gönderileri sunar",
           "detailSteemit": "Steem düğümleri gönderileri ve yorumları saklar.",
           "lemmy": "Lemmy sunucuları kopyaları paylaşır",
-          "detailNostr": "Relay’ler gönderileri online tutar ve okuyuculara ulaştırır.",
+          "detailNostr": "Aktarıcılar gönderileri çevrimiçi erişime açık tutar ve okurlara iletir.",
           "detailLemmy": "Ana sunucu gönderileri diğer sunuculara iletir."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "İstemciler relay’lerde arama yapar ve paylaşılan bağlantıları takip eder",
           "bluesky": "Arama, özel akışlar ve öneriler",
           "bitsocial": "Uygulama dizinleri, arama ve paylaşılan bağlantılar",
-          "detail": "Yönlendiriciler bilinen topluluk adresinden eşleri bulur.",
+          "detail": "Bitsocial’da uygulamalar toplulukları listeleyebilir. Elinizde bir adres varsa bu adresi kullanarak eşleri doğrudan bulabilirsiniz.",
           "mastodon": "Yerel zaman akışları, etiketler ve arama",
           "farcaster": "Kanallar, takip ettiğiniz hesaplar ve uygulama önerileri",
           "lens": "Uygulamalar grup ve akış önerir",
@@ -275,7 +275,7 @@
           "nostr": "Relay’ler gruptaki paylaşımları kısıtlayabilir",
           "bluesky": "Yazarlar yanıtları sınırlayabilir",
           "bitsocial": "Paylaşımdan önce doğrulama isteyin",
-          "detail": "Yeni gelenlerden CAPTCHA çözmeleri istenebilir.",
+          "detail": "Yeni katılanlardan ilk gönderileri görünmeden önce bir CAPTCHA çözmelerini isteyebilirsiniz.",
           "detailBluesky": "Yazarlar yanıtları sınırlayabilir. Spaces ile üyelik kısıtlanabilir.",
           "mastodon": "Sunucular kural ihlali yapan hesapları engelleyebilir",
           "detailMastodon": "Sunucu kuralları ve gönderinin görünürlüğü yanıtları sınırlar.",
@@ -304,15 +304,15 @@
           "steemit": "Gönderiler kaynak kredisi kullanır",
           "costLabel": "Gönderi maliyeti",
           "noFee": "Gönderi başına ağ ücreti yok",
-          "detailNostr": "Bir NIP-29 grubu tek bir relay’de yaşar; bu relay grubun gönderilerini kabul eder veya reddeder.",
-          "detailBluesky": "Hesap sunucuları gönderileri saklar. Uygulamalar bunları okuyucular için dizine ekler. Kimliğinizi taşıyabilirsiniz. İmzalama anahtarı genellikle sunucunuzda saklanır.",
-          "detailMastodon": "Barındırma ve hesap kurtarma işlemlerini sunucunuz yürütür. Hesap adresiniz sunucunuzun alan adını içerir.",
+          "detailNostr": "Bir NIP-29 grubunun gönderileri kabul edip saklamak için bir aktarıcıya ihtiyacı vardır. Mevcut bir aktarıcıyı kullanabilir veya kendi aktarıcınızı çalıştırabilirsiniz.",
+          "detailBluesky": "Bluesky hesabınızı kendiniz barındırmak için internetten erişilebilen bir sunucu ve bir alan adı gerekir. Bir hizmet sağlayıcı ikisini de sizin için yönetebilir.",
+          "detailMastodon": "Mevcut bir sunucuya katılabilirsiniz. Kendi sunucunuzu işletmek için bir alan adına ve internetten erişilebilen bir sunucuya ihtiyacınız vardır.",
           "detailFarcaster": "Farcaster gönderileri uygulamalar arasında paylaşır. Bitsocial’da her forum ağda depolama alanı kiralamadan gönderi kabul edebilir.",
-          "detailLens": "İki ağ da yanıtları yayımlanmadan önce kısıtlayabilir. Bitsocial kontrolleri topluluğunuzun düğümünde blokzincir işlemi olmadan yapar.",
+          "detailLens": "Bir uygulama gas ücretini sizin için ödeyebilir. Bitsocial’da gönderi paylaşmak için blokzincir işlemi gerekmez.",
           "detailDeso": "DeSo uygulamalara herkese açık ortak bir geçmiş sunar. Bitsocial ile yalnızca kendi topluluğunuzu barındırabilir ve ağ ücreti ödemeden paylaşım yapabilirsiniz.",
-          "detailSteemit": "Steemit katılımı tokenlarla ödüllendirir. Bitsocial toplulukları staking şartı koymadan paylaşım kurallarını seçer.",
-          "detailLemmy": "Tek bir sunucu, üyeleri için birçok forum barındırabilir. Topluluğun adresi ana sunucusuna bağlıdır.",
-          "detail": "Bir ev bilgisayarı küçük bir topluluğu barındırabilir. Gönderileri kabul etmek için topluluk düğümü çevrimiçi olmalıdır."
+          "detailSteemit": "Steem, gönderi paylaşımını sınırlamak için kaynak kredileri kullanır. Bitsocial toplulukları ne kadar token kilitlediğinizi kontrol etmeden gönderilerinizi kabul edebilir.",
+          "detailLemmy": "Tek bir sunucu birçok forumu barındırabilir. Her forumun adresinde o sunucunun alan adı yer alır.",
+          "detail": "Evdeki bilgisayarınızda küçük bir topluluk barındırabilirsiniz. Gönderileri kabul etmek için topluluk düğümünün çevrimiçi olması gerekir."
         },
         "portability": {
           "label": "Topluluğu taşıma",
@@ -327,7 +327,7 @@
           "steemit": "Uyumlu uygulamalar topluluk kayıtlarını paylaşır",
           "detailNostr": "Başka bir relay aynı kimlikle grubu veya bir çatalını barındırabilir.",
           "detailBluesky": "Hesaplar farklı barındırma sağlayıcılarına taşınabilir. Betadaki grupların kendilerine ait taşınabilir kimlikleri vardır.",
-          "detailMastodon": "Takipçilerinizi yeni bir hesaba taşıyabilirsiniz. Eski gönderiler önceki hesapta kalır.",
+          "detailMastodon": "Bir yönetici alan adını koruyarak sunucuyu taşıyabilir. Hesap değiştirirseniz takipçilerinizi de taşıyabilirsiniz. Eski gönderiler önceki hesabınızda kalır.",
           "detailFarcaster": "Kanal ayarları istemcide saklanır. Hesabınız farklı uygulamalarda çalışır.",
           "detailLens": "Uygulamalar Lens Chain üzerinde aynı grubu paylaşabilir.",
           "detailDeso": "Uygulamalar zincirdeki kayıtları ve üyelikleri yeniden kullanabilir.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Kaynaklar:",
       "docsLink": "Karşılaştırmanın tamamını belgelerde okuyun",
       "docsLinksLabel": "Belgelerdeki tam karşılaştırmalar:"
+    },
+    "result": {
+      "benefit": "Avantaj",
+      "limit": "Kısıtlama",
+      "neutral": "Nötr"
     }
   },
   "masterPlan": {

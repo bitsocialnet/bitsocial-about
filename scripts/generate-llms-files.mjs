@@ -829,7 +829,10 @@ function buildLandingData(translations) {
 
 function renderLandingShortIndex(landing, heading = "Landing page highlights") {
   const deepServices = landing.deepComparison.services.map((service) => service.label).join(", ");
-  const deepRows = landing.deepComparison.rows.map((row) => row.label.toLowerCase()).join(", ");
+  const deepRows = landing.deepComparison.rows
+    .filter((row) => row.id !== "hosting")
+    .map((row) => row.label.toLowerCase())
+    .join(", ");
   const challengeOptions = landing.arbitraryChallenges.options.join(", ");
 
   return collapseBlankLines(`
@@ -840,7 +843,7 @@ function renderLandingShortIndex(landing, heading = "Landing page highlights") {
 - [Core features](${siteOrigin}/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
 - [Browser P2P](${siteOrigin}/#browser-peer): ${landing.browserPeer.supporting}
 - [Sanctuary comparison](${siteOrigin}/#decentralized): Compares ${landing.comparison.approaches.join("; ")} on hosting, content delivery, scaling, spam protection and posting costs.
-- [Deep comparison tables](${siteOrigin}/#nostr-comparison): Sourced modal tables compare Bitsocial with ${deepServices} on ${deepRows} and posting costs.
+- [Deep comparison tables](${siteOrigin}/#nostr-comparison): Sourced tables compare Bitsocial with ${deepServices} on ${deepRows}. The server and relay comparisons also cover hosting. The blockchain comparisons cover posting costs.
 - [Arbitrary Challenges](${siteOrigin}/#arbitrary-challenges): ${landing.arbitraryChallenges.supporting} Example modules include ${challengeOptions}.
 - [Text-only Protocol](${siteOrigin}/#text-only-protocol): ${landing.textOnlyProtocol.supporting}
 - [Adoption thesis](${siteOrigin}/#adoption-thesis): ${landing.adoptionThesis.supporting}

@@ -220,12 +220,12 @@
           "nostr": "Reléer leverer innlegg",
           "bluesky": "Apper viser indekserte innlegg",
           "bitsocial": "Lesere kan levere innlegg direkte til hverandre",
-          "detail": "Nettleseren kan hente innlegg direkte fra andre noder og verifisere dem. Likestilte noder kan dele på arbeidet med å levere innlegg.",
+          "detail": "Nettleseren kan hente innlegg direkte fra andre deltakere i nettverket og verifisere dem. Lesere med en kopi kan hjelpe til med å levere innlegget til neste leser.",
           "detailBluesky": "Kontotjenerne lagrer innlegg. Apper indekserer dem for leserne.",
           "mastodon": "Servere utveksler kopier",
-          "detailMastodon": "Innlegg hostes av en instans og fødereres deretter som ActivityPub-objekter.",
+          "detailMastodon": "Serveren din sender kopier av innlegg til serverne til følgerne dine.",
           "farcaster": "Apper leser fra Snapchain-noder",
-          "detailFarcaster": "Identitet er på kjeden, mens casts og andre meldinger lagres på Snapchain.",
+          "detailFarcaster": "Snapchain-noder lagrer meldinger og gjør dem tilgjengelige for apper.",
           "lens": "Apper henter innlegg fra ekstern lagring",
           "detailLens": "Appene indekserer innlegg på blokkjeden og henter teksten fra ekstern lagring.",
           "deso": "Noder leverer innlegg lagret på blokkjeden",
@@ -233,7 +233,7 @@
           "steemit": "Steem-noder leverer innlegg",
           "detailSteemit": "Steem-noder lagrer innlegg og kommentarer.",
           "lemmy": "Instanser utveksler kopier",
-          "detailNostr": "Relayer holder innlegg online og leverer dem til lesere.",
+          "detailNostr": "Reléer holder innlegg tilgjengelige på nettet og leverer dem til leserne.",
           "detailLemmy": "Hjemmeserveren videresender innlegg til andre servere."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Klienter søker på relayer og følger delte lenker",
           "bluesky": "Søk, tilpassede innholdsstrømmer og anbefalinger",
           "bitsocial": "Oversikter i apper, søk og delte lenker",
-          "detail": "Rutere finner noder ut fra fellesskapets adresse.",
+          "detail": "På Bitsocial kan en app vise en liste over fellesskap. Hvis du allerede har en adresse, kan du bruke den til å finne andre deltakere i nettverket direkte.",
           "mastodon": "Lokale tidslinjer, emneknagger og søk",
           "farcaster": "Kanaler, kontoer du følger, og anbefalinger fra apper",
           "lens": "Appene anbefaler grupper og strømmer",
@@ -275,7 +275,7 @@
           "nostr": "Relayer kan begrense innlegg i grupper",
           "bluesky": "Forfattere kan begrense svar",
           "bitsocial": "Krev en test før publisering",
-          "detail": "Nye deltakere kan bli bedt om å løse en CAPTCHA.",
+          "detail": "Du kan be nye deltakere løse en CAPTCHA før det første innlegget deres vises.",
           "detailBluesky": "Forfattere kan begrense svar. I Spaces kan man begrense hvem som får bli medlem.",
           "mastodon": "Servere kan blokkere kontoer ved misbruk",
           "detailMastodon": "Serverreglene og innleggets synlighet begrenser hvem som kan svare.",
@@ -304,15 +304,15 @@
           "steemit": "Innlegg bruker ressurskreditter",
           "costLabel": "Publiseringskostnader",
           "noFee": "Ingen nettverksavgift per innlegg",
-          "detailNostr": "En NIP-29-gruppe ligger på én relay, som godtar eller avviser innleggene dens.",
-          "detailBluesky": "Kontotjenerne lagrer innlegg. Apper indekserer dem for leserne. ID-en din kan flytte med. Serveren din oppbevarer vanligvis signeringsnøkkelen.",
-          "detailMastodon": "Serveren din står for drift og gjenoppretting av kontoen. Kontoadressen din inneholder domenet til serveren din.",
+          "detailNostr": "En NIP-29-gruppe trenger et relé for å ta imot og lagre innlegg. Du kan bruke et eksisterende relé eller drive ditt eget.",
+          "detailBluesky": "Hvis du vil drifte Bluesky-kontoen din selv, trenger du en offentlig tilgjengelig server og et domene. En leverandør kan ordne begge deler for deg.",
+          "detailMastodon": "Du kan bli med på en eksisterende server. For å drive din egen trenger du et domene og en offentlig tilgjengelig server.",
           "detailFarcaster": "Farcaster deler innlegg på tvers av apper. På Bitsocial kan hvert forum ta imot innlegg uten å leie lagringsplass på nettverket.",
-          "detailLens": "Begge kan begrense svar før publisering. Bitsocial utfører kontrollene på noden til fellesskapet ditt uten en transaksjon på blokkjeden.",
+          "detailLens": "En app kan betale transaksjonsgebyret (gass) for deg. Et innlegg på Bitsocial krever ingen transaksjon på blokkjeden.",
           "detailDeso": "DeSo gir apper en felles offentlig historikk. Med Bitsocial kan du drifte bare ditt eget fellesskap og publisere uten nettverksgebyrer.",
-          "detailSteemit": "Steemit belønner deltakelse med tokens. Fellesskap på Bitsocial velger selv reglene for innlegg uten å kreve staking.",
-          "detailLemmy": "Én instans kan være vert for mange fora for medlemmene sine. Fellesskapets adresse er knyttet til hjemmeserveren.",
-          "detail": "Et lite fellesskap kan drives fra en hjemme-PC. Fellesskapets node må være på nett for å ta imot innlegg."
+          "detailSteemit": "Steem bruker ressurskreditter for å begrense hvor mye du kan publisere. Bitsocial-fellesskap kan ta imot innlegg uten å sjekke hvor mange tokener du har bundet.",
+          "detailLemmy": "Én server kan være vert for mange fora. Adressen til hvert forum inneholder domenet til den serveren.",
+          "detail": "Du kan drive et lite fellesskap på en hjemme-PC. Noden til fellesskapet må være på nett for å ta imot innlegg."
         },
         "portability": {
           "label": "Flytt fellesskapet ditt",
@@ -327,7 +327,7 @@
           "steemit": "Kompatible apper deler data om fellesskapet",
           "detailNostr": "En annen relay kan være vert for gruppen eller en forgrening med samme ID.",
           "detailBluesky": "Kontoer kan flyttes mellom verter. Grupper i betaversjonen har egne ID-er som kan flyttes med.",
-          "detailMastodon": "Du kan flytte følgerne dine til en ny konto. Gamle innlegg blir igjen på den gamle kontoen.",
+          "detailMastodon": "En administrator kan flytte serveren og beholde domenet. Bytter du konto, kan du ta med deg følgerne dine. Gamle innlegg blir igjen på den gamle kontoen.",
           "detailFarcaster": "Kanalinnstillingene ligger i klienten. Kontoen din virker på tvers av apper.",
           "detailLens": "Apper kan dele en gruppe på Lens Chain.",
           "detailDeso": "Apper kan gjenbruke oppføringer og medlemskap på blokkjeden.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Kilder:",
       "docsLink": "Les hele sammenligningen i dokumentasjonen",
       "docsLinksLabel": "Fullstendige sammenligninger i dokumentasjonen:"
+    },
+    "result": {
+      "benefit": "Fordel",
+      "limit": "Begrensning",
+      "neutral": "Nøytral"
     }
   },
   "masterPlan": {

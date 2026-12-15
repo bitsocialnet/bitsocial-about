@@ -220,12 +220,12 @@
           "nostr": "Relæer leverer opslag",
           "bluesky": "Apps viser indekserede opslag",
           "bitsocial": "Læsere kan levere opslag direkte til hinanden",
-          "detail": "Din browser kan hente indlæg direkte fra peers og verificere dem. Deltagerne i P2P-netværket kan dele arbejdet med at levere opslag.",
+          "detail": "Din browser kan hente opslag direkte fra andre noder og verificere dem. Læsere med en kopi kan hjælpe med at levere opslaget til den næste læser.",
           "detailBluesky": "Kontoserverne gemmer opslag. Apps indekserer dem for læserne.",
           "mastodon": "Servere udveksler kopier",
-          "detailMastodon": "Opslag hostes af en instans og fødereres derefter som ActivityPub-objekter.",
+          "detailMastodon": "Din server sender kopier af opslag til dine følgeres servere.",
           "farcaster": "Apps læser fra Snapchain-noder",
-          "detailFarcaster": "Identitet er på kæden, mens casts og andre beskeder gemmes på Snapchain.",
+          "detailFarcaster": "Snapchain-noder gemmer beskeder og leverer dem til apps.",
           "lens": "Apps henter opslag fra eksterne lagre",
           "detailLens": "Apps indekserer opslag på blockchainen og henter teksten fra et eksternt lager.",
           "deso": "Noder leverer opslag gemt på kæden",
@@ -233,7 +233,7 @@
           "steemit": "Steem-noder leverer opslag",
           "detailSteemit": "Steem-noder gemmer opslag og kommentarer.",
           "lemmy": "Instanser udveksler kopier",
-          "detailNostr": "Relays holder opslag online og leverer dem til læsere.",
+          "detailNostr": "Relæer holder opslag tilgængelige online og leverer dem til læserne.",
           "detailLemmy": "Hjemserveren videresender opslag til andre servere."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Klienter søger på relays og følger delte links",
           "bluesky": "Søgning, tilpassede feeds og anbefalinger",
           "bitsocial": "Oversigter i apps, søgning og delte links",
-          "detail": "Routere finder peers ud fra fællesskabets adresse.",
+          "detail": "På Bitsocial kan en app vise en liste over fællesskaber. Har du allerede en adresse, kan du bruge den til at finde andre noder direkte.",
           "mastodon": "Lokale tidslinjer, hashtags og søgning",
           "farcaster": "Kanaler, konti du følger, og anbefalinger fra apps",
           "lens": "Apps anbefaler grupper og feeds",
@@ -275,7 +275,7 @@
           "nostr": "Relays kan begrænse opslag i grupper",
           "bluesky": "Forfattere kan begrænse svar",
           "bitsocial": "Kræv en test før udgivelse",
-          "detail": "Nye deltagere kan blive bedt om at løse en CAPTCHA.",
+          "detail": "Du kan bede nye brugere løse en CAPTCHA, før deres første opslag vises.",
           "detailBluesky": "Forfattere kan begrænse svar. I Spaces kan man begrænse, hvem der kan blive medlem.",
           "mastodon": "Servere kan blokere konti ved misbrug",
           "detailMastodon": "Serverens regler og opslagets synlighed begrænser, hvem der kan svare.",
@@ -304,15 +304,15 @@
           "steemit": "Opslag bruger ressourcekreditter",
           "costLabel": "Pris for opslag",
           "noFee": "Intet netværksgebyr pr. opslag",
-          "detailNostr": "En NIP-29-gruppe ligger på ét relay, som accepterer eller afviser dens opslag.",
-          "detailBluesky": "Kontoserverne gemmer opslag. Apps indekserer dem for læserne. Dit id kan flytte med. Din server opbevarer normalt signeringsnøglen.",
-          "detailMastodon": "Din server står for hosting og gendannelse af kontoen. Din kontoadresse indeholder din servers domæne.",
+          "detailNostr": "En NIP-29-gruppe har brug for et relæ til at acceptere og gemme opslag. Du kan bruge et eksisterende relæ eller drive dit eget.",
+          "detailBluesky": "Hvis du selv vil hoste din Bluesky-konto, skal du have en offentligt tilgængelig server og et domæne. En udbyder kan stå for begge dele.",
+          "detailMastodon": "Du kan tilmelde dig en eksisterende server. Vil du drive din egen, skal du have et domæne og en offentligt tilgængelig server.",
           "detailFarcaster": "Farcaster deler opslag på tværs af apps. På Bitsocial kan hvert forum modtage opslag uden at betale leje for lagerplads på netværket.",
-          "detailLens": "Begge kan begrænse svar før udgivelse. Bitsocial udfører kontrollen på din fællesskabsnode uden en transaktion på blockchainen.",
+          "detailLens": "En app kan betale gasgebyret for dig. Et opslag på Bitsocial kræver ingen transaktion på en blockchain.",
           "detailDeso": "DeSo giver apps en fælles offentlig historik. Med Bitsocial kan du nøjes med at hoste dit eget fællesskab og skrive opslag uden netværksgebyrer.",
-          "detailSteemit": "Steemit belønner deltagelse med tokens. Fællesskaber på Bitsocial vælger selv reglerne for opslag uden at kræve staking.",
-          "detailLemmy": "Én instans kan hoste mange fora for sine medlemmer. Fællesskabets adresse er knyttet til hjemserveren.",
-          "detail": "En hjemmecomputer kan være vært for et lille fællesskab. Fællesskabets node skal være online for at modtage indlæg."
+          "detailSteemit": "Steem bruger ressourcekreditter til at begrænse, hvor meget du kan slå op. Fællesskaber på Bitsocial kan acceptere opslag uden at tjekke, hvor mange tokens du har bundet i staking.",
+          "detailLemmy": "En enkelt server kan huse mange fora. Adressen på hvert forum indeholder serverens domæne.",
+          "detail": "En hjemmecomputer kan hoste et lille fællesskab. Fællesskabets node skal være online for at acceptere opslag."
         },
         "portability": {
           "label": "Flyt dit fællesskab",
@@ -327,7 +327,7 @@
           "steemit": "Kompatible apps deler fællesskabets data",
           "detailNostr": "Et andet relay kan hoste gruppen eller en forgrening med samme id.",
           "detailBluesky": "Konti kan flyttes mellem værter. Grupper i betaversionen har egne id’er, der kan flyttes med.",
-          "detailMastodon": "Du kan flytte dine følgere til en ny konto. Gamle opslag bliver på den gamle konto.",
+          "detailMastodon": "En administrator kan flytte en server og beholde dens domæne. Hvis du skifter konto, kan du tage dine følgere med. Gamle opslag bliver på den tidligere konto.",
           "detailFarcaster": "Kanalens indstillinger ligger i klienten. Din konto virker på tværs af apps.",
           "detailLens": "Apps kan dele en gruppe på Lens Chain.",
           "detailDeso": "Apps kan genbruge registreringer og medlemskaber på blockchainen.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Kilder:",
       "docsLink": "Læs hele sammenligningen i dokumentationen",
       "docsLinksLabel": "Fulde sammenligninger i dokumentationen:"
+    },
+    "result": {
+      "benefit": "Fordel",
+      "limit": "Begrænsning",
+      "neutral": "Neutral"
     }
   },
   "masterPlan": {

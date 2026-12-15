@@ -220,12 +220,12 @@
           "nostr": "Les relais distribuent les publications",
           "bluesky": "Les applis affichent les publications indexées",
           "bitsocial": "Les lecteurs peuvent se transmettre directement les publications",
-          "detail": "Votre navigateur peut récupérer les publications directement auprès des pairs et les vérifier. Les pairs peuvent se répartir la charge de diffusion des publications.",
+          "detail": "Votre navigateur peut récupérer les publications directement auprès des pairs et les vérifier. Les lecteurs qui disposent d’une copie peuvent aider à la transmettre au lecteur suivant.",
           "detailBluesky": "Les serveurs des comptes stockent les publications. Les applications les indexent pour les lecteurs.",
           "mastodon": "Les serveurs échangent des copies",
-          "detailMastodon": "Les publications sont hébergées par une instance, puis fédérées sous forme d'objets ActivityPub.",
+          "detailMastodon": "Votre serveur envoie des copies des publications aux serveurs de vos abonnés.",
           "farcaster": "Les applis lisent les données des nœuds Snapchain",
-          "detailFarcaster": "L'identité est sur la chaîne, tandis que les casts et les autres messages sont stockés sur Snapchain.",
+          "detailFarcaster": "Les nœuds de Snapchain stockent les messages et les transmettent aux applications.",
           "lens": "Les applis récupèrent les publications depuis un stockage externe",
           "detailLens": "Les applications indexent les publications inscrites sur la blockchain et récupèrent leur texte depuis un stockage externe.",
           "deso": "Les nœuds diffusent les publications inscrites sur la chaîne",
@@ -233,7 +233,7 @@
           "steemit": "Les nœuds Steem diffusent les publications",
           "detailSteemit": "Les nœuds Steem stockent les publications et les commentaires.",
           "lemmy": "Les instances échangent des copies",
-          "detailNostr": "Les relais gardent les publications en ligne et les livrent aux lecteurs.",
+          "detailNostr": "Les relais maintiennent les publications en ligne et les transmettent aux lecteurs.",
           "detailLemmy": "Le serveur d’origine transmet les publications à d’autres serveurs."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Les clients effectuent des recherches sur les relais et suivent les liens partagés",
           "bluesky": "Recherche, fils personnalisés et recommandations",
           "bitsocial": "Annuaires des applications, recherche et liens partagés",
-          "detail": "Les routeurs retrouvent les pairs à partir de l’adresse de la communauté.",
+          "detail": "Sur Bitsocial, une application peut afficher une liste de communautés. Si vous avez déjà une adresse, vous pouvez l’utiliser pour trouver directement des pairs.",
           "mastodon": "Fils locaux, hashtags et recherche",
           "farcaster": "Canaux, comptes suivis et recommandations des applications",
           "lens": "Les applications recommandent des groupes et des fils d’actualité",
@@ -275,7 +275,7 @@
           "nostr": "Les relais peuvent limiter les publications du groupe",
           "bluesky": "Les auteurs peuvent limiter les réponses",
           "bitsocial": "Imposez un test avant publication",
-          "detail": "Les nouveaux venus peuvent devoir résoudre un CAPTCHA.",
+          "detail": "Vous pouvez demander aux nouveaux membres de résoudre un CAPTCHA avant que leur première publication ne s’affiche.",
           "detailBluesky": "Les auteurs peuvent limiter les réponses. Spaces permet de restreindre les adhésions.",
           "mastodon": "Les serveurs peuvent bloquer les comptes abusifs",
           "detailMastodon": "Les règles du serveur et la visibilité de la publication limitent les réponses.",
@@ -304,15 +304,15 @@
           "steemit": "Publier consomme des crédits de ressources",
           "costLabel": "Coût de publication",
           "noFee": "Pas de frais de réseau par publication",
-          "detailNostr": "Un groupe NIP-29 vit sur un seul relais, qui accepte ou rejette ses publications.",
-          "detailBluesky": "Les serveurs des comptes stockent les publications. Les applications les indexent pour les lecteurs. Votre identifiant peut vous suivre. Votre serveur détient généralement la clé de signature.",
-          "detailMastodon": "Votre serveur gère l’hébergement et la récupération de votre compte. L’adresse de votre compte inclut le domaine de votre serveur.",
+          "detailNostr": "Un groupe NIP-29 a besoin d’un relais pour accepter et stocker les publications. Vous pouvez utiliser un relais existant ou gérer le vôtre.",
+          "detailBluesky": "Pour héberger vous-même votre compte Bluesky, il vous faut un serveur accessible depuis Internet et un nom de domaine. Un prestataire peut s’occuper des deux pour vous.",
+          "detailMastodon": "Vous pouvez rejoindre un serveur existant. Pour gérer le vôtre, vous avez besoin d’un nom de domaine et d’un serveur accessible depuis Internet.",
           "detailFarcaster": "Farcaster partage les publications entre applications. Sur Bitsocial, chaque forum peut accepter des publications sans payer de loyer pour le stockage sur le réseau.",
-          "detailLens": "Les deux réseaux peuvent restreindre les réponses avant publication. Bitsocial effectue les vérifications sur le nœud de votre communauté sans transaction sur la blockchain.",
+          "detailLens": "Une application peut payer les frais de gas à votre place. Publier sur Bitsocial ne nécessite aucune transaction sur une blockchain.",
           "detailDeso": "DeSo offre aux applications un historique public partagé. Avec Bitsocial, vous pouvez héberger uniquement votre communauté et publier sans frais de réseau.",
-          "detailSteemit": "Steemit récompense la participation avec des jetons. Les communautés Bitsocial choisissent leurs règles de publication sans exiger de mise en jeu de jetons.",
-          "detailLemmy": "Une même instance peut héberger de nombreux forums pour ses membres. L’adresse de la communauté est liée à son serveur d’origine.",
-          "detail": "Un ordinateur familial peut héberger une petite communauté. Le nœud de la communauté doit être en ligne pour accepter les publications."
+          "detailSteemit": "Steem utilise des crédits de ressources pour limiter les publications. Les communautés Bitsocial peuvent accepter des publications sans vérifier la quantité de jetons que vous avez immobilisés en staking.",
+          "detailLemmy": "Un seul serveur peut héberger de nombreux forums. L’adresse de chaque forum inclut le nom de domaine du serveur.",
+          "detail": "Un ordinateur personnel peut héberger une petite communauté. Le nœud de la communauté doit être en ligne pour accepter les publications."
         },
         "portability": {
           "label": "Déplacer sa communauté",
@@ -327,7 +327,7 @@
           "steemit": "Les applis compatibles partagent les données de la communauté",
           "detailNostr": "Un autre relais peut héberger le groupe ou une version dérivée sous le même identifiant.",
           "detailBluesky": "Les comptes peuvent changer d’hébergeur. Les groupes en bêta disposent de leurs propres identifiants transférables.",
-          "detailMastodon": "Vous pouvez transférer vos abonnés vers un nouveau compte. Vos anciennes publications restent sur le précédent.",
+          "detailMastodon": "Un administrateur peut déplacer un serveur tout en conservant son nom de domaine. Si vous changez de compte, vous pouvez transférer vos abonnés. Les anciennes publications restent sur le compte précédent.",
           "detailFarcaster": "Les paramètres du canal restent dans le client. Votre compte fonctionne dans plusieurs applications.",
           "detailLens": "Les applications peuvent partager un groupe sur Lens Chain.",
           "detailDeso": "Les applications peuvent réutiliser les données et les adhésions inscrites sur la blockchain.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Sources :",
       "docsLink": "Lire la comparaison complète dans la documentation",
       "docsLinksLabel": "Comparaisons complètes dans la documentation :"
+    },
+    "result": {
+      "benefit": "Avantage",
+      "limit": "Limite",
+      "neutral": "Neutre"
     }
   },
   "masterPlan": {

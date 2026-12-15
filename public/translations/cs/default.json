@@ -220,12 +220,12 @@
           "nostr": "Příspěvky doručují relay servery",
           "bluesky": "Aplikace zobrazují indexované příspěvky",
           "bitsocial": "Čtenáři si mohou příspěvky poskytovat navzájem",
-          "detail": "Prohlížeč může získat příspěvky přímo od dalších uzlů a ověřit je. Jednotlivé uzly si mohou rozdělit zátěž při doručování příspěvků.",
+          "detail": "Váš prohlížeč může načítat příspěvky přímo od ostatních uzlů a ověřovat je. Čtenáři s kopií mohou pomoci příspěvek doručit dalšímu čtenáři.",
           "detailBluesky": "Servery účtů ukládají příspěvky. Aplikace je indexují pro čtenáře.",
           "mastodon": "Servery si vyměňují kopie",
-          "detailMastodon": "Příspěvky hostuje instance a poté se federují jako objekty ActivityPub.",
+          "detailMastodon": "Váš server odesílá kopie příspěvků na servery vašich sledujících.",
           "farcaster": "Aplikace čtou z uzlů Snapchain",
-          "detailFarcaster": "Identita je v řetězci, zatímco casts a ostatní zprávy jsou uloženy na Snapchainu.",
+          "detailFarcaster": "Uzly Snapchain ukládají zprávy a poskytují je aplikacím.",
           "lens": "Aplikace načítají příspěvky z externího úložiště",
           "detailLens": "Aplikace indexují příspěvky na blockchainu a jejich text načítají z externího úložiště.",
           "deso": "Uzly poskytují příspěvky uložené na blockchainu",
@@ -233,7 +233,7 @@
           "steemit": "Příspěvky poskytují uzly Steem",
           "detailSteemit": "Uzly Steem ukládají příspěvky a komentáře.",
           "lemmy": "Instance si vyměňují kopie",
-          "detailNostr": "Relays drží příspěvky online a doručují je čtenářům.",
+          "detailNostr": "Relay servery udržují příspěvky dostupné online a doručují je čtenářům.",
           "detailLemmy": "Domovský server přeposílá příspěvky dalším serverům."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Klienti prohledávají relay servery a otevírají sdílené odkazy",
           "bluesky": "Vyhledávání, vlastní kanály a doporučení",
           "bitsocial": "Seznamy v aplikacích, vyhledávání a sdílené odkazy",
-          "detail": "Směrovače najdou uzly podle známé adresy komunity.",
+          "detail": "Na Bitsocial může aplikace zobrazit seznam komunit. Pokud už znáte adresu komunity, můžete podle ní přímo vyhledat ostatní uzly.",
           "mastodon": "Místní časové osy, hashtagy a vyhledávání",
           "farcaster": "Kanály, sledované účty a doporučení aplikací",
           "lens": "Aplikace doporučují skupiny a kanály příspěvků",
@@ -275,7 +275,7 @@
           "nostr": "Relay servery mohou omezit přispívání do skupiny",
           "bluesky": "Autoři mohou omezit odpovědi",
           "bitsocial": "Před zveřejněním vyžádejte splnění úkolu",
-          "detail": "Nováčci mohou dostat úkol CAPTCHA.",
+          "detail": "Nově příchozí můžete požádat, aby před zobrazením svého prvního příspěvku vyřešili test CAPTCHA.",
           "detailBluesky": "Autoři mohou omezit odpovědi. Ve Spaces lze omezit členství.",
           "mastodon": "Servery mohou blokovat účty porušující pravidla",
           "detailMastodon": "Pravidla serveru a viditelnost příspěvku omezují možnosti odpovídat.",
@@ -304,15 +304,15 @@
           "steemit": "Příspěvky čerpají kredity za využití zdrojů",
           "costLabel": "Cena za zveřejnění",
           "noFee": "Žádný síťový poplatek za příspěvek",
-          "detailNostr": "Skupina NIP-29 žije na jednom relay, který přijímá nebo odmítá její příspěvky.",
-          "detailBluesky": "Servery účtů ukládají příspěvky. Aplikace je indexují pro čtenáře. Svůj identifikátor můžete přenést. Podpisový klíč obvykle uchovává váš server.",
-          "detailMastodon": "Váš server zajišťuje hosting a obnovu účtu. Adresa vašeho účtu obsahuje doménu vašeho serveru.",
+          "detailNostr": "Skupina NIP-29 potřebuje k přijímání a ukládání příspěvků relay server. Můžete využít stávající nebo provozovat vlastní.",
+          "detailBluesky": "K provozování účtu Bluesky na vlastní infrastruktuře potřebujete veřejně přístupný server a doménu. O obojí se může postarat poskytovatel.",
+          "detailMastodon": "Můžete se připojit k existujícímu serveru. K provozu vlastního potřebujete doménu a veřejně přístupný server.",
           "detailFarcaster": "Farcaster sdílí příspěvky mezi aplikacemi. Na Bitsocialu může každé fórum přijímat příspěvky bez placení nájmu za síťové úložiště.",
-          "detailLens": "Obě sítě mohou omezit odpovědi před zveřejněním. Bitsocial provádí kontroly na uzlu vaší komunity bez transakce na blockchainu.",
+          "detailLens": "Poplatek za gas za vás může zaplatit aplikace. Zveřejnění příspěvku na Bitsocial nevyžaduje transakci na blockchainu.",
           "detailDeso": "DeSo nabízí aplikacím společnou veřejnou historii. Na Bitsocialu můžete hostovat jen svou komunitu a publikovat bez síťových poplatků.",
-          "detailSteemit": "Steemit odměňuje účast tokeny. Komunity na Bitsocialu si volí pravidla pro příspěvky bez požadavku na staking.",
-          "detailLemmy": "Jedna instance může pro své členy hostovat mnoho fór. Adresa komunity je vázána na její domovský server.",
-          "detail": "Malou komunitu lze provozovat i na domácím počítači. Aby uzel komunity mohl přijímat příspěvky, musí být online."
+          "detailSteemit": "Steem omezuje zveřejňování příspěvků pomocí kreditů za využití zdrojů. Komunity na Bitsocial mohou přijímat příspěvky bez kontroly množství tokenů ve stakingu.",
+          "detailLemmy": "Jeden server může hostovat mnoho fór. Adresa každého fóra obsahuje doménu daného serveru.",
+          "detail": "Malou komunitu můžete provozovat na domácím počítači. Aby mohl uzel komunity přijímat příspěvky, musí být online."
         },
         "portability": {
           "label": "Přesun komunity",
@@ -327,7 +327,7 @@
           "steemit": "Kompatibilní aplikace sdílejí záznamy komunity",
           "detailNostr": "Jiný relay server může pod stejným ID hostovat skupinu nebo její odnož.",
           "detailBluesky": "Účty lze přesouvat mezi poskytovateli hostingu. Skupiny v betaverzi mají vlastní přenositelné identifikátory.",
-          "detailMastodon": "Sledující můžete přesunout na nový účet. Staré příspěvky zůstanou na původním účtu.",
+          "detailMastodon": "Správce může přesunout server a zachovat jeho doménu. Při změně účtu si můžete přenést sledující. Staré příspěvky zůstanou u původního účtu.",
           "detailFarcaster": "Nastavení kanálu zůstává v klientovi. Váš účet funguje v různých aplikacích.",
           "detailLens": "Aplikace mohou sdílet skupinu na síti Lens Chain.",
           "detailDeso": "Aplikace mohou opakovaně využívat záznamy a členství uložené na blockchainu.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Zdroje:",
       "docsLink": "Přečtěte si celé srovnání v dokumentaci",
       "docsLinksLabel": "Úplná srovnání v dokumentaci:"
+    },
+    "result": {
+      "benefit": "Výhoda",
+      "limit": "Omezení",
+      "neutral": "Neutrální"
     }
   },
   "masterPlan": {

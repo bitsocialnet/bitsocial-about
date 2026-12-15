@@ -220,12 +220,12 @@
           "nostr": "A bejegyzéseket relayek továbbítják",
           "bluesky": "Az alkalmazások indexelt bejegyzéseket jelenítenek meg",
           "bitsocial": "Az olvasók közvetlenül továbbíthatják egymásnak a bejegyzéseket",
-          "detail": "A böngésződ közvetlenül a társaktól kérheti le és ellenőrizheti a bejegyzéseket. A partnerek megoszthatják egymás között a bejegyzések kiszolgálásának terhét.",
+          "detail": "A böngésződ közvetlenül más résztvevőktől kérheti le a bejegyzéseket, és ellenőrizheti őket. Akinek van egy másolata, segíthet eljuttatni a következő olvasóhoz.",
           "detailBluesky": "A fiókokat kezelő szerverek tárolják a bejegyzéseket. Az alkalmazások indexelik őket az olvasók számára.",
           "mastodon": "A szerverek másolatokat cserélnek",
-          "detailMastodon": "A posztokat egy példány hosztolja, majd ActivityPub-objektumokként föderálódnak.",
+          "detailMastodon": "A szervered elküldi a bejegyzések másolatait a követőid szervereire.",
           "farcaster": "Az alkalmazások Snapchain-csomópontokról olvasnak",
-          "detailFarcaster": "Az identitás a láncon van, míg a castok és a többi üzenet a Snapchainen tárolódik.",
+          "detailFarcaster": "A Snapchain csomópontjai tárolják és az alkalmazások rendelkezésére bocsátják az üzeneteket.",
           "lens": "Az alkalmazások külső tárhelyről töltik le a bejegyzéseket",
           "detailLens": "Az alkalmazások indexelik a blokkláncon lévő bejegyzéseket, a szövegüket pedig külső tárhelyről kérik le.",
           "deso": "A csomópontok a blokkláncon tárolt bejegyzéseket szolgálják ki",
@@ -233,7 +233,7 @@
           "steemit": "A bejegyzéseket Steem-csomópontok szolgálják ki",
           "detailSteemit": "A Steem csomópontjai tárolják a bejegyzéseket és a hozzászólásokat.",
           "lemmy": "A példányok másolatokat cserélnek",
-          "detailNostr": "A relay-ek online tartják a posztokat, és eljuttatják őket az olvasókhoz.",
+          "detailNostr": "A közvetítő szerverek online elérhetővé teszik a bejegyzéseket, és eljuttatják őket az olvasókhoz.",
           "detailLemmy": "Az eredeti szerver továbbítja a bejegyzéseket más szervereknek."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "A kliensek relay-eken keresnek, és követik a megosztott linkeket",
           "bluesky": "Keresés, egyéni hírfolyamok és ajánlások",
           "bitsocial": "Az alkalmazások listái, keresés és megosztott linkek",
-          "detail": "Az útválasztók az ismert közösségi cím alapján keresik meg a társakat.",
+          "detail": "A Bitsocialon egy alkalmazás listázhatja a közösségeket. Ha már ismered a címet, közvetlenül megkeresheted vele a többi résztvevőt.",
           "mastodon": "Helyi idővonalak, hashtagek és keresés",
           "farcaster": "Csatornák, követett fiókok és az alkalmazások ajánlásai",
           "lens": "Az alkalmazások csoportokat és hírfolyamokat ajánlanak",
@@ -275,7 +275,7 @@
           "nostr": "A relay-ek korlátozhatják a csoportos közzétételt",
           "bluesky": "A szerzők korlátozhatják a válaszokat",
           "bitsocial": "Kérj ellenőrzést közzététel előtt",
-          "detail": "Az új tagok CAPTCHA-feladatot kaphatnak.",
+          "detail": "Az új tagoktól kérheted, hogy az első bejegyzésük megjelenése előtt oldjanak meg egy CAPTCHA-feladatot.",
           "detailBluesky": "A szerzők korlátozhatják a válaszokat. A Spaces funkcióval korlátozható a tagság.",
           "mastodon": "A szerverek letilthatják a visszaélő fiókokat",
           "detailMastodon": "A szerver szabályai és a bejegyzés láthatósága korlátozzák a válaszadást.",
@@ -304,15 +304,15 @@
           "steemit": "A bejegyzések erőforráskrediteket használnak",
           "costLabel": "Közzétételi díjak",
           "noFee": "Nincs bejegyzésenkénti hálózati díj",
-          "detailNostr": "Egy NIP-29 csoport egyetlen relay-en él, amely elfogadja vagy elutasítja a posztjait.",
-          "detailBluesky": "A fiókokat kezelő szerverek tárolják a bejegyzéseket. Az alkalmazások indexelik őket az olvasók számára. Az azonosítódat magaddal viheted. Az aláírókulcsot általában a szervered őrzi.",
-          "detailMastodon": "A szervered gondoskodik a tárhelyről és a fiók helyreállításáról. A fiókod címe tartalmazza a szervered domainnevét.",
+          "detailNostr": "Egy NIP-29-csoportnak közvetítő szerverre van szüksége a bejegyzések fogadásához és tárolásához. Használhatsz meglévő szervert, vagy üzemeltethetsz sajátot.",
+          "detailBluesky": "Ha magad szeretnéd üzemeltetni a Bluesky-fiókodat, nyilvánosan elérhető szerverre és domainnévre van szükséged. Egy szolgáltató mindkettőről gondoskodhat helyetted.",
+          "detailMastodon": "Csatlakozhatsz egy meglévő szerverhez. Saját szerver üzemeltetéséhez domainnévre és nyilvánosan elérhető szerverre van szükséged.",
           "detailFarcaster": "A Farcaster megosztja a bejegyzéseket az alkalmazások között. A Bitsocialon minden fórum hálózati tárhely bérlése nélkül fogadhat bejegyzéseket.",
-          "detailLens": "Mindkét hálózat korlátozhatja a válaszokat a közzététel előtt. A Bitsocial a közösséged csomópontján végzi az ellenőrzéseket blokklánctranzakció nélkül.",
+          "detailLens": "Az alkalmazás átvállalhatja a gázdíjat. A Bitsocialon egy bejegyzés közzétételéhez nincs szükség blokklánc-tranzakcióra.",
           "detailDeso": "A DeSo közös, nyilvános előzményeket kínál az alkalmazásoknak. A Bitsocialon elég a saját közösségedet üzemeltetned, és hálózati díj nélkül posztolhatsz.",
-          "detailSteemit": "A Steemit tokenekkel jutalmazza a részvételt. A Bitsocial közösségei maguk határozzák meg a közzététel szabályait, és nem követelnek meg tokenlekötést.",
-          "detailLemmy": "Egyetlen példány sok fórumnak adhat helyet a tagjai számára. A közösség címe az eredeti szerveréhez kötődik.",
-          "detail": "Egy kisebb közösség otthoni számítógépen is működhet. A közösség csomópontjának online kell lennie a bejegyzések fogadásához."
+          "detailSteemit": "A Steem erőforráskreditekkel korlátozza a közzétételt. A Bitsocial közösségei a lekötött tokenjeid ellenőrzése nélkül is fogadhatnak bejegyzéseket.",
+          "detailLemmy": "Egy szerveren sok fórum elfér. Minden fórum címe tartalmazza a szerver domainnevét.",
+          "detail": "Egy kis közösséget otthoni számítógépen is üzemeltethetsz. A bejegyzések fogadásához a közösség csomópontjának online kell lennie."
         },
         "portability": {
           "label": "A közösség költöztetése",
@@ -327,7 +327,7 @@
           "steemit": "A kompatibilis alkalmazások megosztják a közösség adatait",
           "detailNostr": "Egy másik relay ugyanazzal az azonosítóval adhat helyet a csoportnak vagy egy önálló változatának.",
           "detailBluesky": "A fiókok átköltöztethetők más szolgáltatóhoz. A bétaverzió csoportjainak saját, hordozható azonosítójuk van.",
-          "detailMastodon": "A követőidet átviheted egy új fiókba. A régi bejegyzések az előző fiókban maradnak.",
+          "detailMastodon": "Az adminisztrátor a domainnév megtartásával költöztetheti át a szervert. Ha fiókot váltasz, a követőidet is magaddal viheted. A régi bejegyzések az eredeti fiókban maradnak.",
           "detailFarcaster": "A csatorna beállításait a kliens tárolja. A fiókod több alkalmazásban is működik.",
           "detailLens": "Az alkalmazások közösen használhatnak egy csoportot a Lens Chain hálózatán.",
           "detailDeso": "Az alkalmazások újra felhasználhatják a blokkláncon rögzített adatokat és tagságokat.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Források:",
       "docsLink": "Olvasd el a teljes összehasonlítást a dokumentációban",
       "docsLinksLabel": "Teljes összehasonlítások a dokumentációban:"
+    },
+    "result": {
+      "benefit": "Előny",
+      "limit": "Korlát",
+      "neutral": "Semleges"
     }
   },
   "masterPlan": {

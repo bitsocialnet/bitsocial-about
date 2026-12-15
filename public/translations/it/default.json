@@ -220,12 +220,12 @@
           "nostr": "I relay distribuiscono i post",
           "bluesky": "Le app mostrano i post indicizzati",
           "bitsocial": "I lettori possono ridistribuire i post",
-          "detail": "Il browser può scaricare i post direttamente dai peer e verificarli. I peer possono ripartirsi il carico di distribuire i post.",
+          "detail": "Il browser può recuperare i post direttamente dagli altri nodi della rete e verificarli. Chi ne ha una copia può aiutare a distribuirla al lettore successivo.",
           "detailBluesky": "I server degli account conservano i post. Le app li indicizzano per i lettori.",
           "mastodon": "I server si scambiano copie",
-          "detailMastodon": "I post sono ospitati da un'istanza e poi federati come oggetti ActivityPub.",
+          "detailMastodon": "Il tuo server invia copie dei post ai server dei tuoi follower.",
           "farcaster": "Le app leggono i dati dai nodi Snapchain",
-          "detailFarcaster": "L'identità è in catena, mentre i casts e gli altri messaggi vengono archiviati su Snapchain.",
+          "detailFarcaster": "I nodi Snapchain conservano i messaggi e li mettono a disposizione delle app.",
           "lens": "Le app recuperano i post da archivi esterni",
           "detailLens": "Le app indicizzano i post sulla blockchain e recuperano il testo da archivi esterni.",
           "deso": "I nodi distribuiscono i post registrati sulla blockchain",
@@ -233,7 +233,7 @@
           "steemit": "I nodi Steem distribuiscono i post",
           "detailSteemit": "I nodi Steem archiviano post e commenti.",
           "lemmy": "Le istanze si scambiano copie",
-          "detailNostr": "I relay tengono i post online e li consegnano ai lettori.",
+          "detailNostr": "I relay mantengono i post disponibili online e li distribuiscono ai lettori.",
           "detailLemmy": "Il server di origine inoltra i post agli altri server."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "I client cercano nei relay e seguono i link condivisi",
           "bluesky": "Ricerca, feed personalizzati e suggerimenti",
           "bitsocial": "Elenchi delle app, ricerca e link condivisi",
-          "detail": "I router trovano i peer a partire dall’indirizzo della comunità.",
+          "detail": "Su Bitsocial un’app può mostrare un elenco di comunità. Se hai già un indirizzo, puoi usarlo per trovare direttamente gli altri nodi della rete.",
           "mastodon": "Timeline locali, hashtag e ricerca",
           "farcaster": "Canali, account che segui e suggerimenti delle app",
           "lens": "Le app suggeriscono gruppi e feed",
@@ -275,7 +275,7 @@
           "nostr": "I relay possono limitare chi pubblica nel gruppo",
           "bluesky": "Gli autori possono limitare le risposte",
           "bitsocial": "Chiedi una verifica prima di pubblicare",
-          "detail": "Ai nuovi arrivati può essere richiesto un CAPTCHA.",
+          "detail": "Puoi chiedere ai nuovi arrivati di risolvere un CAPTCHA prima che venga mostrato il loro primo post.",
           "detailBluesky": "Gli autori possono limitare le risposte. Con Spaces si può limitare l’adesione.",
           "mastodon": "I server possono bloccare gli account molesti",
           "detailMastodon": "Le regole del server e la visibilità del post limitano le risposte.",
@@ -304,15 +304,15 @@
           "steemit": "Pubblicare consuma crediti di risorse",
           "costLabel": "Costi di pubblicazione",
           "noFee": "Nessuna commissione di rete per post",
-          "detailNostr": "Un gruppo NIP-29 vive su un solo relay, che ne accetta o rifiuta i post.",
-          "detailBluesky": "I server degli account conservano i post. Le app li indicizzano per i lettori. Puoi trasferire il tuo ID. Di solito il server custodisce la chiave di firma.",
-          "detailMastodon": "Il tuo server si occupa dell’hosting e del recupero dell’account. L’indirizzo del tuo account include il dominio del server.",
+          "detailNostr": "Un gruppo NIP-29 ha bisogno di un relay che accetti e conservi i post. Puoi usare un relay esistente o gestirne uno tuo.",
+          "detailBluesky": "Per ospitare in autonomia il tuo account Bluesky servono un server accessibile pubblicamente e un dominio. Un fornitore può occuparsi di entrambi per te.",
+          "detailMastodon": "Puoi iscriverti a un server esistente. Per gestirne uno tuo servono un dominio e un server accessibile pubblicamente.",
           "detailFarcaster": "Farcaster condivide i post tra app. Su Bitsocial ogni forum può accettare post senza pagare l’affitto dello spazio di archiviazione sulla rete.",
-          "detailLens": "Entrambi possono limitare le risposte prima della pubblicazione. Bitsocial esegue i controlli sul nodo della tua community senza transazioni sulla blockchain.",
+          "detailLens": "Un’app può pagare le commissioni di rete (gas) per te. Pubblicare un post su Bitsocial non richiede transazioni sulla blockchain.",
           "detailDeso": "DeSo offre alle app una cronologia pubblica condivisa. Con Bitsocial puoi ospitare solo la tua community e pubblicare senza pagare commissioni di rete.",
-          "detailSteemit": "Steemit premia la partecipazione con token. Le community di Bitsocial scelgono le regole di pubblicazione senza richiedere token in staking.",
-          "detailLemmy": "Una sola istanza può ospitare molti forum per i suoi membri. L’indirizzo della comunità è legato al server di origine.",
-          "detail": "Un computer di casa può ospitare una piccola comunità. Per accettare post il nodo della comunità deve essere online."
+          "detailSteemit": "Steem usa i crediti di risorse per limitare le pubblicazioni. Le comunità Bitsocial possono accettare post senza verificare quanti token hai in staking.",
+          "detailLemmy": "Un server può ospitare molti forum. L’indirizzo di ogni forum include il dominio del server che lo ospita.",
+          "detail": "Un computer di casa può ospitare una piccola comunità. Per accettare post, il nodo della comunità deve essere online."
         },
         "portability": {
           "label": "Trasferire la community",
@@ -327,7 +327,7 @@
           "steemit": "Le app compatibili condividono i dati della community",
           "detailNostr": "Un altro relay può ospitare il gruppo o un suo fork con lo stesso ID.",
           "detailBluesky": "Gli account possono cambiare host. I gruppi in beta hanno identificativi propri e trasferibili.",
-          "detailMastodon": "Puoi trasferire i follower a un nuovo account. I vecchi post restano su quello precedente.",
+          "detailMastodon": "Un amministratore può trasferire il server mantenendo il dominio. Se cambi account, puoi portare con te i tuoi follower. I vecchi post restano sul vecchio account.",
           "detailFarcaster": "Le impostazioni del canale restano nel client. Il tuo account funziona su più app.",
           "detailLens": "Le app possono condividere un gruppo su Lens Chain.",
           "detailDeso": "Le app possono riutilizzare i dati e le iscrizioni registrati sulla blockchain.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Fonti:",
       "docsLink": "Leggi il confronto completo nella documentazione",
       "docsLinksLabel": "Confronti completi nella documentazione:"
+    },
+    "result": {
+      "benefit": "Vantaggio",
+      "limit": "Limite",
+      "neutral": "Neutro"
     }
   },
   "masterPlan": {

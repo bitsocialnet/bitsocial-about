@@ -378,6 +378,11 @@
       "sourcesLabel": "Sources:",
       "docsLink": "Read the full comparison in the docs",
       "docsLinksLabel": "Full comparisons in the docs:"
+    },
+    "result": {
+      "benefit": "Advantage",
+      "limit": "Limitation",
+      "neutral": "Neutral"
     }
   },
   "arbitraryChallenges": {

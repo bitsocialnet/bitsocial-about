@@ -220,12 +220,12 @@
           "nostr": "Wpisy dostarczają przekaźniki",
           "bluesky": "Aplikacje wyświetlają zindeksowane wpisy",
           "bitsocial": "Czytelnicy mogą bezpośrednio przekazywać sobie wpisy",
-          "detail": "Przeglądarka może pobierać wpisy bezpośrednio od innych węzłów i je weryfikować. Węzły P2P mogą dzielić się obciążeniem związanym z dostarczaniem postów.",
+          "detail": "Twoja przeglądarka może pobierać wpisy bezpośrednio od innych uczestników sieci i je weryfikować. Czytelnicy z kopią wpisu mogą pomóc w przekazaniu go kolejnemu czytelnikowi.",
           "detailBluesky": "Serwery kont przechowują posty. Aplikacje indeksują je dla czytelników.",
           "mastodon": "Serwery wymieniają się kopiami",
-          "detailMastodon": "Posty są hostowane przez instancję, a następnie federowane jako obiekty ActivityPub.",
+          "detailMastodon": "Twój serwer wysyła kopie wpisów na serwery osób, które Cię obserwują.",
           "farcaster": "Aplikacje odczytują dane z węzłów Snapchain",
-          "detailFarcaster": "Tożsamość jest na łańcuchu, podczas gdy casts i inne wiadomości są przechowywane w Snapchain.",
+          "detailFarcaster": "Węzły Snapchain przechowują wiadomości i udostępniają je aplikacjom.",
           "lens": "Aplikacje pobierają wpisy z zewnętrznego magazynu danych",
           "detailLens": "Aplikacje indeksują wpisy w łańcuchu bloków i pobierają tekst z zewnętrznego magazynu danych.",
           "deso": "Węzły udostępniają wpisy zapisane w blockchainie",
@@ -233,7 +233,7 @@
           "steemit": "Węzły Steem udostępniają wpisy",
           "detailSteemit": "Węzły Steem przechowują wpisy i komentarze.",
           "lemmy": "Instancje wymieniają się kopiami",
-          "detailNostr": "Relaye utrzymują posty online i dostarczają je czytelnikom.",
+          "detailNostr": "Przekaźniki zapewniają dostępność wpisów w sieci i dostarczają je czytelnikom.",
           "detailLemmy": "Serwer macierzysty przekazuje posty innym serwerom."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Aplikacje klienckie przeszukują relaye i otwierają udostępnione linki",
           "bluesky": "Wyszukiwarka, własne kanały i rekomendacje",
           "bitsocial": "Katalogi aplikacji, wyszukiwanie i udostępniane linki",
-          "detail": "Routery odnajdują węzły na podstawie adresu społeczności.",
+          "detail": "W Bitsocial aplikacja może wyświetlać listę społeczności. Jeśli znasz już adres, możesz go użyć, by bezpośrednio znaleźć innych uczestników sieci.",
           "mastodon": "Lokalne osie czasu, hashtagi i wyszukiwarka",
           "farcaster": "Kanały, obserwowane konta i rekomendacje aplikacji",
           "lens": "Aplikacje polecają grupy i kanały aktualności",
@@ -275,7 +275,7 @@
           "nostr": "Relaye mogą ograniczać publikowanie w grupie",
           "bluesky": "Autorzy mogą ograniczać odpowiedzi",
           "bitsocial": "Wymagaj weryfikacji przed publikacją",
-          "detail": "Nowi użytkownicy mogą zostać poproszeni o rozwiązanie CAPTCHA.",
+          "detail": "Możesz poprosić nowych użytkowników o rozwiązanie testu CAPTCHA, zanim pojawi się ich pierwszy wpis.",
           "detailBluesky": "Autorzy mogą ograniczyć odpowiedzi. W Spaces można ograniczyć członkostwo.",
           "mastodon": "Serwery mogą blokować konta za nadużycia",
           "detailMastodon": "Zasady serwera i widoczność posta ograniczają możliwość odpowiadania.",
@@ -304,15 +304,15 @@
           "steemit": "Wpisy zużywają kredyty zasobów",
           "costLabel": "Koszt publikacji",
           "noFee": "Bez opłaty sieciowej za wpis",
-          "detailNostr": "Grupa NIP-29 żyje na jednym relayu, który akceptuje albo odrzuca jej posty.",
-          "detailBluesky": "Serwery kont przechowują posty. Aplikacje indeksują je dla czytelników. Możesz przenieść swój identyfikator. Klucz do podpisywania zwykle przechowuje Twój serwer.",
-          "detailMastodon": "Twój serwer odpowiada za hosting i odzyskiwanie konta. Adres Twojego konta zawiera domenę Twojego serwera.",
+          "detailNostr": "Grupa NIP-29 potrzebuje przekaźnika do przyjmowania i przechowywania wpisów. Możesz skorzystać z istniejącego przekaźnika lub uruchomić własny.",
+          "detailBluesky": "Do samodzielnego hostowania konta Bluesky potrzebujesz publicznie dostępnego serwera i domeny. Dostawca może zająć się jednym i drugim.",
+          "detailMastodon": "Możesz dołączyć do istniejącego serwera. Jeśli chcesz prowadzić własny, potrzebujesz domeny i publicznie dostępnego serwera.",
           "detailFarcaster": "Farcaster udostępnia wpisy między aplikacjami. W Bitsocial każde forum może przyjmować wpisy bez opłat za wynajem miejsca w sieci.",
-          "detailLens": "Obie sieci mogą ograniczać odpowiedzi przed publikacją. Bitsocial sprawdza je w węźle Twojej społeczności bez transakcji w łańcuchu bloków.",
+          "detailLens": "Aplikacja może pokryć za Ciebie opłatę za gaz. Publikacja wpisu w Bitsocial nie wymaga transakcji w łańcuchu bloków.",
           "detailDeso": "DeSo zapewnia aplikacjom wspólną publiczną historię. W Bitsocial możesz hostować tylko własną społeczność i publikować bez opłat sieciowych.",
-          "detailSteemit": "Steemit nagradza aktywność tokenami. Społeczności Bitsocial ustalają zasady publikowania bez wymogu stakingu.",
-          "detailLemmy": "Jedna instancja może udostępniać swoim członkom wiele forów. Adres społeczności jest powiązany z jej macierzystym serwerem.",
-          "detail": "Małą społeczność można hostować na domowym komputerze. Węzeł społeczności musi być online, aby przyjmować wpisy."
+          "detailSteemit": "Steem używa kredytów zasobów, by ograniczać liczbę wpisów. Społeczności Bitsocial mogą przyjmować wpisy bez sprawdzania, ile tokenów masz w stakingu.",
+          "detailLemmy": "Jeden serwer może obsługiwać wiele forów. Adres każdego forum zawiera domenę tego serwera.",
+          "detail": "Na domowym komputerze możesz hostować małą społeczność. Aby przyjmować wpisy, węzeł społeczności musi być online."
         },
         "portability": {
           "label": "Przenoszenie społeczności",
@@ -327,7 +327,7 @@
           "steemit": "Zgodne aplikacje współdzielą dane społeczności",
           "detailNostr": "Inny relay może hostować grupę lub jej odgałęzienie pod tym samym identyfikatorem.",
           "detailBluesky": "Konta można przenosić między dostawcami hostingu. Grupy w wersji beta mają własne przenośne identyfikatory.",
-          "detailMastodon": "Możesz przenieść obserwujących na nowe konto. Stare posty pozostaną na poprzednim koncie.",
+          "detailMastodon": "Administrator może przenieść serwer i zachować jego domenę. Przy zmianie konta możesz przenieść obserwujących. Stare wpisy zostają na poprzednim koncie.",
           "detailFarcaster": "Ustawienia kanału są zapisane w kliencie. Twoje konto działa w różnych aplikacjach.",
           "detailLens": "Aplikacje mogą współdzielić grupę w sieci Lens Chain.",
           "detailDeso": "Aplikacje mogą ponownie wykorzystywać wpisy w rejestrze i dane o członkostwie zapisane w łańcuchu bloków.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Źródła:",
       "docsLink": "Przeczytaj pełne porównanie w dokumentacji",
       "docsLinksLabel": "Pełne porównania w dokumentacji:"
+    },
+    "result": {
+      "benefit": "Zaleta",
+      "limit": "Ograniczenie",
+      "neutral": "Neutralne"
     }
   },
   "masterPlan": {

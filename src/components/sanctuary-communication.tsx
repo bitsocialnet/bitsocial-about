@@ -1155,6 +1155,7 @@ const CELL_CLASSES: Record<Result, string> = {
 };
 
 function ResultIcon({ result }: { result: Result }) {
+  const { t } = useTranslation();
   const Icon = result === "benefit" ? Check : result === "limit" ? X : Minus;
   const tone =
     result === "benefit"
@@ -1162,7 +1163,12 @@ function ResultIcon({ result }: { result: Result }) {
       : result === "limit"
         ? "text-red-500 dark:text-red-400"
         : "text-muted-foreground";
-  return <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${tone}`} aria-hidden />;
+  return (
+    <>
+      <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${tone}`} aria-hidden />
+      <span className="sr-only">{t(`sanctuary.result.${result}`)} </span>
+    </>
+  );
 }
 
 function ComparisonCell({
@@ -1176,7 +1182,7 @@ function ComparisonCell({
 }) {
   const result = row.results[side];
   return (
-    <div data-result={result} className={`rounded-[1rem] border p-3 ${CELL_CLASSES[result]}`}>
+    <div className={`rounded-[1rem] border p-3 ${CELL_CLASSES[result]}`}>
       {label ? (
         <p className="mb-1 text-xs font-display font-semibold uppercase tracking-[0.16em]">
           {label}

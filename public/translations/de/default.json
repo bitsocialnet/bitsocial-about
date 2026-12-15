@@ -220,12 +220,12 @@
           "nostr": "Relays liefern Beiträge aus",
           "bluesky": "Apps zeigen indexierte Beiträge",
           "bitsocial": "Leser können einander Beiträge direkt bereitstellen",
-          "detail": "Dein Browser kann Beiträge direkt von Peers abrufen und prüfen. Peers können sich die Last bei der Auslieferung von Beiträgen teilen.",
+          "detail": "Dein Browser kann Beiträge direkt von anderen Peers abrufen und prüfen. Wer eine Kopie hat, kann helfen, den Beitrag an den nächsten Leser auszuliefern.",
           "detailBluesky": "Kontoserver speichern Beiträge. Apps indexieren sie für Leser.",
           "mastodon": "Server tauschen Kopien aus",
-          "detailMastodon": "Beiträge werden von einer Instanz gehostet und dann als ActivityPub-Objekte föderiert.",
+          "detailMastodon": "Dein Server schickt Kopien der Beiträge an die Server deiner Follower.",
           "farcaster": "Apps lesen Daten von Snapchain-Knoten",
-          "detailFarcaster": "Die Identität befindet sich auf der Kette, während Casts und andere Nachrichten auf Snapchain gespeichert werden.",
+          "detailFarcaster": "Snapchain-Knoten speichern Nachrichten und liefern sie an Apps aus.",
           "lens": "Apps laden Beiträge aus externen Speichern",
           "detailLens": "Apps indexieren Beiträge auf der Blockchain und rufen deren Text aus externem Speicher ab.",
           "deso": "Knoten liefern Beiträge aus der Blockchain aus",
@@ -233,7 +233,7 @@
           "steemit": "Steem-Knoten liefern Beiträge aus",
           "detailSteemit": "Steem-Knoten speichern Beiträge und Kommentare.",
           "lemmy": "Instanzen tauschen Kopien aus",
-          "detailNostr": "Relays halten Beiträge online und liefern sie an Leser aus.",
+          "detailNostr": "Relays halten Beiträge online verfügbar und liefern sie an die Leser aus.",
           "detailLemmy": "Der Heimatserver leitet Beiträge an andere Server weiter."
         },
         "communityModel": {
@@ -262,7 +262,7 @@
           "nostr": "Clients durchsuchen Relays und folgen geteilten Links",
           "bluesky": "Suche, eigene Feeds und Empfehlungen",
           "bitsocial": "App-Verzeichnisse, Suche und geteilte Links",
-          "detail": "Router finden Peers zu einer bekannten Community-Adresse.",
+          "detail": "Auf Bitsocial kann eine App Communitys auflisten. Wenn du schon eine Adresse hast, kannst du darüber direkt Peers finden.",
           "mastodon": "Lokale Timelines, Hashtags und Suche",
           "farcaster": "Kanäle, Konten, denen du folgst, und Empfehlungen der Apps",
           "lens": "Apps empfehlen Gruppen und Feeds",
@@ -275,7 +275,7 @@
           "nostr": "Relays können Gruppenbeiträge einschränken",
           "bluesky": "Autoren können Antworten einschränken",
           "bitsocial": "Vor dem Posten eine Prüfung verlangen",
-          "detail": "Neulinge können aufgefordert werden, ein CAPTCHA zu lösen.",
+          "detail": "Du kannst neue Mitglieder eine CAPTCHA-Aufgabe lösen lassen, bevor ihr erster Beitrag erscheint.",
           "detailBluesky": "Autoren können Antworten einschränken. Mit Spaces lässt sich der Beitritt beschränken.",
           "mastodon": "Server können Konten bei Missbrauch sperren",
           "detailMastodon": "Serverregeln und die Sichtbarkeit des Beitrags schränken Antworten ein.",
@@ -304,15 +304,15 @@
           "steemit": "Beiträge verbrauchen Ressourcenguthaben",
           "costLabel": "Kosten pro Beitrag",
           "noFee": "Keine Netzwerkgebühr pro Beitrag",
-          "detailNostr": "Eine NIP-29-Gruppe lebt auf einem relay, das ihre Beiträge annimmt oder ablehnt.",
-          "detailBluesky": "Kontoserver speichern Beiträge. Apps indexieren sie für Leser. Deine ID kann mit umziehen. Den Signaturschlüssel verwahrt meist dein Server.",
-          "detailMastodon": "Dein Server übernimmt das Hosting und die Kontowiederherstellung. Die Adresse deines Kontos enthält die Domain deines Servers.",
+          "detailNostr": "Eine NIP-29-Gruppe braucht ein Relay, das Beiträge annimmt und speichert. Du kannst ein vorhandenes Relay nutzen oder ein eigenes betreiben.",
+          "detailBluesky": "Um dein Bluesky-Konto selbst zu hosten, brauchst du einen öffentlich erreichbaren Server und eine Domain. Ein Anbieter kann beides für dich übernehmen.",
+          "detailMastodon": "Du kannst einem bestehenden Server beitreten. Für den Betrieb eines eigenen Servers brauchst du eine Domain und einen öffentlich erreichbaren Server.",
           "detailFarcaster": "Farcaster teilt Beiträge über Apps hinweg. Bei Bitsocial kann jedes Forum Beiträge annehmen, ohne Speicherplatz im Netzwerk zu mieten.",
-          "detailLens": "Beide können Antworten vor der Veröffentlichung einschränken. Bitsocial prüft sie auf dem Knoten deiner Community ohne Blockchain-Transaktion.",
+          "detailLens": "Eine App kann die Gasgebühr für dich übernehmen. Ein Beitrag auf Bitsocial erfordert keine Blockchain-Transaktion.",
           "detailDeso": "DeSo bietet Apps einen gemeinsamen öffentlichen Verlauf. Mit Bitsocial kannst du nur deine eigene Community hosten und ohne Netzwerkgebühren posten.",
-          "detailSteemit": "Steemit belohnt die Teilnahme mit Token. Bitsocial-Communitys bestimmen ihre Beitragsregeln, ohne Staking vorauszusetzen.",
-          "detailLemmy": "Eine Instanz kann für ihre Mitglieder viele Foren hosten. Die Adresse der Community ist an ihren Heimatserver gebunden.",
-          "detail": "Ein Heimcomputer reicht aus, um eine kleine Community zu hosten. Zum Annehmen von Beiträgen muss der Community-Knoten online sein."
+          "detailSteemit": "Steem begrenzt das Posten über Ressourcenguthaben. Bitsocial-Communitys können Beiträge annehmen, ohne zu prüfen, wie viele Token du im Staking gebunden hast.",
+          "detailLemmy": "Ein Server kann viele Foren hosten. Die Adresse jedes Forums enthält die Domain dieses Servers.",
+          "detail": "Eine kleine Community kannst du auf deinem Heimcomputer hosten. Der Community-Knoten muss online sein, um Beiträge anzunehmen."
         },
         "portability": {
           "label": "Community umziehen",
@@ -327,7 +327,7 @@
           "steemit": "Kompatible Apps teilen sich die Community-Daten",
           "detailNostr": "Ein anderes Relay kann die Gruppe oder einen Fork unter derselben ID hosten.",
           "detailBluesky": "Konten können den Hoster wechseln. Gruppen in der Beta haben eigene übertragbare IDs.",
-          "detailMastodon": "Du kannst deine Follower auf ein neues Konto übertragen. Alte Beiträge bleiben beim alten Konto.",
+          "detailMastodon": "Ein Admin kann einen Server verlagern und die Domain behalten. Beim Kontowechsel kannst du deine Follower mitnehmen. Alte Beiträge bleiben beim bisherigen Konto.",
           "detailFarcaster": "Die Kanaleinstellungen bleiben im Client. Dein Konto funktioniert in mehreren Apps.",
           "detailLens": "Apps können eine Gruppe auf Lens Chain gemeinsam nutzen.",
           "detailDeso": "Apps können Einträge und Mitgliedschaften aus der Blockchain wiederverwenden.",
@@ -362,6 +362,11 @@
       "sourcesLabel": "Quellen:",
       "docsLink": "Den vollständigen Vergleich in der Dokumentation lesen",
       "docsLinksLabel": "Vollständige Vergleiche in der Dokumentation:"
+    },
+    "result": {
+      "benefit": "Vorteil",
+      "limit": "Einschränkung",
+      "neutral": "Neutral"
     }
   },
   "masterPlan": {
