@@ -681,7 +681,7 @@
           "tagline": "Ethereum-L2 in de ideefase voor .bso-namen, fooien, betalingen en communitytokens."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery begint bij communitylijsten, inzendingen, indexeerders en ENS-records en volgt daarna de verwijzingen die community's naar elkaar achterlaten: adressen die in posts en beschrijvingen worden genoemd, crossposts en de keten van eerdere reacties van een auteur. Het blijft elke gevonden community opnieuw controleren om bij te houden welke nog actief zijn, en levert de resultaten als JSON API voor clients, indexeerders en beoordelingstools. Het slaat metadata van community's op, nooit posts, en wordt inactief geleverd: de beheerder kiest de bronnen en wat de API toont.",
+          "description": "Bitsocial Discovery begint bij communitylijsten, inzendingen, indexeerders en het .bso-register en volgt daarna de verwijzingen die community's naar elkaar achterlaten: adressen die in posts en beschrijvingen worden genoemd, crossposts en de keten van eerdere reacties van een auteur. Het blijft elke gevonden community opnieuw controleren om bij te houden welke nog actief zijn, en levert de resultaten als JSON API voor clients, indexeerders en beoordelingstools. Het slaat metadata van community's op, nooit posts, en wordt inactief geleverd: de beheerder kiest de bronnen en wat de API toont.",
           "tagline": "Vindt Bitsocial-community's die nog op geen enkele lijst staan en controleert welke ervan actief zijn."
         },
         "bitsocial-forum": {

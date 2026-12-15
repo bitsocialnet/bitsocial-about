@@ -681,7 +681,7 @@
           "tagline": "L2 e Ethereum në fazën e idesë për emra .bso, bakshishe, pagesa dhe tokenë të komunitetit."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery nis nga listat e komuniteteve, propozimet e dërguara, indeksuesit dhe regjistrimet ENS, pastaj ndjek treguesit që komunitetet lënë për njëri-tjetrin: adresat e përmendura në postime dhe përshkrime, postimet e kryqëzuara dhe zinxhirin e komenteve të mëparshme të një autori. Ai rikontrollon vazhdimisht çdo komunitet që gjen për të ndjekur se cilat janë ende aktive, dhe i ofron rezultatet si JSON API për klientët, indeksuesit dhe mjetet e rishikimit. Ruan metadatat e komuniteteve, kurrë postimet, dhe vjen joaktiv: operatori zgjedh burimet dhe çfarë shfaq API-ja.",
+          "description": "Bitsocial Discovery nis nga listat e komuniteteve, propozimet e dërguara, indeksuesit dhe regjistri .bso, pastaj ndjek treguesit që komunitetet lënë për njëri-tjetrin: adresat e përmendura në postime dhe përshkrime, postimet e kryqëzuara dhe zinxhirin e komenteve të mëparshme të një autori. Ai rikontrollon vazhdimisht çdo komunitet që gjen për të ndjekur se cilat janë ende aktive, dhe i ofron rezultatet si JSON API për klientët, indeksuesit dhe mjetet e rishikimit. Ruan metadatat e komuniteteve, kurrë postimet, dhe vjen joaktiv: operatori zgjedh burimet dhe çfarë shfaq API-ja.",
           "tagline": "Gjen komunitete Bitsocial që ende nuk i përfshin asnjë listë dhe kontrollon cilat prej tyre janë aktive."
         },
         "bitsocial-forum": {

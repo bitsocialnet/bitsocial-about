@@ -681,7 +681,7 @@
           "tagline": "L2 Ethereum în stadiu de idee pentru nume .bso, bacșișuri, plăți și tokenuri comunitare."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery pornește de la liste de comunități, propuneri trimise, indexatori și înregistrări ENS, apoi urmărește indiciile pe care comunitățile le lasă unele altora: adrese menționate în postări și descrieri, crosspost-uri și lanțul comentariilor anterioare ale unui autor. Reverifică în permanență fiecare comunitate pe care o găsește pentru a urmări care sunt încă active și oferă rezultatele ca JSON API pentru clienți, indexatori și instrumente de revizuire. Stochează metadatele comunităților, niciodată postări, și este livrat inactiv: operatorul alege sursele și ce afișează API-ul.",
+          "description": "Bitsocial Discovery pornește de la liste de comunități, propuneri trimise, indexatori și registrul .bso, apoi urmărește indiciile pe care comunitățile le lasă unele altora: adrese menționate în postări și descrieri, crosspost-uri și lanțul comentariilor anterioare ale unui autor. Reverifică în permanență fiecare comunitate pe care o găsește pentru a urmări care sunt încă active și oferă rezultatele ca JSON API pentru clienți, indexatori și instrumente de revizuire. Stochează metadatele comunităților, niciodată postări, și este livrat inactiv: operatorul alege sursele și ce afișează API-ul.",
           "tagline": "Găsește comunitățile Bitsocial pe care încă nu le include nicio listă și verifică care dintre ele sunt active."
         },
         "bitsocial-forum": {

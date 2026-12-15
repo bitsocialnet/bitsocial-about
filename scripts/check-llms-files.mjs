@@ -39,6 +39,12 @@ const outputPaths = Object.keys(outputFiles).filter((outputPath) =>
 const stalePatterns = [
   ["legacy Chain route", /https:\/\/bitsocial\.net\/chain\//u],
   ["development-only blog route", /https:\/\/bitsocial\.net\/blog(?:[/?#]|$)/u],
+  ["legacy Bitsocial name aliases", /`?\.bso`?(?: and |\/)`?\.eth`? (?:names|→ keys)/u],
+  [
+    "legacy name resolution",
+    /`bitsocial` ENS TXT record|ENS-TXT-record one|text record \(how `\.bso` names resolve\)|register `yourbot\.eth`/u,
+  ],
+  ["legacy proxy description", /ENS\/SNS proxy helpers/u],
   ["legacy browser-gateway claim", /web client that can't join a P2P swarm directly/iu],
   [
     "unredacted private-network URL",

@@ -1361,7 +1361,7 @@ export const APPS: AppData[] = [
     tagline:
       "Finds Bitsocial communities that no list carries yet and checks which ones are alive.",
     description:
-      "Bitsocial Discovery starts from community lists, submissions, indexers and ENS records, then follows the pointers communities leave to each other: addresses mentioned in posts and descriptions, crossposts, and the chain of an author's previous comments. It keeps rechecking every community it finds to track which are still alive, and serves the results as a JSON API for clients, indexers and review tools. It stores community metadata, never posts, and ships idle: the operator chooses the sources and what the API shows.",
+      "Bitsocial Discovery starts from community lists, submissions, indexers and the .bso registry, then follows the pointers communities leave to each other: addresses mentioned in posts and descriptions, crossposts, and the chain of an author's previous comments. It keeps rechecking every community it finds to track which are still alive, and serves the results as a JSON API for clients, indexers and review tools. It stores community metadata, never posts, and ships idle: the operator chooses the sources and what the API shows.",
     categories: ["tools"],
     tags: ["Search", "Operator"],
     icon: "compass",
@@ -1380,7 +1380,8 @@ export const APPS: AppData[] = [
       "crawler",
       "communities",
       "directory",
-      "ens",
+      ".bso",
+      "bso",
       "crossposts",
       "docker",
       "self-hosted",

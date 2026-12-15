@@ -2820,7 +2820,7 @@ in each app.
 | Communities         | Lemmy communities hosted on one instance                                                | First-class objects whose node accepts or rejects posts               |
 | Spam control        | Signup gates, rate limits, reports and moderation                                       | Each community's challenge before a post is accepted                  |
 | Moderation          | Server admins and community moderators, local to each server                            | Community owners moderate their community; apps choose what they show |
-| Names               | `@user@domain` and `!community@domain` handles                                          | `.bso` and `.eth` names that resolve to keys                          |
+| Names               | `@user@domain` and `!community@domain` handles                                          | `.bso` names that resolve to keys                                     |
 | Browser             | Client of the user's own server                                                         | Peer-to-peer node inside a normal browser tab                         |
 | Main tradeoff       | Reliable history and mature moderation, but identity and communities belong to a server | No server or domain needed, but old content is not guaranteed forever |
 
@@ -2998,7 +2998,7 @@ storage. Bitsocial has no global index to replicate, and a community node runs o
 | Communities         | None for public posts yet (announced in 2026)                           | First-class objects whose node accepts or rejects posts               |
 | Spam control        | Server rate limits, automated detection, labels, reply controls         | Each community's challenge before a post is accepted                  |
 | Moderation          | Stackable labelers; the Bluesky app always applies Bluesky's moderation | Community owners moderate their community; apps choose what they show |
-| Names               | DNS handles verified against the DID                                    | `.bso` and `.eth` names that resolve to keys                          |
+| Names               | DNS handles verified against the DID                                    | `.bso` names that resolve to keys                                     |
 | Browser             | HTTP client of a PDS and an AppView                                     | Peer-to-peer node inside a normal browser tab                         |
 | Main tradeoff       | Complete global threads and search, but aggregation needs heavy servers | No heavy global index, but no complete network-wide view              |
 
@@ -3084,7 +3084,7 @@ peer-to-peer node inside the tab. See [Browser Peer-to-Peer](https://docs.bitsoc
 | Communities         | Experimental channels managed by the Farcaster client                     | First-class objects whose node accepts or rejects posts                            |
 | Spam control        | Storage rent and rate limits, plus app-level spam labels                  | Each community's challenge before a post is accepted                               |
 | Moderation          | Channel hosts in the client, app filters, validator-level censorship risk | Community owners moderate their community; apps choose what they show              |
-| Names               | Free fnames revocable by Farcaster, or `.eth` names                       | `.bso` and `.eth` names that resolve to keys                                       |
+| Names               | Free fnames revocable by Farcaster, or `.eth` names                       | `.bso` names that resolve to keys                                                  |
 | Browser             | HTTP client of a node or provider                                         | Peer-to-peer node inside a normal browser tab                                      |
 | Main tradeoff       | One consistent global dataset, but rent, chains and a small validator set | No fees or chains, but no global dataset and old content is not guaranteed forever |
 
@@ -3360,7 +3360,7 @@ archives. See [Where Posts Live and How Long They Last](https://docs.bitsocial.n
 | Communities         | Relay-hosted groups (NIP-29)                                                         | First-class objects whose node accepts or rejects posts               |
 | Spam control        | Each relay's policy: proof of work, authentication, payment, allowlists, rate limits | Each community's challenge before a post is accepted                  |
 | Moderation          | Relay policies, client mute lists, labels and reports                                | Community owners moderate their community; apps choose what they show |
-| Names               | Optional `name@domain` identifiers checked over HTTPS                                | `.bso` and `.eth` names that resolve to keys                          |
+| Names               | Optional `name@domain` identifiers checked over HTTPS                                | `.bso` names that resolve to keys                                     |
 | Browser             | WebSocket client of relays                                                           | Peer-to-peer node inside a normal browser tab                         |
 | Main tradeoff       | Portable identity and wide replication, but relay-dependent availability and policy  | Less relay dependence, but old content is not guaranteed forever      |
 
@@ -3848,7 +3848,7 @@ upgrade the contract that governs Azimuth. The same 256 galaxies
 also handle peer discovery and relaying, so a fixed set of identities carries both governance and
 part of the network's routing.
 
-Bitsocial identities are keypairs that need no registration. `.bso` and `.eth` names are optional
+Bitsocial identities are keypairs that need no registration. `.bso` names are optional
 aliases that resolve to them. Peer discovery goes through HTTP routers that only return provider
 addresses; anyone can run one, and clients can switch routers by changing their configuration.
 
@@ -4245,8 +4245,9 @@ Pi 5.
 ## Operating system
 
 - 64-bit Linux, macOS or Windows. On a Raspberry Pi, use the 64-bit Raspberry Pi OS.
-- `bitsocial-cli` installs with npm and needs Node.js 22.19 or later. Its Docker image is published
-  for `linux/amd64` and `linux/arm64`. See [Bitsocial CLI](https://docs.bitsocial.net/developer-tools/cli/).
+- To install `bitsocial-cli` with npm, use [a supported Node.js version](https://github.com/bitsocialnet/bitsocial-cli#readme)
+  (22.23.5 or later in 22.x, 24.22.3 or later in 24.x, or 26.13.1 and above).
+  The Docker image supports `linux/amd64` and `linux/arm64`. See [Bitsocial CLI](https://docs.bitsocial.net/developer-tools/cli/).
 
 ## Profiles and desktop apps
 
@@ -4637,6 +4638,30 @@ Directory voting pages are planned for each slot on 5chan. These pages will list
 
 ## Downloads
 
+> [!WARNING]
+> **Hosting a board on desktop?** Stop all apps sharing the node and back up the entire PKC data directory **before installing or launching the update**. On Windows, running `Setup.exe` can launch the app automatically. Database version 53 permanently removes invalid posts and edits and records with duplicate signatures. When a post or reply is removed, even valid replies beneath it are lost. [Databases older than version 52](https://github.com/pkcprotocol/pkc-js/releases/tag/v0.0.177) also lose old-format posts, their replies and affected edits and moderation records. The automatic backup is deleted on success. Databases older than version 37 need the extra step below.
+>
+> [Databases older than version 50](https://github.com/pkcprotocol/pkc-js/pull/640) also lose posts, replies, edits and moderation records signed for a different `.eth` name, along with their entire reply chains. Any bans imposed by those deleted moderation records end.
+>
+> The default directory is `~/Library/Application Support/pkc` on macOS, `%LOCALAPPDATA%\pkc\Data` on Windows, and `~/.local/share/pkc` on Linux (`$XDG_DATA_HOME/pkc` if configured). Account exports omit local board data. If 5chan restarts after an update and prompts you to back up, choose **Quit to back up** before copying the folder. Reopen 5chan once you have a backup.
+
+<summary>Extra step for databases older than version 37</summary>
+
+Keep your backup untouched. Use [Bitsocial CLI 0.22.0](https://github.com/bitsocialnet/bitsocial-cli/tree/v0.22.0#bitsocial-community-start-addresses), which includes pkc-js 0.0.171, to start each affected community once. This puts the community online. With Node 22.24.0, run the following in a terminal, replacing the quoted path with the absolute path of the original PKC directory your desktop app uses (see the paths above).
+
+```sh
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial daemon --pkcOptions.dataPath "/path/to/pkc"
+```
+
+In a second terminal, list the communities and check the `Started` column. For each affected community that is stopped, replace `ADDRESS` with its listed address and run the start command.
+
+```sh
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial community list
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial community start ADDRESS
+```
+
+If any start fails or a community is missing, stop here and keep the backup. After all affected communities start successfully, press Ctrl+C in the daemon terminal and wait for shutdown. The updated app will open the upgraded directory at its usual path.
+
 - **Web version**: https://5chan.app (also available on https://5chan.eth using [Freedom Browser](https://freedom.baby/) or Brave/IPFS Companion)
 - **Desktop version** (full P2P bitsocial node, seeds automatically): Available for Mac/Windows/Linux, [download from the release page](https://github.com/bitsocialnet/5chan/releases/latest)
 - **Mobile version**: Available for Android, [download from the release page](https://github.com/bitsocialnet/5chan/releases/latest)
@@ -4693,7 +4718,7 @@ To have your board appear in a directory on the 5chan homepage:
 
 ### Prerequisites
 
-- Node.js 22.22.3, pinned in [`.nvmrc`](https://github.com/bitsocialnet/5chan/blob/HEAD/.nvmrc)
+- Node.js 22.24.0, pinned in [`.nvmrc`](https://github.com/bitsocialnet/5chan/blob/HEAD/.nvmrc)
 - Corepack enabled once per machine: `corepack enable`
 
 ### Contributor Setup
@@ -4743,11 +4768,11 @@ The Linux/Windows/macOS/Android build scripts are in [.github/workflows/release.
 
 Repository: bitsocialnet/seedit
 Source: https://github.com/bitsocialnet/seedit#readme
-Description: Seedit is a serverless, adminless, decentralized and open source (old)reddit alternative built on the Bitsocial protocol. Like reddit, anyone can create a community and browse a front page of the communities they joined. Unlike reddit, every community is independently owned and hosted by its own peer to peer node , and a subscription points directly at that community's address instead of at a platform account.
+Description: Seedit is a serverless, adminless, decentralized and open source reddit alternative built on the Bitsocial protocol, with a modern interface by default and the classic old.reddit style interface one click away. Like reddit, anyone can create a community and browse a front page of the communities they joined. Unlike reddit, every community is independently owned and hosted by its own peer to peer node , and a subscription points directly at that community's address instead of at a platform account.
 
 # Seedit
 
-Seedit is a serverless, adminless, decentralized and open-source (old)reddit alternative built on the [Bitsocial protocol](https://bitsocial.net). Like reddit, anyone can create a community and browse a front page of the communities they joined. Unlike reddit, **every community is independently owned and hosted by its own peer-to-peer node**, and a subscription points directly at that community's address instead of at a platform account.
+Seedit is a serverless, adminless, decentralized and open-source reddit alternative built on the [Bitsocial protocol](https://bitsocial.net), with a modern interface by default and the classic old.reddit-style interface one click away. Like reddit, anyone can create a community and browse a front page of the communities they joined. Unlike reddit, **every community is independently owned and hosted by its own peer-to-peer node**, and a subscription points directly at that community's address instead of at a platform account.
 
 ## Key Features
 
@@ -4765,9 +4790,15 @@ Joining from that route subscribes to the winner's **exact** community address. 
 
 The directory model is designed for decentralized voting. During bootstrap, finalized snapshots are published through [bitsocialnet/lists](https://github.com/bitsocialnet/lists). See the [directory routes architecture decision](https://github.com/bitsocialnet/seedit/blob/HEAD/docs/architecture/directory-routes.md) for the complete model, including snapshot rules and rejected alternatives.
 
-### The old.reddit Interaction Language
+### Two Interfaces, One App
 
-Seedit keeps the interface it is named after: dense feed rows, the familiar voting and metadata order, square legacy controls, small browser-native typography, sort tabs and time filters, a practical sidebar, and light/dark themes built from the same token set. Feeds, comment trees, the inbox, user profiles, moderation queues, and community settings all follow that vocabulary rather than a crypto dashboard. The visual system is documented in [DESIGN.md](https://github.com/bitsocialnet/seedit/blob/HEAD/DESIGN.md), and the product intent in [PRODUCT.md](https://github.com/bitsocialnet/seedit/blob/HEAD/PRODUCT.md).
+Seedit ships two interfaces from the same build. Both share your account, subscriptions, and links, so you can switch at any time from settings or the account menu, or open [seedit.app/?ui=old](https://seedit.app/?ui=old) to go straight to the old interface.
+
+**Modern** (the default) reads like a current community app: a header with search and create, your communities in a left navigation, a centered feed with a card or compact view, and a right rail for context.
+
+**Old** keeps the old.reddit interaction language Seedit started with: dense feed rows, the familiar voting and metadata order, square legacy controls, small browser-native typography, sort tabs and time filters, and a practical sidebar.
+
+Both have light and dark themes. The visual system is documented in [DESIGN.md](https://github.com/bitsocialnet/seedit/blob/HEAD/DESIGN.md), and the product intent in [PRODUCT.md](https://github.com/bitsocialnet/seedit/blob/HEAD/PRODUCT.md).
 
 ### Search
 
@@ -4777,7 +4808,33 @@ The search box matches communities from the lists Seedit ships, from your own su
 
 `seedit gold` is a planned yearly supporter subscription. It is **not available yet** — there is nothing to buy, activate, or renew today. When it launches, gold holders will publish without solving a challenge on communities that support the gold challenge, and will be eligible to vote on directory pages. The in-app `/gold` page is the maintained FAQ.
 
+**Restoring an older account?** Keep a full account backup before switching devices. A login or bare key restores the signer but carries no wallet history. On a new device the built-in ETH address can differ from a legacy address. Check the address before using it. Signing in to an existing local account preserves its saved wallet.
+
 ## Downloads
+
+> [!WARNING]
+> **Hosting a community on desktop?** Stop all apps sharing the node and back up the entire PKC data directory **before installing or launching the update**. On Windows, running `Setup.exe` can launch the app automatically. Migration to database version 53 permanently removes invalid posts and edits, along with records that have duplicate signatures. [Databases older than version 52](https://github.com/pkcprotocol/pkc-js/releases/tag/v0.0.177) also lose old-format posts, all their replies, and affected edits and moderation records. The temporary migration backup is deleted after success. Databases older than version 37 need the extra step below.
+>
+> [Databases older than version 50](https://github.com/pkcprotocol/pkc-js/pull/640) also lose posts, replies, edits and moderation records signed for a different `.eth` name, along with their entire reply chains. Any bans imposed by those deleted moderation records end.
+>
+> The default directory is `~/Library/Application Support/pkc` on macOS, `%LOCALAPPDATA%\pkc\Data` on Windows, and `~/.local/share/pkc` on Linux (`$XDG_DATA_HOME/pkc` if configured). An account export does not include this data.
+
+<summary>Extra step for databases older than version 37</summary>
+
+Keep your backup untouched. Use [Bitsocial CLI 0.22.0](https://github.com/bitsocialnet/bitsocial-cli/tree/v0.22.0#bitsocial-community-start-addresses), which includes pkc-js 0.0.171, to start each affected community once. This puts the community online. With Node 22.24.0, run the following in a terminal, replacing the quoted path with the absolute path of the original PKC directory your desktop app uses (see the paths above).
+
+```sh
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial daemon --pkcOptions.dataPath "/path/to/pkc"
+```
+
+In a second terminal, list the communities and check the `Started` column. For each affected community that is stopped, replace `ADDRESS` with its listed address and run the start command.
+
+```sh
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial community list
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial community start ADDRESS
+```
+
+If any start fails or a community is missing, stop here and keep the backup. After all affected communities start successfully, press Ctrl+C in the daemon terminal and wait for shutdown. The updated app will open the upgraded directory at its usual path.
 
 - **Web version**: https://seedit.app — or, using [Freedom Browser](https://freedom.baby/) or Brave/IPFS Companion: https://seedit.eth
 - **Desktop version** (full P2P bitsocial node, seeds automatically): available for Mac/Windows/Linux, [download from the release page](https://github.com/bitsocialnet/seedit/releases/latest)
@@ -4798,7 +4855,7 @@ When the daemon starts, it prints a `WebUI (seedit - Similar to old reddit UI)` 
 
 A community must be created on a bitsocial node, because the node is what hosts and seeds it. There are two ways:
 
-1. **GUI** — download the [desktop version of Seedit](https://github.com/bitsocialnet/seedit/releases/latest) for Windows, macOS, or Linux. It runs its own IPFS node, so you can create a community from the familiar old.reddit-style UI and edit its settings, roles, and challenges in place. The app has to keep running for your community to stay online.
+1. **GUI** — download the [desktop version of Seedit](https://github.com/bitsocialnet/seedit/releases/latest) for Windows, macOS, or Linux. It runs its own IPFS node, so you can create a community from the app and edit its settings, roles, and challenges in place. The app has to keep running for your community to stay online.
 2. **Command line** — install [bitsocial-cli](https://github.com/bitsocialnet/bitsocial-cli) and follow its readme. The daemon prints WebUI links on first run, so you can manage the community you created with the same GUI.
 
 Once created, peers can connect to your community from any bitsocial client, such as Seedit or [5chan](https://github.com/bitsocialnet/5chan), using only the community address. That address is not stored in any central database — bitsocial is a pure peer-to-peer protocol.
@@ -4815,7 +4872,7 @@ Directory assignment only affects discovery. Even without it, anyone can reach y
 
 ### Prerequisites
 
-- Node.js 22.17.0, pinned in [`.nvmrc`](https://github.com/bitsocialnet/seedit/blob/HEAD/.nvmrc)
+- Node.js 22.24.0, pinned in [`.nvmrc`](https://github.com/bitsocialnet/seedit/blob/HEAD/.nvmrc)
 - Corepack enabled once per machine: `corepack enable`
 
 ### Contributor Setup
@@ -4872,6 +4929,30 @@ A developer client for Bitsocial that shows the protocol data behind every view.
 bitbones works like a browser's devtools for the [Bitsocial protocol](https://bitsocial.net). Every view is a thin wrapper over [`@bitsocial/bitsocial-react-hooks`](https://github.com/bitsocialnet/bitsocial-react-hooks) and shows the hook call and the protocol data behind it, so it is the fastest place to reproduce a bug, watch a community load, or try a hooks change against real communities.
 
 ## Download
+
+> [!WARNING]
+> **Hosting a community on desktop?** Stop all apps sharing the node and back up the entire PKC data directory **before installing or launching the update**. On Windows, running `Setup.exe` can launch the app automatically. Migration to database version 53 permanently removes invalid posts and edits, along with records that have duplicate signatures. [Databases older than version 52](https://github.com/pkcprotocol/pkc-js/releases/tag/v0.0.177) also lose old-format posts, all their replies, and affected edits and moderation records. The temporary migration backup is deleted after success. Databases older than version 37 need the extra step below.
+>
+> [Databases older than version 50](https://github.com/pkcprotocol/pkc-js/pull/640) also lose posts, replies, edits and moderation records signed for a different `.eth` name, along with their entire reply chains. Any bans imposed by those deleted moderation records end.
+>
+> The default directory is `~/Library/Application Support/pkc` on macOS, `%LOCALAPPDATA%\pkc\Data` on Windows, and `~/.local/share/pkc` on Linux (`$XDG_DATA_HOME/pkc` if configured). An account export does not include this data.
+
+<summary>Extra step for databases older than version 37</summary>
+
+Keep your backup untouched. Use [Bitsocial CLI 0.22.0](https://github.com/bitsocialnet/bitsocial-cli/tree/v0.22.0#bitsocial-community-start-addresses), which includes pkc-js 0.0.171, to start each affected community once. This puts the community online. With Node 22.24.0, run the following in a terminal, replacing the quoted path with the absolute path of the original PKC directory your desktop app uses (see the paths above).
+
+```sh
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial daemon --pkcOptions.dataPath "/path/to/pkc"
+```
+
+In a second terminal, list the communities and check the `Started` column. For each affected community that is stopped, replace `ADDRESS` with its listed address and run the start command.
+
+```sh
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial community list
+npx --package=@bitsocial/bitsocial-cli@0.22.0 bitsocial community start ADDRESS
+```
+
+If any start fails or a community is missing, stop here and keep the backup. After all affected communities start successfully, press Ctrl+C in the daemon terminal and wait for shutdown. The updated app will open the upgraded directory at its usual path.
 
 | Platform | Where | Notes |
 | --- | --- | --- |
@@ -4939,27 +5020,30 @@ GPL-3.0-or-later — see [LICENSE](https://github.com/bitsocialnet/bitbones/blob
 
 Repository: bitsocialnet/modelswarm
 Source: https://github.com/bitsocialnet/modelswarm#readme
-Description: Find, download and seed open weight AI models from a catalogue you can run yourself. The name comes from BitTorrent swarms, where peers share the model files. ModelSwarm can list existing torrents by their original infohash, so people using different catalogues can still download from and seed to each other.
+Description: Find open weight AI models, run them locally and share what worked. ModelSwarm takes its name from BitTorrent swarms. People who have a model can share its pieces with one another. Publishers can sign releases using a key they control, and different websites can show the same conversation.
 
 # ModelSwarm
 
-**Find, download and seed open-weight AI models from a catalogue you can run yourself.** The name comes from BitTorrent swarms, where peers share the model files. ModelSwarm can list existing torrents by their original infohash, so people using different catalogues can still download from and seed to each other.
+**Find open-weight AI models, run them locally and share what worked.** ModelSwarm takes its name from BitTorrent swarms. People who have a model can share its pieces with one another. Publishers can sign releases using a key they control, and different websites can show the same conversation.
 
-The catalogue can grow through Bitsocial. Publishers sign releases from their own profiles. Communities choose what to feature and host the discussion, and each catalogue operator chooses which communities to follow. The website, index and Bitsocial node can all run on your own infrastructure.
+## Getting Started
 
-> **Status.** The [web catalogue](https://modelswarm.org/catalogue.html) has the signed Qwen demo and an attributed preview of public Pirate Face torrents. The [self-hosting guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md) covers local snapshots and community releases. The [experimental CLI](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/README.md) verifies signed releases piece by piece and has a [local Hugging Face endpoint](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/ENDPOINT.md) tested with the SDK. See the [roadmap](https://github.com/bitsocialnet/modelswarm/blob/HEAD/roadmap.md) for remaining work.
+1. [Try Qwen](https://modelswarm.org/#/release). Choose **Download & run** for the 491 MB GGUF, or select an existing copy. The browser verifies its SHA-256 and runs it locally on the CPU. A recent desktop browser with free memory works best. Your prompt and answer stay on your device.
+2. [Compare run reports](https://modelswarm.org/#/release#run-reports). Start with the saved results. Choose **Check live replies** for the public Bitsocial thread. Peers and network services may see your IP address. You can review your measurements and choose whether to publish. Qwen has a public thread. Each curated GGUF supports private reports and can use a [verified discussion](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md#connect-a-curated-file-to-a-signed-discussion).
+3. [Find another model](https://modelswarm.org/#/models). Filter by download size and format. Choose one GGUF file or open a torrent with a compatible client. Check the license before sharing. The signed Qwen torrent requires BitTorrent v2 support, such as qBittorrent with libtorrent 2.x.
 
-> **Credit.** ModelSwarm builds on [HuggingSocial](https://github.com/Rinse12/huggingsocial) ([huggingsocial.co](https://huggingsocial.co/)), the original design by Bitsocial developer [Rinse12](https://github.com/Rinse12). Most of the architecture comes from it: Bitsocial for releases and discussion, BitTorrent and HTTP mirrors for the weights, signed manifests checked on the reader's machine, hubs, indexers, the command line and the local Hugging Face endpoint. ModelSwarm changes where releases live, how downloads are verified, how formats that can run code are handled and how models that are only on Hugging Face are covered; see [Prior Art](#prior-art).
+## What You Can Do
 
-## Getting started
+- **Select a file.** The bundled catalogue contains one signed Qwen release, twenty curated repositories with 53 single-file options, and 104 imported torrent records. Verified NostrFace listings link to the same twenty swarms and one additional Qwen torrent. Some entries share a model family. [Source matching](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/model-sources.md) preserves upstream authorship, revision and distinct swarms.
+- **Compare the same bytes.** A report names the file's SHA-256, BitTorrent pieces root and quantization. A verified signature identifies the key that made a claim. Check its hardware and settings before relying on the numbers. Qwen and the three [SmolLM2 variants](https://github.com/bitsocialnet/modelswarm/blob/HEAD/src/data/smollm2-runs.json) have project measurements. Use the hardware, runtime and peak memory filters to compare results. See [discussion](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/discussion.md).
+- **Keep a local copy.** The [Apple Silicon desktop alpha](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md) bundles the site, libtorrent and llama.cpp. It supports resume, local inference and optional seeding. It can also [share existing files](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md#share-models-you-already-have) from Hugging Face, LM Studio, Ollama and OpenAgents caches. Automatic sharing and capped preservation downloads require opt-in. The additional curated GGUF downloads use HTTPS. This is a source build. Public installers are pending.
+- **Share a swarm.** [Pack a hybrid torrent](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/interop/README.md) for use across compatible clients. Keep an existing torrent when the archive already has peers. A shared infohash identifies an archive independently of its social listing.
+- **Sign a release.** The [CLI](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/RELEASES.md) currently requires a publisher-operated Bitsocial node. A hub can crosspost the signed release and moderate its own thread. Readers and other hubs can choose different listings.
+- **Host a mirror.** Download the [static site archive](https://modelswarm.org/modelswarm.zip) and [checksum](https://modelswarm.org/modelswarm.zip.sha256). See [hosting and IPFS](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/mirrors.md). A copy includes saved reports. New replies require a reachable community and new downloads need peers or an HTTP source.
 
-1. Open the [model catalogue](https://modelswarm.org/catalogue.html) and search for a model. Choose **Open in torrent client** or **Download .torrent**, then open the file in a BitTorrent client. The [signed Qwen demo](https://modelswarm.org/release.html) also has a direct HTTPS download.
-2. Already seeding an imported torrent? Keep it running in your existing client. The matching infohash puts ModelSwarm users in the same swarm.
-3. To browse from your own domain or localhost, [build a local catalogue](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md) from a saved export and the Bitsocial communities you choose.
+## Verify a Signed Release From the Command Line
 
-### Verify the demo from the CLI
-
-Download and verify Qwen2.5-0.5B-Instruct in Q4_K_M GGUF format (491 MB, Apache-2.0). This quickstart uses a pinned Hugging Face mirror and requires Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), and at least 2 GB of free disk space. It needs no account or RPC connection.
+Install the experimental CLI from source. This downloads and verifies Qwen2.5-0.5B-Instruct in Q4_K_M GGUF format (491 MB, Apache-2.0) from a pinned Hugging Face mirror, and needs Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and at least 2 GB of free disk space. It needs no account or RPC connection.
 
 ```sh
 git clone https://github.com/bitsocialnet/modelswarm.git
@@ -4972,109 +5056,83 @@ cli/.venv/bin/modelswarm pull public/demo/qwen-q4-k-m.json \
   --no-discovery --timeout 900
 ```
 
-On a terminal the CLI draws each piece as it is verified and ends with the verified `snapshot` directory; with stdout redirected it prints a JSON result containing `snapshot` instead. The GGUF file and its license are inside that directory. The CLI checks each piece and the full file hash before placing the files there. Rerun the same pull to resume an interrupted download.
+On a terminal the CLI draws each piece as it is verified and ends with the verified `snapshot` directory; with stdout redirected it prints a JSON result containing `snapshot` instead. The GGUF file and its license are inside that directory. Rerun the same pull to resume an interrupted download.
 
 Source installation has been verified on Apple Silicon macOS. See the [CLI guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/README.md) for cache controls and [signed releases](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/RELEASES.md) for publisher verification. [Upstream Qwen model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67).
 
-## The Thesis
+## Run Your Own Catalogue
 
-Hugging Face hosts over 3 million models, by Nvidia's count. On 2 September 2026 Nvidia [agreed to buy it for $12.9 billion](https://techcrunch.com/2026/09/03/nvidia-confirms-it-will-buy-hugging-face-for-12-9-billion/), a deal the US Department of Justice has since [asked questions about](https://www.reuters.com/world/us-doj-is-inquiring-about-nvidias-purchase-hugging-face-sources-say-2026-10-28/). Whoever owns it, one company holds the files, the list of what exists and the place where each model is discussed.
+Serve the same files from any static host. To change the communities or catalogue data, follow the [self-hosting guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md) before rebuilding.
 
-That company can remove a model, and others can make it do so:
+## FAQ
 
-- Hugging Face restricted access to [GPT-4chan](https://thegradient.pub/gpt-4chan-lessons/) in 2022.
-- Meta's [DMCA notice of March 2023](https://github.com/github/dmca/blob/master/2023/03/2023-03-21-meta.md) had GitHub take down repositories for downloading the leaked LLaMA weights.
+### Do I need an account?
 
-Torrents already solve the storage half. [Academic Torrents](https://academictorrents.com/) and [Pirate Face](https://pirateface.co/) publish models as magnet links, and a file with seeders cannot be deleted by any host. Each list is still run by one website, which also hosts the discussion, and a magnet link says nothing about who published the file. Pirate Face's CLI can keep a copy of its magnet index on the user's machine, so listed models stay reachable when the site is down; what gets listed is still Pirate Face's decision.
+No account is needed to browse, download or run Qwen. Posting uses a local signing key. Browser storage is separate for every origin, including mirrors.
 
-ModelSwarm splits the hub into parts that no single party holds:
+### Is it free? Is there a token?
 
-| | Hugging Face | Pirate Face | ModelSwarm |
-|---|---|---|---|
-| Where the files are | Hugging Face's servers | Seeders, with Hugging Face as a web seed | Seeders, plus any HTTP mirror, including Hugging Face |
-| Who can delist a model | Hugging Face | Pirate Face, which runs the list. A copy of its index synced earlier still finds the model | Nobody across the network. A hub can drop a release from its own board, not from the publisher's profile |
-| Who published this file | A Hugging Face account | A Pirate Face handle, verified through the matching Hugging Face account | A signing key, the same across every release by that publisher |
-| When a corrupted or swapped file is caught | The host is trusted | Each piece against the listed torrent's hashes during the download, then each whole file against Hugging Face's SHA-256 | During the download, piece by piece, against the release its publisher signed |
-| Where discussion happens | Hugging Face | On Pirate Face | Peer-to-peer communities, each with its own rules |
-| Works with existing tools | Yes | Yes, through its `pirateface` pip package for Python tools | Yes, through a local endpoint that speaks the Hugging Face API |
+ModelSwarm is free software and has no token. Finding, downloading, discussing and publishing models need no wallet and no cryptocurrency. Optional `.bso` names for publishers and tips would use [Bitsocial Chain](https://chain.bitsocial.net) later.
 
-Pirate Face as described on [pirateface.co](https://pirateface.co/) and in its [CLI README](https://github.com/pirateface/pirateface_cli) on 17 November 2026.
+### How do model authors get paid?
 
-## Nobody Runs the List
+Releases will carry sponsor links in a `funding` field, starting with the first stable release format. Model and publisher pages show them. The links are covered by the publisher's signature, so a hub or website cannot swap them for its own, and someone who only mirrors a model cannot add links to it. Tips come later. Clients and indexers never rank or sort models by tips, so a model cannot buy its way up the list.
 
-Moving model files over torrents is a solved problem, and several projects do it well. Each of them still runs the list:
+### What about spam and fake models?
 
-- [Pirate Face](https://pirateface.co/) decides what its index lists and hosts the discussion on its website.
-- [Tensorseed](https://tensorseed.dev/) serves a catalog signed by the project.
-- [Hippius Hub](https://hippius.com/hippius-hub) stores files on independent miners, behind accounts, namespaces and a search index that Hippius runs.
+- Each hub has its own moderators, rules and anti-spam challenge, and you choose which hubs you follow. A moderator can remove anything from their hub.
+- Only the publisher can post in their own profile.
+- ModelSwarm releases are signed. Imported listings may instead identify a third-party indexer. Anyone can publish a model called `llama-5`, but only the real publisher's key signs releases in the real publisher's profile. Check the key against the publisher's website or model card. Readable `.bso` names come later.
 
-Whoever runs the list can be made to remove a model from it, and the list and the discussion go with them if they stop.
+### Is it legal?
 
-ModelSwarm has no such party, because its list and its discussion are [Bitsocial](https://bitsocial.net) content:
+ModelSwarm is software, like a BitTorrent client. Whether you may share a particular model depends on its license and on where you live. Many open-weight licenses allow redistribution, some only under conditions, and some forbid it. Check the license on the model page before you seed. Apart from seeding its own demo release, the project hosts no model files. Each hub decides what it accepts and handles requests to remove posts from its own board.
 
-- **Nobody runs the list.** A release is a signed post in its publisher's own profile. No hub, indexer or company can remove it from there, and anyone can run an indexer over the same public data.
-- **Nobody owns the communities.** Hubs are Bitsocial communities. Anyone can create one, each sets its own rules, and the discussion about a model does not depend on one website staying online.
+### What if nobody is seeding a model?
 
-A project that only moves files cannot add these two without first building a peer-to-peer social network. Bitsocial is that network. [Radicle](https://radicle.xyz/), which is peer-to-peer Git, is the nearest: it has no central list either, and has announced but not shipped support for model weights.
+`modelswarm pull` falls back to the HTTP mirrors listed in the release, Hugging Face included, and checks every piece the same way. If a file has no seeders and no working mirror, it is unavailable until someone who has it seeds it again. The release and its discussion stay, so anyone can check that a re-seeded file is the original.
 
-An independent catalogue can start with existing public swarms. For ongoing discovery and discussion it can read the communities its operator follows. Each hub can moderate its own listings, while the underlying signed releases remain independently addressable by CID.
+### Can a model be taken down?
 
-## Checked While It Downloads
+Not across the network. A release is a signed post in its publisher's own profile, and its files are held by whoever seeds them. A hub can remove a release from its own board, but not from the publisher's profile or from other hubs. This website is one way in, and anyone can run another catalogue over the same data.
 
-A checksum of a whole file can only be compared when the download is finished. For a 40 GB model that means finding out at the end.
+### Why not just use Hugging Face?
 
-ModelSwarm releases carry what [BitTorrent v2](https://www.bittorrent.org/beps/bep_0052.html) calls a pieces root for each file: the root of a SHA-256 hash tree built over 16 KiB blocks of that file. The root is inside the signed release, so:
+Use it: ModelSwarm can download from it. But one company holds the files, the list of what exists and the discussion, and it can remove a model or be made to. Hugging Face restricted [GPT-4chan](https://thegradient.pub/gpt-4chan-lessons/) in 2022, and a [DMCA notice from Meta](https://github.com/github/dmca/blob/master/2023/03/2023-03-21-meta.md) had GitHub take down repositories for downloading the leaked LLaMA weights in 2023. In September 2026 Nvidia [agreed to buy Hugging Face](https://techcrunch.com/2026/09/03/nvidia-confirms-it-will-buy-hugging-face-for-12-9-billion/). In ModelSwarm, Hugging Face is one mirror among many.
 
-- every piece is verified when it arrives, and a bad one is thrown away and fetched again from another source;
-- the check is the same whether the piece came from a torrent peer or an HTTP mirror, so Hugging Face or any other mirror can serve the bytes without being trusted;
-- the same file always has the same root, in any torrent and any release, so clients can recognise identical files across releases. Standard BitTorrent clients share seeders when the torrent infohash matches.
+### How does ModelSwarm compare with other catalogues?
 
-See [how-it-could-work.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/how-it-could-work.md#verification).
+[Pirate Face](https://pirateface.co/) and [OpenFace](https://github.com/openface-ai/openface) list torrents that ModelSwarm can reuse. [NostrFace](https://github.com/nostrface/nostrface) also supports signed listings and discussion through Nostr relays. ModelSwarm uses Bitsocial communities to collect results for the exact file you want to run. [Compare the five projects](https://modelswarm.org/#/how#compare) or [see the Qwen reports](https://modelswarm.org/#/release#run-reports).
 
-## Integrity Is Not Safety
+### Is a signed model safe to run?
 
-A signature proves who published a file and that it arrived unchanged. It does not prove the file is harmless. Model files in pickle-based formats can run code when they are loaded, which is why Hugging Face [scans for them](https://huggingface.co/docs/hub/security-pickle). ModelSwarm has no central scanner, so the defaults carry the weight:
+A signature connects a release to a key. A checksum tells you whether bytes match. Neither guarantees safety, and a third-party listing may carry no publisher signature. Verify the publisher, license and runtime. The [CLI](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/README.md) restricts file types by default.
 
-- formats that hold tensors and metadata, such as [safetensors](https://huggingface.co/docs/safetensors/index) and GGUF, download normally;
-- pickle-based files and repositories that ship code to execute are flagged and need an explicit confirmation;
-- a hub can refuse them as a posting rule;
-- scanners are replaceable services that publish signed results, the way indexers are replaceable.
+### Does it work with my tools?
 
-See [how-it-could-work.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/how-it-could-work.md#safety).
+Today the CLI runs a local endpoint for the Hugging Face Python library: set `HF_ENDPOINT` and download as usual (see the [endpoint guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/ENDPOINT.md)). The Mac alpha can share matching files from local caches. Direct hand-off to another app is planned. GGUF files you download can already be loaded into those tools by hand.
 
-## No Hub Holds Everything
+### Does it run models for me?
 
-A catalogue the size of Hugging Face cannot live in one Bitsocial community, and it does not have to. A release lives in its publisher's own profile, which holds only that publisher's models. Hubs are ordinary communities that curate: they carry crossposts of releases and the discussion about them. The catalogue is the sum of many small communities, and an indexer makes it searchable.
+Qwen runs in the browser. The Mac alpha also runs supported GGUF files locally. There is no hosted inference.
 
-Models that exist only on Hugging Face need no listing at all to be downloaded: the client can read Hugging Face's own metadata. A record is published the first time someone seeds such a model, so the peer-to-peer index grows with what people actually use. See [how-it-could-work.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/how-it-could-work.md#models-that-are-only-on-hugging-face).
+### Is it a blockchain?
 
-## Optional Forge RPC
+No. Releases and discussion are signed [Bitsocial](https://bitsocial.net) posts, and the files are torrents.
 
-The planned client would use Forge RPC by default for its Bitsocial connection. Forge RPC is optional: users can switch to another compatible provider or self-host a node, and publishers keep their own keys. ModelSwarm remains decentralized; model files travel over BitTorrent and HTTP mirrors, not through the RPC.
+## Learn More
 
-RPC revenue from ModelSwarm is speculative, not a strong monetization pitch. RPC hosts release metadata and discussion, not the model weights, so metadata hosting alone may offer little reason to pay. Publisher willingness to pay is unvalidated. Reliable weight seeding, managed distribution or enterprise support could be separate paid services, but they go beyond RPC and are not committed features. The repository keeps its GPL-3.0-or-later license.
+- [Product and adoption plan](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/pmf-plan.md)
 
-## What It Is Not
-
-- **Client and developer tools.** The project operates a seeder for the public demo. Publishers and communities can run their own nodes and seeders.
-- **Not a tracker site.** There is no website whose removal takes the list of models with it.
-- **Not a replacement for Hugging Face's compute.** No hosted inference, no Spaces.
-- **Not a blockchain.** Releases and discussion are signed Bitsocial records; files are torrents. [Bitsocial Chain](https://chain.bitsocial.net) would only be used for `.bso` publisher names and tips.
-
-## Prior Art
-
-- [HuggingSocial](https://github.com/Rinse12/huggingsocial), by Bitsocial developer Rinse12, is the design ModelSwarm builds on, and the source of most of its architecture (see [its DESIGN.md](https://github.com/Rinse12/huggingsocial/blob/master/DESIGN.md)). ModelSwarm differs in four ways: releases live in each publisher's own profile and hubs carry crossposts, so no hub can delist a release; every piece is verified during the download against a BitTorrent v2 pieces root, instead of whole files afterwards; formats that can run code are flagged and left out of default downloads; and mirror records are created when someone seeds a model, instead of mirroring Hugging Face in bulk.
-- [Pirate Face](https://pirateface.co/) lists models as magnet links with Hugging Face web seeds, checks files against Hugging Face's SHA-256 and offers a `pip` package and [CLI](https://github.com/pirateface/pirateface_cli) that download, seed and build torrents without changes to existing Python code. The CLI can keep a local copy of the magnet index for when the site is down, and can submit a model that was never on Hugging Face. Pirate Face still decides what is listed, verifies creators through their Hugging Face accounts and hosts discussion on its own website. [Academic Torrents](https://academictorrents.com/) indexes models as torrents on its own website.
-- [Tensorseed](https://tensorseed.dev/) mirrors Hugging Face models and datasets over BitTorrent v2 with HTTP and S3 mirrors, and checks every file against a signed catalog anchored on the Chia blockchain. Clients pin the key of the catalog's publisher, and the project serves its own catalog (nine entries in November 2026). In ModelSwarm each publisher signs their own releases from their own profile, and no blockchain is involved.
-- [Hippius Hub](https://hippius.com/hippius-hub) is a registry for models and containers with a drop-in replacement for `huggingface_hub`. Files are split across independent storage miners on a Bittensor subnet; accounts, namespaces and the search index are run by Hippius.
-- [Radicle](https://radicle.xyz/) is peer-to-peer Git in which repositories are signed by their maintainers' keys and no company holds the list. Radworks [said in November 2026](https://x.com/radworks_/status/2122279596402061811) that model weight distribution over Radicle is being worked on; nothing had shipped at the time.
-
-## Documents
-
-- [how-it-could-work.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/how-it-could-work.md): publishers, releases, the manifest, verification, safety, hubs, downloading, the Hugging Face endpoint and search
+- [how-it-could-work.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/how-it-could-work.md): why ModelSwarm exists, how it compares with other projects, how downloads are verified, safety defaults, hubs, the mirror hub, run reports, sponsor links and the local Hugging Face endpoint
+- [roadmap.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/roadmap.md): what gets built next, in order
 - [open-questions.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/open-questions.md): design decisions not yet made
-- [roadmap.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/roadmap.md): what is next and what each step waits on
-- [src/](https://github.com/bitsocialnet/modelswarm/blob/HEAD/src/): the page for modelswarm.org, a React and Vite app on the stack of 5chan and WeTube. The app, Vite config, Node tooling and tests use strict TypeScript; `corepack yarn type-check` checks both the app and scripts. Use Node 22.18+ (22.x) or 24+. Run `corepack yarn install`, then `corepack yarn start` to open it at `https://modelswarm.localhost`; `corepack yarn build` writes static files to `build/`, and Vercel deploys every push to `master`
+- [cli/README.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/README.md): the command-line tool
+- [catalogue/README.md](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md): running your own catalogue
+
+## Developing the Site
+
+[src/](https://github.com/bitsocialnet/modelswarm/blob/HEAD/src/) is the site for modelswarm.org, a React and Vite app on the stack of 5chan and WeTube. The app, Vite config, Node tooling and tests use strict TypeScript; `corepack yarn type-check` checks both the app and scripts. Use Node 22.18+ (22.x) or 24+. Run `corepack yarn install`, then `corepack yarn start` to open it at `https://modelswarm.localhost`; `corepack yarn build` writes static files to `build/`, and Vercel deploys every push to `master`.
 
 ## License
 
@@ -5086,7 +5144,7 @@ RPC revenue from ModelSwarm is speculative, not a strong monetization pitch. RPC
 - Bitsocial Improvement Proposals: `bitsocialnet/BSIPs` and https://bsips.bitsocial.net
 - Indexer: `bitsocialnet/bitsocial-indexer`
 - Bitsocial Chain (names, payments): `bitsocialnet/bitsocial-chain` and https://chain.bitsocial.net
-- Sibling idea-stage repos: [WeTube](https://github.com/bitsocialnet/wetube) (YouTube alternative), [GitCommons](https://github.com/bitsocialnet/gitcommons) (GitHub alternative), [Infinipedia](https://github.com/bitsocialnet/infinipedia) (encyclopedia), [Hopium](https://github.com/bitsocialnet/hopium) (social trading)
+- Sibling idea-stage repos: [WeTube](https://github.com/bitsocialnet/wetube) (YouTube alternative), [GitCommons](https://github.com/bitsocialnet/gitcommons) (GitHub alternative), [Infinipedia](https://github.com/bitsocialnet/infinipedia) (encyclopedia)
 
 ### @bitsocial/ai-moderation-challenge
 
@@ -5713,6 +5771,8 @@ Install the challenge on the Bitsocial server that runs your community:
 bitsocial challenge install @bitsocial/spam-blocker-challenge
 ```
 
+The challenge requires pkc-js 0.0.171 or later and Node.js 22.19.0 or later.
+
 Enable it on a community:
 
 ```bash
@@ -5774,12 +5834,14 @@ Validation:
 - Thresholds and `maxIpRisk` must be between 0 and 1, and `autoAcceptThreshold` cannot exceed `autoRejectThreshold`.
 - Boolean options accept only `true` or `false`.
 - An empty or missing value falls back to the default.
-- On pkc-js 0.0.85 or later the community checks these rules when settings are saved: an invalid option, such as an unknown country code or a server URL that is not http or https, rejects the edit or the community creation. A community that already holds invalid options logs the error when it starts.
+- The community checks these rules when settings are saved: an invalid option, such as an unknown country code or a server URL that is not http or https, rejects the edit or the community creation. A community that already holds invalid options logs the error when it starts.
 - While options are invalid, the challenge throws on every publication it evaluates, so the publication is not accepted. Comment edits, comment moderation and community edits skip the evaluation and still pass.
 
 The country, IP risk, VPN, proxy, Tor, and datacenter rules are applied to the result of `/challenge/verify`, after the user has passed. `blockTor`, `blockVpn`, `blockProxy`, and `blockDatacenter` are also sent in the community-signed evaluation so the service can enforce each connection policy before verification. IP classification is an estimate and can be wrong. Connection-policy rejections name the category actually reported by the service; a datacenter classification is not presented as a detected VPN. Messages list only declared whitelist/verified `.bso` exemptions and unconditional moderator-role exemptions. These policies are not cooldowns: waiting alone does not remove a connection restriction. One exception is decided by the service: an account that passed a CAPTCHA or OAuth on at least 3 separate days from unrestricted connections is exempt from `blockVpn`, `blockProxy` and `blockDatacenter` (never `blockTor`), and `/challenge/verify` reports it as `connectionExemption: "established_account"`. The hosted service also lets a new account post through a VPN, proxy or datacenter connection after it signs in: instead of rejecting the post, its challenge page asks for a sign-in, explains that posting through the connection is restricted due to abuse and how to post without signing in, and a ban in the community then follows the sign-in account. `/challenge/verify` reports that case as `connectionExemption: "sign_in"`. For either exemption it also sets `establishedAccount: true`, which is all challenge versions up to 0.1.14 read (`false` when such a connection does not qualify; rejections explain the passed-days exemption only then, since older services omit the field). Connection rejections give abuse as the reason ("Posting through a VPN has been blocked in this community due to abuse."). Only history from unrestricted connections counts, a network counts only while no other account has passed a challenge from it (one network establishes at most one account), and none counts in a community that banned an account on a network in that history, so the exemption gives nobody a connection or an extra author identity they could not already post with. iCloud Private Relay counts as a VPN; `/challenge/verify` reports `privateRelay: true` for it, and rejections name Private Relay and tell Safari users how to show their IP address to the site. A relay address blocked as a proxy or datacenter network is named with that category. Older challenge versions ignore both fields and keep rejecting those connections. A policy-enabled challenge requires complete classification evidence from `/challenge/verify`; missing or incomplete evidence fails closed without claiming a connection category. Deploy a compatible service before upgrading policy-enabled challenges. Older services that omit this evidence cannot approve those connections; communities without connection restrictions retain compatibility.
 
 **What is public.** pkc-js strips `options` from the public community record. It publishes only `type`, `description`, `challenge`, and `exclude`. Because `challenge` is the [pre-check marker](#pre-check-pass), the server URL, connection policies (`blockTor`, `blockVpn`, `blockProxy`, and `blockDatacenter`, each set to `true` when enabled), and any explicit `precheckExemptions` policy are public. Thresholds, country restrictions, and the IP-risk limit stay private to the community operator.
+
+**What is logged.** The challenge logs through the logger pkc-js passes to it, so its lines carry the community's tags and are returned by `pkc.getLogs`, which every client of the node's RPC server can call. At the default level it logs the server URL, session ids, verification outcomes and the rejection text the author receives. The rejection text names the country, IP risk or connection type that caused a rejection. Otherwise the thresholds, an author's IP risk, country and connection type, the full challenge request and the challenge settings are logged at trace level only. Trace lines are still returned by `pkc.getLogs` whenever the node's `DEBUG` setting enables them, for example `DEBUG=*`, so run a node with trace enabled only when you trust its RPC clients with those details. The `#payload=` fragment of the challenge URL is never logged.
 
 ## How it works
 
@@ -6232,7 +6294,7 @@ This is a defense local to the hosted service. It is not a protocol-wide identit
 
 ## Development
 
-Requires Node.js 22 or later and Corepack-managed Yarn.
+Requires Node.js 22.19.0 or later and Corepack-managed Yarn.
 
 ```bash
 corepack enable
@@ -6400,7 +6462,7 @@ Description: A pkc js challenge that makes community wordfilters a real rule ins
 
 A [pkc-js](https://github.com/pkcprotocol/pkc-js) challenge that makes community wordfilters a real rule instead of a cosmetic display filter. It implements the [`wordfilter/v1` contract](#the-wordfilterv1-contract), which is what publishing clients actually code against.
 
-> **Status: implemented.** This README is the spec, and `src/` follows it. Tracked in [pkc-js#281](https://github.com/pkcprotocol/pkc-js/issues/281).
+> **Status: implemented.** The `wordfilter/v1` contract is specified by [BSIP-25](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-25.md), and this package implements it. Where this README and BSIP-25 differ, BSIP-25 is right and the README is a bug. Tracked in [pkc-js#281](https://github.com/pkcprotocol/pkc-js/issues/281).
 
 ## What it does
 
@@ -6431,7 +6493,7 @@ So the signal a client keys off is an option key that names a **contract** rathe
 | `wordfilter/v1/rules` | yes | JSON array of `{ src, dst }`. Its presence is what identifies the contract |
 | `wordfilter/v1/fieldNames` | no | JSON array of dot-notation paths, each starting with the publication type. Defaults to the list under [Default fields](#default-fields) |
 
-This package is one implementation. Anything that publishes `wordfilter/v1/rules` with the semantics below claims the contract, and a client written against it keeps working with implementations that did not exist when the client was written. Keying on a package name instead, whether through a hardcoded `@bitsocial/wordfilter-challenge` or a generic `wordfilters` option, would enshrine one implementation in every UI and lock out every fork, competitor and in-house variant that behaves identically. See [issue #1](https://github.com/bitsocialnet/wordfilter-challenge/issues/1).
+The normative definition is [BSIP-25](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-25.md); this section and [For UI client developers](#for-ui-client-developers) summarise it for someone writing a client. This package is one implementation. Anything that publishes `wordfilter/v1/rules` with the semantics below claims the contract, and a client written against it keeps working with implementations that did not exist when the client was written. Keying on a package name instead, whether through a hardcoded `@bitsocial/wordfilter-challenge` or a generic `wordfilters` option, would enshrine one implementation in every UI and lock out every fork, competitor and in-house variant that behaves identically. See [issue #1](https://github.com/bitsocialnet/wordfilter-challenge/issues/1).
 
 The namespace covers exactly what a publishing client must read, and nothing else. `error` is not in it, because no client reads `error`: the community returns it in the rejection. An implementation is free to name or shape that option however it likes.
 
@@ -6459,12 +6521,24 @@ This is the section that matters if you are building a frontend that publishes t
 
 Collect the rules from every challenge on the community that publishes `wordfilter/v1/rules`, in challenge order. A community may have more than one.
 
+Do this when the author publishes, not when the community loads. Readers never need the rules, and a hostile community record then costs only the people posting to it.
+
 ```js
-const isRule = (rule) => typeof rule?.src === "string" && typeof rule?.dst === "string";
+// No lone surrogates: BSIP-4 forbids them in publications, and the loop's byte count relies on it.
+// isWellFormed is declared once, with applyWordfilters in step 2.
+const isRule = (rule) =>
+    typeof rule?.src === "string" &&
+    rule.src !== "" &&
+    typeof rule?.dst === "string" &&
+    isWellFormed(rule.src) &&
+    isWellFormed(rule.dst);
 const isFieldName = (name) => typeof name === "string";
 
+// The most rules a community may publish across all its wordfilter/v1 challenges together.
+const MAX_RULES = 256;
+
 function getWordfilterConfigs(community) {
-    return (community.challenges ?? [])
+    const configs = (community.challenges ?? [])
         .filter((challenge) => challenge.publicOptions?.["wordfilter/v1/rules"])
         .map((challenge) => {
             try {
@@ -6492,6 +6566,10 @@ function getWordfilterConfigs(community) {
             }
         })
         .filter(Boolean);
+    // Over the limit, the whole configuration is malformed: skip all of it. The community then rejects the
+    // publication with its error, which is right, because that board is misconfigured.
+    const total = configs.reduce((sum, { rules }) => sum + rules.length, 0);
+    return total > MAX_RULES ? [] : configs;
 }
 ```
 
@@ -6499,32 +6577,84 @@ Note what this function does not do: it never looks at which challenge implement
 
 Skip anything you cannot parse, and anything that parses to the wrong shape. Never throw, and never refuse to load the community: a malformed rule set must cost the filter, not the whole board. This package's own `validateChallengeSettings` will not let a community publish a malformed rule set, but the contract is open to other implementations and your client cannot know which one it is talking to.
 
-### 2. Apply the rules, looping until the text stops changing
+### 2. Apply the rules, looping until a pass replaces nothing
 
 **Do not apply the rules once.** A replacement can create a new match by joining with the text around it. With rules `[{src: "ab", dst: "c"}, {src: "x", dst: "b"}]`, the input `"ax"` becomes `"ab"` in a single pass, which still contains a filtered word, and the community will reject it.
 
-Loop until the output is stable:
+Loop until a pass makes no replacement. Not until the text stops changing: with `aa → ab` and `bb → ab`, one pass turns `aab` into `abb` and back into `aab`, which is unchanged and still contains `aa`.
 
 ```js
 const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const isWellFormed = (str) => !/\p{Cs}/u.test(str);
 
+// UTF-8 byte length, the unit BSIP-1 uses for size limits. Same as Buffer.byteLength(text, "utf8").
+const utf8Length = (text) => {
+    let bytes = 0;
+    for (let i = 0; i < text.length; i++) {
+        const unit = text.charCodeAt(i);
+        if (unit < 0x80) bytes += 1;
+        else if (unit < 0x800) bytes += 2;
+        else if (unit >= 0xd800 && unit < 0xdc00 && (text.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
+            bytes += 4;
+            i++;
+        } else bytes += 3;
+    }
+    return bytes;
+};
+
+// "giu", not "gi": case-insensitive means Unicode simple case folding, the same comparison the community
+// uses. Under plain "gi" the Kelvin sign is not a k, the community says it is, and the post can never pass.
 // The `() => dst` replacer, not a plain `dst`: `String.replace` reads `$&` and friends out of a string
 // replacement, and rules are literal on both sides.
-const applyOnce = (text, rules) =>
-    rules.reduce((acc, { src, dst }) => acc.replace(new RegExp(escapeRegExp(src), "gi"), () => dst), text);
+// state.bytes is kept up to date by each replacement's difference, so the text is never recounted. That is
+// exact because the text and rules are well-formed: a "u" regex never matches half a surrogate pair.
+const applyOnce = (text, compiled, maxLength, maxReplacements, state) =>
+    compiled.reduce(
+        (acc, { pattern, dst, dstBytes }) =>
+            acc.replace(pattern, (match) => {
+                state.bytes += dstBytes - utf8Length(match);
+                if (state.bytes > maxLength) throw new Error("wordfilter output exceeded the maximum length");
+                if (++state.replacements > maxReplacements) throw new Error("wordfilter rules made too many replacements");
+                return dst;
+            }),
+        text
+    );
 
-export function applyWordfilters(text, rules, maxPasses = 8) {
+export function applyWordfilters(
+    text,
+    rules,
+    maxPasses = 32,
+    // In UTF-8 bytes: BSIP-4 caps a pubsub message at 80,000 bytes.
+    maxLength = 80_000,
+    maxReplacements = 250_000
+) {
+    // An absent field passes through: a vote's display name, say, is often not set.
+    if (typeof text !== "string") return text;
+    if (!isWellFormed(text) || !rules.every(({ src, dst }) => isWellFormed(src) && isWellFormed(dst))) {
+        throw new Error("wordfilter text and rules must be well-formed Unicode");
+    }
+    // Compiled once: a global regex used by `replace` starts at 0 every time, so it is safe to reuse.
+    const compiled = rules.map(({ src, dst }) => ({
+        pattern: new RegExp(escapeRegExp(src), "giu"),
+        dst,
+        dstBytes: utf8Length(dst)
+    }));
+    // Replacements are counted up, not down from the budget: an Infinity budget never goes down, and the loop
+    // has to see whether a pass replaced anything.
+    const state = { bytes: utf8Length(text), replacements: 0 };
     let out = text;
     for (let pass = 0; pass < maxPasses; pass++) {
-        const next = applyOnce(out, rules);
-        if (next === out) return out;
-        out = next;
+        const replacementsBefore = state.replacements;
+        out = applyOnce(out, compiled, maxLength, maxReplacements, state);
+        if (state.replacements === replacementsBefore) return out;
     }
     throw new Error("wordfilter rules did not stabilise");
 }
 ```
 
-Stable output contains no filtered word by definition, which is exactly what the community checks for.
+A pass in which no rule matched proves that no filtered word is left, which is exactly what the community checks for.
+
+The limits protect your client from a community whose rules are built to keep it looping or to grow the text on every pass, including challenges whose rules are harmless apart and grow or cycle without end once merged. The 32-pass and 250,000-replacement limits are part of the contract, so every client agrees on which texts can be posted: real rule sets settle in one pass, or two or three when replacements join up, and even rewriting every character of the largest possible post three times is only 240,000 replacements. The replacement limit is what bounds a cycle: 256 one-character rules arranged so each pass rewrites every character 128 times would otherwise cost 32 × 128 × 80,000 replacements, about 15 seconds. The length limit is in UTF-8 bytes, the unit BSIP-1 uses for size limits, and exists for the loop's memory, since a growing rule can multiply the text on every pass long before pkc-js checks the publication's size. The price is that a text which grows past 80,000 bytes partway through and would have shrunk again cannot be posted. One measurement with all three at their limits, on Node.js: about 20 ms of replacing, plus about 65 ms for 256 rules to scan 80,000 bytes 32 times. The time depends on the engine and the device, so treat that as an example, not a bound. If a limit throws, do not publish; show the author an error.
 
 Copying that function is the expected path: your client sees the challenge through `community.challenges` and has no reason to depend on the package that produced it. If you do already bundle npm packages, the same function is exported as `applyWordfilters` from `@bitsocial/wordfilter-challenge`, with nothing from pkc-js behind it.
 
@@ -6602,7 +6732,7 @@ const communityEdit = await pkc.createCommunityEdit({
 
 The `wordfilter/v1/fieldNames` entries are dot-notation paths, the same convention `publication-match` uses for `propertyName`, resolved against the challenge request's publication map rather than the publication itself. So the first segment names the publication type, and a path is simply absent, and passes, on a request carrying a different type: `commentEdit.content` never sees a new comment, and `comment.content` never sees an edit.
 
-Two challenges on the same community whose rules undo each other, `foo → bar` in one and `bar → foo` in another, cannot be caught by either challenge's `validateChallengeSettings`, which sees only its own settings. The merged call then either throws `did not stabilise` or settles on text that one of the challenges still rejects, and the community returns that challenge's `error`. Both are the right outcome: no text containing either word can satisfy both challenges, so the board is misconfigured and the owner has to fix it. Handle it the same way as any other rejection, in step 5.
+Two challenges on the same community whose rules undo each other, `foo → bar` in one and `bar → foo` in another, are rejected by this package's `validateChallengeSettings` when both cover the same field, but your client cannot rely on every implementation checking that. The merged call then throws `did not stabilise`, which is the right outcome: no text containing either word can satisfy both challenges, so the board is misconfigured and the owner has to fix it. Tell the author the community's rules could not be applied, and do not publish.
 
 ### 4. Show the user what happened
 
@@ -6709,16 +6839,16 @@ An option has to be public when a client cannot satisfy the challenge without re
 `validateChallengeSettings` rejects at edit time:
 
 - `wordfilter/v1/rules` missing from `publicOptions`, or unparseable JSON, or not an array of `{ src, dst }` strings
-- an empty `src`
+- an empty `src`, or a `src` or `dst` with a lone surrogate, which is not well-formed Unicode
 - `src === dst`
 - the same `src` in more than one rule
-- any `dst` containing any `src`
-- more than 64 rules, or a `src` or `dst` longer than 128 characters
+- any `dst` containing any `src`, including a `src` of another challenge on the community that publishes `wordfilter/v1/rules`, since clients merge them
+- more than 256 rules in total across the community's challenges that publish `wordfilter/v1/rules`, whichever implementation they are, since clients merge them; or a `src` or `dst` longer than 384 UTF-8 bytes
 - `wordfilter/v1/fieldNames`, when set, unparseable, not an array of non-empty strings, containing a path whose first segment is not a publication type (`comment`, `vote`, `commentEdit`, `commentModeration`, `communityEdit`), or missing from `publicOptions`
 
-The `src === dst`, duplicate `src` and `dst`-contains-`src` checks all compare case-insensitively, because matching is case-insensitive: `{src: "LOL", dst: "lol"}` replaces nothing just as surely as `{src: "lol", dst: "lol"}` does.
+The `src === dst`, duplicate `src` and `dst`-contains-`src` checks all compare under Unicode simple case folding, because matching does: `{src: "LOL", dst: "lol"}` replaces nothing just as surely as `{src: "lol", dst: "lol"}` does.
 
-The `dst` containing `src` rule is what guarantees the client's loop terminates. Without it a rule like `lol` becomes `lolol` produces output that always contains a filtered word, making every post permanently unpublishable.
+The `dst` containing `src` rule rejects rules that can never settle: with `lol` becoming `lolol`, every replacement puts `lol` back, so no post containing the word could ever pass. It does not make every text settle. Replacements can still join up with the text around them and cycle: with `aa → ab` and `bb → ab`, a pass turns `aab` into `abb` and back again. Neither `dst` contains a `src`, so both rules validate. On such a text the client's loop runs into the 32-pass limit and throws, and the author cannot post it until the owner fixes the rules. Because the loop stops only on a pass with no replacement, it never hands the author text that the community would reject. This validator does not try to find every rule set that cycles on some text ([#6](https://github.com/bitsocialnet/wordfilter-challenge/issues/6)).
 
 ### Logs
 
@@ -6759,7 +6889,7 @@ Clients written against 0.1.x need the same rename in whatever they copied from 
 ## Matching semantics
 
 - **Literal, never regex.** vichan supports arbitrary PCRE, but only because its config is a server-local file the operator wrote. Here the rules ship inside a signed record that every browser client downloads and executes, so patterns are literal strings.
-- **Case-insensitive**, following vichan's `str_ireplace`. `cloud`, `Cloud`, and `CLOUD` are all replaced. Casing is not preserved: all three become `butt`.
+- **Case-insensitive**, following vichan's `str_ireplace`. `cloud`, `Cloud`, and `CLOUD` are all replaced. Casing is not preserved: all three become `butt`. Case-insensitive means [Unicode simple case folding](https://www.unicode.org/Public/UCD/latest/ucd/CaseFolding.txt) (statuses C and S), on both sides: the `u` and `i` regex flags in JavaScript. It maps each character to exactly one character, so the Kelvin sign `K` matches `k`, while `İ` (U+0130), which only has a full folding, matches nothing but itself. The client and the community must use the same comparison, or some text can never pass ([#14](https://github.com/bitsocialnet/wordfilter-challenge/issues/14)). The folding table is the runtime's, which `process.versions.unicode` reports: Node.js 22.0.0 shipped Unicode 15.1 and 22.23 ships 17.0, while BSIP-25 names 16.0. A runtime on another version's data disagrees only on characters whose simple folding differs between the two, and the result is a rejection, not a way around the filter.
 - **Cascading in array order**, and rules from multiple wordfilter challenges compose in challenge order.
 - **Absent fields pass cleanly.** A vote has no `content`, and that is not a failure. (`publication-match` treats a missing property as a failure, which would reject every vote. Do not copy that.)
 
@@ -7714,39 +7844,66 @@ bitsocial challenge install @bitsocial/flags-challenge
 
 ## Configuration
 
-Add the challenge to the community's `settings.challenges`:
+Requires `@pkcprotocol/pkc-js` 0.0.171 or later and Node.js 22.19.0 or later.
 
-```js
-[{ name: "@bitsocial/flags-challenge" }];
-```
-
-Default options use the first bundled profile and target the 5chan issuer:
-
-| Option         | Default                          | Behavior                                              |
-| -------------- | -------------------------------- | ----------------------------------------------------- |
-| `serviceUrl`   | `https://flags.5chan.app/api/v1` | Flag issuer service endpoint                          |
-| `issuer`       | `flags.5chan.app`                | Expected issuer name in signed assertions             |
-| `namespace`    | `5chan`                          | Top-level comment object key for immutable data       |
-| `profile`      | `5chan`                          | Flag profile to validate; this release supports 5chan |
-| `allowedFlags` | `country,pol,pony`               | Comma-separated flag families accepted by the board   |
-| `requireFlag`  | `false`                          | Rejects posts and replies that do not request a flag  |
-| `emitFlair`    | `true`                           | Mirrors the verified flag to author community flairs  |
-| `error`        | `Flag verification failed.`      | Error prefix shown if verification fails              |
-
-Boards can restrict flag families:
+Add the challenge to the community's `settings.challenges`. `allowedFlags` and `requireFlag` must both be set in `options` and listed in `publicOptions`:
 
 ```js
 [
   {
     name: "@bitsocial/flags-challenge",
     options: {
-      allowedFlags: "country,pol",
+      allowedFlags: "country,pol,pony",
+      requireFlag: "false",
     },
+    publicOptions: ["allowedFlags", "requireFlag"],
   },
 ];
 ```
 
-Boards where every post must carry a flag, such as `/pol/`, also set `requireFlag`. Without it, a client that omits the flag request is accepted. A comment edit that sets `flairs` replaces the comment's flairs, so those flairs must include a flag too; other edits and non-comment publications are not affected. A country flag sent only as a challenge answer counts only on new comments, because pkc-js keeps the challenge's verified flag only for them.
+| Option         | Default                          | Behavior                                                |
+| -------------- | -------------------------------- | ------------------------------------------------------- |
+| `allowedFlags` | none, required and public        | Comma-separated flag families: `country`, `pol`, `pony` |
+| `requireFlag`  | none, required and public        | `"true"` rejects posts and replies that request no flag |
+| `serviceUrl`   | `https://flags.5chan.app/api/v1` | Flag issuer service endpoint, `http:` or `https:`       |
+| `issuer`       | `flags.5chan.app`                | Expected issuer name in signed assertions               |
+| `namespace`    | `5chan`                          | Top-level comment object key for immutable data         |
+| `profile`      | `5chan`                          | Flag profile to validate; this release supports 5chan   |
+| `emitFlair`    | `true`                           | Mirrors the verified flag to author community flairs    |
+| `error`        | `Flag verification failed.`      | Error prefix shown if verification fails                |
+
+### Why two options must be public
+
+A client has to know, before the author publishes, which flag families a board accepts and whether a flag is mandatory. Otherwise it cannot show the right flag selector, and the author is rejected by a rule they could not see.
+
+`options` are private to the community owner. The only part a client can read is `community.challenges[i].publicOptions`, and pkc-js copies an option there only when the owner both sets it in `options` and names it in `publicOptions`. An option left at its default is not published, even when named. So the challenge refuses settings where either option is unset or unlisted, rather than let a client guess a default the owner may have changed.
+
+`requireFlag` must be exactly `"true"` or `"false"`, because clients read the raw string. Clients should split `allowedFlags` on commas, trim each part and lowercase it.
+
+The other options stay private unless the owner chooses to publish them. A client never needs `serviceUrl`: the issuer URL reaches it inside the challenge itself.
+
+pkc-js runs these checks when the community is created, edited or started, and reports a failure as `ERR_CHALLENGE_REQUIRED_OPTION_MISSING` or `ERR_CHALLENGE_SETTINGS_VALIDATION_FAILED`.
+
+### Upgrading from 0.1.x
+
+Settings that worked on 0.1.x fail validation on 0.2.0 until both options are set and published. Before upgrading, edit each community that uses this challenge:
+
+```diff
+ {
+   name: "@bitsocial/flags-challenge",
+   options: {
+     allowedFlags: "country,pol",
++    requireFlag: "false",
+   },
++  publicOptions: ["allowedFlags", "requireFlag"],
+ }
+```
+
+A community that relied on the defaults sets `allowedFlags: "country,pol,pony"` and `requireFlag: "false"` to keep its behavior.
+
+### Examples
+
+Boards where every post must carry a flag, such as `/pol/`, set `requireFlag` to `"true"`. With `"false"`, a client that omits the flag request is accepted. A comment edit that sets `flairs` replaces the comment's flairs, so those flairs must include a flag too; other edits and non-comment publications are not affected. A country flag sent only as a challenge answer counts only on new comments, because pkc-js keeps the challenge's verified flag only for them.
 
 ```js
 [
@@ -7756,6 +7913,7 @@ Boards where every post must carry a flag, such as `/pol/`, also set `requireFla
       allowedFlags: "country,pol",
       requireFlag: "true",
     },
+    publicOptions: ["allowedFlags", "requireFlag"],
   },
 ];
 ```
@@ -7768,7 +7926,9 @@ For `/mlp/`, use:
     name: "@bitsocial/flags-challenge",
     options: {
       allowedFlags: "pony",
+      requireFlag: "false",
     },
+    publicOptions: ["allowedFlags", "requireFlag"],
   },
 ];
 ```
@@ -7789,20 +7949,16 @@ Supported 5chan request strings:
 - `flag:pol:AC`
 - `flag:pony:AJ`
 
-A client can also pre-answer this challenge with a request string prefixed by `bitsocial-flags:5chan:`. On pkc-js 0.0.152 and later, `challengeAnswers` is a record keyed by the challenge's index in `community.challenges`; on 0.0.151 and older it is a positional array, and the challenge finds the answer in any slot:
+A client can also pre-answer this challenge with a request string prefixed by `bitsocial-flags:5chan:`. On supported pkc-js versions, `challengeAnswers` is a record keyed by the challenge's index in `community.challenges`:
 
 ```js
-// pkc-js 0.0.152+, with this challenge at index 1
+// With this challenge at index 1
 challengeRequest: {
   challengeAnswers: { 1: "bitsocial-flags:5chan:flag:country:auto" },
 }
-// pkc-js 0.0.151 and older
-challengeRequest: {
-  challengeAnswers: ["bitsocial-flags:5chan:flag:country:auto"],
-}
 ```
 
-The challenge works on both node versions. It reads the flag from, in order: its own pre-answer (`challengeAnswer`, passed by pkc-js 0.0.152+), any other prefixed pre-answer in `challengeAnswers` (array or record), then the comment's `flag`, `flair` and `flairs`. Pre-answers without the prefix are ignored.
+The challenge reads the flag from, in order: its own pre-answer (`challengeAnswer`, passed by pkc-js), any other prefixed pre-answer in `challengeAnswers`, then the comment's `flag`, `flair` and `flairs`. Pre-answers without the prefix are ignored. Clients must send an index-keyed record. For example, pkc-js 0.0.172 rejects positional arrays during request validation, before this challenge runs. The parser can still read an array passed directly to it as legacy data.
 
 Flairs that are not flag requests, such as a topic flair `{ text: "flash:game" }`, are ignored. A flair counts as a flag request when its text uses the syntax above (`flag:...` or a flag family prefix such as `pol:`) or its `type` or `kind` names a flag family (`country`, `pol`, `pony` or an alias such as `memeflag` or `mlp`). A comment carries one flag: every flag request on it is checked, and a comment that requests two different flags is rejected.
 
@@ -8044,8 +8200,16 @@ forge build --sizes   # NameNFT must stay under 24,576 bytes
 | `test/Tld.t.sol` | The `.bso` root, names and `tokenURI`. |
 | `test/Scripts.t.sol` | The checks the deploy script makes on the seed tree file. |
 
-`test/fixtures/seed-tree.json` is a copy of `assets/bsip-13/seed-tree.json` from the
-[BSIPs repository](https://github.com/bitsocialnet/BSIPs/tree/master/assets/bsip-13).
+`test/fixtures/seed-tree.json` is a copy of [`seed/seed-tree.json`](https://github.com/bitsocialnet/bso-names/blob/HEAD/seed/seed-tree.json).
+
+## Seed list
+
+[`seed/`](https://github.com/bitsocialnet/bso-names/blob/HEAD/seed/README.md) holds the final seed list and its Merkle tree, the rules the 138 entries
+were chosen by, and the script that rebuilds the list from Ethereum mainnet at the snapshot block,
+so anyone can check `SEED_ROOT`. Its tests run with `yarn install && yarn test:seed-builder`.
+
+[`docs/transition-from-ens.md`](https://github.com/bitsocialnet/bso-names/blob/HEAD/docs/transition-from-ens.md) keeps the text BSIP-13 carried about the
+move of `.bso` names from ENS to this registry.
 
 ## Deploy
 
@@ -8118,7 +8282,7 @@ Description: What is Bitsocial?
 
 ## Install
 
-Requires Node.js 22.19 or later. We recommend using [nvm](https://github.com/nvm-sh/nvm) to install and manage Node.js versions. On an older Node.js that can still load the CLI, every `bitsocial` command prints the required and the running version and exits with code 1, instead of failing later with an unrelated error.
+Requires Node.js 22.23.5 or a later 22.x, 24.22.3 or a later 24.x, or 26.13.1 or later. We recommend using [nvm](https://github.com/nvm-sh/nvm) to install and manage Node.js versions. On any other Node.js that can still load the CLI, every `bitsocial` command prints the required and the running version and exits with code 1, instead of failing later with an unrelated error. `bitsocial update` is the exception: it prints the warning and runs, so an install updated onto the wrong Node.js can go back with `bitsocial update install <version>`.
 
 ```sh-session
 npm install -g @bitsocial/bitsocial-cli
@@ -8362,6 +8526,7 @@ It also keeps kubo's AutoTLS on, which gives the node a second WSS address under
 **Already serving WSS without `setup`?** If you run your own reverse proxy, or kubo has an AutoTLS address, you do not need `setup`. `status` and the daemon try a real libp2p handshake with each WSS address kubo announces and report the result, and they only say browsers cannot reach the node if every handshake definitely failed. The handshake runs from this machine, so a success does not prove other networks can connect, and behind a router a failure only gets a warning, as the router may not connect a machine to its own public address.
 
 - **Port 443 already in use:** pass `--domain`, and setup prints a snippet for nginx, Apache or Caddy that forwards the name to kubo. Then pass `--announce` with the address your server serves. It is announced only after a real libp2p handshake through it succeeds.
+- **Behind NAT with no port forwarding:** when the internet cannot reach the machine on TCP 443, `setup` prints the steps for [Tailscale Funnel](https://github.com/bitsocialnet/bitsocial-cli/blob/HEAD/docs/tailscale-funnel.md). It gives the node a public `<machine>.<tailnet>.ts.net` WSS address through Tailscale's relays, with nothing opened on the router. You install Tailscale and sign in yourself, then pass the address with `--announce /dns4/<machine>.<tailnet>.ts.net/tcp/443/tls/ws`. A node that can have an address of its own should use that instead.
 - **Linux, not root:** Caddy and kubo both need to bind port 443. `sudo sysctl -w net.ipv4.ip_unprivileged_port_start=443` covers both; persist it in `/etc/sysctl.d/`. Setup offers to run `setcap` on Caddy instead, and prints what kubo needs if it could not bind UDP 443.
 - **Docker:** add `cap_add: [NET_BIND_SERVICE]` and publish `443:443/tcp`, `443:443/udp` and `80:80/tcp`.
 - **Windows:** setup prints the firewall rules to add.
@@ -8560,7 +8725,7 @@ EXAMPLES
   $ bitsocial challenge install ./my-local-challenge
 ```
 
-_See code: [src/cli/commands/challenge/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/challenge/install.ts)_
+_See code: [src/cli/commands/challenge/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/challenge/install.ts)_
 
 ## `bitsocial challenge list`
 
@@ -8586,7 +8751,7 @@ EXAMPLES
   $ bitsocial challenge list -q
 ```
 
-_See code: [src/cli/commands/challenge/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/challenge/list.ts)_
+_See code: [src/cli/commands/challenge/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/challenge/list.ts)_
 
 ## `bitsocial challenge ls`
 
@@ -8646,7 +8811,7 @@ EXAMPLES
   $ bitsocial challenge remove my-challenge --force
 ```
 
-_See code: [src/cli/commands/challenge/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/challenge/remove.ts)_
+_See code: [src/cli/commands/challenge/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/challenge/remove.ts)_
 
 ## `bitsocial challenge rm NAME`
 
@@ -8778,7 +8943,7 @@ EXAMPLES
     $ bitsocial community create --jsonFile ./create-options.json
 ```
 
-_See code: [src/cli/commands/community/create.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/create.ts)_
+_See code: [src/cli/commands/community/create.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/create.ts)_
 
 ## `bitsocial community delete ADDRESSES`
 
@@ -8803,7 +8968,7 @@ EXAMPLES
   $ bitsocial community delete 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/delete.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/delete.ts)_
+_See code: [src/cli/commands/community/delete.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/delete.ts)_
 
 ## `bitsocial community edit ADDRESS`
 
@@ -8839,7 +9004,7 @@ DESCRIPTION
 EXAMPLES
   Change the name of the community
 
-    $ bitsocial community edit 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu --name newName.bso
+    $ bitsocial community edit 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu --name newname.bso
 
   Add the author address 'esteban.bso' as an admin on the community
 
@@ -8880,7 +9045,7 @@ EXAMPLES
     $ bitsocial community edit bitsocial.bso --jsonFile ./edit-options.json
 ```
 
-_See code: [src/cli/commands/community/edit.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/edit.ts)_
+_See code: [src/cli/commands/community/edit.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/edit.ts)_
 
 ## `bitsocial community export [ADDRESS]`
 
@@ -8921,7 +9086,7 @@ EXAMPLES
   $ bitsocial community export --publicKey 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/export.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/export.ts)_
+_See code: [src/cli/commands/community/export.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/export.ts)_
 
 ## `bitsocial community get [ADDRESS]`
 
@@ -8952,7 +9117,7 @@ EXAMPLES
   $ bitsocial community get --publicKey 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/get.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/get.ts)_
+_See code: [src/cli/commands/community/get.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/get.ts)_
 
 ## `bitsocial community list`
 
@@ -8975,7 +9140,7 @@ EXAMPLES
   $ bitsocial community list
 ```
 
-_See code: [src/cli/commands/community/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/list.ts)_
+_See code: [src/cli/commands/community/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/list.ts)_
 
 ## `bitsocial community start ADDRESSES`
 
@@ -9009,7 +9174,7 @@ EXAMPLES
     $ bitsocial community start $(bitsocial community list -q) --concurrency 1
 ```
 
-_See code: [src/cli/commands/community/start.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/start.ts)_
+_See code: [src/cli/commands/community/start.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/start.ts)_
 
 ## `bitsocial community stop ADDRESSES`
 
@@ -9034,7 +9199,7 @@ EXAMPLES
   $ bitsocial community stop Qmb99crTbSUfKXamXwZBe829Vf6w5w5TktPkb6WstC9RFW
 ```
 
-_See code: [src/cli/commands/community/stop.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/community/stop.ts)_
+_See code: [src/cli/commands/community/stop.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/stop.ts)_
 
 ## `bitsocial daemon`
 
@@ -9092,7 +9257,7 @@ EXAMPLES
   $ bitsocial daemon --no-allowPrivateKeyExport
 ```
 
-_See code: [src/cli/commands/daemon.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/daemon.ts)_
+_See code: [src/cli/commands/daemon.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/daemon.ts)_
 
 ## `bitsocial help [COMMAND]`
 
@@ -9178,7 +9343,7 @@ EXAMPLES
     $ bitsocial logs --json --level error | jq -r 'select(.tags.publicKey == "'"$PUBLIC_KEY"'") | .msg'
 ```
 
-_See code: [src/cli/commands/logs.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/logs.ts)_
+_See code: [src/cli/commands/logs.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/logs.ts)_
 
 ## `bitsocial page-sort add PACKAGE`
 
@@ -9270,7 +9435,7 @@ EXAMPLES
   $ bitsocial page-sort install ./my-local-page-sort
 ```
 
-_See code: [src/cli/commands/page-sort/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/page-sort/install.ts)_
+_See code: [src/cli/commands/page-sort/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/page-sort/install.ts)_
 
 ## `bitsocial page-sort list`
 
@@ -9296,7 +9461,7 @@ EXAMPLES
   $ bitsocial page-sort list -q
 ```
 
-_See code: [src/cli/commands/page-sort/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/page-sort/list.ts)_
+_See code: [src/cli/commands/page-sort/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/page-sort/list.ts)_
 
 ## `bitsocial page-sort ls`
 
@@ -9354,7 +9519,7 @@ EXAMPLES
   $ bitsocial page-sort remove @pkcprotocol/active-page-sort --force
 ```
 
-_See code: [src/cli/commands/page-sort/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/page-sort/remove.ts)_
+_See code: [src/cli/commands/page-sort/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/page-sort/remove.ts)_
 
 ## `bitsocial page-sort rm NAME`
 
@@ -9475,7 +9640,7 @@ EXAMPLES
   $ bitsocial reachability disable --purge
 ```
 
-_See code: [src/cli/commands/reachability/disable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/reachability/disable.ts)_
+_See code: [src/cli/commands/reachability/disable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/disable.ts)_
 
 ## `bitsocial reachability enable`
 
@@ -9495,7 +9660,7 @@ EXAMPLES
   $ bitsocial reachability enable
 ```
 
-_See code: [src/cli/commands/reachability/enable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/reachability/enable.ts)_
+_See code: [src/cli/commands/reachability/enable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/enable.ts)_
 
 ## `bitsocial reachability setup`
 
@@ -9507,8 +9672,8 @@ USAGE
     [--autotls] [--staging] [--non-interactive]
 
 FLAGS
-  --announce=<value>             A multiaddr your own proxy serves, e.g. /dns4/node.example/tcp/443/tls/ws. Announced
-                                 only after a real libp2p dial succeeds
+  --announce=<value>             A multiaddr your own proxy or Tailscale Funnel serves, e.g.
+                                 /dns4/node.example/tcp/443/tls/ws. Announced only after a real libp2p dial succeeds
   --[no-]autotls                 Also keep kubo's AutoTLS WSS address under libp2p.direct, which needs no TCP 443. On
                                  unless turned off with --no-autotls, and remembered for later runs
   --domain=<value>               A domain pointing at this machine, to get a certificate for or to forward through your
@@ -9536,7 +9701,7 @@ EXAMPLES
   $ bitsocial reachability setup --no-autotls
 ```
 
-_See code: [src/cli/commands/reachability/setup.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/reachability/setup.ts)_
+_See code: [src/cli/commands/reachability/setup.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/setup.ts)_
 
 ## `bitsocial reachability status`
 
@@ -9562,7 +9727,7 @@ EXAMPLES
   $ bitsocial reachability status --json
 ```
 
-_See code: [src/cli/commands/reachability/status.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/reachability/status.ts)_
+_See code: [src/cli/commands/reachability/status.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/status.ts)_
 
 ## `bitsocial update check`
 
@@ -9579,7 +9744,7 @@ EXAMPLES
   $ bitsocial update check
 ```
 
-_See code: [src/cli/commands/update/check.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/update/check.ts)_
+_See code: [src/cli/commands/update/check.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/update/check.ts)_
 
 ## `bitsocial update install [VERSION]`
 
@@ -9611,7 +9776,7 @@ EXAMPLES
   $ bitsocial update install --no-restart-daemons
 ```
 
-_See code: [src/cli/commands/update/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/update/install.ts)_
+_See code: [src/cli/commands/update/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/update/install.ts)_
 
 ## `bitsocial update versions`
 
@@ -9633,7 +9798,7 @@ EXAMPLES
   $ bitsocial update versions --limit 5
 ```
 
-_See code: [src/cli/commands/update/versions.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.22.1/src/cli/commands/update/versions.ts)_
+_See code: [src/cli/commands/update/versions.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/update/versions.ts)_
 
 ## Contribution
 
@@ -9741,13 +9906,13 @@ Compose pulls `ghcr.io/bitsocialnet/bitsocial-seeder:latest` by default. To pin 
 
 ### Run without Docker (npm)
 
-For local testing or Node-first operators (Node 24+ and npm 11 required):
+For local testing or Node-first operators (Node.js 24.22.3+ or 26.13.1+ and npm 11 required):
 
 ```sh
 npx @bitsocial/bitsocial-seeder
 ```
 
-Or install globally with Node.js 24+ and npm 11:
+Or install globally with Node.js 24.22.3+ (or 26.13.1+) and npm 11:
 
 ```sh
 npm install -g @bitsocial/bitsocial-seeder
@@ -9988,7 +10153,7 @@ The check is a handshake made from the seeder's own machine, so it cannot see a 
 To see the addresses kubo announces:
 
 ```sh
-docker compose exec bitsocial-seeder sh -c 'IPFS_PATH=/data/bitsocial/.bitsocial-cli.ipfs node_modules/kubo/kubo/ipfs id'
+docker compose exec bitsocial-seeder sh -c 'IPFS_PATH=/data/bitsocial/.bitsocial-cli.ipfs node_modules/.bin/ipfs id'
 ```
 
 Browser-dialable addresses are the ones ending in `/tls/ws` or `/tls/sni/.../ws`, and the `/webtransport/certhash/...` ones. A seeder that lists none of them is invisible to browsers.
@@ -10314,9 +10479,9 @@ Modern Bitsocial apps such as 5chan use pure p2p in the browser by default. This
 ## What It Runs
 
 - a public HTTP proxy for pubsub, gateway, name-provider, and delegated routing routes
-- a bundled Kubo node with pubsub enabled
+- a bundled Kubo node with pubsub enabled: [pkcprotocol's build of Kubo](https://github.com/pkcprotocol/kubo), the same one pkc-js uses, which also serves its RPC API over HTTP/2 (h2c)
 - a delegated HTTP routing provider at `/routing/v1/providers`
-- optional ENS/SNS proxy helpers when chain RPC environment variables are configured
+- optional RPC proxies for the [BSIP-13 `.bso` registry](https://bsips.bitsocial.net/bsip-13) on Ethereum and for SNS on Solana
 
 It includes the delegated HTTP routing compatibility endpoint that old provider clients used for provider lookup/provide requests. You can still run a dedicated tracker separately if you want that role split out.
 
@@ -10381,13 +10546,11 @@ ETH_PROVIDER_URL_WS=
 SOL_PROVIDER_URL=
 ```
 
-Source/local runs download Kubo automatically when `bin/ipfs` is missing. If your host has unreliable DNS or blocks the default download domains, you can provide comma-separated full URLs or base URLs:
+Set `ETH_PROVIDER_URL` for HTTP or `ETH_PROVIDER_URL_WS` for WebSocket access to an Ethereum mainnet RPC. The proxy accepts direct `.bso` registry calls and Multicall3 `aggregate3` batches that target only that registry.
 
-```sh
-PUBSUB_PROVIDER_KUBO_DOWNLOAD_URLS=https://dist.ipfs.tech/kubo,https://github.com/ipfs/kubo/releases/download
-PUBSUB_PROVIDER_KUBO_DOWNLOAD_ATTEMPTS=5
-PUBSUB_PROVIDER_KUBO_DOWNLOAD_TIMEOUT_MS=600000
-```
+Kubo comes from the npm package [`@pkcprotocol/kubo`](https://www.npmjs.com/package/@pkcprotocol/kubo), pinned in `package.json`. `npm install` downloads the binary for your platform from the [pkcprotocol/kubo releases](https://github.com/pkcprotocol/kubo/releases) and checks its sha512. If that didn't happen, it's downloaded on first start. Builds exist for linux amd64, arm64 and riscv64, macOS, FreeBSD, OpenBSD and Windows; there are none for 32-bit ARM or x86. To use a Kubo binary of your own, set `KUBO_BINARY=/path/to/ipfs`.
+
+An existing Kubo repo is kept when the Kubo version changes: Kubo runs with `--migrate`, which upgrades the repo in place.
 
 If you also run `bitsocial-seeder`, keep this provider on swarm port `4002` or another non-`4001` port.
 
@@ -10407,10 +10570,11 @@ Verify the fixed image is running:
 ```sh
 docker inspect pubsub-provider --format 'image={{.Image}} restarts={{.RestartCount}}'
 docker exec pubsub-provider /app/bin/ipfs version
+docker exec pubsub-provider node -p "require('@pkcprotocol/kubo/package.json').version"
 curl http://127.0.0.1/commit-hash
 ```
 
-The logs should not contain `downloading ipfs`. If they do, the container is still running an old local image or an old checkout.
+`ipfs version` prints the upstream Kubo version without the fork's suffix (`ipfs version 0.43.2`); the `node -p` line prints the `@pkcprotocol/kubo` release, which should match the one pinned in `package.json` (`0.43.2-pkc.N`). If either is older, the container is still running an old local image or an old checkout.
 
 ## Local Development
 
@@ -10426,6 +10590,34 @@ Run tests:
 ```sh
 npm test
 ```
+
+## Stress Test
+
+`npm run stress` builds the image and load-tests it in Docker, isolated from the public network. It starts two Kubo nodes on a private Docker network with no bootstrap peers: the provider under test, capped at 4 CPUs and 8 GB like a production host, and a "community" Kubo that publishes. It runs two scenarios, each on a fresh stack:
+
+- `users`: 10,000 separate HTTP/1.1 connections, each subscribed to one of 500 topics. A few hot topics get hundreds of subscribers (Zipf distribution).
+- `clients`: 10 clients of `@pkcprotocol/kubo-rpc-client`, as pkc-js uses it, each subscribed to the same 1,000 topics.
+
+Each scenario runs for 30 minutes. Every topic gets a 1 KB message every 5 seconds, and 5% of the subscriptions leave and come back every minute. A scenario passes when:
+- every subscribe resolves, p99 under 5 s
+- no message is lost
+- delivery p99 is under 1 s
+- Kubo never restarts
+- provider memory (proxy + Kubo) grows less than 10% over the last 20 minutes
+
+Reports (JSON, with metrics sampled every 10 s) and provider logs go to `test/stress/results/`. Change the load with the `STRESS_*` variables in `test/stress/loadgen.js` and `test/stress/run.sh`, for example:
+
+```sh
+STRESS_SCENARIOS=users STRESS_USERS=20000 STRESS_PROVIDER_CPUS=2 npm run stress
+```
+
+`npm run stress:smoke` runs 1,000 subscriptions for 2 minutes per scenario. CI runs it on every pull request. The memory criterion is skipped when less than 10 minutes of the run come after the ramp.
+
+The provider's own pubsub and Kubo metrics are served at `/metrics`, under `bitsocial_pubsub_provider_`:
+- `pubsub_subscriptions_active` and `pubsub_subscribe_duration_seconds`
+- `pubsub_subscriptions_ended_total` by reason
+- `kubo_requests_open`: requests from the proxy to Kubo that are still open
+- `kubo_healthcheck_failures_total`, `kubo_healthcheck_kills_total` and `kubo_exits_total`
 
 ## Cloudflare Note
 
@@ -11264,7 +11456,7 @@ and follows the pointers communities leave to each other.
 | Seeds | `SEEDS`, `SEEDS_SOURCES` | Addresses, or JSON lists such as [`bitsocialnet/lists`](https://github.com/bitsocialnet/lists) files |
 | Submissions | `SUBMISSIONS_SOURCE`, `SUBMISSIONS_PER_HOUR` | A JSON list of addresses people sent the operator, and addresses posted to `POST /api/submissions` |
 | Indexers | `INDEXER_URLS` | A [bitsocial-indexer](https://github.com/bitsocialnet/bitsocial-indexer) API: its communities, and the signed comments it archived |
-| ENS | `ETH_RPC_URL` | Every ENS name whose resolver ever set a `bitsocial` text record (how `.bso` names resolve) |
+| `.bso` registry | `ETH_RPC_URL` | Public keys from the current `bitsocial` records of names in the [BSIP-13 registry](https://bsips.bitsocial.net/bsip-13) |
 | Mentions | always on | Addresses written in community descriptions, rules, post titles, bodies and links |
 | Crossposts | always on | The community of every crossposted original |
 | Author chains | `AUTHOR_CHAIN_DEPTH` | `author.previousCommentCid`: an author's previous comment, often in another community |
@@ -11282,12 +11474,12 @@ features) and how each address was found. It never stores posts.
 Limits worth knowing:
 
 - Pseudonymous communities (every 5chan board) strip author data, so author
-  chains never pass through them. 5chan boards are found through ENS,
-  mentions, crossposts and submissions.
+  chains never pass through them. Discovery can still find boards through the
+  `.bso` registry, mentions, crossposts and submissions.
 - Author chains only work when clients put `author.previousCommentCid` on
   new comments.
-- The ENS scan sees only resolvers that emit `TextChanged` logs; offchain
-  (CCIP-read) resolvers do not.
+- Registry records can point to profiles as well as communities. The public
+  community list omits profiles by default.
 - An author's address mentioned in a post looks like a community address. It
   is checked like any candidate and backs off once it fails to resolve.
 
@@ -11299,8 +11491,9 @@ fetches and serves it to other peers, so **pointing discovery at a node that
 also hosts or seeds communities makes that node redistribute whatever
 discovery fetched**, illegal content included.
 
-Run a separate `bitsocial-cli` daemon for discovery and turn kubo into a
-client-only node before its first fetch. Start it once to create its repo,
+Run a separate `bitsocial-cli` daemon with BSIP-13 name resolution for
+discovery. Turn kubo into a client-only node before its first fetch.
+Start it once to create its repo,
 stop it, then set in `<data path>/.bitsocial-cli.ipfs/config` (kubo ≥ 0.36):
 
 ```json
@@ -11346,9 +11539,9 @@ lists every one with its default.
 | `SUBMISSIONS_SOURCE` | _(empty)_ | Same format; recorded as `submission` |
 | `SUBMISSIONS_PER_HOUR` | `0` | New addresses `POST /api/submissions` accepts per hour, across all callers; `0` = no endpoint (below) |
 | `INDEXER_URLS` | _(empty)_ | Comma-separated bitsocial-indexer API base URLs |
-| `ETH_RPC_URL` | _(empty)_ | Ethereum JSON-RPC for the ENS scan; empty = no scan |
-| `ENS_FROM_BLOCK` | `23085558` | First block scanned when no cursor is saved |
-| `ENS_MAX_BLOCK_RANGE` | `50000` | Largest `eth_getLogs` span; halves on its own when refused |
+| `ETH_RPC_URL` | _(empty)_ | Ethereum mainnet JSON-RPC for the `.bso` registry scan. Leave empty to disable it. |
+| `BSO_FROM_BLOCK` | `26527619` | First block to scan on a fresh database. Defaults to the registry deployment block. |
+| `BSO_MAX_BLOCK_RANGE` | `50000` | Largest `eth_getLogs` span; halves on its own when refused |
 | `SOURCES_REFRESH_MS` | `3600000` | How often every source is read again |
 | `CHECK_CONCURRENCY` | `2` | Communities fetched at once |
 | `CHECK_TIMEOUT_MS` | `120000` | Cap on one check, author-chain hops included |
@@ -11363,17 +11556,20 @@ lists every one with its default.
 | `ALLOWED_ORIGINS` | `*` | CORS allow-list, same syntax as bitsocial-indexer |
 | `DB_PATH` | `./data/discovery.db` | SQLite file |
 
-### ENS
+### `.bso` registry
 
-The scan asks for `TextChanged` logs whose key topic is `bitsocial`, from any
-contract, then reads each name's current record from its current resolver.
-It needs only an Ethereum RPC, but the RPC has to accept topic-only
-`eth_getLogs` over thousands of blocks. As of 2026-10-27: `rpc.mevblocker.io`
-accepted 50,000-block spans; `eth.drpc.org`'s public tier was rate-limited;
-`ethereum-rpc.publicnode.com` requires an `address` filter; `1rpc.io` caps
-spans at 50 blocks. A paid or self-hosted endpoint is the reliable choice.
-The first scan reads from `ENS_FROM_BLOCK` to head; later scans resume from
-the saved cursor.
+Discovery uses `eth_getLogs` to find `TextChanged` events for the `bitsocial`
+key on the [registry contract](https://etherscan.io/address/0x85085e9074542F7608D6B54F1151448f0f54b011).
+For each namehash in a block range it calls `text(node, "bitsocial")` on
+that contract to read the current record. A valid IPNS public key becomes a
+candidate with source `bso` and the namehash as `via`. Empty records and
+inactive names are skipped.
+
+The first scan starts at `BSO_FROM_BLOCK` and stops 12 blocks behind the
+chain tip. Each completed range advances a separate `bso:cursor`, so
+upgrading an existing database still picks up names seeded at launch.
+Earlier scan settings and cursors do not carry over. Keep `ETH_RPC_URL`
+and set `BSO_MAX_BLOCK_RANGE` if your provider limits log queries.
 
 ## Operator review file
 
@@ -11408,7 +11604,7 @@ CORS-enabled. Read-only, except `POST /api/submissions` when it is turned on.
 
 | Endpoint | Description |
 |---|---|
-| `GET /api/health` | Counts, last source refresh, ENS cursor |
+| `GET /api/health` | Counts, last source refresh and the last registry block scanned (`bsoCursor`) |
 | `POST /api/submissions` | Propose a community address (below). Only exists when `SUBMISSIONS_PER_HOUR` is above 0 |
 | `GET /api/communities` | Resolved communities. `sort=new\|updated\|created\|title` (`new` = first resolved by this instance), `review=approved,listed,unreviewed`, `pseudonymous=true\|false`, `nsfw=true\|false`, `uiType` (default leaves out `author` profiles; `any` = all), `limit` + `page` (no `limit` = everything) |
 | `GET /api/communities/:address` | One community, by name, key or alias |
@@ -11430,7 +11626,7 @@ curl -s -X POST http://127.0.0.1:4100/api/submissions \
   -d '{"address":"12D3KooW…"}'
 ```
 
-The body is `{ "address": … }`: a `.bso`/`.eth` name or an IPNS public key.
+The body is `{ "address": … }`: a `.bso` name or an IPNS public key.
 The answer is `202 { "address": … }` for new and already-known addresses
 alike, `400` for anything that is not an address, and `429` with `Retry-After`
 once the last hour took `SUBMISSIONS_PER_HOUR` new addresses. Resubmitting an
@@ -11547,7 +11743,10 @@ previewer resolves shared comments through the box's pkc daemon over loopback RP
 (`PKC_RPC_URLS=ws://127.0.0.1:9138`); a fetch takes tens of milliseconds, and a
 hard timeout falls back to a generic card so a request never hangs. Public IPFS
 gateways (`IPFS_GATEWAY_URLS`) answer 404/429 or time out for current comment
-cids, and pkc-js ignores them while `PKC_RPC_URLS` is set.
+cids, and pkc-js ignores them while `PKC_RPC_URLS` is set. When a lookup fails,
+the previewer prints the daemon's last log lines about that cid after its own
+`getComment failed` line (`pkc.getLogs`, needs pkc-js 0.0.164 or later on the
+daemon).
 
 ```bash
 # on the box, in /opt/bitsocial-previewer (source synced or git-cloned):
@@ -11847,7 +12046,7 @@ The library never starts a node and never takes a host SDK (there is no `pkc` ar
 |---|---|---|---|
 | `helia` | `HeliaInstance` | yes | the host's running Helia node; must carry a gossipsub service at `libp2p.services.pubsub` (else `MissingPubsubError`), a `blockstore` (else `MissingBlockstoreError`), and a libp2p fetch service at `libp2p.services.fetch` (else `MissingFetchError`) |
 | `chains` | `ChainClientFactory` | yes | resolves the chain a contest counts in (`{ chainId }`, from `criteria.bucketChainId`) to a viem `PublicClient`; every gate rule and the weight rule read through it. **RPC endpoints are this client's own settings, never part of the criteria document** — return one shared (memoized) client per chain, pointed at a gateway that carries a multicall3 deployment in its viem `chain` config and serves **historical state at least `voteExpiryBuckets × blocksPerBucket` blocks behind head** (the v1 gate reads the head first, but falls back to the block a ballot names — see [Custom rules](#custom-rules)); return `undefined` for a chain with no RPC configured, and `createContest`/`createContestVote` throws `MissingChainClientError` (recuse, don't miscount) |
-| `nameResolvers` | `NameResolver[]` | no | community-name resolvers (same interface and instances as pkc-js's `nameResolvers`, e.g. `@bitsocial/bso-resolver` for `name.bso`); each vote's `community.name` claim is verified through them — inline at the forward-gate for live votes, in the background verifier for cold-join admits — and a bundle whose name resolves to a different `publicKey` than claimed is dropped/evicted. Several resolvers for one TLD (e.g. one `BsoResolver` per RPC URL) are a **redundant set**: a fresh cached answer from any of them is used first, otherwise they are asked one at a time in the order given, the first to *answer* is final (a record or "no record") and only a throw moves on to the next; a resolver that threw is tried last for the next 60 s. When all of them throw, the outcome depends on the path: a cold-join admit (or this node's own publish) stays pending in the background verifier and the contest's `error` event gets an `AllNameResolversFailedError` — see [Rejection feedback](#rejection-feedback) — while a **live** gossip vote is simply `ignore`d by the forward-gate (not forwarded, not merged, not cached, sender unpenalized, no error event) and counts only once it is delivered again. Every `resolve` call is handed a `log` (required by `@bitsocial/bso-resolver` ≥ 0.1.0): the child `pubsub-voting:name-resolver:<key>` of the voter's logger. A name whose TLD no injected resolver handles is dropped — `BsoResolver` ≥ 0.2.0 handles `.bso` only |
+| `nameResolvers` | `NameResolver[]` | no | community-name resolvers (same interface and instances as pkc-js's `nameResolvers`, e.g. `@bitsocial/bso-resolver` for `name.bso`); each vote's `community.name` claim is verified through them — inline at the forward-gate for live votes, in the background verifier for cold-join admits — and a bundle whose name resolves to a different `publicKey` than claimed is dropped/evicted. Several resolvers for one TLD (e.g. one `BsoResolver` per RPC URL) are a **redundant set**: a fresh cached answer from any of them is used first, otherwise they are asked one at a time in the order given, the first to *answer* is final (a record or "no record") and only a throw moves on to the next; a resolver that threw is tried last for the next 60 s. When all of them throw, the outcome depends on the path: a cold-join admit (or this node's own publish) stays pending in the background verifier and the contest's `error` event gets an `AllNameResolversFailedError` — see [Rejection feedback](#rejection-feedback) — while a **live** gossip vote is simply `ignore`d by the forward-gate (not forwarded, not merged, not cached, sender unpenalized, no error event) and counts only once it is delivered again. Every `resolve` call is handed a `log` (required by `@bitsocial/bso-resolver` ≥ 0.1.0): the child `pubsub-voting:name-resolver:<key>` of the voter's logger. A name whose TLD no injected resolver handles is dropped — `BsoResolver` ≥ 0.2.0 handles `.bso` only. Every resolver must implement `normalize({ name })` (as pkc-js requires; `BsoResolver` ≥ 0.3.0 does, and construction throws a `TypeError` for one that does not): a name that is not its own normalized spelling under every resolver that handles it is refused before any resolution — dropped at the gate, evicted by the background verifier, `InvalidCommunityNameError` at `publish()` — because `BsoResolver.resolve` throws for it, and a throw would otherwise read as an outage |
 | `logger` | `{ instance?: Logger; buffer?: { maxBytes: number } }` | no | where the voter logs — the same shape as pkc-js's `logger` option, a [`@pkcprotocol/pkc-logger`](https://github.com/pkcprotocol/pkc-logger) `Logger` (the type is re-exported here). Pass `logger: { instance: pkc.logger }` to put the voter's lines in the same buffer as pkc-js's; omitted ⇒ the voter creates its own root (`buffer` bounds it). Readable either way as `voter.logger` (e.g. `voter.logger.getLogs()`). The library's only own line today is a trace on `pubsub-voting:name-resolver:<key>` when one resolver throws and the next is tried — otherwise the logger is what the injected `nameResolvers` report to |
 | `dataPath` | `string \| false` | no | directory for the voter's persistent state (gate-result + name-resolution caches, and each joined contest's **checkpoint snapshot** — its last fully-verified winner-set, reloaded at join so a restart with no other peer online keeps the tally), the pkc-js `dataPath` equivalent. Node default: `{cwd}/.bitsocial-pubsub-voting` (better-sqlite3 under `{dataPath}/lru-storage/` + `{dataPath}/checkpoints.db`); in the browser the path is ignored and everything lives in IndexedDB. Pass `false` for in-memory-only (the pkc-js `noData` equivalent). A restart re-serves settled gate reads and fresh name resolutions from the store instead of the RPC, and restores each contest's checkpoint before the cold-start pull. A seeder should always set a stable path |
 | `httpRouterUrls` | `string[]` | no | Delegated Routing V1 router base URLs to **announce provider records to** (one signed `PUT /routing/v1/providers` per router — IPIP-0526: the record carries a `Signature` made by the node's own libp2p key and a fresh `Payload.Timestamp`, both required by [pkc-http-router](https://github.com/pkcprotocol/pkc-http-router), the router implementation this library targets, which rejects the whole PUT with 403 otherwise; `Keys` batches every joined contest's criteria CID + current checkpoint root + chunk CIDs — hourly, debounced on root changes, and on address changes). **Seeders only**: absent/empty means never announce (the default — plain clients are not dialable), and the browser build never announces regardless. The node must be publicly **reachable** (its listening port open/forwarded/published), but it does not need to know its own public IP: private, loopback, and link-local addrs are filtered client-side, and when nothing survives — the normal zero-config case behind NAT or a Docker bridge, and even on public-IP hosts, since libp2p withholds unconfirmed public addrs pending AutoNAT — the announcer sends the wildcard sentinels (`/ip4/0.0.0.0/...`, `/ip6/::/...`) that the router rewrites to the PUT's observed source IP, exactly as kubo announces work. Configured `addresses.announce` values (concrete public addrs, DNS/AutoTLS, or a kubo-style wildcard) are used as-is. Only a loopback-only node announces nothing. *Querying* needs no URLs here — cold-join discovery uses the injected node's `libp2p.contentRouting`, which the host wires its routers into |
@@ -12011,7 +12210,7 @@ A community's identity is its `publicKey`. The optional `name` is the community'
 
 Gossipsub gives a publisher **no acceptance or rejection feedback** — a peer that drops a bundle does so silently. Since every honest peer runs the same checks this node runs, the library turns its own local verdict into the feedback the protocol can't provide, in two places:
 
-- **At `publish()`**: each vote's `community.name` is preflighted through the shared resolution cache first — a name that definitively fails (no resolver for its TLD, no record, or it resolves to a **different** `publicKey` than the vote claims) throws `InvalidCommunityNameError` before signing or joining the topic, since every verifier would silently drop that bundle anyway. A registry outage (every resolver for the name *throws*) never blocks the publish — the check stays deferred to the background verifier.
+- **At `publish()`**: each vote's `community.name` is preflighted through the shared resolution cache first — a name that definitively fails (no resolver for its TLD, not the resolvers' normalized spelling — `Memes.bso` rather than `memes.bso` — no record, or it resolves to a **different** `publicKey` than the vote claims) throws `InvalidCommunityNameError` before signing or joining the topic, since every verifier would silently drop that bundle anyway. A registry outage (every resolver for the name *throws*) never blocks the publish — the check stays deferred to the background verifier.
 - **After `publish()` resolved**: `"published"` means signed and broadcast, **not** accepted by the network. The deferred checks (the on-chain gate read, and any name resolution a preflight outage skipped) run in the background; if one evicts the bundle, the vote emits a `VoteEvictedError` on its `error` event — carrying the evicted `bundle` and the exact `verdict` any verifier would produce — and its `publishingState` flips to `"failed"` post hoc. The same error fires on the contest's `error` event, for long-lived views.
 
 A registry outage is not a rejection. When **every** resolver that handles a name throws while the background verifier is settling a bundle (a cold-join admit, or this node's own publish), the bundle stays pending, the verifier retries with backoff, and the contest's `error` event carries one `AllNameResolversFailedError` per failed round. (A live gossip vote hitting the same outage at the forward-gate is `ignore`d instead — nothing is retained and no error is emitted.) Its `message` is a single line; what each resolver threw is on `details`, untruncated:
@@ -12627,114 +12826,7 @@ You can run your own instance under your own `.bso` name, e.g. `yourbot.bso`. Co
 BOT_NAME=yourbot.bso npm run install-bot -- --community <address>
 ```
 
-### 1. Requirements
-
-- A machine that stays online, with Node.js 22+ (nvm recommended).
-- A [bitsocial-cli](https://github.com/bitsocialnet/bitsocial-cli) daemon for the bot to read and publish through. It does not need to host any community except the registry.
-
-  ```sh
-  npm install -g @bitsocial/bitsocial-cli
-  bitsocial daemon        # pkc RPC on ws://localhost:9138
-  ```
-
-  Or use the Docker setup from the bitsocial-cli README.
-- If the daemon runs on another machine, either:
-  - set `PKC_RPC_URL=ws://host:9138/<auth-key>`, or
-  - set `PKC_RPC_SSH_HOST=myserver` (any ssh destination, including a `~/.ssh/config` alias). The bot then tunnels to the daemon's RPC over ssh and restarts the tunnel if it drops. The RPC needn't be exposed to the internet, and the daemon sees a local connection, so no auth key is needed. Use key-based ssh login; the tunnel runs non-interactively.
-- One of:
-  - an Anthropic API key (`ANTHROPIC_API_KEY`, or `ant auth login`), billed per token;
-  - [Claude Code](https://code.claude.com) logged in with your Claude subscription (`LLM_PROVIDER=claude-code`), **for private testing only**. Anthropic doesn't allow routing other people's requests through Free, Pro or Max plan credentials ([legal and compliance](https://code.claude.com/docs/en/legal-and-compliance.md)). A public bot needs an API key.
-- Your own `.bso` name, e.g. `yourbot.bso`. `.bso` is the protocol's name system and it sits on ENS: to get `yourbot.bso`, register `yourbot.eth` at [app.ens.domains](https://app.ens.domains) with an Ethereum wallet. You set the record on the `.eth` side (step 3), but everywhere in Bitsocial, including `BOT_NAME` and the communities' excludes, you write it as `yourbot.bso`.
-  - pkc-js compares exclude names as exact strings, so always use the same lowercase `.bso` spelling.
-
-### 2. Install the bot
-
-```sh
-git clone https://github.com/rinse12/askwise-bot.git && cd askwise-bot
-npm ci
-cp .env.example .env
-```
-
-### 3. Create the bot's key and point your name at it
-
-```sh
-npm run create-signer
-```
-
-- This needs no running node. It writes `data/bot-signer.json` (the private key, readable only by you) and prints an address like `12D3KooW...`.
-- In the ENS app, from the wallet that owns `yourbot.eth`, add a text record:
-  - key `bitsocial`
-  - value: the `12D3KooW...` address
-
-  That is what makes `yourbot.bso` resolve to the bot's key.
-- Back up `data/bot-signer.json`. If the key ever leaks, run `create-signer` again (after moving the old file away) and re-point the name. Communities don't have to change anything, because they exempt the name, not the key.
-  - Nodes cache name lookups, so for a while after re-pointing, some communities may still reject the bot's replies as signed by the wrong key. Those mentions are marked failed and not retried.
-
-### 4. Create the registry community
-
-On your daemon:
-
-```sh
-bitsocial community create --title "AskWise registry" --description "Post your community address here to activate the bot"
-```
-
-- Give it no challenges, or run `npm run install-bot -- --community <registry-address>` so the bot can reply there.
-- To show a bot badge on the bot's replies, enable author flairs and add a `🤖 bot` author flair (see "Optional bot badge" above).
-
-### 5. Configure `.env`
-
-Every command (`npm start`, `install-bot`, `usage`, `dashboard`, `create-signer`) reads `.env` from the repo root. Variables already set in your shell take precedence.
-
-| Variable | What it is |
-|---|---|
-| `PKC_RPC_URL` | your daemon, default `ws://localhost:9138` |
-| `PKC_RPC_SSH_HOST` / `PKC_RPC_SSH_REMOTE` | reach the daemon through an ssh tunnel instead (remote default `127.0.0.1:9138`) |
-| `BOT_NAME` / `BOT_DISPLAY_NAME` | your name (`yourbot.bso`) and the display name shown on replies |
-| `REGISTRY_ADDRESS` | the registry community from step 4 |
-| `LLM_PROVIDER` | `anthropic-api` (default) or `claude-code` |
-| `ANTHROPIC_API_KEY` | for `anthropic-api`, unless you used `ant auth login` |
-| `CLAUDE_CODE_BIN` | for `claude-code`: path of the `claude` binary, default `claude` |
-| `LLM_MODEL` | defaults to `claude-haiku-5-5`, the cheapest Claude model. Set e.g. `claude-opus-5-5` for better answers, and update `LLM_INPUT_PRICE_PER_MTOK` / `LLM_OUTPUT_PRICE_PER_MTOK` so cost tracking stays right. |
-| `IMAGE_PROXY_URL` | optional, see "Images and privacy" |
-| `PRIVATE_STRINGS` | comma-separated strings no reply may contain, e.g. your name or email |
-| `LIMIT_*` | spend and rate limits; the daily spend cap defaults to $20 |
-
-Optionally add `data/author-profile.json` with `displayName`, an `avatar` (NFT) or `wallets`. Avatar and wallet entries must be signed offline by the wallet that owns the name. The avatar artwork is `assets/avatar.png` (1024×1024); Bitsocial avatars are NFTs, so mint it first.
-
-### 6. Run it
-
-```sh
-npm start
-```
-
-- The bot refuses to start until your name resolves to its key.
-- To keep it running, use a systemd user service:
-
-  ```ini
-  # ~/.config/systemd/user/askwise-bot.service
-  [Unit]
-  Description=AskWise bot
-  After=network-online.target
-
-  [Service]
-  WorkingDirectory=%h/askwise-bot
-  ExecStart=/usr/bin/env npm start
-  Restart=always
-  RestartSec=10
-
-  [Install]
-  WantedBy=default.target
-  ```
-
-  ```sh
-  systemctl --user enable --now askwise-bot
-  loginctl enable-linger "$USER"   # keep it running after you log out
-  journalctl --user -u askwise-bot -f
-  ```
-
-- All state is in `data/`: the key, `bot.db` (installed communities, handled mentions, token usage) and the optional profile. Back up that folder to move the bot to another machine.
-
-Every bot publication carries `author.name`, `displayName`, `previousCommentCid` (chained across all of its comments) and, where the community offers one, a bot flair.
+> The Bitsocial index omits setup steps that predate [BSIP-13](https://bsips.bitsocial.net/bsip-13). Use the [.bso registry](https://chain.bitsocial.net/names/) for name registration.
 
 ### Claude Code backend
 
@@ -15762,6 +15854,8 @@ WeTube is part of [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#
 
 The client is a static React app using the same stack as 5chan: Vite, TypeScript, `@bitsocial/bitsocial-react-hooks` and pkc-js running in the browser. Agents working on it follow [AGENTS.md](https://github.com/bitsocialnet/wetube/blob/HEAD/AGENTS.md), the same workflow as the other Bitsocial clients.
 
+Use Node 22.24.0 (see `.nvmrc`) and Corepack.
+
 ```sh
 corepack yarn install
 corepack yarn start   # https://wetube.localhost through Portless; PORTLESS=0 serves http://localhost:5180
@@ -15861,7 +15955,11 @@ Editorial groups each maintain their own version of the encyclopedia, and reader
 - **The reader decides.** On a contested article, the reader sees which versions disagree and where.
 
 > [!NOTE]
-> **Idea stage.** This repository reserves the name and collects the design. The only code is a demo client, live at [infinipedia.net](https://infinipedia.net), that runs in the browser with invented groups over real Wikipedia text (`corepack yarn install && corepack yarn start`); it publishes nothing. It fits [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5), the long tail of Bitsocial clients, and depends on earlier phases: public RPCs, `.bso` names, an indexer and, for voting and payments, Bitsocial Chain.
+> **Idea stage.** This repository reserves the name and collects the design. The only code is a demo client, live at [infinipedia.net](https://infinipedia.net), that runs in the browser with Planetary Desk and example groups over real Wikipedia text (`corepack yarn install && corepack yarn start`). You can fork a sample proposal, cite a source, and send a signed edit in a link. The recipient verifies it against the bundled proposal. The demo does not publish to the Bitsocial network. It fits [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5), the long tail of Bitsocial clients, and depends on earlier phases: public RPCs, `.bso` names, an indexer and, for voting and payments, Bitsocial Chain.
+
+Follow **Planetary Desk** on the homepage to read its sourced edits to Pluto, Ceres and Eris. The browser verifies the group’s signed index and checks its stable IPNS address for later revisions. [Publisher guide](https://github.com/bitsocialnet/infinipedia/blob/HEAD/docs/planetary-desk.md)
+
+To run the demo tests, install the test browser once with `corepack yarn playwright install chromium --only-shell`, then run `corepack yarn test`.
 
 ## The thesis
 
@@ -15952,13 +16050,13 @@ Articles live on IPFS; only small global facts go on the chain. That is the same
 
 Repository: bitsocialnet/gitcommons
 Source: https://github.com/bitsocialnet/gitcommons#readme
-Description: Research into a decentralized alternative to GitHub, built on Bitsocial.
+Description: A repository browser with peer to peer Discussions, and research into a decentralized alternative to GitHub.
 
 # GitCommons
 
-Research into a decentralized alternative to GitHub, built on Bitsocial.
+A repository browser with peer-to-peer Discussions, and research into a decentralized alternative to GitHub.
 
-[Architecture brief](https://github.com/bitsocialnet/gitcommons/blob/HEAD/architecture-brief.md) · [Radicle research](https://github.com/bitsocialnet/gitcommons/blob/HEAD/radicle-research.md) · [Master plan context](https://github.com/bitsocialnet/gitcommons/blob/HEAD/master-plan-context.md) · [Logo](https://github.com/bitsocialnet/gitcommons/blob/HEAD/design/logo/README.md)
+[Run the prototype](#run-gitcommons) · [Architecture brief](https://github.com/bitsocialnet/gitcommons/blob/HEAD/architecture-brief.md) · [Radicle research](https://github.com/bitsocialnet/gitcommons/blob/HEAD/radicle-research.md) · [Master plan context](https://github.com/bitsocialnet/gitcommons/blob/HEAD/master-plan-context.md)
 
 The likely architecture combines a Git-native peer-to-peer code layer with Bitsocial profiles, communities, discovery, reputation, funding and competing infrastructure services.
 
@@ -15968,10 +16066,51 @@ The likely architecture combines a Git-native peer-to-peer code layer with Bitso
 - **Code stays Git.** Repositories replicate peer to peer, Radicle-style, and existing projects can start by mirroring from GitHub.
 
 > [!NOTE]
-> **Vision stage.** This is research, not a build specification. The project belongs in [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5) and depends on Phase 2 profile nodes plus practical public RPC infrastructure.
+> **Prototype.** The static app serves repository files, commit history and Discussions. The larger forge belongs in [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5) and depends on Phase 2 profile nodes plus practical public RPC infrastructure.
 
 > [!IMPORTANT]
 > GitCommons is a working name (see [Naming](#naming)). This project is independent and is not affiliated with or endorsed by GitHub, Inc. or the Git project.
+
+## Run GitCommons
+
+Use Node 22.24.0 (see `.nvmrc`) and Corepack to run GitCommons.
+
+```sh
+corepack yarn install --immutable
+corepack yarn dev
+```
+
+Open the local URL printed by Vite. The homepage opens GitCommons Files. Select **Open repository → bitsocialnet/seedit** to read AskSeedit discussions. Choose **Open repository → bitsocialnet/5chan** to read 5chan Feedback. These [example connections](https://github.com/bitsocialnet/gitcommons/blob/HEAD/examples) live in GitCommons until a project sets its own. Click a thread and choose **Reply in Seedit** to open the same Bitsocial post. Return to GitCommons to see replies once the community publishes its update.
+
+### Connect your repository
+
+Add `gitcommons.json` at the root of a public GitHub repository's default branch:
+
+```json
+{ "community": "your-project.bso" }
+```
+
+Use the community's actual `.bso` name or its `12D3KooW…` public key. Open `/#/OWNER/REPO/discussions` on your GitCommons instance and link to that URL from your README. The reader loads the manifest directly from GitHub and uses it ahead of any bundled example. No GitCommons registry or rebuild is required.
+
+GitCommons loads a root Markdown README from GitHub’s raw-file endpoint. Other README formats, repository metadata and the latest commit use GitHub’s public API. If its anonymous quota is exhausted, the reader labels the last known details and their date. The two examples include a dated snapshot for first-time visitors. The discussion reader loads on demand and uses Bitsocial peers. A community needs a reachable peer to serve its latest data. Posting uses the account and moderation challenges in Seedit. To test and serve a production build, run `corepack yarn test`, `corepack yarn build`, and `corepack yarn preview`. The built `dist/` directory can be served by any static web server over HTTPS or localhost.
+
+### Verify a Radicle mirror
+
+On macOS, with Python 3.9+, Git and the [Radicle 1.10.3 CLI and node](https://radicle.dev/download) on your path, run this from the worktree:
+
+```sh
+python3 scripts/verify-radicle-mirror.py .radicle
+```
+
+The verifier records the checked-out branch’s commit, imports all local branches and tags into a private seed, and clones by Radicle ID from a fresh peer. macOS restricts both nodes to loopback. The peer checks that GitHub is unreachable and that it cannot read the source Git database or seed files. The proof compares the clone’s HEAD and all received branch and tag IDs with the source, then runs `git fsck --full` on the checkout and the receiving object store.
+
+Both nodes stop after the check. The ignored `.radicle/` directory retains `result.json`, the verified `clone/`, and the local identities and stores. Each run takes a new output directory and creates a new private RID.
+
+### Browse the published mirror
+
+Open **History**, choose a commit, then browse its directories and files. **Path history** shows the commits that touched a file or directory. File permalinks pin the full commit SHA.
+
+The build exports only the Git objects reachable from the public `master` revision pinned in `snapshot.json`. It uses the verified receiving Radicle store when available, or the identical objects from a full checkout. Archive and shallow builds fetch the pinned public revision during the build. Update the pin to publish a newer snapshot. Vercel serves `dist/` as static files. Files and History work with GitHub unreachable at runtime.
 
 ## Documents
 
@@ -16200,7 +16339,7 @@ The official forum for Bitsocial projects, and the third Bitsocial client after 
 
 Bitsocial discussion is currently split across Telegram, Twitter and GitHub. The forum gives every major project a section of its own, in a client that works like Bitsocial's other apps: serverless, with no global admins, and with content loaded peer-to-peer in the browser.
 
-> **Status: private prerelease.** The forum can read any Bitsocial community and shows the section layout, but posting, section communities and profiles are not built yet. The repository stays private until profiles work through Forge RPC. Progress is tracked in [docs/roadmap.md](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/docs/roadmap.md).
+> **Public prerelease.** The forum reads Bitsocial communities and supports creating a Forge-hosted profile. Posting, public author pages and section communities are still in development. Progress is tracked in [docs/roadmap.md](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/docs/roadmap.md).
 
 ## How sections work
 
@@ -16218,7 +16357,7 @@ React 19, TypeScript, Vite, Zustand, React Router (hash routing), [`@bitsocial/b
 
 ## Development
 
-Requires Node 22 (see `.nvmrc`) and Corepack.
+Use Node 22.24.0 (see `.nvmrc`) and Corepack.
 
 ```sh
 corepack yarn install
@@ -16226,6 +16365,14 @@ corepack yarn start
 ```
 
 `yarn start` serves the app at `https://bitsocial-forum.localhost` through Portless. Use `PORTLESS=0 yarn start` to run Vite directly.
+
+Set `VITE_FORGE_RPC_URL` in `.env.local` to the default BSIP-26 service's WebSocket origin and restart Vite. For local tests use `ws://127.0.0.1:9876`. For remote services use `wss://`. Use the same host as Seedit to restore the same identity. Configure the Forum page’s origin in Forge's `FORGE_APP_ACCOUNT_ORIGINS`. Discovery supplies the API, optional hosting node and any Turnstile site key. You can choose another service by host name in the login dialog.
+
+Under Profile you can save a bare key backup, change your login, or select your own node. A backup key restores your identity without a service. Keep it private. Moving an existing profile to another node preserves its address and does not copy previous posts.
+
+**Restoring an older account?** Keep a full account backup before switching devices. A login or bare key restores the signer but carries no wallet history. On a new device the built-in ETH address can differ from a legacy address. Check the address before using it. Signing in to an existing local account preserves its saved wallet.
+
+Sign-up creates a hosted profile. Existing users can log in with their Seedit credentials to open the same profile. The profile page includes logout and a retry if hosting did not finish.
 
 | Command | What it does |
 |---|---|
@@ -16386,7 +16533,7 @@ This gives every node in the network a **native freshness signal** (the `updated
 |---|---|---|---|
 | Persistence model | Database default — accounts persist until someone acts | Current state is mutable; the complete operation history is public onchain | Signed current state is live only while it remains available and valid |
 | Dead/dormant nodes | Accumulate until the platform removes them | Follow lists and their histories outlive abandoned wallets | Stop counting as current after publication expires or becomes unreachable |
-| Identity requirement | Platform account | Ethereum address; ENS is an optional complementary name/profile layer, not a requirement | Free Ed25519/profile keypair; `.bso`/`.eth` names optional |
+| Identity requirement | Platform account | Ethereum address; ENS is an optional complementary name/profile layer, not a requirement | Free Ed25519/profile keypair; `.bso` names optional |
 | Edge cost | Free click | Wallet interaction and gas for an onchain write; multiple list operations can be batched | Signed P2P state; no per-edge chain fee |
 | Enrollment | Platform controls account creation | Any Ethereum address can be followed, tagged, muted, or blocked without participating | An active profile node requires its own signed publication; inbound references to unpublished identities remain dangling |
 | Safety state | Private to the platform, but platform-controlled | `block` and `mute` are standardized public list-record tags | Blocks, mutes, private groups, and safety notes stay local/private |
@@ -16459,8 +16606,8 @@ The Googlebot analogy is right, with one substitution: on the web the recursive 
    │                          │     walk an author's history backwards
    │                          │     into communities we've never seen
    │                          │  b) links/mentions in content
-   │                          │     (community addrs, .bso/.eth names)
-   │                          │  c) name resolution (.bso/.eth → keys)
+   │                          │     (community addrs, .bso names)
+   │                          │  c) name resolution (.bso → keys)
    │                          │  d) curated lists & future multisubs
    └────────────┬─────────────┘
                 │
@@ -16608,11 +16755,12 @@ Claims above were verified against source, not READMEs alone:
 
 Repository: bitsocialnet/bitsocial-algorithms
 Source: https://github.com/bitsocialnet/bitsocial-algorithms#readme
-Description: Status: thesis / project exploration — no provider implementation yet.
+Description: Status: thesis and first experiment. A deterministic reference provider and a Seedit client
 
 # Bitsocial Algorithms
 
-> **Status:** thesis / project exploration — no provider implementation yet.
+> **Status:** thesis and first experiment. A deterministic reference provider and a Seedit client
+> for it are in development and not yet released.
 > **Date:** 2026-08-13
 > **One-liner:** open architecture for user-selectable feed and recommendation providers across
 > Bitsocial clients.
@@ -16651,6 +16799,40 @@ The short doctrine is:
 
 Bitsocial Forge can operate the first default provider. The architecture must still make Forge one
 provider among many.
+
+### Where this is going
+
+The long-term goal is feed algorithms as strong as Reddit's, Instagram's or TikTok's, including
+personalized feeds and feeds designed to be engaging. The first slice does not attempt that. It
+builds what such feeds need underneath: the feed-skeleton contract
+([experiments/feed-skeleton-v0.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/experiments/feed-skeleton-v0.md)), a pluggable provider, and a
+client that loads and checks every post itself. It is not the finished ranker. The next phase is
+planned in [plans/personalized-feeds.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/plans/personalized-feeds.md).
+
+Personalization is a trade the user chooses. A provider can offer a better, more engaging feed in
+exchange for the user's usage data: the engagement and analytics it uses to train and personalize
+its ranking. The user makes that trade knowingly, with one provider at a time, and can end it at any
+time: stop sending data, ask the provider to delete what it holds, or leave for another provider.
+Stopping is immediate because the client controls what it sends; deletion depends on the provider,
+which has to say before the user opts in whether it retrains a model after deleting the data behind
+it. A user who declines keeps that history on their own device, and a provider sees at most what one
+request needs ([section 6](#6-portable-personalization)).
+
+Freedom of choice is the core feature. The aim is that a user can turn the provider off and read the
+communities' own `hot` or `new` sorts, switch to another provider, run their own, or pick one from an
+in-app marketplace of providers and RPCs. Centralized platforms do not offer this, because their
+business model depends on owning both the feed and the data behind it.
+
+The provider is separate from the RPC. Forge can host a provider next to Forge RPC and make it the
+default for its users, but choosing a provider stays independent of choosing a node. A user can stay
+on Forge RPC with another provider's algorithm, run their own node and keep Forge's algorithm, or run
+both themselves.
+
+A provider only orders references. The client loads and checks every post itself and applies the
+user's own blocks after the provider's order, so a provider cannot insert a post its community never
+accepted. It also cannot hide what the user asked to see: it decides only what enters its own feed,
+and the communities' own pages, the `hot` and `new` sorts, and other providers still show what it
+leaves out.
 
 ---
 
@@ -16815,6 +16997,18 @@ that system, but not a global firehose:
 Candidate coverage is provider provenance, not protocol truth. Providers should disclose which
 communities, time range, graph snapshot, and source classes they cover.
 
+Candidate access, not ranking code, is the likely bottleneck for independent providers. A ranker is
+cheap to write; a frontier requires crawling the network. Providers that must each build their own
+crawl will be few, so a market of algorithms probably needs a shared candidate source that any
+provider can read. Bluesky's feed generators, which rank over a common firehose, are the nearest
+comparison; that the firehose is what made them numerous is our inference, not a sourced finding.
+
+Profiles make this sharper than communities. Communities can be found through public lists.
+Profiles cannot be enumerated from public state until public follows (the profile/follow BSIP) or
+Bitsocial Graph exist. An operator that hosts profile nodes, Forge by default, knows the set it
+hosts, and a third-party provider does not. Whether and how that set, or a candidate stream derived
+from it, is published is an open question in [DECISION.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/DECISION.md).
+
 ---
 
 ## 8. Ranking is not moderation
@@ -16870,6 +17064,14 @@ No one signal becomes canonical reputation:
 - centralized identity checks undermine pseudonymity;
 - AI classifiers introduce model and training-data policy.
 
+Signals also differ in who attests them. A reply, repost, or quote is a separate object signed by
+its own author's key, so a provider can verify it and weigh the key behind it. A vote count is
+attested by the node that tallies it. In an ordinary community that node belongs to the community's
+operator, who is usually not the post's author but can be. On a BSIP-14 profile it is the author's own node, so the author can
+inflate the like count on their own posts. A scorer ranking profile posts should therefore prefer
+replies, reposts, and quotes from distinct keys over like counts. Community vote counts remain
+usable, subject to trust in that community.
+
 Providers should identify their ruleset and expose enough provenance for clients to compare results.
 Bitsocial protocol consensus should not choose one Sybil model for every social surface.
 
@@ -16914,10 +17116,19 @@ law.
 1. Record the cross-client architecture and upstream research.
 2. Define a non-normative feed-skeleton experiment.
 3. Build a deterministic reference provider before attempting a large ML model.
-4. Integrate one profile-based client path with a provider-free chronological fallback.
+4. Integrate Seedit first: `best` on `/s/all` with a `hot` fallback
+   ([integrations/seedit.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/integrations/seedit.md)). It needs no profiles or follows, so it can
+   ship in the first half of 2027.
 5. Run the first hosted provider through Forge without coupling it to profile-node custody.
-6. Add a local or independently operated provider and test real switching.
-7. Use implementation evidence to draft a BSIP for the stable interface only.
+6. Integrate the flagship app as the second client, with a provider-free chronological fallback.
+   Its For You tab ships before the app's public beta, because a new user who follows nobody
+   otherwise opens an empty home feed.
+7. Add a local or independently operated provider and test real switching.
+8. Use implementation evidence to draft a BSIP for the stable interface only.
+
+Sequence revised 2026-12-09: Seedit was added as step 4, the flagship client moved from step 4 to
+step 6, and the local or independent provider and the BSIP moved to steps 7 and 8. The flagship
+For You tab is now planned before the app's public beta; the app's own plan had listed it after.
 
 ## Repository contents
 
@@ -16927,6 +17138,8 @@ law.
 | [DECISION.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/DECISION.md) | Accepted architecture direction, pre-BSIP and non-normative |
 | [research/x-algorithm-2026.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/research/x-algorithm-2026.md) | Dated analysis of the 2026 X algorithm release |
 | [integrations/seedit.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/integrations/seedit.md) | Seedit `best` feed via a provider, and how it relates to pkc-js page sorts |
+| [experiments/feed-skeleton-v0.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/experiments/feed-skeleton-v0.md) | Non-normative request and response of the first reference provider |
+| [plans/personalized-feeds.md](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/plans/personalized-feeds.md) | Plan for the next phase: personalized Home `best`, consent, measurement, marketplace, Forge hosting |
 
 ## Contributing
 
@@ -17148,6 +17361,10 @@ Description: Proof of concept for Bitsocial Chain , the proposed Ethereum L2 eco
 
 Proof of concept for **Bitsocial Chain**, the proposed Ethereum L2 economic layer for [Bitsocial](https://bitsocial.net) apps ([Phase 3 of the master plan](https://bitsocial.net/#master-plan-phase-3)).
 
+> **[Non-negotiable production requirements](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/PRINCIPLES.md)**
+>
+> Bitsocial Chain must be fully decentralized, maximally censorship-resistant and post-quantum secure. If every contributor and every official service disappeared, independent users must still be able to recover the chain, verify it, produce blocks, transact and withdraw.
+
 Bitsocial Chain is meant to host `.bso` names, tipping and payments, community tokens, and AgoraSwap. This POC implements exactly one primitive: **decentralized `.bso` names** whose registry state is derived deterministically from Ethereum L1 history, in the spirit of [Ethscriptions](https://github.com/ethscriptions-protocol) and [Facet](https://github.com/0xFacet).
 
 > **This is not production Stage 2; this is a Stage-2-shaped proof of concept for .bso naming.**
@@ -17156,7 +17373,7 @@ Bitsocial Chain is meant to host `.bso` names, tipping and payments, community t
 
 - A `.bso` name (e.g. `alice.bso`) can be registered, updated, transferred, and revoked using **plain Ethereum L1 transactions** — no sequencer, no admin keys, no contract.
 - Registry state is a **pure function of L1 history**: anyone can run the derivation node and reconstruct byte-identical state (the demo and tests verify matching state hashes across independent derivation runs).
-- A name resolves to a **Bitsocial public key / community address** — the same IPNS-style keys Bitsocial clients resolve through the [`bitsocial` ENS TXT record](https://bitsocial.net/docs/infrastructure/bso-resolver/) today — through a resolver SDK that is shape-compatible with [`@bitsocial/bso-resolver`](https://github.com/bitsocialnet/bso-resolver).
+- A name resolves to a **Bitsocial public key or community address**. Today [`@bitsocial/bso-resolver`](https://github.com/bitsocialnet/bso-resolver) reads that key from the `bitsocial` text record in the [BSIP-13 registry](https://bsips.bitsocial.net/bsip-13) on Ethereum. The prototype exposes the same resolver API for names derived from L1 history.
 - Social content stays peer-to-peer: nothing social goes on-chain. Names are a locator/ownership primitive, not a data layer.
 - The long-term posture is **transparent by default, privacy-compatible by design**: this POC does not shield activity, but future tipping/payment schemas should avoid forced linkage between social identity and wallet history, and should leave room for external privacy systems such as shielded pools, stealth addresses, relayers, and zero-knowledge proofs. See [DESIGN.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/DESIGN.md#privacy-compatibility-is-a-design-requirement).
 
@@ -17164,6 +17381,7 @@ Bitsocial Chain is meant to host `.bso` names, tipping and payments, community t
 
 - No production proof system, fault proofs, or challenge rules — derived state is verified by re-derivation, not by proofs.
 - No mainnet deployment, no audited code, no economics or pricing, no governance.
+- No post-quantum protection. The POC relies on Ethereum transaction authentication. See the [post-quantum assessment](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_POST_QUANTUM.md) for the separate risks to name owners and peer identities.
 - No built-in privacy system: `.bso` ownership and intent transactions are public in this POC. Privacy is a compatibility requirement for future economic features, not an implemented feature here.
 - See [POC_LIMITATIONS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/POC_LIMITATIONS.md) for the full honest list.
 
@@ -17171,17 +17389,18 @@ Bitsocial Chain is meant to host `.bso` names, tipping and payments, community t
 
 This POC proves the `.bso` naming primitive and an L1-derived pattern that suits it. It does not settle the architecture for the rest of the chain. Community tokens, payments at scale, and AgoraSwap need batching, cheap data availability, full EVM execution, and a sequencing decision that L1-calldata derivation does not provide (see [ECONOMICS_DISCUSSION.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/ECONOMICS_DISCUSSION.md)).
 
-Under evaluation:
+The [production requirements](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/PRINCIPLES.md) apply to every candidate. Stage 2 is the minimum. The chain must use BSO for gas and introduce no trusted party beyond Ethereum L1. Even a time-delayed admin upgrade or a security council with limited powers would violate these rules. **No candidate has demonstrated compliance yet.**
 
-- **Native rollups (leading candidate):** an L2 whose blocks Ethereum verifies with its own EVM proof program, so there is no bespoke verifier to govern. The design supports BSO as the gas token and custom fee handling. Native rollups are not yet part of any scheduled Ethereum hard fork, and the public [devnet](https://nativerollups.fyi/) still mocks the proof and the L1 proof check. See [RESEARCH_NATIVE_ROLLUPS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_NATIVE_ROLLUPS.md).
+The following design choices remain open.
+
+- **Native rollups (leading candidate).** Ethereum would verify L2 blocks with its own EVM proof program. BSO could serve as gas, with the L2 base fee burned. The [timeline](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_NATIVE_ROLLUPS.md#timeline) puts one prerequisite, zkzkframes, at **2028–2029 at the earliest**. No fork is scheduled for native rollups and the [devnet](https://nativerollups.fyi/) still uses mock proofs.
 - **Ethereum Economic Zone (second candidate):** a rollup framework that needs no hard fork and lets L2 contracts call L1 contracts in the same transaction, so an L2 order can fill against L1 liquidity. Its contracts are upgradeable and unaudited, proofs are ECDSA attestations rather than ZK, and the first production network (Gnosis Chain, 2027) launches with a centralized sequencer. See [RESEARCH_EEZ.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_EEZ.md).
-- **Sequencing:** based sequencing (no operator, 12-second blocks) versus a sequencer with preconfirmations and forced inclusion. Open, and tied to AgoraSwap's mechanism design.
+- **Spire Pylon (third candidate).** Pylon supports synchronous reads from a parent L2. Its coordinator and the lack of a demonstrated atomic fill against Ethereum liquidity keep it behind EEZ. [Spire's research](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_SPIRE.md) suggests testing auctions for block proposal rights and expiry rules for market-maker quotes independently of Pylon.
+- **Sequencing.** Plain based sequencing, auctioned proposal rights and a sequencer with preconfirmations and forced inclusion have different implications for censorship and AgoraSwap execution. See [economics questions 4 and 7](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/ECONOMICS_DISCUSSION.md#open-questions).
 - **EVM upgrades:** a native rollup either follows L1's EVM through the EIP-8357 verification key registry or pins one version, and an ownerless rollup contract fixes that choice at deployment. Following is the recommended direction; it needs provers ready at every L1 fork.
-- **Names:** [BSIP-13](https://bsips.bitsocial.net/bsip-13) (Draft) specifies an interim `.bso` registry on Ethereum mainnet: an ownerless, non-upgradeable fork of the [.gwei name service](https://github.com/lucadonnoh/gwei-names) with expiring, renewable names, seeded from the `.bso` names in use through ENS. Unlike upstream GNS, it sends fees to a fixed multisig instead of burning them. When Bitsocial Chain launches, the registry can be frozen and its state imported onto the chain. From then on the intent is that name fees no longer fund the maintainers and are burned, or buy back and burn BSO by contract; the mechanism is open ([ECONOMICS_DISCUSSION.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/ECONOMICS_DISCUSSION.md), question 21). Its registry rules would replace this POC's.
+- **Names.** [BSIP-13](https://bsips.bitsocial.net/bsip-13) specifies an interim `.bso` registry on Ethereum mainnet, an ownerless, non-upgradeable fork of the [.gwei name service](https://github.com/lucadonnoh/gwei-names) with expiring, renewable names seeded from ENS. A fixed multisig receives fees and can trigger the [one-time sunset](https://bsips.bitsocial.net/bsip-13#sunset-and-migration) for migration. Those privileges end with the interim registry. The successor would replace this POC's rules and burn name fees or buy back and burn BSO by contract. The mechanism remains open ([economics question 21](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/ECONOMICS_DISCUSSION.md#open-questions)).
 - **Privacy:** transparent by default, with a private-payments lane; Aztec is the leading candidate (see [RESEARCH_AZTEC_VS_FACET.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_AZTEC_VS_FACET.md)).
-- **Requirement for whichever design wins:** no trust assumptions beyond Ethereum L1. L2BEAT's Stage 2 is the floor, not the target: it still allows upgrades behind a 30-day exit window and a Security Council that can act on bugs detected on chain. Bitsocial Chain should have neither, and no privileged operator in the trust path.
-
-None of these is decided.
+- **Cryptographic migration.** How can users retire old keys and verifiers without an administrator or a loss of access to names and funds? See [RESEARCH_POST_QUANTUM.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_POST_QUANTUM.md).
 
 ## How it works
 
@@ -17228,9 +17447,9 @@ There is deliberately **no L1 contract** in the intent path: an intent is any tr
 
 [`site/`](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/site) holds the landing site served at [chain.bitsocial.net](https://chain.bitsocial.net). It is a standalone Yarn project outside the npm workspaces above, so the root `npm` commands never touch it; see [site/README.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/site/README.md).
 
-Docs: [SPEC.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/SPEC.md) (normative protocol rules) · [DESIGN.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/DESIGN.md) (rationale and roadmap fit) · [POC_LIMITATIONS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/POC_LIMITATIONS.md) (shortcuts taken).
+Docs: [PRINCIPLES.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/PRINCIPLES.md) (production requirements) · [SPEC.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/SPEC.md) (POC protocol rules) · [DESIGN.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/DESIGN.md) (rationale and roadmap fit) · [POC_LIMITATIONS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/POC_LIMITATIONS.md) (shortcuts taken).
 
-Research: [RESEARCH_NATIVE_ROLLUPS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_NATIVE_ROLLUPS.md) (production architecture candidate and a `.gwei` fork for names) · [RESEARCH_EEZ.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_EEZ.md) (Ethereum Economic Zone, synchronous composability with L1) · [RESEARCH_AZTEC_VS_FACET.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_AZTEC_VS_FACET.md) (privacy lane) · [RESEARCH_INTERFOLD_CRISP.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_INTERFOLD_CRISP.md) (sealed-bid auctions, secret ballots) · [RESEARCH_CREATOR_TOKENS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_CREATOR_TOKENS.md) (creator coins burned on admission to a creator collective) · [ECONOMICS_DISCUSSION.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/ECONOMICS_DISCUSSION.md) (burn vs. liquidity, AgoraSwap, community tokens).
+Research: [RESEARCH_NATIVE_ROLLUPS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_NATIVE_ROLLUPS.md) (production architecture candidate and a `.gwei` fork for names) · [RESEARCH_EEZ.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_EEZ.md) (Ethereum Economic Zone, synchronous composability with L1) · [RESEARCH_SPIRE.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_SPIRE.md) (Pylon, sequencing auctions and BaiBai) · [RESEARCH_POST_QUANTUM.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_POST_QUANTUM.md) (accounts, names, settlement and migration) · [RESEARCH_AZTEC_VS_FACET.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_AZTEC_VS_FACET.md) (privacy lane) · [RESEARCH_INTERFOLD_CRISP.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_INTERFOLD_CRISP.md) (sealed-bid auctions, secret ballots) · [RESEARCH_CREATOR_TOKENS.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/RESEARCH_CREATOR_TOKENS.md) (creator coins burned on admission to a creator collective) · [ECONOMICS_DISCUSSION.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/ECONOMICS_DISCUSSION.md) (burn vs. liquidity, AgoraSwap, community tokens).
 
 ## Setup
 
@@ -17297,7 +17516,7 @@ await resolver.resolve({ name: "alice.bso" });
 await resolver.destroy();
 ```
 
-`canResolve` / `resolve({ name, abortSignal })` / `destroy()` mirror the existing BSO Resolver, so a Bitsocial client can stack this resolver alongside (or behind) the ENS-TXT-record one in the same `nameResolvers` list.
+`canResolve` / `resolve({ name, abortSignal })` / `destroy()` mirror the existing BSO Resolver, so a Bitsocial client can stack this resolver alongside (or behind) the BSIP-13 registry resolver in the same `nameResolvers` list.
 
 ## How this relates to Bitsocial apps
 

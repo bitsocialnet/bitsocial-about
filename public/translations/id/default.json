@@ -681,7 +681,7 @@
           "tagline": "Ethereum L2 yang masih berupa ide untuk nama .bso, tip, pembayaran, dan token komunitas."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery berangkat dari daftar komunitas, kiriman, pengindeks, dan catatan ENS, lalu menelusuri petunjuk yang ditinggalkan komunitas satu sama lain: alamat yang disebut dalam postingan dan deskripsi, crosspost, serta rantai komentar sebelumnya dari seorang penulis. Ia terus memeriksa ulang setiap komunitas yang ditemukannya untuk melacak mana yang masih aktif, lalu menyajikan hasilnya sebagai JSON API untuk klien, pengindeks, dan alat peninjauan. Ia menyimpan metadata komunitas, tidak pernah postingan, dan datang dalam keadaan tidak aktif: operatorlah yang memilih sumber dan apa yang ditampilkan API.",
+          "description": "Bitsocial Discovery berangkat dari daftar komunitas, kiriman, pengindeks, dan registri .bso, lalu menelusuri petunjuk yang ditinggalkan komunitas satu sama lain: alamat yang disebut dalam postingan dan deskripsi, crosspost, serta rantai komentar sebelumnya dari seorang penulis. Ia terus memeriksa ulang setiap komunitas yang ditemukannya untuk melacak mana yang masih aktif, lalu menyajikan hasilnya sebagai JSON API untuk klien, pengindeks, dan alat peninjauan. Ia menyimpan metadata komunitas, tidak pernah postingan, dan datang dalam keadaan tidak aktif: operatorlah yang memilih sumber dan apa yang ditampilkan API.",
           "tagline": "Menemukan komunitas Bitsocial yang belum tercantum di daftar mana pun dan memeriksa mana yang aktif."
         },
         "bitsocial-forum": {

@@ -55,6 +55,8 @@ corepack yarn deps:check-hardened
 
 The llms files also cover the docs and Chain sites, so `llms:generate` needs sibling checkouts of [bitsocial-docs](https://github.com/bitsocialnet/bitsocial-docs) at `../bitsocial-docs` and [bitsocial-chain](https://github.com/bitsocialnet/bitsocial-chain) with the site at `../bitsocial-chain/site` (override with `BITSOCIAL_DOCS_DIR` and `BITSOCIAL_CHAIN_SITE_DIR`). Without them it writes nothing, and `llms:check` checks only this site's files.
 
+By default the generator fetches project READMEs from GitHub. To include unpublished changes, set `BITSOCIAL_LOCAL_READMES` to a comma-separated list of full repository names, for example `bitsocialnet/bitsocial-discovery,bitsocialnet/bitsocial-chain`. Each listed project is read from `../<repo>/README.md`.
+
 ## Deployment
 
 Vercel deploys `master` to bitsocial.net with these project settings:

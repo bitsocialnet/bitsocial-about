@@ -681,7 +681,7 @@
           "tagline": "Ideavaiheen Ethereum-L2 .bso-nimille, tipeille, maksuille ja yhteisötokeneille."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery lähtee liikkeelle yhteisölistoista, ehdotuksista, indeksoijista ja ENS-tietueista ja seuraa sitten viittauksia, joita yhteisöt jättävät toisiinsa: julkaisuissa ja kuvauksissa mainittuja osoitteita, ristiinjulkaisuja sekä kirjoittajan aiempien kommenttien ketjua. Se tarkistaa jokaisen löytämänsä yhteisön yhä uudelleen pitääkseen kirjaa siitä, mitkä ovat yhä elossa, ja tarjoaa tulokset JSON API:na asiakasohjelmille, indeksoijille ja tarkistustyökaluille. Se tallentaa yhteisöjen metatietoja, ei koskaan julkaisuja, ja toimitetaan passiivisena: ylläpitäjä valitsee lähteet ja sen, mitä API näyttää.",
+          "description": "Bitsocial Discovery lähtee liikkeelle yhteisölistoista, ehdotuksista, indeksoijista ja .bso-rekisteristä ja seuraa sitten viittauksia, joita yhteisöt jättävät toisiinsa: julkaisuissa ja kuvauksissa mainittuja osoitteita, ristiinjulkaisuja sekä kirjoittajan aiempien kommenttien ketjua. Se tarkistaa jokaisen löytämänsä yhteisön yhä uudelleen pitääkseen kirjaa siitä, mitkä ovat yhä elossa, ja tarjoaa tulokset JSON API:na asiakasohjelmille, indeksoijille ja tarkistustyökaluille. Se tallentaa yhteisöjen metatietoja, ei koskaan julkaisuja, ja toimitetaan passiivisena: ylläpitäjä valitsee lähteet ja sen, mitä API näyttää.",
           "tagline": "Löytää Bitsocial-yhteisöjä, joita mikään lista ei vielä sisällä, ja tarkistaa, mitkä niistä ovat elossa."
         },
         "bitsocial-forum": {

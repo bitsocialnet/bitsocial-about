@@ -674,7 +674,7 @@
           "tagline": "Ethereum L2 ve fázi nápadu pro jména .bso, spropitné, platby a komunitní tokeny."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery vychází ze seznamů komunit, zaslaných návrhů, indexerů a záznamů ENS a pak sleduje odkazy, které si komunity navzájem zanechávají: adresy zmíněné v příspěvcích a popisech, crossposty a řetězec předchozích komentářů autora. Každou nalezenou komunitu opakovaně kontroluje, aby věděl, které jsou stále naživu, a výsledky poskytuje jako JSON API pro klienty, indexery a nástroje pro kontrolu. Ukládá metadata komunit, nikdy příspěvky, a dodává se nečinný: zdroje a to, co API zobrazuje, volí provozovatel.",
+          "description": "Bitsocial Discovery vychází ze seznamů komunit, zaslaných návrhů, indexerů a registru .bso a pak sleduje odkazy, které si komunity navzájem zanechávají: adresy zmíněné v příspěvcích a popisech, crossposty a řetězec předchozích komentářů autora. Každou nalezenou komunitu opakovaně kontroluje, aby věděl, které jsou stále naživu, a výsledky poskytuje jako JSON API pro klienty, indexery a nástroje pro kontrolu. Ukládá metadata komunit, nikdy příspěvky, a dodává se nečinný: zdroje a to, co API zobrazuje, volí provozovatel.",
           "tagline": "Nachází komunity Bitsocial, které zatím nejsou na žádném seznamu, a ověřuje, které z nich jsou naživu."
         },
         "bitsocial-forum": {
