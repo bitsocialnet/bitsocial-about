@@ -6,7 +6,7 @@ test.describe("without JavaScript", () => {
   test("selects and reads a localized comparison with native controls", async ({ page }) => {
     await page.goto("/?lang=it&theme=dark#decentralized");
     const select = page.locator("select[name=compare]");
-    await expect(select.locator("option")).toHaveCount(7);
+    await expect(select.locator("option")).toHaveCount(8);
     await select.selectOption("bluesky");
     await page.locator('form[action="/#deep-comparison-result"] button[type=submit]').click();
     await expect(page).toHaveURL(/lang=it&theme=dark&compare=bluesky#deep-comparison-result$/);
@@ -20,8 +20,19 @@ test.describe("without JavaScript", () => {
 
     await page.goto("/?theme=dark#mastodon-comparison");
     await page.locator("#mastodon-comparison a").press("Enter");
-    await expect(result.getByRole("heading", { level: 3 })).toContainText("ActivityPub");
+    await expect(result.getByRole("heading", { level: 3 })).toContainText("Mastodon");
     await expect(page).toHaveURL(/theme=dark&compare=mastodon#deep-comparison-result$/);
+    await expect(
+      page.locator('a[href$="/comparisons/activitypub/#identity-belongs-to-a-domain"]'),
+    ).toHaveCount(1);
+    await page.goto("/?theme=dark#lemmy-comparison");
+    await page.locator("#lemmy-comparison a").press("Enter");
+    await expect(result.getByRole("heading", { level: 3 })).toContainText("Lemmy");
+    await expect(
+      page.locator('a[href$="/comparisons/activitypub/#where-a-community-lives"]'),
+    ).toHaveCount(1);
+    await expect(result.locator("details")).toHaveCount(8);
+    await expect(page).toHaveURL(/theme=dark&compare=lemmy#deep-comparison-result$/);
     await expect(page.locator("html")).toHaveClass("dark");
   });
 

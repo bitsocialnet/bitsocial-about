@@ -34,8 +34,8 @@ Two interpretation notes matter:
 - [The problem](https://bitsocial.net/#problem): It's not a conspiracy, it's an architecture. Every mainstream social platform is a private database on private servers, and livelihoods, businesses, and communities now live on it, so decisions made inside a handful of companies reach directly into the physical world. That design has three consequences, no matter who runs it.
 - [Core features](https://bitsocial.net/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
 - [Browser P2P](https://bitsocial.net/#browser-peer): Open a Bitsocial web app in a normal tab and it joins the network itself, fetching posts from other peers and publishing your own. That's the hard part — and why every other decentralized social network still keeps a server in the middle.
-- [Sanctuary comparison](https://bitsocial.net/#decentralized): Compares Server-based (Bluesky, Mastodon, Lemmy); Blockchain-based (Farcaster, Lens, DeSo, Steemit); Bitsocial (Pure P2P with arbitrary anti-spam challenges) across self-hosting cost, who keeps content online, scaling, custom anti-spam logic, and takedown choke points.
-- [Deep comparison tables](https://bitsocial.net/#nostr-comparison): Sourced modal tables compare Bitsocial with Nostr, Bluesky, ActivityPub / Fediverse, Farcaster, Lens, DeSo, Steemit across Spam replies, Community rules, Scaling costs, Data hosting, Censorship points, Who accepts posts?, First post, What your browser is, Human names, Finding content.
+- [Sanctuary comparison](https://bitsocial.net/#decentralized): Compares Servers & relays (Nostr, Bluesky, Mastodon, Lemmy); Blockchain-based (Farcaster, Lens, DeSo, Steemit); Bitsocial (Peer-to-peer communities) on hosting, content delivery, scaling, spam protection and posting costs.
+- [Deep comparison tables](https://bitsocial.net/#nostr-comparison): Sourced tables compare Bitsocial with Nostr, Bluesky, Mastodon, Lemmy, Farcaster, Lens, DeSo, Steemit on reader-to-reader sharing, moving your community, community rules, spam protection, account ownership, finding content, the tradeoff. The server and relay comparisons also cover hosting. The blockchain comparisons cover posting costs.
 - [Arbitrary Challenges](https://bitsocial.net/#arbitrary-challenges): Each node runs its own anti-spam challenge, exchanged purely peer-to-peer with the user. When spam evolves, nodes adapt without changing the protocol. Example modules include any code, AI-powered moderation, SMS OTP, whatever comes next.
 - [Text-only Protocol](https://bitsocial.net/#text-only-protocol): The protocol carries only text, and it's not a hidden network. There's no global admin and no server to seize, so nobody can ban you from the whole network. Moderation just moves closer to you.
 - [Adoption thesis](https://bitsocial.net/#adoption-thesis): It can't be censored, it never goes down, and you keep everything you earn. Here's who shows up — and why.
@@ -138,15 +138,15 @@ Open a Bitsocial web app in a normal tab and it joins the network itself, fetchi
 
 Source: https://bitsocial.net/#decentralized
 
-No servers to rent. No domains to buy. No chains to sync. A Bitsocial node runs on a Raspberry Pi. And each community can enforce its own anti-spam challenge: captchas, reputation, SMS, payments, tokens, IP checks, or anything else that can be coded.
+No server to rent. No domain to buy. No chain to sync. Run your community from home and set your own rules.
 
-| Topic | Server-based | Blockchain-based | Bitsocial |
+| Topic | Servers & relays | Blockchain-based | Bitsocial |
 | --- | --- | --- | --- |
-| Self-hosting cost | Server + domain + SSL | Expensive node, hub, or RPC | Extremely cheap, runs on Raspberry Pi |
-| Who keeps it online | Server operators and shared indexers | Chain, hub, or RPC infrastructure | Community owners + helper seeders |
-| Scaling model | Bigger servers and indexers, higher bills | More state, heavier infra | More peers, more bandwidth |
-| Custom anti-spam logic | Not built into the protocol | Tied to chains, hubs, or fees | Built in: challenge can be anything |
-| Takedown choke points | Host, registrar, SSL, DDoS provider | Validators, hubs, RPCs | No single choke point |
+| Hosting | Public server or relay | Network node or provider | Start on your home computer |
+| Who serves posts | Servers and relays | Nodes and apps | Your node and readers with copies |
+| More readers | More traffic for servers | More queries for nodes and apps | Readers can share the load |
+| Spam protection | Server and relay filters | Fees, limits or contract rules | Set your own posting challenges |
+| Posting costs | Usually free to post | Fees, credits or storage rent | No network fee per post |
 
 ### Arbitrary Challenges
 
@@ -249,29 +249,25 @@ Source: https://bitsocial.net/#nostr-comparison
 
 | Topic | Nostr | Bitsocial |
 | --- | --- | --- |
-| Spam replies | Relays can reject spam, but outside NIP-29 groups the gate belongs to each relay, not the thread. | A community can challenge posters first and reject spam before it appears. |
-| Community rules | Rules belong to relays; a NIP-29 group's rules run on its host relay. | Rules belong to the community, so accepted posts pass the same gate. |
-| Scaling costs | High traffic pushes more server and bandwidth cost onto relays. | More readers can also mean more people helping share the content. |
-| Data hosting | Relays keep posts online and deliver them to readers. | Users can fetch and share posts directly with each other. |
-| Censorship points | A relay ban is survivable, but reach depends on which relays clients read. | A community can stay reachable while peers keep sharing it. |
-| Who accepts posts? | A NIP-29 group lives on one relay, which accepts or rejects its posts. | The community is the thing you post to; it accepts or rejects posts itself. |
-| First post | A web client feels simple only while its relay choices work. | You can start with a local key, without making a server own your identity. |
-| What your browser is | A client of whichever relays it is configured to use. | A peer. It runs a node and fetches from other peers. |
-| Human names | Your account is a long public key; readable names need extra providers. | Keys stay yours, and .bso names can point to people or communities. |
-| Finding content | Discovery often follows the relays and search services with the most data. | Discovery finds peers; it does not become the place that owns the content. |
+| Reader-to-reader sharing | Relays deliver posts | Readers can help deliver posts |
+| Hosting | Groups need a reachable relay | Host from home without a domain |
+| Moving your community | Same group ID on a willing relay | Change hosts, keep your address |
+| Community rules | The host relay enforces group rules | You choose the rules and moderators |
+| Spam protection | Relays can restrict group posting | Challenge posters before publishing |
+| Account ownership | You hold your private key | You hold your private key |
+| Finding content | Clients search relays and follow shared links | App directories, search and shared links |
+| The tradeoff | Multiple relays can keep copies | Your node must be online for new posts |
 
 Details:
 
-- Spam replies: Nostr relays can reject an event before storing it, and a NIP-29 relay can limit a group's posts to members. Outside NIP-29 groups, though, the thread has no gate of its own: a reply rejected by one relay can be published to any relay that accepts it, and readers see whatever their clients' relays carry. Bitsocial gives the community a front door: complete the challenge, or the reply is never accepted into the thread.
-- Community rules: Each Nostr relay chooses its own write gate, such as proof of work, authentication, allowlists, payment, or rate limits, and NIP-29 relays also enforce group rules. Those gates belong to relay operators: a group can use only the roles and checks its host relay supports. Bitsocial lets each community choose the gate for posting, such as account age, reputation, captcha, whitelist, payment, or another challenge.
-- Scaling costs: In Nostr, relays are still the servers keeping posts online and sending them to readers. A popular post can be great for users while becoming expensive for relay operators. In Bitsocial, readers can also help distribute the content they read, so popularity can add capacity instead of only adding server cost.
-- Data hosting: Nostr posts are portable because users control their keys, but a server still has to keep the posts online. In normal Nostr use, that job belongs to relays. Bitsocial separates finding people from carrying the data: small lookup services can help find peers, then users fetch and share the content directly.
-- Censorship points: A Nostr key survives a relay ban: the author can publish to other relays and list them as write relays (NIP-65), and clients that follow that list fetch the posts from there. Reach still depends on relays accepting the posts and on the clients, search services, and group relays people actually use. Bitsocial removes the relay as the center of power: users can keep sharing a community through different discovery paths as long as peers keep it online.
-- Who accepts posts?: Nostr's recommended groups (NIP-29) are hosted by a relay that enforces the group's membership and posting rules before accepting a post. That is close to a Bitsocial community, but the relay software defines what group roles can do, and the group stays tied to that relay unless another relay agrees to take it over. In Bitsocial, the community is its own keypair: its node checks the posting gate and publishes the accepted state, wherever the owner runs it.
-- First post: Nostr can feel easy when a good web client has good relays already configured. The hidden dependency remains: those relays must accept, store, and serve the activity. Bitsocial can create the user's key locally and let the app choose direct peer-to-peer or hosted access without making an account server own the identity.
-- What your browser is: A Nostr web client holds websocket connections to relays, and those relays have to accept, store, and serve the content it reads and writes. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
-- Human names: Nostr's base identity is a public key, which is portable but hard to remember. Readable names are useful, but they are added through separate conventions and providers. Bitsocial also uses public keys while adding .bso names, so a person or community can have a readable identity without a central account provider.
-- Finding content: Nostr discovery works best when popular relays, search relays, and apps already have the data. That gives the best-connected services extra power over what people find. Bitsocial discovery only helps find peers. It does not need to host the content, own the community, or become the place everyone must trust.
+- Reader-to-reader sharing: Nostr – Relays keep posts online and deliver them to readers. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Hosting: Nostr – A NIP-29 group needs a relay to accept and store posts. You can use an existing relay or run your own. Bitsocial – A home computer can host a small community. The community node must be online to accept posts.
+- Moving your community: Nostr – Another relay can host the group or a fork under the same ID. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Community rules: Nostr – Admins run the group on a host relay (NIP-29). Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: Nostr – The group’s relay enforces membership and posting rules. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: Nostr – You hold your key. A domain can verify your name. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: Nostr – Publishing to several relays can keep more copies online. Bitsocial – Old posts stay available while someone serves a copy.
 
 ### Bluesky vs Bitsocial
 
@@ -279,59 +275,77 @@ Source: https://bitsocial.net/#bluesky-comparison
 
 | Topic | Bluesky | Bitsocial |
 | --- | --- | --- |
-| Spam replies | Authors can limit who replies and hide replies; servers and labels handle the rest. | A community can challenge posters first and reject spam before it appears. |
-| Community rules | The app can filter content, but the community cannot require its own challenge first. | Rules belong to the community, so accepted posts pass the same gate. |
-| Scaling costs | Relays are now cheap to run; growth mostly loads AppViews and feed services. | More readers can also mean more people helping share the content. |
-| Data hosting | Public posts live on a Personal Data Server; relays rebroadcast them and AppViews index them. | Users can fetch and share posts directly with each other. |
-| Censorship points | The account host, relay, or AppView can block the normal path to your audience. | A community can stay reachable while peers keep sharing it. |
-| Who accepts posts? | Community-like spaces are built through feeds, lexicons, or app features, not P2P objects with their own gate. | The community is the thing you post to; it accepts or rejects posts itself. |
-| First post | The easy path is a hosted account with that provider's limits and rules. | You can start with a local key, without making a server own your identity. |
-| What your browser is | A client of a PDS and an AppView. | A peer. It runs a node and fetches from other peers. |
-| Human names | Readable handles are DNS names; the DID document points apps to the account's current server. | Keys stay yours, and .bso names can point to people or communities. |
-| Finding content | Discovery depends on AppViews, search indexes, feeds, and client defaults. | Discovery finds peers; it does not become the place that owns the content. |
+| Hosting | A public server and a domain | Host from home without a domain |
+| Reader-to-reader sharing | Apps serve indexed posts | Readers can help deliver posts |
+| Moving your community | Portable group IDs in beta | Change hosts, keep your address |
+| Community rules | Feed creators choose what appears | You choose the rules and moderators |
+| Spam protection | Authors can limit replies | Challenge posters before publishing |
+| Account ownership | Your account can move between hosts | You hold your private key |
+| Finding content | Search, custom feeds and recommendations | App directories, search and shared links |
+| The tradeoff | Network-wide search | Your node must be online for new posts |
 
 Details:
 
-- Spam replies: Bluesky uses server rate limits, moderation labels, and reply controls: authors can limit who may reply to a post and hide replies in their threads. Those tools are useful, but they are per-post or service-level defenses, and no community-level gate decides what a reply must pass before it is accepted. Bitsocial gives the community a front door: complete the challenge, or the reply is never accepted into the thread.
-- Community rules: Bluesky moderation is built around labels, AppViews, and service rules. That can hide, rank, or limit content, but it is not the same as a community-owned pre-post gate. Bitsocial lets each community choose the gate for posting, such as account age, reputation, captcha, whitelist, payment, or another challenge.
-- Scaling costs: ATProto deliberately uses servers for convenience and availability. Since the 2025 Sync v1.1 update, relays no longer archive every repository and fit on a small, inexpensive server. AppViews still index the whole network to serve timelines, threads, and search, and the official docs call hosting one resource intensive; custom feeds often consume the firehose too. Bitsocial uses routers only to find peers; readers can help carry the content.
-- Data hosting: Bluesky's repo design is one of its strongest parts: public records are signed, portable, and exportable. But the authoritative host is still the current PDS, and the normal app experience depends on relays and AppViews. Bitsocial starts with peer-to-peer content sharing instead of server-hosted account repos.
-- Censorship points: Bluesky separates account hosting, relay distribution, and AppView indexing. That helps portability, but it also creates several visibility gates that ordinary users rarely change. A PDS can refuse service, relays can stop carrying data, and AppViews can hide or ignore records. Bitsocial keeps reach closer to the community and its peers.
-- Who accepts posts?: Bluesky can build groups, forums, and community feeds through lexicons, AppViews, and feed generators. That still leaves the community dependent on services that index and interpret records. Bitsocial treats the community as the addressed object: its node validates posts and publishes the accepted state.
-- First post: Bluesky is easy when bsky.social or another PDS handles accounts, sessions, writes, and hosting. That convenience is server-based, and hosted services apply their own API limits and policies. Bitsocial can create the user's key locally and let the user post through direct P2P or optional hosted access without a platform account owning the identity.
-- What your browser is: A Bluesky web app talks to a PDS for writes and an AppView for reads, so the browser is always a client of services that hold and interpret the data. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
-- Human names: Bluesky has a real improvement over raw public keys: DIDs plus readable handles. The tradeoff is that handles are DNS names and the DID document still advertises the user's current PDS. Bitsocial keeps cryptographic ownership while adding .bso names for people and communities.
-- Finding content: Bluesky's own architecture puts feeds, search, and aggregate views in AppViews and related services. That makes discovery powerful, but visibility follows whichever aggregators the app uses. Bitsocial discovery services only return peer addresses. They do not need to host the content, own the community, or decide what everyone sees.
+- Hosting: Bluesky – Self-hosting a Bluesky account takes a publicly reachable server and a domain. A provider can handle both for you. Bitsocial – A home computer can host a small community. The community node must be online to accept posts.
+- Reader-to-reader sharing: Bluesky – Account servers store posts. Apps index them for readers. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Moving your community: Bluesky – Accounts can move between hosts. Beta groups have their own portable IDs. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Community rules: Bluesky – Users curate feeds. AT Protocol also supports groups in a separate beta. Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: Bluesky – Authors can limit replies. Spaces can restrict membership. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: Bluesky – Your ID can move. Your server normally holds the signing key. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: Bluesky – Shared indexes make network-wide search easier. Bitsocial – Old posts stay available while someone serves a copy.
 
-### ActivityPub / Fediverse vs Bitsocial
+### Mastodon vs Bitsocial
 
 Source: https://bitsocial.net/#mastodon-comparison
 
-| Topic | ActivityPub / Fediverse | Bitsocial |
+| Topic | Mastodon | Bitsocial |
 | --- | --- | --- |
-| Spam replies | Servers gate signups; rate limits, reports, and moderators handle the rest. | A community can challenge posters first and reject spam before it appears. |
-| Community rules | Rules belong to the instance, the user, or a domain blocklist. | Rules belong to the community, so accepted posts pass the same gate. |
-| Scaling costs | Growth pushes storage, federation, streaming, and moderation cost onto instances. | More readers can also mean more people helping share the content. |
-| Data hosting | Posts are hosted by an instance, then federated as ActivityPub objects. | Users can fetch and share posts directly with each other. |
-| Censorship points | Instance admins can limit local accounts or block whole remote servers. | A community can stay reachable while peers keep sharing it. |
-| Who accepts posts? | A Lemmy community can screen posts, but it lives on one instance under that instance's admin. | The community is the thing you post to; it accepts or rejects posts itself. |
-| First post | You post through the server account you chose. | You can start with a local key, without making a server own your identity. |
-| What your browser is | A client of the server you signed up to. | A peer. It runs a node and fetches from other peers. |
-| Human names | Your readable handle includes a server, so moving servers can change your address. | Keys stay yours, and .bso names can point to people or communities. |
-| Finding content | Search and timelines depend on what your instance has seen, cached, and chosen to show. | Discovery finds peers; it does not become the place that owns the content. |
+| Hosting | A public server and a domain | Host from home without a domain |
+| Reader-to-reader sharing | Servers exchange copies | Readers can help deliver posts |
+| Moving your community | Switch servers, keep the same domain | Change hosts, keep your address |
+| Community rules | Server admins set the rules | You choose the rules and moderators |
+| Spam protection | Servers can block abusive accounts | Challenge posters before publishing |
+| Account ownership | Your address includes the server domain | You hold your private key |
+| Finding content | Local timelines, hashtags and search | App directories, search and shared links |
+| The tradeoff | Your server handles account recovery | Your node must be online for new posts |
 
 Details:
 
-- Spam replies: ActivityPub does not define an anti-spam mechanism. Mastodon and Lemmy servers gate signups with approval, invites, captchas, and email checks, then rely on rate limits, reports, blocks, filters, and domain moderation. Those tools stop spam at signup or handle it after it arrives. Bitsocial lets a community challenge a poster before the reply is accepted.
-- Community rules: Mastodon gives instance admins, moderators, and users many controls: filters, mutes, blocks, reports, server-wide limits, and suspensions. They are powerful federation controls, but they are not a portable community-owned pre-post gate. Bitsocial lets each community choose its posting challenge, so accepted posts pass the same rule before entering the thread.
-- Scaling costs: A Mastodon server needs a domain, always-online hosting, email, database, Redis, background workers, streaming, and often object storage. Mastodon can scale horizontally, but that means operating more app servers, workers, databases, queues, and moderation capacity. Bitsocial uses routers only to find peers; readers can help carry the content they read.
-- Data hosting: ActivityPub actors live on servers with inboxes and outboxes. In Mastodon, ActivityPub Notes and Questions become statuses and polls that the instance stores, serves, and delivers to other servers. That is much more open than one central platform, but the normal data host is still an always-online server. Bitsocial starts with peer-to-peer content sharing instead.
-- Censorship points: Mastodon moderation is local to each server: one admin cannot delete a remote account globally, but they can hide, limit, suspend, or domain-block what their own users see. An account's reach therefore depends on which servers still federate with its instance. Bitsocial keeps reach closer to the community and the peers still sharing it.
-- Who accepts posts?: ActivityPub lets different apps interoperate, but the server software decides what a community means. Mastodon is mostly profile and timeline based. Lemmy communities are ActivityPub groups: users post to the community, which can check each post, up to moderator approval, before announcing it to followers (FEP-1b12). That is structurally close to Bitsocial. The difference is where the community lives: it is created on one instance, its address carries that instance's domain, and the instance admin can censor it. In Bitsocial, the community is its own keypair, so its owner can run its node anywhere and no server admin sits above it.
-- First post: Mastodon is easy once a user chooses an instance and creates an account. The server handles sessions, posts, media, federation, and rules. Self-hosting gives more control, but requires operating the stack. Bitsocial can create the user's key locally and let the user post through direct P2P or optional hosted access without a platform account owning the identity.
-- What your browser is: A Mastodon web client is a front end for the instance that stores your account, your posts, and your timeline. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
-- Human names: Mastodon handles are readable because WebFinger turns @user@domain into an ActivityPub actor URI. The domain matters: the same username on another server is a different account. Mastodon can redirect or move followers to a new account, but posts and media do not move. Bitsocial keeps cryptographic ownership and adds .bso names for people and communities.
-- Finding content: ActivityPub delivers activities to actor inboxes and shared inboxes, so discovery naturally depends on what servers receive, cache, index, and choose to show. Mastodon users can also filter users, keywords, and whole domains. Bitsocial discovery services only return peer addresses; they do not need to host content or decide what everyone sees.
+- Hosting: Mastodon – You can join an existing server. To run your own, you need a domain and a publicly reachable server. Bitsocial – A home computer can host a small community. The community node must be online to accept posts.
+- Reader-to-reader sharing: Mastodon – Your server sends copies of posts to your followers’ servers. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Moving your community: Mastodon – An admin can move a server and keep its domain. If you switch accounts, you can take followers with you. Old posts stay behind. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Community rules: Mastodon – Each server has its own admins and moderators. Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: Mastodon – Server policies and post visibility limit replies. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: Mastodon – Your account address includes your server’s domain. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: Mastodon – Your server handles hosting and account recovery. Bitsocial – Old posts stay available while someone serves a copy.
+
+### Lemmy vs Bitsocial
+
+Source: https://bitsocial.net/#lemmy-comparison
+
+| Topic | Lemmy | Bitsocial |
+| --- | --- | --- |
+| Moving your community | Address tied to the home server | Change hosts, keep your address |
+| Hosting | A public server and a domain | Host from home without a domain |
+| Reader-to-reader sharing | Instances exchange copies | Readers can help deliver posts |
+| Community rules | Instance admins can overrule moderators | You choose the rules and moderators |
+| Spam protection | Mods can ban users or lock threads | Challenge posters before publishing |
+| Account ownership | Your account lives on one instance | You hold your private key |
+| Finding content | Browse communities known to your server | App directories, search and shared links |
+| The tradeoff | One account for many forums | Your node must be online for new posts |
+
+Details:
+
+- Moving your community: Lemmy – The community address belongs to its home server. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Hosting: Lemmy – One server can host many forums. Each forum’s address includes that server’s domain. Bitsocial – A home computer can host a small community. The community node must be online to accept posts.
+- Reader-to-reader sharing: Lemmy – The home server forwards posts to other servers. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Community rules: Lemmy – Community moderators share authority with the instance admin. Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: Lemmy – Moderators can lock threads and ban users. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: Lemmy – Your account belongs to the server you joined. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: Lemmy – One instance can host many forums for its members. Bitsocial – Old posts stay available while someone serves a copy.
 
 ### Farcaster vs Bitsocial
 
@@ -339,29 +353,25 @@ Source: https://bitsocial.net/#farcaster-comparison
 
 | Topic | Farcaster | Bitsocial |
 | --- | --- | --- |
-| Spam replies | Valid signed casts enter Snapchain; apps moderate visibility after the fact. | A community can challenge posters first and reject spam before it appears. |
-| Community rules | Storage rent raises spam cost, but community gates are app or channel policy. | Rules belong to the community, so accepted posts pass the same gate. |
-| Scaling costs | Growth pushes load onto Snapchain nodes, storage rent, APIs, and indexers. | More readers can also mean more people helping share the content. |
-| Data hosting | Identity is onchain, while casts and other messages are stored on Snapchain. | Users can fetch and share posts directly with each other. |
-| Censorship points | Apps and channels shape reach, and a small permissioned validator set orders every message. | A community can stay reachable while peers keep sharing it. |
-| Who accepts posts? | Channels are app/client layers, not communities that accept posts themselves. | The community is the thing you post to; it accepts or rejects posts itself. |
-| First post | First post usually starts through an app that manages app keys, storage, and node access. | You can start with a local key, without making a server own your identity. |
-| What your browser is | A client of a Snapchain node or API provider. | A peer. It runs a node and fetches from other peers. |
-| Human names | Default usernames are free offchain names that Farcaster issues and can revoke. | Keys stay yours, and .bso names can point to people or communities. |
-| Finding content | Discovery depends on clients, channels, APIs, and indexers built over Snapchain data. | Discovery finds peers; it does not become the place that owns the content. |
+| Posting costs | Storage rent for posts | No network fee per post |
+| Reader-to-reader sharing | Apps read from Snapchain nodes | Readers can help deliver posts |
+| Moving your community | Channel settings stay with the app | Change hosts, keep your address |
+| Community rules | Channel hosts moderate in the app | You choose the rules and moderators |
+| Spam protection | Hosts can block channel posters | Challenge posters before publishing |
+| Account ownership | Your wallet controls your ID | You hold your private key |
+| Finding content | Channels, follows and app recommendations | App directories, search and shared links |
+| The tradeoff | Shared history within storage limits | Your node must be online for new posts |
 
 Details:
 
-- Spam replies: A Farcaster reply is a signed message accepted when the FID, signer, and storage rules check out. Storage rent limits volume, but it is not a community-owned challenge before each reply. Bitsocial gives the community a front door: complete the challenge, or the reply is never accepted into the thread.
-- Community rules: Farcaster's storage registry makes spam more costly and clients can filter or moderate channels, but the rule is not owned by each forum-style community as a pre-post gate. Bitsocial lets each community choose the gate for posting, such as account age, reputation, captcha, whitelist, payment, or another challenge.
-- Scaling costs: Farcaster avoids putting every social action on Ethereum, but every Snapchain full node keeps the whole network's data, and APIs and indexers serve a large public social graph on top. Popularity increases those operator costs. Bitsocial uses routers only to find peers; readers can help carry the content they read.
-- Data hosting: Farcaster keeps account identity and storage payments on OP Mainnet, while casts, follows, reactions, and profile updates are signed messages that Snapchain validators order into blocks and every full node replicates. That keeps social actions off Ethereum, but the data layer is still a validator-run server network. Bitsocial starts with peer-to-peer content sharing instead of chain-ordered social state.
-- Censorship points: Farcaster messages are valid if they satisfy protocol rules, but what users actually see is shaped by clients, APIs, channels, indexers, and moderation systems around the protocol. Underneath, Snapchain's validator set is permissioned: its whitepaper says censorship becomes hard with about ten globally distributed validators, and in December 2026 it had seven. Bitsocial keeps reach closer to the community and the peers still sharing it.
-- Who accepts posts?: Farcaster's base protocol stores user messages and relationships. Channels and community-like spaces are client or app conventions layered on top, so the posting gate depends on the app and indexing path users choose. Bitsocial treats the community as the addressed object: its node validates posts and publishes the accepted state.
-- First post: Farcaster's user experience is easiest through a client that manages account setup, app keys, storage, and access to a Snapchain node or API provider. Running your own data path is possible, but not the first-post path for normal users. Bitsocial can create the user's key locally and let the user post through direct P2P or optional hosted access without routing the first post through app-managed signer and storage infrastructure.
-- What your browser is: A Farcaster web app reads and writes over HTTP through a Snapchain node or a managed provider such as Neynar. A browser can call a node's HTTP API directly, but it is always a client of a node, never a peer. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
-- Human names: Farcaster IDs, custody and recovery addresses, app keys, and storage are registered onchain on OP Mainnet, which gives accounts cryptographic portability. Usernames are different: default fnames are free offchain names issued by Farcaster's name server, which can revoke them; only .eth names are onchain, on Ethereum. Bitsocial keeps cryptographic ownership while adding .bso names for people and communities.
-- Finding content: Farcaster discovery usually happens through clients, channels, recommendation systems, APIs, and indexed Snapchain data. The protocol data can be open, but the practical discovery layer is still whichever app and indexer the user uses. Bitsocial discovery services only return peer addresses; they do not need to host content or decide what everyone sees.
+- Posting costs: Farcaster shares posts across apps. Bitsocial lets each forum accept posts without paying network storage rent.
+- Reader-to-reader sharing: Farcaster – Snapchain nodes store messages and serve them to apps. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Moving your community: Farcaster – Channel settings live in the client. Your account works across apps. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Community rules: Farcaster – Channel hosts moderate within the app. Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: Farcaster – Hosts can block posters in their channel. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: Farcaster – A wallet controls your ID. You can use an ENS name. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: Farcaster – Apps share a common record within rented storage limits. Bitsocial – Old posts stay available while someone serves a copy.
 
 ### Lens vs Bitsocial
 
@@ -369,29 +379,25 @@ Source: https://bitsocial.net/#lens-comparison
 
 | Topic | Lens | Bitsocial |
 | --- | --- | --- |
-| Spam replies | Replies are protocol interactions; app and rule choices determine visibility. | A community can challenge posters first and reject spam before it appears. |
-| Community rules | Rules can be programmable, but the gate lives in Lens contracts and apps. | Rules belong to the community, so accepted posts pass the same gate. |
-| Scaling costs | Growth pushes load onto Lens Chain, storage, indexers, RPCs, and app backends. | More readers can also mean more people helping share the content. |
-| Data hosting | Accounts, graphs, feeds, and rules are contracts; post content is off-chain JSON. | Users can fetch and share posts directly with each other. |
-| Censorship points | Apps can filter, contracts can enforce rules, and interfaces still decide what users see. | A community can stay reachable while peers keep sharing it. |
-| Who accepts posts? | Groups and feeds can have rules, but acceptance runs through Lens infrastructure. | The community is the thing you post to; it accepts or rejects posts itself. |
-| First post | First post usually starts through a Lens app, wallet, RPC, and indexer path. | You can start with a local key, without making a server own your identity. |
-| What your browser is | A client of a Lens app, an RPC, and an indexer. | A peer. It runs a node and fetches from other peers. |
-| Human names | Lens names follow wallet, app, and chain infrastructure. | Keys stay yours, and .bso names can point to people or communities. |
-| Finding content | Discovery depends on Lens apps, APIs, indexers, graphs, feeds, and app defaults. | Discovery finds peers; it does not become the place that owns the content. |
+| Posting costs | Gas fees, sometimes covered by apps | No network fee per post |
+| Reader-to-reader sharing | Apps fetch posts from external storage | Readers can help deliver posts |
+| Moving your community | One group across Lens apps | Change hosts, keep your address |
+| Community rules | Admins set rules in contracts | You choose the rules and moderators |
+| Spam protection | Contracts can restrict replies | Challenge posters before publishing |
+| Account ownership | Your wallet can control your account | You hold your private key |
+| Finding content | Apps recommend groups and feeds | App directories, search and shared links |
+| The tradeoff | Apps can cover network fees | Your node must be online for new posts |
 
 Details:
 
-- Spam replies: Lens can attach rules to feeds, groups, accounts, and posts, so it can block or restrict some interactions. That is useful, but it is still smart-contract and app rule execution, not a P2P community challenge chosen and run by the community node itself. Bitsocial gives the community a front door: complete the challenge, or the reply is never accepted into the thread.
-- Community rules: Lens rules are powerful and programmable, but they live as protocol and app primitives on Lens Chain. For a forum-style community, that still means depending on the chain, app, and indexer path to enforce and display the rule. Bitsocial lets each community choose the gate for posting, such as account age, reputation, captcha, whitelist, payment, or another challenge.
-- Scaling costs: Lens is built for scalable SocialFi with Lens Chain, ZK infrastructure, storage, APIs, and indexers. That is more scalable than posting everything to a general L1, but growth still concentrates load in chain, RPC, indexing, storage, and app infrastructure. Bitsocial uses routers only to find peers; readers can help carry the content they read.
-- Data hosting: Lens V3 runs on Lens Chain, with accounts, usernames, graphs, groups, feeds, and rules as smart contracts. A post's text and media are not onchain: they live in a JSON file at a URI, usually on Grove, Lens's storage service, and reactions and bookmarks are held by the Lens API that apps read through. Mask Network has stewarded Lens since January 2026. Bitsocial starts with peer-to-peer content sharing instead of chain contracts plus hosted storage and APIs.
-- Censorship points: Lens can enforce rules in protocol primitives, and each interface can also apply its own terms, filters, and ranking. That gives flexibility, but users still depend on apps, indexers, RPCs, and protocol governance for visibility. Bitsocial keeps reach closer to the community and the peers still sharing it.
-- Who accepts posts?: Lens is stronger than many social protocols here: V3 includes groups, feeds, namespaces, and rules that can restrict interactions. The tradeoff is that acceptance still runs through Lens chain/protocol primitives, apps, and indexers. Bitsocial treats the community as the addressed object: its node validates posts and publishes the accepted state.
-- First post: Lens focuses on a web2-like flow with gasless or signless transactions and embedded wallet support. That improves onboarding, but a user is still entering through a Lens app, wallet, RPC, indexer, and chain path. Bitsocial can create the user's key locally and let the user post through direct P2P or optional hosted access without routing the first post through wallet, RPC, indexer, and chain infrastructure.
-- What your browser is: A Lens app in the browser reads through indexers and writes through wallets, RPCs, and chain infrastructure. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
-- Human names: Lens accounts live on Lens Chain, and V3 treats every EVM account as a profile with usernames and social primitives available through apps. That is much friendlier than raw public keys, but the readable identity still follows wallet, chain, app, and indexer infrastructure. Bitsocial keeps cryptographic ownership while adding .bso names for people and communities.
-- Finding content: Lens gives developers shared graphs, feeds, groups, APIs, and indexers, which is useful for building social apps. But discovery still follows the Lens app, API, indexer, feed, and graph choices users enter through. Bitsocial discovery services only return peer addresses; they do not need to host content or decide what everyone sees.
+- Posting costs: An app can pay the gas fee for you. A Bitsocial post needs no blockchain transaction.
+- Reader-to-reader sharing: Lens – Apps index on-chain posts and fetch their text from external storage. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Moving your community: Lens – Apps can share a group on Lens Chain. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Community rules: Lens – Group admins configure smart contract rules. Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: Lens – Contracts can restrict posts to members and replies to followers. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: Lens – Your wallet can control a Lens account and username. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: Lens – Contracts let apps share rules. Apps can sponsor fees. Bitsocial – Old posts stay available while someone serves a copy.
 
 ### DeSo vs Bitsocial
 
@@ -399,29 +405,25 @@ Source: https://bitsocial.net/#deso-comparison
 
 | Topic | DeSo | Bitsocial |
 | --- | --- | --- |
-| Spam replies | A spam comment can become an onchain transaction before filters hide it. | A community can challenge posters first and reject spam before it appears. |
-| Community rules | A fee applies to everyone; other rules filter chain data afterwards. | Rules belong to the community, so accepted posts pass the same gate. |
-| Scaling costs | Each social action is a transaction, so node and index costs keep climbing. | More readers can also mean more people helping share the content. |
-| Data hosting | Profiles, posts, follows, and reactions are DeSo transactions; media is off-chain. | Users can fetch and share posts directly with each other. |
-| Censorship points | The chain keeps public data; node operators pay to index and filter what users see. | A community can stay reachable while peers keep sharing it. |
-| Who accepts posts? | A node can curate a feed, but communities are views over global transaction data. | The community is the thing you post to; it accepts or rejects posts itself. |
-| First post | Keys are made in the browser, but every post needs DESO for its fee. | You can start with a local key, without making a server own your identity. |
-| What your browser is | A client of a node API; keys stay in the browser. | A peer. It runs a node and fetches from other peers. |
-| Human names | A DeSo profile follows a public key, but the social history lives on the DeSo chain. | Keys stay yours, and .bso names can point to people or communities. |
-| Finding content | Discovery depends on nodes and feeds that can afford to index the growing chain. | Discovery finds peers; it does not become the place that owns the content. |
+| Posting costs | A transaction fee per post | No network fee per post |
+| Reader-to-reader sharing | Nodes serve on-chain posts | Readers can help deliver posts |
+| Moving your community | Apps can reuse membership records | Change hosts, keep your address |
+| Community rules | Apps manage memberships | You choose the rules and moderators |
+| Spam protection | Apps can hide spam | Challenge posters before publishing |
+| Account ownership | You control your profile key | You hold your private key |
+| Finding content | Each node can curate its own feeds | App directories, search and shared links |
+| The tradeoff | Shared public history | Your node must be online for new posts |
 
 Details:
 
-- Spam replies: A DeSo comment is an onchain transaction. Nodes and moderation services can filter what they show, but junk can still become part of the shared ledger, adding cost and data that future nodes and indexers have to carry. Bitsocial gives the community a front door: complete the challenge, or the reply is never accepted into the thread.
-- Community rules: DeSo's network-wide spam cost is a fee on every action. Beyond that, moderation is intentionally open: every node can choose the subset of public chain data it exposes, and the docs describe outside labeling services that nodes could adopt. That filtering happens after a signed transaction has entered the shared chain. Bitsocial lets each community choose its posting challenge, so accepted posts pass the same rule before entering the thread.
-- Scaling costs: DeSo optimizes a blockchain for social storage, but that means posts, comments, likes, follows, and other social actions become transactions. Its validator guide asks for at least 32 GB of RAM and 200 GB of disk, and the ledger grows with every social action, so popularity raises the hardware and indexing bar for operators. Bitsocial uses routers only to find peers; readers can help carry the content they read.
-- Data hosting: DeSo's strongest claim is that identities, profiles, posts, comments, likes, follows, and related social data are stored directly on its purpose-built blockchain; images and video are hosted off-chain. That removes a single app database, but each social action becomes transaction-shaped data that nodes and indexers have to keep carrying. Bitsocial starts with peer-to-peer content sharing instead of writing every social action to a global ledger.
-- Censorship points: DeSo's public chain can keep content from disappearing from every node at once, but node operators still need to run and index the growing ledger before deciding what to expose, hide, rank, or make compliant. Bitsocial keeps reach closer to the community and the peers still sharing it.
-- Who accepts posts?: DeSo nodes can create their own feeds over the shared firehose, which helps discovery and curation. But the community is still a curated view over global chain transactions, not a P2P object that owns its own acceptance gate before new posts enter. Bitsocial treats the community as the addressed object: its node validates posts and publishes the accepted state.
-- First post: DeSo Identity generates the user's keys in the browser, so the account is user-held from the start. The friction is cost: every action, including a first post, is a transaction that pays a fee in DESO, and new users usually get starter DESO from a node after phone verification. Bitsocial can create the user's key locally and let the user post through direct P2P or optional hosted access without a fee per post.
-- What your browser is: A DeSo web app keeps the user's keys in the browser through DeSo Identity, then reads and submits transactions through a node's API, so the browser is a client of a node, not a peer. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
-- Human names: DeSo identity is controlled by a public key, and apps can sign actions through DeSo Identity. That gives portability across DeSo apps, but the human profile and social history are still DeSo-chain objects that every serious node or indexer has to carry. Bitsocial keeps cryptographic ownership while adding .bso names for people and communities.
-- Finding content: DeSo nodes can expose different feeds over the same open chain data. That makes curation competitive, but discovery still follows the node or feed view that can keep indexing and serving the growing transaction history. Bitsocial discovery services only return peer addresses; they do not need to host content or decide what everyone sees.
+- Posting costs: DeSo gives apps a shared public history. Bitsocial lets you host just your community and post without network fees.
+- Reader-to-reader sharing: DeSo – Nodes serve on-chain text. Media lives elsewhere. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Moving your community: DeSo – Apps can reuse on-chain records and memberships. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Community rules: DeSo – Apps manage membership and curate feeds. Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: DeSo – Comments are transactions. Apps decide what to show. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: DeSo – Your key controls your profile and username. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: DeSo – A shared history costs a transaction fee per post. Bitsocial – Old posts stay available while someone serves a copy.
 
 ### Steemit vs Bitsocial
 
@@ -429,29 +431,25 @@ Source: https://bitsocial.net/#steemit-comparison
 
 | Topic | Steemit | Bitsocial |
 | --- | --- | --- |
-| Spam replies | Chain-wide stake limits apply before posting; communities can only mute afterwards. | A community can challenge posters first and reject spam before it appears. |
-| Community rules | Spam limits are chain-wide and stake-based; communities can only mute. | Rules belong to the community, so accepted posts pass the same gate. |
-| Scaling costs | Growth pushes more posts, votes, rewards, API load, and moderation work onto Steem infrastructure. | More readers can also mean more people helping share the content. |
-| Data hosting | Posts, votes, rewards, and account actions are written to the Steem blockchain. | Users can fetch and share posts directly with each other. |
-| Censorship points | The chain keeps the record, but front ends, votes, witnesses, and communities shape reach. | A community can stay reachable while peers keep sharing it. |
-| Who accepts posts? | Communities can organize posts, but Steem accounts and chain rules accept them. | The community is the thing you post to; it accepts or rejects posts itself. |
-| First post | First post starts with Steem account keys and a Steem front end or API node. | You can start with a local key, without making a server own your identity. |
-| What your browser is | A client of a front end and an API node. | A peer. It runs a node and fetches from other peers. |
-| Human names | A Steem username is readable, but tied to Steem's account system. | Keys stay yours, and .bso names can point to people or communities. |
-| Finding content | Discovery depends on front-end feeds, tags, communities, rewards, and ranking. | Discovery finds peers; it does not become the place that owns the content. |
+| Posting costs | Posts use resource credits | No network fee per post |
+| Reader-to-reader sharing | Steem nodes serve posts | Readers can help deliver posts |
+| Moving your community | Compatible apps share community records | Change hosts, keep your address |
+| Community rules | Community moderators set rules | You choose the rules and moderators |
+| Spam protection | Moderators can mute spammers | Challenge posters before publishing |
+| Account ownership | Separate keys for posting and ownership | You hold your private key |
+| Finding content | Tags, rankings and community lists | App directories, search and shared links |
+| The tradeoff | Built-in token rewards | Your node must be online for new posts |
 
 Details:
 
-- Spam replies: Steem limits spam before posting with Resource Credits, which grow with staked STEEM, and with account-creation costs. Those gates are protocol-wide and stake-based, not chosen by each community; communities and votes can only mute or bury a comment after it enters the chain. Bitsocial gives the community a front door: complete the challenge, or the reply is never accepted into the thread.
-- Community rules: Steem's pre-post limits are the same for everyone: Resource Credits from staked STEEM and the cost of creating an account. Communities can mute posts, and votes and reputation shape visibility, but a community cannot set its own posting gate. Bitsocial lets each community choose its posting challenge, so accepted posts pass the same rule before entering the thread.
-- Scaling costs: Steem offers fast blocks and resource-based free transactions, but scaling still means more chain history, more API node work, more witness infrastructure, and more front-end moderation and ranking load. Bitsocial uses routers only to find peers; readers can help carry the content they read.
-- Data hosting: Steemit runs on Steem, so posts, comments, votes, rewards, and account operations are blockchain actions served through Steem nodes and front ends. That makes the record public and portable across Steem apps, but the normal data layer is still the Steem chain plus API nodes. Bitsocial starts with peer-to-peer content sharing instead.
-- Censorship points: Steem makes the chain record hard to erase, but front ends, witnesses, community moderators, downvotes, reputation, and reward rules shape what people find and trust. Bitsocial keeps reach closer to the community and the peers still sharing it.
-- Who accepts posts?: Steem communities can organize posts and mute content through community operations, and front ends can choose what to show. The underlying post is still accepted as a Steem account and chain operation, not by a P2P community object with its own gate. Bitsocial treats the community as the addressed object: its node validates posts and publishes the accepted state.
-- First post: Steemit is straightforward once a user has a Steem account and posting key, but that account belongs to the Steem permission model and the post enters through a Steem front end or API node. Bitsocial can create the user's key locally and let the user post through direct P2P or optional hosted access without a platform account owning the identity.
-- What your browser is: A Steem front end reads and writes through API nodes that carry the chain, so the browser is a client of whichever node it points at. Bitsocial browser clients run a Helia node in the page: they ask HTTP routers which peers hold a community, then fetch and publish over libp2p directly. Browser peers dial over secure WebSockets, and the gossipsub sequence-number fix in @libp2p/gossipsub 15.0.21 is what stopped posts published from a tab being discarded by the rest of the network.
-- Human names: Steem accounts are readable names with owner, active, and posting permission levels plus a separate memo key. That is practical for a blockchain app, but the identity is still a Steem account rather than a portable person or community name. Bitsocial keeps cryptographic ownership while adding .bso names for people and communities.
-- Finding content: Steemit discovery is driven by front-end feeds, tags, communities, rewards, votes, and ranking. Those mechanisms are useful, but they make visibility depend on Steem-specific economics and interfaces. Bitsocial discovery services only return peer addresses; they do not need to host content or decide what everyone sees.
+- Posting costs: Steem uses resource credits to limit posting. Bitsocial communities can accept posts without checking your stake.
+- Reader-to-reader sharing: Steemit – Steem nodes store posts and comments. Bitsocial – Your browser can fetch and verify posts directly from peers. Readers with a copy can help serve the next reader.
+- Moving your community: Steemit – Compatible apps can read the same community records. Bitsocial – Restore a backup with the key to keep the same address. You can change hosts without buying a domain.
+- Community rules: Steemit – Moderators manage communities on Steem. Bitsocial – Each community has its own key. The owner and moderators set the rules.
+- Spam protection: Steemit – Steem charges resource credits. Moderators can mute users. Bitsocial – You can ask newcomers to solve a CAPTCHA before their first post appears.
+- Account ownership: Steemit – Separate keys control posting and account ownership. Bitsocial – Optional .bso names are registered on Ethereum.
+- Finding content: On Bitsocial, an app can list communities. If you already have an address, you can use it to find peers directly.
+- The tradeoff: Steemit – Built-in rewards give larger stakeholders more influence. Bitsocial – Old posts stay available while someone serves a copy.
 
 ## Documentation map
 
