@@ -1,5 +1,5 @@
 import { m } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus, X } from "lucide-react";
 import {
   Fragment,
   memo,
@@ -24,164 +24,59 @@ import { THEME_QUERY_PARAM } from "@/lib/theme";
 import { loadGsap, type TweenLike } from "@/lib/motion-runtime";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
+const DEEP_COMPARISON_SERVICE_IDS = [
+  "nostr",
+  "bluesky",
+  "mastodon",
+  "lemmy",
+  "farcaster",
+  "lens",
+  "deso",
+  "steemit",
+] as const;
+type DeepComparisonServiceId = (typeof DEEP_COMPARISON_SERVICE_IDS)[number];
+
+type Result = "benefit" | "limit" | "neutral";
 type ApproachId = "federated" | "blockchain" | "bitsocial";
-type DeepComparisonServiceId =
-  | "nostr"
-  | "bluesky"
-  | "mastodon"
-  | "farcaster"
-  | "lens"
-  | "deso"
-  | "steemit";
+type Approach = { id: ApproachId; label: string; subtitle: string };
 
-type RowKey =
-  | "selfHostingCost"
-  | "whoKeepsOnline"
-  | "scalingModel"
-  | "customAntiSpam"
-  | "takedownChokePoints";
-
-const ROW_KEYS: RowKey[] = [
+const ROW_KEYS = [
   "selfHostingCost",
   "whoKeepsOnline",
   "scalingModel",
   "customAntiSpam",
-  "takedownChokePoints",
-];
-
-/** Static row keys (avoid dynamic template keys for tooling). */
-const SANCTUARY_ROW_I18N: Record<
-  RowKey,
-  { label: string; federated: string; blockchain: string; bitsocial: string }
-> = {
-  selfHostingCost: {
-    label: "sanctuary.rows.selfHostingCost.label",
-    federated: "sanctuary.rows.selfHostingCost.federated",
-    blockchain: "sanctuary.rows.selfHostingCost.blockchain",
-    bitsocial: "sanctuary.rows.selfHostingCost.bitsocial",
-  },
-  whoKeepsOnline: {
-    label: "sanctuary.rows.whoKeepsOnline.label",
-    federated: "sanctuary.rows.whoKeepsOnline.federated",
-    blockchain: "sanctuary.rows.whoKeepsOnline.blockchain",
-    bitsocial: "sanctuary.rows.whoKeepsOnline.bitsocial",
-  },
-  scalingModel: {
-    label: "sanctuary.rows.scalingModel.label",
-    federated: "sanctuary.rows.scalingModel.federated",
-    blockchain: "sanctuary.rows.scalingModel.blockchain",
-    bitsocial: "sanctuary.rows.scalingModel.bitsocial",
-  },
-  customAntiSpam: {
-    label: "sanctuary.rows.customAntiSpam.label",
-    federated: "sanctuary.rows.customAntiSpam.federated",
-    blockchain: "sanctuary.rows.customAntiSpam.blockchain",
-    bitsocial: "sanctuary.rows.customAntiSpam.bitsocial",
-  },
-  takedownChokePoints: {
-    label: "sanctuary.rows.takedownChokePoints.label",
-    federated: "sanctuary.rows.takedownChokePoints.federated",
-    blockchain: "sanctuary.rows.takedownChokePoints.blockchain",
-    bitsocial: "sanctuary.rows.takedownChokePoints.bitsocial",
-  },
+  "postingCost",
+] as const;
+type RowKey = (typeof ROW_KEYS)[number];
+const OVERVIEW_RESULTS: Record<RowKey, Record<ApproachId, Result>> = {
+  selfHostingCost: { federated: "limit", blockchain: "neutral", bitsocial: "benefit" },
+  whoKeepsOnline: { federated: "neutral", blockchain: "neutral", bitsocial: "benefit" },
+  scalingModel: { federated: "limit", blockchain: "limit", bitsocial: "benefit" },
+  customAntiSpam: { federated: "benefit", blockchain: "benefit", bitsocial: "benefit" },
+  postingCost: { federated: "benefit", blockchain: "limit", bitsocial: "benefit" },
+};
+type ComparisonRow = {
+  label: string;
+  values: Record<ApproachId, string>;
+  results: Record<ApproachId, Result>;
 };
 
-type Approach = { id: ApproachId; label: string; subtitle: string };
-type ComparisonRow = { label: string; values: Record<ApproachId, string> };
-type DeepComparisonRowKey =
-  | "dataLayer"
-  | "browserMobile"
-  | "browserRuntime"
-  | "identity"
-  | "communityModel"
-  | "antiSpam"
-  | "replies"
-  | "contentDiscovery"
-  | "scalingEconomics"
-  | "moderation";
-type DeepComparisonSourceId =
-  | "activityPubSpec"
-  | "atprotoFeeds"
-  | "atprotoIdentity"
-  | "atprotoModeration"
-  | "atprotoOverview"
-  | "atprotoSyncV11"
-  | "atprotoRepository"
-  | "atprotoSelfHosting"
-  | "atprotoSync"
-  | "bitsocialBrowserP2pDocs"
-  | "bitsocialChallengesDocs"
-  | "bitsocialDiscoveryDocs"
-  | "bitsocialDocs"
-  | "bitsocialIdentityDocs"
-  | "bitsocialModerationDocs"
-  | "bitsocialPersistenceDocs"
-  | "bsip02"
-  | "bsip03"
-  | "bsip04"
-  | "bsip05"
-  | "bsip08"
-  | "bsip10"
-  | "bsip11"
-  | "bsip13"
-  | "bsip15"
-  | "bsip16"
-  | "bsip17"
-  | "bsip19"
-  | "bsip20"
-  | "fep1b12"
-  | "lemmyCensorship"
-  | "lemmyFederation"
-  | "mastodonActivityPub"
-  | "mastodonAccountMigration"
-  | "mastodonModeration"
-  | "mastodonRunServer"
-  | "mastodonScaling"
-  | "mastodonSignup"
-  | "mastodonUserModeration"
-  | "mastodonWebFinger"
-  | "nip01"
-  | "nip10"
-  | "nip11"
-  | "nip13"
-  | "nip29"
-  | "nip42"
-  | "nip50"
-  | "nip65"
-  | "blueskyRateLimits"
-  | "blueskyThreadgate"
-  | "desoFeeds"
-  | "desoIdentity"
-  | "desoModeration"
-  | "desoOnboarding"
-  | "desoOnChainData"
-  | "desoSocialTransactions"
-  | "desoTokenomics"
-  | "desoValidator"
-  | "farcasterArchitecture"
-  | "farcasterChannels"
-  | "farcasterDocs"
-  | "farcasterStorage"
-  | "farcasterUsernames"
-  | "lensFaq"
-  | "lensMask"
-  | "lensMetadata"
-  | "lensModeration"
-  | "lensNews"
-  | "lensReactions"
-  | "lensV3"
-  | "snapchainHttpApi"
-  | "snapchainValidators"
-  | "snapchainWhitepaper"
-  | "steemDeveloperCommunities"
-  | "steemGithub"
-  | "steemHome"
-  | "steemResourceCredits"
-  | "steemWhitepaper"
-  | "gossipsubSeqno";
+const DEEP_COMPARISON_ROW_KEYS = [
+  "hosting",
+  "dataLayer",
+  "portability",
+  "communityModel",
+  "replies",
+  "identity",
+  "contentDiscovery",
+  "tradeoff",
+] as const;
+type DeepComparisonRowKey = (typeof DEEP_COMPARISON_ROW_KEYS)[number];
 type DeepComparisonRow = {
   bitsocial: string;
   detail: string;
+  bitsocialDetail?: string;
+  results: Record<"bitsocial" | "service", Result>;
   id: DeepComparisonRowKey;
   label: string;
   service: string;
@@ -189,7 +84,6 @@ type DeepComparisonRow = {
 };
 type DeepComparisonSource = {
   href: string;
-  id: DeepComparisonSourceId;
   label: string;
   shortLabel: string;
 };
@@ -200,873 +94,466 @@ type DeepComparison = {
   rows: DeepComparisonRow[];
 };
 
-const DEEP_COMPARISON_SERVICE_IDS: DeepComparisonServiceId[] = [
-  "nostr",
-  "bluesky",
-  "mastodon",
-  "farcaster",
-  "lens",
-  "deso",
-  "steemit",
-];
-const DEEP_COMPARISON_SERVICE_I18N: Record<DeepComparisonServiceId, { label: string }> = {
-  nostr: { label: "sanctuary.deepComparison.services.nostr" },
-  bluesky: { label: "sanctuary.deepComparison.services.bluesky" },
-  mastodon: { label: "sanctuary.deepComparison.services.mastodon" },
-  farcaster: { label: "sanctuary.deepComparison.services.farcaster" },
-  lens: { label: "sanctuary.deepComparison.services.lens" },
-  deso: { label: "sanctuary.deepComparison.services.deso" },
-  steemit: { label: "sanctuary.deepComparison.services.steemit" },
-};
 const DEEP_COMPARISON_HASH_BY_SERVICE: Record<DeepComparisonServiceId, string> = {
   nostr: "nostr-comparison",
   bluesky: "bluesky-comparison",
   mastodon: "mastodon-comparison",
+  lemmy: "lemmy-comparison",
   farcaster: "farcaster-comparison",
   lens: "lens-comparison",
   deso: "deso-comparison",
   steemit: "steemit-comparison",
 };
-/** Lens, DeSo and Steem share one docs page, so they link to their own section of it. */
+// Some services share a guide. Link to the section relevant to each comparison.
 const DEEP_COMPARISON_DOCS_HREF_BY_SERVICE: Record<DeepComparisonServiceId, string> = {
   nostr: DOCS_LINKS.nostrComparison,
   bluesky: DOCS_LINKS.blueskyComparison,
-  mastodon: DOCS_LINKS.activityPubComparison,
+  mastodon: `${DOCS_LINKS.activityPubComparison}#identity-belongs-to-a-domain`,
+  lemmy: `${DOCS_LINKS.activityPubComparison}#where-a-community-lives`,
   farcaster: DOCS_LINKS.farcasterComparison,
   lens: `${DOCS_LINKS.blockchainSocialComparison}#lens`,
   deso: `${DOCS_LINKS.blockchainSocialComparison}#deso`,
   steemit: `${DOCS_LINKS.blockchainSocialComparison}#steem`,
 };
-const DEEP_COMPARISON_ROW_KEYS: DeepComparisonRowKey[] = [
-  "replies",
-  "antiSpam",
-  "scalingEconomics",
-  "dataLayer",
-  "moderation",
-  "communityModel",
-  "browserMobile",
-  "browserRuntime",
-  "identity",
-  "contentDiscovery",
-];
-const DEEP_COMPARISON_ROW_I18N: Record<
-  DeepComparisonRowKey,
-  {
-    bitsocial: string;
-    bitsocialSources: DeepComparisonSourceId[];
-    detail: string;
-    bitsocialByService?: Partial<Record<DeepComparisonServiceId, string>>;
-    detailByService?: Partial<Record<DeepComparisonServiceId, string>>;
-    label: string;
-    services: Record<DeepComparisonServiceId, string>;
-    sources: DeepComparisonSourceId[];
-    sourcesByService?: Partial<Record<DeepComparisonServiceId, DeepComparisonSourceId[]>>;
-  }
-> = {
-  dataLayer: {
-    label: "sanctuary.deepComparison.rows.dataLayer.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.dataLayer.nostr",
-      bluesky: "sanctuary.deepComparison.rows.dataLayer.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.dataLayer.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.dataLayer.farcaster",
-      lens: "sanctuary.deepComparison.rows.dataLayer.lens",
-      deso: "sanctuary.deepComparison.rows.dataLayer.deso",
-      steemit: "sanctuary.deepComparison.rows.dataLayer.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.dataLayer.bitsocial",
-    bitsocialSources: ["bitsocialDocs", "bsip02", "bsip03", "bsip16"],
-    detail: "sanctuary.deepComparison.rows.dataLayer.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.dataLayer.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.dataLayer.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.dataLayer.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.dataLayer.detailLens",
-      deso: "sanctuary.deepComparison.rows.dataLayer.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.dataLayer.detailSteemit",
-    },
-    sources: ["nip01"],
-    sourcesByService: {
-      bluesky: ["atprotoRepository", "atprotoSync", "atprotoOverview"],
-      mastodon: ["activityPubSpec", "mastodonActivityPub"],
-      farcaster: ["snapchainWhitepaper", "farcasterArchitecture"],
-      lens: ["lensV3", "lensMetadata", "lensReactions", "lensMask"],
-      deso: ["desoOnChainData", "desoSocialTransactions"],
-      steemit: ["steemHome", "steemGithub"],
-    },
+const SOURCES = {
+  bitsocialHardware: {
+    label: "Bitsocial node requirements",
+    shortLabel: "Bitsocial Hardware",
+    href: "https://docs.bitsocial.net/hardware-requirements/",
   },
-  browserMobile: {
-    label: "sanctuary.deepComparison.rows.browserMobile.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.browserMobile.nostr",
-      bluesky: "sanctuary.deepComparison.rows.browserMobile.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.browserMobile.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.browserMobile.farcaster",
-      lens: "sanctuary.deepComparison.rows.browserMobile.lens",
-      deso: "sanctuary.deepComparison.rows.browserMobile.deso",
-      steemit: "sanctuary.deepComparison.rows.browserMobile.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.browserMobile.bitsocial",
-    bitsocialSources: ["bitsocialIdentityDocs", "bsip02", "bsip16", "bsip17"],
-    detail: "sanctuary.deepComparison.rows.browserMobile.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.browserMobile.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.browserMobile.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.browserMobile.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.browserMobile.detailLens",
-      deso: "sanctuary.deepComparison.rows.browserMobile.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.browserMobile.detailSteemit",
-    },
-    sources: ["nip01"],
-    sourcesByService: {
-      bluesky: ["atprotoOverview", "blueskyRateLimits"],
-      mastodon: ["mastodonRunServer", "mastodonScaling"],
-      farcaster: ["farcasterDocs", "snapchainHttpApi", "farcasterStorage"],
-      lens: ["lensFaq", "lensNews"],
-      deso: ["desoIdentity", "desoOnboarding", "desoSocialTransactions"],
-      steemit: ["steemDeveloperCommunities", "steemGithub"],
-    },
+  bitsocialProtocol: {
+    label: "Bitsocial peer-to-peer protocol",
+    shortLabel: "Bitsocial Protocol",
+    href: DOCS_LINKS.peerToPeerProtocol,
   },
-  browserRuntime: {
-    label: "sanctuary.deepComparison.rows.browserRuntime.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.browserRuntime.nostr",
-      bluesky: "sanctuary.deepComparison.rows.browserRuntime.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.browserRuntime.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.browserRuntime.farcaster",
-      lens: "sanctuary.deepComparison.rows.browserRuntime.lens",
-      deso: "sanctuary.deepComparison.rows.browserRuntime.deso",
-      steemit: "sanctuary.deepComparison.rows.browserRuntime.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.browserRuntime.bitsocial",
-    bitsocialSources: ["bitsocialBrowserP2pDocs", "gossipsubSeqno", "bsip04", "bsip16"],
-    detail: "sanctuary.deepComparison.rows.browserRuntime.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.browserRuntime.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.browserRuntime.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.browserRuntime.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.browserRuntime.detailLens",
-      deso: "sanctuary.deepComparison.rows.browserRuntime.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.browserRuntime.detailSteemit",
-    },
-    sources: ["nip01"],
-    sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoFeeds"],
-      mastodon: ["mastodonActivityPub", "mastodonRunServer"],
-      farcaster: ["snapchainHttpApi", "farcasterArchitecture"],
-      lens: ["lensV3", "lensFaq"],
-      deso: ["desoIdentity", "desoSocialTransactions"],
-      steemit: ["steemGithub", "steemHome"],
-    },
+  blueskyPds: {
+    label: "Hosting a Bluesky personal data server",
+    shortLabel: "Bluesky PDS",
+    href: "https://github.com/bluesky-social/pds#configure-dns-for-your-domain",
   },
-  identity: {
-    label: "sanctuary.deepComparison.rows.identity.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.identity.nostr",
-      bluesky: "sanctuary.deepComparison.rows.identity.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.identity.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.identity.farcaster",
-      lens: "sanctuary.deepComparison.rows.identity.lens",
-      deso: "sanctuary.deepComparison.rows.identity.deso",
-      steemit: "sanctuary.deepComparison.rows.identity.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.identity.bitsocial",
-    bitsocialSources: ["bitsocialIdentityDocs", "bsip10", "bsip13"],
-    detail: "sanctuary.deepComparison.rows.identity.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.identity.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.identity.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.identity.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.identity.detailLens",
-      deso: "sanctuary.deepComparison.rows.identity.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.identity.detailSteemit",
-    },
-    sources: ["nip01"],
-    sourcesByService: {
-      bluesky: ["atprotoIdentity", "atprotoOverview"],
-      mastodon: ["mastodonWebFinger", "mastodonAccountMigration"],
-      farcaster: ["farcasterUsernames", "farcasterArchitecture"],
-      lens: ["lensFaq", "lensV3"],
-      deso: ["desoIdentity", "desoOnChainData"],
-      steemit: ["steemGithub", "steemWhitepaper"],
-    },
+  mastodonServerMigration: {
+    label: "Moving a Mastodon server",
+    shortLabel: "Mastodon Hosting",
+    href: "https://docs.joinmastodon.org/admin/migrating/",
   },
-  communityModel: {
-    label: "sanctuary.deepComparison.rows.communityModel.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.communityModel.nostr",
-      bluesky: "sanctuary.deepComparison.rows.communityModel.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.communityModel.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.communityModel.farcaster",
-      lens: "sanctuary.deepComparison.rows.communityModel.lens",
-      deso: "sanctuary.deepComparison.rows.communityModel.deso",
-      steemit: "sanctuary.deepComparison.rows.communityModel.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.communityModel.bitsocial",
-    bitsocialSources: ["bitsocialDocs", "bsip03", "bsip04", "bsip11"],
-    detail: "sanctuary.deepComparison.rows.communityModel.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.communityModel.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.communityModel.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.communityModel.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.communityModel.detailLens",
-      deso: "sanctuary.deepComparison.rows.communityModel.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.communityModel.detailSteemit",
-    },
-    sources: ["nip29"],
-    sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoFeeds"],
-      mastodon: ["fep1b12", "lemmyFederation", "lemmyCensorship"],
-      farcaster: ["farcasterChannels", "farcasterDocs"],
-      lens: ["lensV3", "lensNews"],
-      deso: ["desoFeeds", "desoOnChainData"],
-      steemit: ["steemDeveloperCommunities", "steemHome"],
-    },
+  lemmyHosting: {
+    label: "Hosting a Lemmy instance",
+    shortLabel: "Lemmy Hosting",
+    href: "https://join-lemmy.org/docs/administration/install_docker.html",
   },
-  antiSpam: {
-    label: "sanctuary.deepComparison.rows.antiSpam.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.antiSpam.nostr",
-      bluesky: "sanctuary.deepComparison.rows.antiSpam.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.antiSpam.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.antiSpam.farcaster",
-      lens: "sanctuary.deepComparison.rows.antiSpam.lens",
-      deso: "sanctuary.deepComparison.rows.antiSpam.deso",
-      steemit: "sanctuary.deepComparison.rows.antiSpam.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.antiSpam.bitsocial",
-    bitsocialSources: ["bitsocialChallengesDocs", "bsip03", "bsip04"],
-    detail: "sanctuary.deepComparison.rows.antiSpam.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.antiSpam.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.antiSpam.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.antiSpam.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.antiSpam.detailLens",
-      deso: "sanctuary.deepComparison.rows.antiSpam.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.antiSpam.detailSteemit",
-    },
-    sources: ["nip13", "nip42", "nip29"],
-    sourcesByService: {
-      bluesky: ["atprotoModeration", "blueskyRateLimits"],
-      mastodon: ["mastodonModeration", "mastodonUserModeration", "activityPubSpec"],
-      farcaster: ["farcasterStorage", "farcasterArchitecture"],
-      lens: ["lensV3", "lensFaq"],
-      deso: ["desoModeration", "desoSocialTransactions"],
-      steemit: ["steemResourceCredits", "steemDeveloperCommunities"],
-    },
-  },
-  replies: {
-    label: "sanctuary.deepComparison.rows.replies.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.replies.nostr",
-      bluesky: "sanctuary.deepComparison.rows.replies.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.replies.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.replies.farcaster",
-      lens: "sanctuary.deepComparison.rows.replies.lens",
-      deso: "sanctuary.deepComparison.rows.replies.deso",
-      steemit: "sanctuary.deepComparison.rows.replies.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.replies.bitsocial",
-    bitsocialSources: ["bitsocialChallengesDocs", "bsip02", "bsip04", "bsip05"],
-    detail: "sanctuary.deepComparison.rows.replies.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.replies.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.replies.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.replies.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.replies.detailLens",
-      deso: "sanctuary.deepComparison.rows.replies.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.replies.detailSteemit",
-    },
-    sources: ["nip01", "nip10", "nip29"],
-    sourcesByService: {
-      bluesky: ["blueskyRateLimits", "blueskyThreadgate", "atprotoModeration"],
-      mastodon: ["activityPubSpec", "mastodonSignup", "mastodonModeration"],
-      farcaster: ["farcasterStorage", "farcasterArchitecture"],
-      lens: ["lensV3", "lensFaq"],
-      deso: ["desoOnChainData", "desoSocialTransactions"],
-      steemit: ["steemResourceCredits", "steemDeveloperCommunities"],
-    },
-  },
-  contentDiscovery: {
-    label: "sanctuary.deepComparison.rows.contentDiscovery.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.contentDiscovery.nostr",
-      bluesky: "sanctuary.deepComparison.rows.contentDiscovery.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.contentDiscovery.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.contentDiscovery.farcaster",
-      lens: "sanctuary.deepComparison.rows.contentDiscovery.lens",
-      deso: "sanctuary.deepComparison.rows.contentDiscovery.deso",
-      steemit: "sanctuary.deepComparison.rows.contentDiscovery.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.contentDiscovery.bitsocial",
-    bitsocialSources: ["bitsocialDiscoveryDocs", "bsip15", "bsip16", "bsip19"],
-    detail: "sanctuary.deepComparison.rows.contentDiscovery.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.contentDiscovery.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.contentDiscovery.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.contentDiscovery.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.contentDiscovery.detailLens",
-      deso: "sanctuary.deepComparison.rows.contentDiscovery.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.contentDiscovery.detailSteemit",
-    },
-    sources: ["nip65", "nip50"],
-    sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoFeeds"],
-      mastodon: ["activityPubSpec", "mastodonUserModeration"],
-      farcaster: ["farcasterDocs", "farcasterArchitecture"],
-      lens: ["lensFaq", "lensV3"],
-      deso: ["desoFeeds", "desoValidator"],
-      steemit: ["steemHome", "steemDeveloperCommunities"],
-    },
-  },
-  scalingEconomics: {
-    label: "sanctuary.deepComparison.rows.scalingEconomics.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.scalingEconomics.nostr",
-      bluesky: "sanctuary.deepComparison.rows.scalingEconomics.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.scalingEconomics.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.scalingEconomics.farcaster",
-      lens: "sanctuary.deepComparison.rows.scalingEconomics.lens",
-      deso: "sanctuary.deepComparison.rows.scalingEconomics.deso",
-      steemit: "sanctuary.deepComparison.rows.scalingEconomics.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.scalingEconomics.bitsocial",
-    bitsocialSources: ["bitsocialPersistenceDocs", "bsip16", "bsip20"],
-    detail: "sanctuary.deepComparison.rows.scalingEconomics.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.scalingEconomics.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.scalingEconomics.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.scalingEconomics.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.scalingEconomics.detailLens",
-      deso: "sanctuary.deepComparison.rows.scalingEconomics.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.scalingEconomics.detailSteemit",
-    },
-    sources: ["nip11"],
-    sourcesByService: {
-      bluesky: ["atprotoSelfHosting", "atprotoSyncV11", "atprotoFeeds"],
-      mastodon: ["mastodonRunServer", "mastodonScaling"],
-      farcaster: ["snapchainWhitepaper", "farcasterStorage"],
-      lens: ["lensFaq", "lensV3"],
-      deso: ["desoValidator", "desoSocialTransactions", "desoTokenomics"],
-      steemit: ["steemGithub", "steemWhitepaper"],
-    },
-  },
-  moderation: {
-    label: "sanctuary.deepComparison.rows.moderation.label",
-    services: {
-      nostr: "sanctuary.deepComparison.rows.moderation.nostr",
-      bluesky: "sanctuary.deepComparison.rows.moderation.bluesky",
-      mastodon: "sanctuary.deepComparison.rows.moderation.mastodon",
-      farcaster: "sanctuary.deepComparison.rows.moderation.farcaster",
-      lens: "sanctuary.deepComparison.rows.moderation.lens",
-      deso: "sanctuary.deepComparison.rows.moderation.deso",
-      steemit: "sanctuary.deepComparison.rows.moderation.steemit",
-    },
-    bitsocial: "sanctuary.deepComparison.rows.moderation.bitsocial",
-    bitsocialSources: ["bitsocialModerationDocs", "bsip03", "bsip08", "bsip11", "bsip16"],
-    detail: "sanctuary.deepComparison.rows.moderation.detail",
-    detailByService: {
-      bluesky: "sanctuary.deepComparison.rows.moderation.detailBluesky",
-      mastodon: "sanctuary.deepComparison.rows.moderation.detailMastodon",
-      farcaster: "sanctuary.deepComparison.rows.moderation.detailFarcaster",
-      lens: "sanctuary.deepComparison.rows.moderation.detailLens",
-      deso: "sanctuary.deepComparison.rows.moderation.detailDeso",
-      steemit: "sanctuary.deepComparison.rows.moderation.detailSteemit",
-    },
-    sources: ["nip01", "nip65", "nip29"],
-    sourcesByService: {
-      bluesky: ["atprotoOverview", "atprotoModeration", "atprotoSelfHosting"],
-      mastodon: ["mastodonModeration", "mastodonUserModeration"],
-      farcaster: ["snapchainValidators", "snapchainWhitepaper", "farcasterDocs"],
-      lens: ["lensModeration", "lensV3"],
-      deso: ["desoModeration", "desoFeeds"],
-      steemit: ["steemDeveloperCommunities", "steemHome"],
-    },
-  },
-};
-const DEEP_COMPARISON_SOURCE_LINKS: DeepComparisonSource[] = [
-  {
-    id: "gossipsubSeqno",
-    label: "js-libp2p gossipsub sequence-number interop fix",
-    shortLabel: "Gossipsub seqno fix",
-    href: "https://github.com/ChainSafe/js-libp2p-gossipsub/issues/545",
-  },
-  {
-    id: "activityPubSpec",
-    label: "W3C ActivityPub specification",
-    shortLabel: "ActivityPub",
-    href: "https://www.w3.org/TR/activitypub/",
-  },
-  {
-    id: "atprotoOverview",
+  atprotoOverview: {
     label: "AT Protocol overview",
     shortLabel: "ATProto Overview",
     href: "https://atproto.com/guides/overview",
   },
-  {
-    id: "atprotoRepository",
+  atprotoRepository: {
     label: "AT Protocol repository specification",
     shortLabel: "ATProto Repository",
     href: "https://atproto.com/specs/repository",
   },
-  {
-    id: "atprotoSync",
-    label: "AT Protocol synchronization specification",
-    shortLabel: "ATProto Sync",
-    href: "https://atproto.com/specs/sync",
-  },
-  {
-    id: "atprotoSelfHosting",
+  atprotoSelfHosting: {
     label: "AT Protocol self-hosting guide",
     shortLabel: "ATProto Self-hosting",
     href: "https://atproto.com/guides/self-hosting",
   },
-  {
-    id: "atprotoIdentity",
+  atprotoIdentity: {
     label: "AT Protocol identity guide",
     shortLabel: "ATProto Identity",
     href: "https://atproto.com/guides/identity",
   },
-  {
-    id: "atprotoModeration",
-    label: "AT Protocol moderation guide",
-    shortLabel: "ATProto Moderation",
-    href: "https://atproto.com/guides/moderation",
-  },
-  {
-    id: "atprotoFeeds",
+  atprotoFeeds: {
     label: "AT Protocol custom feeds guide",
     shortLabel: "ATProto Feeds",
     href: "https://atproto.com/guides/feeds",
   },
-  {
-    id: "atprotoSyncV11",
-    label: "AT Protocol relay updates for Sync v1.1",
-    shortLabel: "Sync v1.1",
-    href: "https://atproto.com/blog/relay-updates-sync-v1-1",
-  },
-  {
-    id: "blueskyRateLimits",
-    label: "Bluesky rate limits",
-    shortLabel: "Bluesky Rate Limits",
-    href: "https://bsky.network/docs/rate-limits/",
-  },
-  {
-    id: "blueskyThreadgate",
-    label: "Bluesky threadgate lexicon: reply rules and hidden replies",
+  blueskyThreadgate: {
+    label: "Bluesky reply controls",
     shortLabel: "Threadgate",
-    href: "https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/threadgate.json",
+    href: "https://github.com/bluesky-social/atproto/blob/main/packages/bsky/lexicons/app/bsky/feed/threadgate.json",
   },
-  {
-    id: "nip01",
+  nip01: {
     label: "NIP-01: basic relay protocol",
     shortLabel: "NIP-01",
     href: "https://github.com/nostr-protocol/nips/blob/master/01.md",
   },
-  {
-    id: "nip10",
-    label: "NIP-10: text notes and replies",
-    shortLabel: "NIP-10",
-    href: "https://nips.nostr.com/10",
-  },
-  {
-    id: "nip11",
-    label: "NIP-11: relay information and limits",
-    shortLabel: "NIP-11",
-    href: "https://nips.nostr.com/11",
-  },
-  {
-    id: "nip13",
-    label: "NIP-13: proof-of-work spam deterrence",
-    shortLabel: "NIP-13",
-    href: "https://nips.nostr.com/13",
-  },
-  {
-    id: "nip29",
+  nip29: {
     label: "NIP-29: relay-based groups",
     shortLabel: "NIP-29",
     href: "https://nips.nostr.com/29",
   },
-  {
-    id: "nip42",
+  nip42: {
     label: "NIP-42: relay authentication",
     shortLabel: "NIP-42",
     href: "https://nips.nostr.com/42",
   },
-  {
-    id: "nip50",
-    label: "NIP-50: relay search",
-    shortLabel: "NIP-50",
-    href: "https://nips.nostr.com/50",
-  },
-  {
-    id: "nip65",
+  nip50: { label: "NIP-50: relay search", shortLabel: "NIP-50", href: "https://nips.nostr.com/50" },
+  nip65: {
     label: "NIP-65: relay list metadata and outbox",
     shortLabel: "NIP-65",
     href: "https://nips.nostr.com/65",
   },
-  {
-    id: "bitsocialDocs",
-    label: "Bitsocial Docs: Peer-to-Peer Protocol",
-    shortLabel: "Bitsocial Docs",
-    href: DOCS_LINKS.peerToPeerProtocol,
-  },
-  {
-    id: "bitsocialBrowserP2pDocs",
+  bitsocialBrowserP2pDocs: {
     label: "Bitsocial Docs: Browser Peer-to-Peer",
-    shortLabel: "Bitsocial Docs",
+    shortLabel: "Browser P2P",
     href: DOCS_LINKS.browserP2P,
   },
-  {
-    id: "bitsocialChallengesDocs",
+  bitsocialChallengesDocs: {
     label: "Bitsocial Docs: Custom Anti-Spam Challenges",
     shortLabel: "Bitsocial Docs",
     href: DOCS_LINKS.customChallenges,
   },
-  {
-    id: "bitsocialDiscoveryDocs",
+  bitsocialDiscoveryDocs: {
     label: "Bitsocial Docs: Content Discovery",
     shortLabel: "Bitsocial Docs",
     href: DOCS_LINKS.contentDiscovery,
   },
-  {
-    id: "bitsocialIdentityDocs",
+  bitsocialIdentityDocs: {
     label: "Bitsocial Docs: Identity and Community Ownership",
     shortLabel: "Bitsocial Docs",
     href: DOCS_LINKS.identityAndOwnership,
   },
-  {
-    id: "bitsocialModerationDocs",
+  bitsocialModerationDocs: {
     label: "Bitsocial Docs: Local Moderation",
-    shortLabel: "Bitsocial Docs",
+    shortLabel: "Bitsocial Moderation",
     href: DOCS_LINKS.localModeration,
   },
-  {
-    id: "bitsocialPersistenceDocs",
+  bitsocialPersistenceDocs: {
     label: "Bitsocial Docs: Where Posts Live and How Long They Last",
     shortLabel: "Bitsocial Docs",
     href: DOCS_LINKS.contentPersistence,
   },
-  {
-    id: "bsip02",
-    label: "BSIP-2: Comments",
-    shortLabel: "BSIP-2",
-    href: "https://bsips.bitsocial.net/bsip-2",
-  },
-  {
-    id: "bsip03",
+  bsip03: {
     label: "BSIP-3: Communities and Pages",
     shortLabel: "BSIP-3",
     href: "https://bsips.bitsocial.net/bsip-3",
   },
-  {
-    id: "bsip04",
-    label: "BSIP-4: Publishing and Challenges",
-    shortLabel: "BSIP-4",
-    href: "https://bsips.bitsocial.net/bsip-4",
-  },
-  {
-    id: "bsip05",
-    label: "BSIP-5: Comment Updates",
-    shortLabel: "BSIP-5",
-    href: "https://bsips.bitsocial.net/bsip-5",
-  },
-  {
-    id: "bsip08",
-    label: "BSIP-8: Comment Moderation",
-    shortLabel: "BSIP-8",
-    href: "https://bsips.bitsocial.net/bsip-8",
-  },
-  {
-    id: "bsip10",
-    label: "BSIP-10: Names and Addresses",
-    shortLabel: "BSIP-10",
-    href: "https://bsips.bitsocial.net/bsip-10",
-  },
-  {
-    id: "bsip11",
-    label: "BSIP-11: Delegated Communities",
-    shortLabel: "BSIP-11",
-    href: "https://bsips.bitsocial.net/bsip-11",
-  },
-  {
-    id: "bsip13",
-    label: "BSIP-13: Interim .bso Name Registry",
-    shortLabel: "BSIP-13",
-    href: "https://bsips.bitsocial.net/bsip-13",
-  },
-  {
-    id: "bsip15",
-    label: "BSIP-15: Community Lists",
-    shortLabel: "BSIP-15",
-    href: "https://bsips.bitsocial.net/bsip-15",
-  },
-  {
-    id: "bsip16",
-    label: "BSIP-16: Fetching Records",
-    shortLabel: "BSIP-16",
-    href: "https://bsips.bitsocial.net/bsip-16",
-  },
-  {
-    id: "bsip17",
-    label: "BSIP-17: RPC Protocol",
-    shortLabel: "BSIP-17",
-    href: "https://bsips.bitsocial.net/bsip-17",
-  },
-  {
-    id: "bsip19",
-    label: "BSIP-19: Directories",
-    shortLabel: "BSIP-19",
-    href: "https://bsips.bitsocial.net/bsip-19",
-  },
-  {
-    id: "bsip20",
-    label: "BSIP-20: Protocol Overview",
-    shortLabel: "BSIP-20",
-    href: "https://bsips.bitsocial.net/bsip-20",
-  },
-  {
-    id: "mastodonActivityPub",
+  mastodonActivityPub: {
     label: "Mastodon ActivityPub documentation",
     shortLabel: "Mastodon ActivityPub",
     href: "https://docs.joinmastodon.org/spec/activitypub/",
   },
-  {
-    id: "mastodonWebFinger",
+  mastodonWebFinger: {
     label: "Mastodon WebFinger documentation",
     shortLabel: "Mastodon WebFinger",
     href: "https://docs.joinmastodon.org/spec/webfinger/",
   },
-  {
-    id: "mastodonAccountMigration",
+  mastodonAccountMigration: {
     label: "Mastodon account migration guide",
     shortLabel: "Mastodon Migration",
     href: "https://docs.joinmastodon.org/user/moving/",
   },
-  {
-    id: "mastodonModeration",
+  mastodonModeration: {
     label: "Mastodon moderation actions",
     shortLabel: "Mastodon Moderation",
     href: "https://docs.joinmastodon.org/admin/moderation/",
   },
-  {
-    id: "mastodonUserModeration",
-    label: "Mastodon user moderation controls",
-    shortLabel: "Mastodon Controls",
-    href: "https://docs.joinmastodon.org/user/moderating/",
-  },
-  {
-    id: "mastodonRunServer",
+  mastodonRunServer: {
     label: "Mastodon running your own server guide",
     shortLabel: "Mastodon Hosting",
     href: "https://docs.joinmastodon.org/user/run-your-own/",
   },
-  {
-    id: "mastodonScaling",
-    label: "Mastodon scaling documentation",
-    shortLabel: "Mastodon Scaling",
-    href: "https://docs.joinmastodon.org/admin/scaling/",
-  },
-  {
-    id: "mastodonSignup",
+  mastodonSignup: {
     label: "Mastodon signing up for an account",
     shortLabel: "Mastodon Signup",
     href: "https://docs.joinmastodon.org/user/signup/",
   },
-  {
-    id: "lemmyFederation",
+  lemmyFederation: {
     label: "Lemmy federation documentation",
     shortLabel: "Lemmy Federation",
     href: "https://join-lemmy.org/docs/contributors/05-federation.html",
   },
-  {
-    id: "lemmyCensorship",
+  lemmyCensorship: {
     label: "Lemmy censorship resistance",
     shortLabel: "Lemmy Censorship",
     href: "https://join-lemmy.org/docs/users/05-censorship-resistance.html",
   },
-  {
-    id: "fep1b12",
-    label: "FEP-1b12: group federation",
-    shortLabel: "FEP-1b12",
-    href: "https://codeberg.org/fediverse/fep/src/branch/main/fep/1b12/fep-1b12.md",
-  },
-  {
-    id: "farcasterDocs",
-    label: "Farcaster developer documentation",
-    shortLabel: "Farcaster Docs",
-    href: "https://docs.farcaster.xyz/",
-  },
-  {
-    id: "farcasterUsernames",
+  farcasterUsernames: {
     label: "Farcaster usernames",
     shortLabel: "Farcaster Usernames",
     href: "https://docs.farcaster.xyz/learn/what-is-farcaster/usernames",
   },
-  {
-    id: "farcasterChannels",
+  farcasterChannels: {
     label: "Farcaster channels",
     shortLabel: "Farcaster Channels",
     href: "https://docs.farcaster.xyz/learn/what-is-farcaster/channels",
   },
-  {
-    id: "snapchainWhitepaper",
+  snapchainWhitepaper: {
     label: "Snapchain whitepaper",
     shortLabel: "Snapchain Whitepaper",
     href: "https://snapchain.farcaster.xyz/whitepaper",
   },
-  {
-    id: "snapchainHttpApi",
+  snapchainHttpApi: {
     label: "Snapchain HTTP API",
     shortLabel: "Snapchain HTTP API",
     href: "https://snapchain.farcaster.xyz/reference/httpapi/httpapi",
   },
-  {
-    id: "snapchainValidators",
-    label: "Snapchain mainnet validators",
-    shortLabel: "Snapchain Validators",
-    href: "https://snapchain.farcaster.xyz/validators",
-  },
-  {
-    id: "farcasterArchitecture",
+  farcasterArchitecture: {
     label: "Farcaster architecture overview",
     shortLabel: "Farcaster Architecture",
     href: "https://docs.farcaster.xyz/learn/architecture/overview",
   },
-  {
-    id: "farcasterStorage",
+  farcasterStorage: {
     label: "Farcaster storage registry documentation",
     shortLabel: "Farcaster Storage",
     href: "https://docs.farcaster.xyz/reference/contracts/reference/storage-registry",
   },
-  {
-    id: "lensV3",
+  lensV3: {
     label: "Lens Protocol V3 repository",
     shortLabel: "Lens V3",
     href: "https://github.com/lens-protocol/lens-v3",
   },
-  {
-    id: "lensFaq",
-    label: "Lens FAQ",
-    shortLabel: "Lens FAQ",
-    href: "https://lens.xyz/faq",
-  },
-  {
-    id: "lensNews",
+  lensNews: {
     label: "Introducing the New Lens",
     shortLabel: "Lens V3 Intro",
     href: "https://lens.xyz/news/introducing-the-new-lens",
   },
-  {
-    id: "lensMetadata",
+  lensMetadata: {
     label: "Lens metadata standards",
     shortLabel: "Lens Metadata",
     href: "https://lens.xyz/docs/protocol/best-practices/metadata-standards",
   },
-  {
-    id: "lensReactions",
-    label: "Lens reactions and engagement",
-    shortLabel: "Lens Reactions",
-    href: "https://lens.xyz/docs/protocol/feeds/boost-engagement",
-  },
-  {
-    id: "lensModeration",
-    label: "Lens moderating own threads",
-    shortLabel: "Lens Moderation",
-    href: "https://lens.xyz/docs/protocol/feeds/moderating",
-  },
-  {
-    id: "lensMask",
-    label: "Mask Network to steward the next chapter of Lens",
-    shortLabel: "Lens Stewardship",
-    href: "https://lens.xyz/news/mask-network-to-steward-the-next-chapter-of-lens",
-  },
-  {
-    id: "desoOnChainData",
+  desoOnChainData: {
     label: "DeSo on-chain data documentation",
     shortLabel: "DeSo On-chain Data",
     href: "https://docs.deso.org/deso-blockchain/on-chain-data",
   },
-  {
-    id: "desoValidator",
-    label: "DeSo validator guide",
-    shortLabel: "DeSo Validators",
-    href: "https://docs.deso.org/deso-validators/run-a-validator",
-  },
-  {
-    id: "desoOnboarding",
-    label: "DeSo node onboarding and starter DESO",
-    shortLabel: "DeSo Onboarding",
-    href: "https://docs.deso.org/deso-backend/configuration/onboarding",
-  },
-  {
-    id: "desoModeration",
+  desoModeration: {
     label: "DeSo content moderation documentation",
     shortLabel: "DeSo Moderation",
     href: "https://docs.deso.org/deso-blockchain/content-moderation",
   },
-  {
-    id: "desoFeeds",
+  desoFeeds: {
     label: "DeSo feeds and moderation documentation",
     shortLabel: "DeSo Feeds",
     href: "https://docs.deso.org/deso-features/feeds-and-moderation",
   },
-  {
-    id: "desoIdentity",
+  desoIdentity: {
     label: "DeSo identity documentation",
     shortLabel: "DeSo Identity",
     href: "https://docs.deso.org/deso-identity/identity",
   },
-  {
-    id: "desoSocialTransactions",
+  desoSocialTransactions: {
     label: "DeSo Social Transactions API",
     shortLabel: "DeSo Social Tx",
     href: "https://docs.deso.org/deso-backend/construct-transactions/social-transactions-api",
   },
-  {
-    id: "desoTokenomics",
-    label: "DeSo tokenomics documentation",
-    shortLabel: "DeSo Tokenomics",
-    href: "https://docs.deso.org/deso-tokenomics",
-  },
-  {
-    id: "steemHome",
-    label: "Steem overview",
-    shortLabel: "Steem",
-    href: "https://steem.com/",
-  },
-  {
-    id: "steemGithub",
+  steemGithub: {
     label: "Steem blockchain repository",
     shortLabel: "Steem GitHub",
     href: "https://github.com/steemit/steem",
   },
-  {
-    id: "steemDeveloperCommunities",
-    label: "Steem developer community operations",
+  steemDeveloperCommunities: {
+    label: "Steem community operations",
     shortLabel: "Steem Communities",
-    href: "https://developers.steem.io/apidefinitions/broadcast-ops-communities",
+    href: "https://developers.steem.io/api/broadcast_ops_communities/",
   },
-  {
-    id: "steemResourceCredits",
+  steemResourceCredits: {
     label: "Steem Resource Credits",
     shortLabel: "Steem RC",
-    href: "https://developers.steem.io/tutorials-recipes/calculate_rc_recipe",
+    href: "https://developers.steem.io/api/rc_api/",
   },
-  {
-    id: "steemWhitepaper",
-    label: "Steem whitepaper",
-    shortLabel: "Steem Whitepaper",
-    href: "https://steem.com/steem-whitepaper.pdf",
+  communityBackup: {
+    label: "Bitsocial CLI community backup",
+    shortLabel: "Bitsocial CLI",
+    href: "https://github.com/bitsocialnet/bitsocial-cli#bitsocial-community-export-address",
   },
-];
-const DEEP_COMPARISON_SOURCE_BY_ID = DEEP_COMPARISON_SOURCE_LINKS.reduce(
-  (sources, source) => {
-    sources[source.id] = source;
-    return sources;
+  bsoResolver: {
+    label: "Ethereum registry for .bso names",
+    shortLabel: ".bso",
+    href: "https://github.com/bitsocialnet/bso-resolver#api",
   },
-  {} as Record<DeepComparisonSourceId, DeepComparisonSource>,
-);
+  nip05: {
+    label: "Nostr domain identifiers",
+    shortLabel: "NIP-05",
+    href: "https://github.com/nostr-protocol/nips/blob/master/05.md",
+  },
+  atprotoGroups: {
+    label: "AT Protocol group portability",
+    shortLabel: "AT Groups",
+    href: "https://atproto.com/blog/atmospheric-groups-intro",
+  },
+  atprotoSpaces: {
+    label: "AT Protocol Spaces",
+    shortLabel: "AT Spaces",
+    href: "https://atproto.com/guides/spaces",
+  },
+  groupHost: {
+    label: "Bluesky Group Host beta",
+    shortLabel: "Group Host",
+    href: "https://bsky.social/about/support/tos-group-host",
+  },
+  mastodonPosting: {
+    label: "Mastodon post visibility",
+    shortLabel: "Mastodon Posts",
+    href: "https://docs.joinmastodon.org/user/posting/",
+  },
+  mastodonSearch: {
+    label: "Mastodon search",
+    shortLabel: "Mastodon Search",
+    href: "https://docs.joinmastodon.org/user/network/",
+  },
+  lemmyModeration: {
+    label: "Lemmy moderation",
+    shortLabel: "Lemmy Moderation",
+    href: "https://join-lemmy.org/docs/users/04-moderation.html",
+  },
+  lemmyBrowse: {
+    label: "Finding communities on Lemmy",
+    shortLabel: "Lemmy",
+    href: "https://join-lemmy.org/docs/users/01-getting-started.html",
+  },
+  snapchainWriting: {
+    label: "Writing to Snapchain",
+    shortLabel: "Snapchain",
+    href: "https://snapchain.farcaster.xyz/guides/writing-messages",
+  },
+  lensFeedRules: {
+    label: "Lens feed rules",
+    shortLabel: "Lens Feed Rules",
+    href: "https://lens.xyz/docs/protocol/feeds/feed-rules",
+  },
+  lensPostRules: {
+    label: "Lens post rules",
+    shortLabel: "Lens Post Rules",
+    href: "https://lens.xyz/docs/protocol/feeds/post-rules",
+  },
+  lensAccount: {
+    label: "Creating a Lens account",
+    shortLabel: "Lens Accounts",
+    href: "https://lens.xyz/docs/protocol/accounts/create",
+  },
+  lensSponsorship: {
+    label: "Lens transaction sponsorship",
+    shortLabel: "Lens Sponsorship",
+    href: "https://lens.xyz/docs/protocol/concepts/sponsorship",
+  },
+  desoMembership: {
+    label: "DeSo associations and membership",
+    shortLabel: "DeSo Associations",
+    href: "https://docs.deso.org/deso-features/associations",
+  },
+  steemIndexer: {
+    label: "Steemit community moderation",
+    shortLabel: "Hivemind",
+    href: "https://github.com/steemit/hivemind/blob/master/hive/indexer/community.py#L199-L224",
+  },
+  steemGlossary: {
+    label: "Steem account keys and voting power",
+    shortLabel: "Steem Glossary",
+    href: "https://developers.steem.io/glossary/",
+  },
+} satisfies Record<string, DeepComparisonSource>;
+
+// A mark describes the individual claim, never the whole service.
+type Claim = {
+  result: Result;
+  sources: (keyof typeof SOURCES)[];
+};
+const CLAIMS: Record<DeepComparisonRowKey, Record<DeepComparisonServiceId | "bitsocial", Claim>> = {
+  hosting: {
+    nostr: { result: "limit", sources: ["nip29", "nip01"] },
+    bluesky: { result: "limit", sources: ["blueskyPds", "atprotoSelfHosting"] },
+    mastodon: { result: "limit", sources: ["mastodonRunServer"] },
+    lemmy: { result: "limit", sources: ["lemmyHosting", "lemmyFederation"] },
+    farcaster: { result: "limit", sources: ["farcasterStorage", "snapchainWriting"] },
+    lens: { result: "limit", sources: ["lensSponsorship", "lensFeedRules"] },
+    deso: { result: "limit", sources: ["desoSocialTransactions", "desoOnChainData"] },
+    steemit: { result: "neutral", sources: ["steemResourceCredits", "steemGlossary"] },
+    bitsocial: {
+      result: "benefit",
+      sources: ["bitsocialHardware", "bitsocialProtocol", "bitsocialChallengesDocs"],
+    },
+  },
+  dataLayer: {
+    nostr: { result: "limit", sources: ["nip01", "nip65"] },
+    bluesky: { result: "limit", sources: ["atprotoOverview", "atprotoRepository"] },
+    mastodon: { result: "limit", sources: ["mastodonActivityPub"] },
+    lemmy: { result: "limit", sources: ["lemmyFederation"] },
+    farcaster: { result: "limit", sources: ["snapchainHttpApi", "snapchainWhitepaper"] },
+    lens: { result: "neutral", sources: ["lensMetadata", "lensV3"] },
+    deso: { result: "limit", sources: ["desoOnChainData"] },
+    steemit: { result: "limit", sources: ["steemGithub", "steemDeveloperCommunities"] },
+    bitsocial: {
+      result: "benefit",
+      sources: ["bitsocialPersistenceDocs", "bitsocialBrowserP2pDocs"],
+    },
+  },
+  portability: {
+    nostr: { result: "neutral", sources: ["nip29"] },
+    bluesky: { result: "neutral", sources: ["atprotoIdentity", "atprotoGroups"] },
+    mastodon: {
+      result: "neutral",
+      sources: ["mastodonServerMigration", "mastodonAccountMigration"],
+    },
+    lemmy: { result: "limit", sources: ["lemmyFederation", "lemmyCensorship"] },
+    farcaster: { result: "limit", sources: ["farcasterChannels", "farcasterArchitecture"] },
+    lens: { result: "benefit", sources: ["lensV3", "lensNews"] },
+    deso: { result: "benefit", sources: ["desoOnChainData", "desoMembership"] },
+    steemit: { result: "benefit", sources: ["steemDeveloperCommunities", "steemGithub"] },
+    bitsocial: { result: "benefit", sources: ["communityBackup", "bitsocialIdentityDocs"] },
+  },
+  communityModel: {
+    nostr: { result: "neutral", sources: ["nip29"] },
+    bluesky: { result: "neutral", sources: ["atprotoFeeds", "atprotoGroups", "groupHost"] },
+    mastodon: { result: "neutral", sources: ["mastodonModeration"] },
+    lemmy: { result: "limit", sources: ["lemmyModeration", "lemmyCensorship"] },
+    farcaster: { result: "benefit", sources: ["farcasterChannels"] },
+    lens: { result: "benefit", sources: ["lensFeedRules", "lensV3"] },
+    deso: { result: "neutral", sources: ["desoMembership", "desoFeeds"] },
+    steemit: { result: "benefit", sources: ["steemDeveloperCommunities"] },
+    bitsocial: { result: "benefit", sources: ["bitsocialModerationDocs", "bsip03"] },
+  },
+  replies: {
+    nostr: { result: "benefit", sources: ["nip29", "nip42"] },
+    bluesky: { result: "benefit", sources: ["blueskyThreadgate", "atprotoSpaces"] },
+    mastodon: { result: "benefit", sources: ["mastodonModeration", "mastodonPosting"] },
+    lemmy: { result: "benefit", sources: ["lemmyModeration"] },
+    farcaster: { result: "benefit", sources: ["farcasterChannels"] },
+    lens: { result: "benefit", sources: ["lensPostRules", "lensFeedRules"] },
+    deso: { result: "neutral", sources: ["desoSocialTransactions", "desoModeration"] },
+    steemit: {
+      result: "benefit",
+      sources: ["steemResourceCredits", "steemDeveloperCommunities", "steemIndexer"],
+    },
+    bitsocial: {
+      result: "benefit",
+      sources: ["bitsocialChallengesDocs", "bitsocialModerationDocs"],
+    },
+  },
+  identity: {
+    nostr: { result: "benefit", sources: ["nip01", "nip05"] },
+    bluesky: { result: "neutral", sources: ["atprotoIdentity", "atprotoRepository"] },
+    mastodon: { result: "limit", sources: ["mastodonWebFinger", "mastodonAccountMigration"] },
+    lemmy: { result: "limit", sources: ["lemmyFederation", "lemmyBrowse"] },
+    farcaster: { result: "benefit", sources: ["farcasterUsernames", "snapchainWriting"] },
+    lens: { result: "benefit", sources: ["lensAccount"] },
+    deso: { result: "benefit", sources: ["desoIdentity", "desoSocialTransactions"] },
+    steemit: { result: "benefit", sources: ["steemGlossary"] },
+    bitsocial: { result: "benefit", sources: ["bitsocialIdentityDocs", "bsoResolver"] },
+  },
+  contentDiscovery: {
+    nostr: { result: "benefit", sources: ["nip50", "nip29"] },
+    bluesky: { result: "benefit", sources: ["atprotoFeeds", "atprotoOverview"] },
+    mastodon: { result: "benefit", sources: ["mastodonSearch"] },
+    lemmy: { result: "neutral", sources: ["lemmyBrowse"] },
+    farcaster: { result: "benefit", sources: ["farcasterChannels"] },
+    lens: { result: "benefit", sources: ["lensNews", "lensV3"] },
+    deso: { result: "benefit", sources: ["desoFeeds"] },
+    steemit: { result: "benefit", sources: ["steemDeveloperCommunities", "steemGithub"] },
+    bitsocial: { result: "benefit", sources: ["bitsocialDiscoveryDocs"] },
+  },
+  tradeoff: {
+    nostr: { result: "benefit", sources: ["nip65", "nip29"] },
+    bluesky: { result: "benefit", sources: ["atprotoSelfHosting", "atprotoOverview"] },
+    mastodon: { result: "benefit", sources: ["mastodonSignup", "mastodonRunServer"] },
+    lemmy: { result: "benefit", sources: ["lemmyBrowse", "lemmyModeration"] },
+    farcaster: { result: "benefit", sources: ["farcasterStorage", "snapchainWriting"] },
+    lens: { result: "benefit", sources: ["lensSponsorship", "lensFeedRules"] },
+    deso: { result: "benefit", sources: ["desoOnChainData", "desoSocialTransactions"] },
+    steemit: { result: "benefit", sources: ["steemGlossary", "steemResourceCredits"] },
+    bitsocial: { result: "neutral", sources: ["bitsocialPersistenceDocs", "bitsocialProtocol"] },
+  },
+};
 
 function getDeepComparisonHash(serviceId: DeepComparisonServiceId) {
   return `#${DEEP_COMPARISON_HASH_BY_SERVICE[serviceId]}`;
@@ -1083,29 +570,32 @@ function getDeepComparisonServiceFromHash(hash: string): DeepComparisonServiceId
 }
 
 function getSanctuaryDeepComparisons(t: TFunction): DeepComparison[] {
-  return DEEP_COMPARISON_SERVICE_IDS.map((serviceId) => ({
-    docsHref: DEEP_COMPARISON_DOCS_HREF_BY_SERVICE[serviceId],
-    id: serviceId,
-    label: t(DEEP_COMPARISON_SERVICE_I18N[serviceId].label),
-    rows: DEEP_COMPARISON_ROW_KEYS.map((rowKey) => {
-      const keys = DEEP_COMPARISON_ROW_I18N[rowKey];
-      const bitsocialKey = keys.bitsocialByService?.[serviceId] ?? keys.bitsocial;
-      const detailKey = keys.detailByService?.[serviceId] ?? keys.detail;
-      const sourceIds = [
-        ...(keys.sourcesByService?.[serviceId] ?? keys.sources),
-        ...keys.bitsocialSources,
-      ];
-
-      return {
-        id: rowKey,
-        label: t(keys.label),
-        service: t(keys.services[serviceId]),
-        bitsocial: t(bitsocialKey),
-        detail: t(detailKey),
-        sources: sourceIds.map((sourceId) => DEEP_COMPARISON_SOURCE_BY_ID[sourceId]),
-      };
-    }),
-  }));
+  return DEEP_COMPARISON_SERVICE_IDS.map((id) => {
+    const first: DeepComparisonRowKey =
+      id === "nostr" ? "dataLayer" : id === "lemmy" ? "portability" : "hosting";
+    const rowKeys = [first, ...DEEP_COMPARISON_ROW_KEYS.filter((key) => key !== first)];
+    const detailKey = "detail" + id.charAt(0).toUpperCase() + id.slice(1);
+    return {
+      docsHref: DEEP_COMPARISON_DOCS_HREF_BY_SERVICE[id],
+      id,
+      label: t(`sanctuary.deepComparison.services.${id}`),
+      rows: rowKeys.map((rowKey) => {
+        const key = `sanctuary.deepComparison.rows.${rowKey}`;
+        const { bitsocial, [id]: service } = CLAIMS[rowKey];
+        const cost = rowKey === "hosting" && ["farcaster", "lens", "deso", "steemit"].includes(id);
+        return {
+          id: rowKey,
+          label: t(`${key}.${cost ? "costLabel" : "label"}`),
+          service: t(`${key}.${id}`),
+          bitsocial: t(`${key}.${cost ? "noFee" : "bitsocial"}`),
+          detail: t(`${key}.${rowKey === "contentDiscovery" ? "detail" : detailKey}`),
+          bitsocialDetail: cost || rowKey === "contentDiscovery" ? undefined : t(`${key}.detail`),
+          results: { service: service.result, bitsocial: bitsocial.result },
+          sources: [...service.sources, ...bitsocial.sources].map((source) => SOURCES[source]),
+        };
+      }),
+    };
+  });
 }
 
 function useSanctuaryComparisonData(t: TFunction) {
@@ -1127,17 +617,16 @@ function useSanctuaryComparisonData(t: TFunction) {
         subtitle: t("sanctuary.approaches.bitsocial.subtitle"),
       },
     ];
-    const rows: ComparisonRow[] = ROW_KEYS.map((rk) => {
-      const keys = SANCTUARY_ROW_I18N[rk];
-      return {
-        label: t(keys.label),
-        values: {
-          federated: t(keys.federated),
-          blockchain: t(keys.blockchain),
-          bitsocial: t(keys.bitsocial),
-        },
-      };
-    });
+
+    const rows = ROW_KEYS.map((id) => ({
+      label: t(`sanctuary.rows.${id}.label`),
+      results: OVERVIEW_RESULTS[id],
+      values: {
+        federated: t(`sanctuary.rows.${id}.federated`),
+        blockchain: t(`sanctuary.rows.${id}.blockchain`),
+        bitsocial: t(`sanctuary.rows.${id}.bitsocial`),
+      },
+    }));
     return { approaches, rows };
   }, [t]);
 }
@@ -1164,48 +653,27 @@ const MOBILE_TAB_SCROLL_BASE_DURATION_S = 0.2;
 const MOBILE_TAB_SCROLL_MAX_DURATION_S = 0.44;
 const MOBILE_TAB_SCROLL_DISTANCE_FACTOR = 2600;
 
-const ComparisonCardContent = memo(function ComparisonCardContent({
-  approach,
-  rows,
-  isBitsocial,
-}: {
-  approach: Approach;
-  rows: ComparisonRow[];
-  isBitsocial: boolean;
-}) {
+function ComparisonValues({ approach, rows }: { approach: Approach; rows: ComparisonRow[] }) {
   return (
-    <>
-      <div className="mb-4 pb-3 border-b border-[var(--glass-border-subtle)]">
-        <h3 className="text-base md:text-lg font-display font-semibold">{approach.label}</h3>
-        <p className="text-xs text-muted-foreground/60">{approach.subtitle}</p>
-      </div>
-      <div className="space-y-3.5">
-        {rows.map((row) => (
-          <div key={row.label}>
-            <p className="text-xs uppercase tracking-wider text-muted-foreground/50 mb-0.5">
-              {row.label}
+    <div className="space-y-3.5">
+      {rows.map((row) => (
+        <div key={row.label}>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-0.5">
+            {row.label}
+          </p>
+          <div className="flex gap-2 items-start">
+            <ResultIcon result={row.results[approach.id]} />
+            <p
+              className={`text-sm font-medium min-w-0 ${approach.id === "bitsocial" ? "text-foreground" : "text-muted-foreground"}`}
+            >
+              {row.values[approach.id]}
             </p>
-            <div className="flex gap-2 items-start">
-              {isBitsocial ? (
-                <Check className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" aria-hidden />
-              ) : (
-                <X className="h-4 w-4 shrink-0 text-red-500 mt-0.5" aria-hidden />
-              )}
-              <p
-                className={`text-sm font-medium min-w-0 ${
-                  isBitsocial ? "text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                {row.values[approach.id]}
-              </p>
-            </div>
           </div>
-        ))}
-      </div>
-    </>
+        </div>
+      ))}
+    </div>
   );
-});
-
+}
 const ComparisonCard = memo(function ComparisonCard({
   approach,
   rows,
@@ -1217,11 +685,15 @@ const ComparisonCard = memo(function ComparisonCard({
 }) {
   return (
     <div
-      className={`glass-card p-5 md:p-7 h-full ${
+      className={`glass-card p-5 md:p-7 h-full [overflow-wrap:anywhere] ${
         isBitsocial ? "border !border-blue-glow shadow-[0_0_28px_rgba(37,99,235,0.28)]" : ""
       }`}
     >
-      <ComparisonCardContent approach={approach} rows={rows} isBitsocial={isBitsocial} />
+      <div className="mb-4 pb-3 border-b border-[var(--glass-border-subtle)]">
+        <h3 className="text-base md:text-lg font-display font-semibold">{approach.label}</h3>
+        <p className="text-xs text-muted-foreground">{approach.subtitle}</p>
+      </div>
+      <ComparisonValues approach={approach} rows={rows} />
     </div>
   );
 });
@@ -1247,14 +719,9 @@ const NoJsMobileComparisonList = memo(function NoJsMobileComparisonList({
             <summary className="flex cursor-pointer list-none items-start justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  {isBitsocial ? (
-                    <Check className="h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
-                  ) : (
-                    <X className="h-4 w-4 shrink-0 text-red-500" aria-hidden />
-                  )}
-                  <h3 className="text-base font-display font-semibold text-foreground">
+                  <span className="text-base font-display font-semibold text-foreground">
                     {approach.label}
-                  </h3>
+                  </span>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground/70">{approach.subtitle}</p>
               </div>
@@ -1262,29 +729,7 @@ const NoJsMobileComparisonList = memo(function NoJsMobileComparisonList({
             </summary>
 
             <div className="border-t border-[var(--glass-border-subtle)] px-5 pb-5 pt-4">
-              <div className="space-y-3.5">
-                {rows.map((row) => (
-                  <div key={row.label}>
-                    <p className="mb-0.5 text-xs uppercase tracking-wider text-muted-foreground/50">
-                      {row.label}
-                    </p>
-                    <div className="flex items-start gap-2">
-                      {isBitsocial ? (
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
-                      ) : (
-                        <X className="mt-0.5 h-4 w-4 shrink-0 text-red-500" aria-hidden />
-                      )}
-                      <p
-                        className={`min-w-0 text-sm font-medium ${
-                          isBitsocial ? "text-foreground" : "text-muted-foreground"
-                        }`}
-                      >
-                        {row.values[approach.id]}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <ComparisonValues approach={approach} rows={rows} />
             </div>
           </details>
         );
@@ -1292,6 +737,11 @@ const NoJsMobileComparisonList = memo(function NoJsMobileComparisonList({
     </div>
   );
 });
+
+function centeredPanelOffset(carousel: HTMLDivElement, panel: HTMLDivElement) {
+  // In RTL, scrolling toward the next panel gives a negative scrollLeft.
+  return panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2;
+}
 
 const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
   approaches,
@@ -1331,7 +781,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
         return 0;
       }
 
-      return Math.max(0, panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2);
+      return centeredPanelOffset(carousel, panel);
     },
     [getPanels],
   );
@@ -1348,9 +798,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
         return 0;
       }
 
-      const panelOffsets = getPanels().map((panel) =>
-        Math.max(0, panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2),
-      );
+      const panelOffsets = getPanels().map((panel) => centeredPanelOffset(carousel, panel));
       if (panelOffsets.length === 0) {
         return 0;
       }
@@ -1622,7 +1070,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
             aria-controls={`panel-${approach.id}`}
             id={`tab-${approach.id}`}
             onClick={() => setPage(index)}
-            className={`touch-target rounded-full border border-transparent px-4 py-2 text-xs font-display font-medium transition-colors duration-200 motion-reduce:transition-none ${
+            className={`touch-target min-w-0 [overflow-wrap:anywhere] rounded-full border border-transparent px-2 sm:px-4 py-2 text-xs font-display font-medium transition-colors duration-200 motion-reduce:transition-none ${
               (pendingIndex ?? highlightedIndex) === index
                 ? approach.id === "bitsocial"
                   ? "bg-blue-core text-white shadow-[0_0_12px_rgba(37,99,235,0.4)]"
@@ -1642,7 +1090,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
           ref={carouselRef}
           onScroll={handleScroll}
           onPointerDownCapture={handlePointerDownCapture}
-          className="overflow-x-auto overscroll-x-contain snap-x snap-mandatory py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="relative overflow-x-auto overscroll-x-contain snap-x snap-mandatory py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           <div className="flex items-stretch gap-3">
@@ -1698,22 +1146,76 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
   );
 });
 
-type DeepComparisonSide = "service" | "bitsocial";
+const CELL_CLASSES: Record<Result, string> = {
+  benefit:
+    "border-emerald-500/30 bg-emerald-500/[0.07] text-foreground dark:border-emerald-400/45 dark:bg-emerald-500/[0.12]",
+  limit:
+    "border-red-500/25 bg-red-500/[0.04] text-foreground dark:border-red-400/45 dark:bg-red-500/[0.09]",
+  neutral: "border-[var(--glass-border-subtle)] bg-muted/40 text-foreground",
+};
 
-function getDeepComparisonCellClass(side: DeepComparisonSide) {
-  if (side === "bitsocial") {
-    return "border-emerald-500/30 bg-emerald-500/[0.07] text-foreground dark:border-emerald-400/45 dark:bg-emerald-500/[0.12]";
-  }
-
-  return "border-red-500/25 bg-red-500/[0.04] text-foreground dark:border-red-400/45 dark:bg-red-500/[0.09]";
+function ResultIcon({ result }: { result: Result }) {
+  const Icon = result === "benefit" ? Check : result === "limit" ? X : Minus;
+  const tone =
+    result === "benefit"
+      ? "text-emerald-600 dark:text-emerald-400"
+      : result === "limit"
+        ? "text-red-500 dark:text-red-400"
+        : "text-muted-foreground";
+  return <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${tone}`} aria-hidden />;
 }
 
-function DeepComparisonResultIcon({ side }: { side: DeepComparisonSide }) {
-  if (side === "bitsocial") {
-    return <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden />;
-  }
+function ComparisonCell({
+  row,
+  side,
+  label,
+}: {
+  row: DeepComparisonRow;
+  side: "service" | "bitsocial";
+  label?: string;
+}) {
+  const result = row.results[side];
+  return (
+    <div data-result={result} className={`rounded-[1rem] border p-3 ${CELL_CLASSES[result]}`}>
+      {label ? (
+        <p className="mb-1 text-xs font-display font-semibold uppercase tracking-[0.16em]">
+          {label}
+        </p>
+      ) : null}
+      <div className="flex items-start gap-2">
+        <ResultIcon result={result} />
+        <p className="text-sm leading-relaxed">{row[side]}</p>
+      </div>
+    </div>
+  );
+}
 
-  return <X className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden />;
+function ComparisonDetails({
+  row,
+  comparison,
+  t,
+}: {
+  row: DeepComparisonRow;
+  comparison: DeepComparison;
+  t: TFunction;
+}) {
+  return (
+    <div className="text-sm leading-relaxed text-foreground">
+      <p>
+        {row.bitsocialDetail && <strong className="me-2 font-semibold">{comparison.label}</strong>}
+        {row.detail}
+      </p>
+      {row.bitsocialDetail && (
+        <p className="mt-1">
+          <strong className="me-2 font-semibold">
+            {t("sanctuary.deepComparison.table.bitsocial")}
+          </strong>
+          {row.bitsocialDetail}
+        </p>
+      )}
+      <DeepComparisonSourceLinks sources={row.sources} t={t} />
+    </div>
+  );
 }
 
 function DeepComparisonSourceLinks({
@@ -1755,12 +1257,14 @@ function DeepComparisonSourceLinks({
 function DeepComparisonExpandButton({
   className = "mt-3",
   controls,
+  topic,
   expanded,
   onClick,
   t,
 }: {
   className?: string;
   controls: string;
+  topic: string;
   expanded: boolean;
   onClick: () => void;
   t: TFunction;
@@ -1768,13 +1272,14 @@ function DeepComparisonExpandButton({
   return (
     <button
       type="button"
-      aria-controls={controls}
+      aria-controls={expanded ? controls : undefined}
       aria-expanded={expanded}
       data-expanded={expanded ? "true" : undefined}
       onClick={onClick}
       className={`${className} text-micro-fluid ring-glow cta-glow flex w-fit items-center gap-1.5 rounded-full border border-blue-core/30 bg-blue-core/[0.07] px-3 py-1.5 font-display font-semibold text-foreground/80 hover:border-blue-glow hover:bg-blue-core/[0.13] hover:text-foreground active:border-blue-core/45 active:bg-blue-core/[0.12] data-[expanded=true]:border-blue-core/45 data-[expanded=true]:bg-blue-core/[0.12] data-[expanded=true]:hover:border-blue-glow data-[expanded=true]:hover:bg-blue-core/[0.13] dark:border-blue-core/45 dark:bg-blue-core/[0.18] dark:text-foreground/85 dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.24] dark:data-[expanded=true]:border-blue-core/45 dark:data-[expanded=true]:bg-blue-glow/[0.08] dark:data-[expanded=true]:hover:border-blue-glow dark:data-[expanded=true]:hover:bg-blue-core/[0.24] [&:focus-within:not(:focus-visible)]:border-blue-core/40 [&:focus:not(:focus-visible)]:border-blue-core/40 [&:focus-within:not(:focus-visible):hover]:border-blue-glow [&:focus:not(:focus-visible):hover]:border-blue-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-glow focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none`}
     >
       {expanded ? t("sanctuary.deepComparison.collapse") : t("sanctuary.deepComparison.expand")}
+      <span className="sr-only"> {topic}</span>
       <ChevronDown
         className={`h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none ${
           expanded ? "rotate-180" : ""
@@ -1818,7 +1323,7 @@ function DeepComparisonOverlay({
     <EasterEggOverlay
       ariaLabel={title}
       contentInitialScale={1}
-      contentClassName="glass-card deep-comparison-modal-surface max-h-[88vh] w-[min(1180px,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain !rounded-[1.75rem] p-5 shadow-[0_0_40px_rgba(37,99,235,0.2)] [scrollbar-width:none] dark:shadow-[0_24px_80px_rgba(0,0,0,0.48)] sm:p-6 md:p-8 [&::-webkit-scrollbar]:hidden"
+      contentClassName="glass-card deep-comparison-modal-surface [overflow-wrap:anywhere] max-h-[88vh] w-[min(1180px,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain !rounded-[1.75rem] p-5 shadow-[0_0_40px_rgba(37,99,235,0.2)] [scrollbar-width:none] dark:shadow-[0_24px_80px_rgba(0,0,0,0.48)] sm:p-6 md:p-8 [&::-webkit-scrollbar]:hidden"
       open={open}
       onOpenChange={onOpenChange}
     >
@@ -1866,35 +1371,18 @@ function DeepComparisonOverlay({
                 <h4 className="text-sm font-display font-semibold text-foreground">{row.label}</h4>
               </div>
               <div className="space-y-2 px-4 py-3">
-                <div
-                  className={`rounded-[1rem] border p-3 ${getDeepComparisonCellClass("service")}`}
-                >
-                  <p className="mb-1 text-xs font-display font-semibold uppercase tracking-[0.16em]">
-                    {comparison.label}
-                  </p>
-                  <div className="flex items-start gap-2">
-                    <DeepComparisonResultIcon side="service" />
-                    <p className="text-sm leading-relaxed">{row.service}</p>
-                  </div>
-                </div>
-                <div
-                  className={`rounded-[1rem] border p-3 ${getDeepComparisonCellClass("bitsocial")}`}
-                >
-                  <p className="mb-1 text-xs font-display font-semibold uppercase tracking-[0.16em]">
-                    {t("sanctuary.deepComparison.table.bitsocial")}
-                  </p>
-                  <div className="flex items-start gap-2">
-                    <DeepComparisonResultIcon side="bitsocial" />
-                    <p className="text-sm leading-relaxed">{row.bitsocial}</p>
-                  </div>
-                </div>
+                <ComparisonCell row={row} side="service" label={comparison.label} />
+                <ComparisonCell
+                  row={row}
+                  side="bitsocial"
+                  label={t("sanctuary.deepComparison.table.bitsocial")}
+                />
                 {expanded ? (
                   <div
                     id={detailId}
                     className="rounded-[1rem] border border-blue-core/20 bg-blue-core/[0.06] p-3 dark:border-[var(--glass-border-subtle)] dark:bg-muted/45"
                   >
-                    <p className="text-sm leading-relaxed text-foreground">{row.detail}</p>
-                    <DeepComparisonSourceLinks sources={row.sources} t={t} />
+                    <ComparisonDetails row={row} comparison={comparison} t={t} />
                   </div>
                 ) : null}
               </div>
@@ -1902,6 +1390,7 @@ function DeepComparisonOverlay({
                 <DeepComparisonExpandButton
                   className=""
                   controls={detailId}
+                  topic={row.label}
                   expanded={expanded}
                   onClick={() => toggleExpandedRow(row.id)}
                   t={t}
@@ -1913,7 +1402,7 @@ function DeepComparisonOverlay({
       </div>
 
       <div className="mt-6 hidden overflow-x-auto rounded-[1.25rem] border border-[var(--glass-border-subtle)] dark:bg-background/35 md:block">
-        <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
+        <table className="w-full table-fixed border-collapse text-start [&_th]:text-start">
           <caption className="sr-only">
             {t("sanctuary.deepComparison.tableCaption", { service: comparison.label })}
           </caption>
@@ -1954,6 +1443,7 @@ function DeepComparisonOverlay({
                           <DeepComparisonExpandButton
                             className=""
                             controls={detailId}
+                            topic={row.label}
                             expanded={expanded}
                             onClick={() => toggleExpandedRow(row.id)}
                             t={t}
@@ -1962,24 +1452,10 @@ function DeepComparisonOverlay({
                       </div>
                     </th>
                     <td className="px-4 py-4 text-sm leading-relaxed">
-                      <div
-                        className={`rounded-[1rem] border p-3 ${getDeepComparisonCellClass("service")}`}
-                      >
-                        <div className="flex items-start gap-2">
-                          <DeepComparisonResultIcon side="service" />
-                          <p>{row.service}</p>
-                        </div>
-                      </div>
+                      <ComparisonCell row={row} side="service" />
                     </td>
                     <td className="px-4 py-4 text-sm leading-relaxed">
-                      <div
-                        className={`rounded-[1rem] border p-3 ${getDeepComparisonCellClass("bitsocial")}`}
-                      >
-                        <div className="flex items-start gap-2">
-                          <DeepComparisonResultIcon side="bitsocial" />
-                          <p>{row.bitsocial}</p>
-                        </div>
-                      </div>
+                      <ComparisonCell row={row} side="bitsocial" />
                     </td>
                   </tr>
                   {expanded ? (
@@ -1988,8 +1464,7 @@ function DeepComparisonOverlay({
                       className="border-t border-blue-core/10 bg-blue-core/[0.035] dark:border-[var(--glass-border-subtle)] dark:bg-muted/45"
                     >
                       <td colSpan={3} className="px-4 py-4">
-                        <p className="text-sm leading-relaxed text-foreground">{row.detail}</p>
-                        <DeepComparisonSourceLinks sources={row.sources} t={t} />
+                        <ComparisonDetails row={row} comparison={comparison} t={t} />
                       </td>
                     </tr>
                   ) : null}
@@ -2197,7 +1672,7 @@ function InlineDeepComparison({ comparison, t }: { comparison: DeepComparison; t
   return (
     <article
       id={COMPARISON_RESULT}
-      className="glass-card mx-auto mt-6 max-w-5xl scroll-mt-28 p-5 sm:p-8"
+      className="glass-card mx-auto mt-6 max-w-5xl [overflow-wrap:anywhere] scroll-mt-28 p-5 sm:p-8"
       aria-labelledby="deep-comparison-title"
     >
       <h3 id="deep-comparison-title" className="text-2xl font-display font-semibold">
@@ -2208,21 +1683,27 @@ function InlineDeepComparison({ comparison, t }: { comparison: DeepComparison; t
           <section key={row.id} className="rounded-2xl border border-border/60 p-4">
             <h4 className="mb-3 font-display font-semibold">{row.label}</h4>
             <dl className="grid gap-2 sm:grid-cols-2">
-              <div className={`rounded-xl border p-3 ${getDeepComparisonCellClass("service")}`}>
+              <div className={`rounded-xl border p-3 ${CELL_CLASSES[row.results.service]}`}>
                 <dt className="font-semibold">{comparison.label}</dt>
-                <dd className="mt-1 text-sm">{row.service}</dd>
+                <dd className="mt-1 flex items-start gap-2 text-sm">
+                  <ResultIcon result={row.results.service} />
+                  {row.service}
+                </dd>
               </div>
-              <div className={`rounded-xl border p-3 ${getDeepComparisonCellClass("bitsocial")}`}>
+              <div className={`rounded-xl border p-3 ${CELL_CLASSES[row.results.bitsocial]}`}>
                 <dt className="font-semibold">{t("sanctuary.deepComparison.table.bitsocial")}</dt>
-                <dd className="mt-1 text-sm">{row.bitsocial}</dd>
+                <dd className="mt-1 flex items-start gap-2 text-sm">
+                  <ResultIcon result={row.results.bitsocial} />
+                  {row.bitsocial}
+                </dd>
               </div>
             </dl>
             <details className="mt-3 text-sm">
               <summary className="w-fit cursor-pointer font-semibold">
                 {t("sanctuary.deepComparison.expand")}
+                <span className="sr-only"> {row.label}</span>
               </summary>
-              <p className="mt-2 leading-relaxed">{row.detail}</p>
-              <DeepComparisonSourceLinks sources={row.sources} t={t} />
+              <ComparisonDetails row={row} comparison={comparison} t={t} />
             </details>
           </section>
         ))}
@@ -2422,7 +1903,7 @@ export default function SanctuaryCommunication() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.55 }}
-              className="glass-card mx-auto mt-10 flex w-fit max-w-[calc(100vw-3rem)] flex-col items-stretch justify-center gap-3 !rounded-[1.75rem] p-3 text-center sm:flex-row sm:items-center sm:!rounded-full sm:pl-5"
+              className="glass-card mx-auto mt-10 flex w-fit max-w-full flex-col items-stretch justify-center gap-3 !rounded-[1.75rem] p-3 text-center sm:flex-row sm:items-center sm:!rounded-full sm:pl-5"
               onSubmit={(event) => {
                 if (!hydrated) return;
                 event.preventDefault();
@@ -2496,6 +1977,7 @@ export default function SanctuaryCommunication() {
               ))}
             </m.p>
             <DeepComparisonOverlay
+              key={selectedDeepService}
               comparison={selectedDeepComparison}
               open={deepComparisonOpen}
               onOpenChange={handleDeepComparisonOpenChange}
@@ -2503,18 +1985,6 @@ export default function SanctuaryCommunication() {
             />
           </>
         ) : null}
-
-        {/* Founder attribution */}
-        <m.blockquote
-          initial={hydrated ? { opacity: 0 } : false}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="block text-center text-xs md:text-sm text-muted-foreground/75 dark:text-muted-foreground/70 mt-14 italic max-w-lg mx-auto"
-        >
-          &ldquo;{t("sanctuary.quote")}&rdquo;
-          <span className="not-italic block mt-1">{t("sanctuary.quoteAttribution")}</span>
-        </m.blockquote>
       </div>
     </section>
   );
