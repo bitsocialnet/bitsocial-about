@@ -1,4 +1,3 @@
-import { type CSSProperties, useId } from "react";
 import {
   BrowserNodeFigure,
   BrowserUnstoppableFigure,
@@ -56,9 +55,8 @@ export type ConceptFigureId = keyof typeof FIGURES;
 export type ConceptFigureVariant = "header" | "band" | "stage";
 
 const VARIANT_WRAPPER: Record<ConceptFigureVariant, string> = {
-  header:
-    "relative overflow-hidden border-b border-[var(--glass-border-subtle)] bg-background/30 px-4 py-3 dark:bg-black/10",
-  band: "relative overflow-hidden border-y border-[var(--glass-border-subtle)] bg-background/30 px-4 py-3 dark:bg-black/10",
+  header: "relative overflow-hidden border-b border-[var(--glass-border-subtle)] px-4 py-4",
+  band: "relative overflow-hidden border-y border-[var(--glass-border-subtle)] px-4 py-4",
   stage: "relative w-full max-w-[26rem] select-none",
 };
 
@@ -80,42 +78,19 @@ export default function ConceptFigure({
   svgClassName?: string;
   variant?: ConceptFigureVariant;
 }) {
-  // Mobile, desktop and no-script copies can coexist in the same document.
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [Drawing, viewBox] = FIGURES[id];
-  const paints = {
-    "--face": `url(#face-${uid})`,
-    "--blue": `url(#blue-${uid})`,
-    "--orb": `url(#orb-${uid})`,
-  } as CSSProperties;
 
   return (
     <div aria-hidden="true" className={cn(VARIANT_WRAPPER[variant], className)}>
       <svg
         viewBox={viewBox}
         className={cn("concept-figure", VARIANT_SVG[variant], svgClassName)}
-        style={paints}
         fill="none"
         stroke="currentColor"
-        strokeWidth={2}
+        strokeWidth={1.7}
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <defs>
-          <linearGradient id={`face-${uid}`} x2="0" y2="1">
-            <stop stopColor="var(--paper)" />
-            <stop offset="1" stopColor="var(--shade)" />
-          </linearGradient>
-          <linearGradient id={`blue-${uid}`} x2="0.35" y2="1">
-            <stop stopColor="#4797ff" />
-            <stop offset="1" stopColor="#1a4fd0" />
-          </linearGradient>
-          <radialGradient id={`orb-${uid}`} cx="34%" cy="22%" r="81%">
-            <stop stopColor="#8ed2ff" />
-            <stop offset="0.54" stopColor="#3689ff" />
-            <stop offset="1" stopColor="#1847be" />
-          </radialGradient>
-        </defs>
         <Drawing />
       </svg>
     </div>

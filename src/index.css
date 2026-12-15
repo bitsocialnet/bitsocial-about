@@ -653,23 +653,20 @@
   }
 
   .concept-figure {
-    color: #27344b;
-    --line: #64748b;
-    --edge: #b5c2d5;
-    --paper: #fff;
-    --shade: #e2e9f3;
-    --signal: #1a4fd0;
-    --tint: #dceaff;
+    color: hsl(var(--foreground) / 0.83);
+    --line: hsl(var(--muted-foreground));
+    --edge: hsl(var(--foreground) / 0.21);
+    --frame: hsl(var(--foreground) / 0.53);
+    --face: hsl(var(--background));
+    --signal: theme(colors.blue-core);
+    --tint: color-mix(in srgb, theme(colors.blue-core) 9%, var(--face));
   }
 
   .dark .concept-figure {
-    color: #e3ecfb;
-    --line: #9baec8;
-    --edge: #53627a;
-    --paper: #303c50;
-    --shade: #192131;
-    --signal: #77b5ff;
-    --tint: #1a3968;
+    --face: color-mix(in srgb, theme(colors.silver-dark) 38%, hsl(var(--background)));
+    --frame: hsl(var(--foreground) / 0.44);
+    --signal: theme(colors.blue.500);
+    --tint: color-mix(in srgb, theme(colors.blue-core) 18%, var(--face));
   }
 
   .feature-connector-path {
