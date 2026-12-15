@@ -4245,8 +4245,9 @@ Pi 5.
 ## Operating system
 
 - 64-bit Linux, macOS or Windows. On a Raspberry Pi, use the 64-bit Raspberry Pi OS.
-- `bitsocial-cli` installs with npm and needs Node.js 22.19 or later. Its Docker image is published
-  for `linux/amd64` and `linux/arm64`. See [Bitsocial CLI](https://docs.bitsocial.net/developer-tools/cli/).
+- To install `bitsocial-cli` with npm, use [a supported Node.js version](https://github.com/bitsocialnet/bitsocial-cli#readme)
+  (22.23.5 or later in 22.x, 24.22.3 or later in 24.x, or 26.13.1 and above).
+  The Docker image supports `linux/amd64` and `linux/arm64`. See [Bitsocial CLI](https://docs.bitsocial.net/developer-tools/cli/).
 
 ## Profiles and desktop apps
 
@@ -12780,7 +12781,7 @@ The bot can be wrong. Treat its answers like any other reply.
 - **Excludes are public**, so the bot checks for itself that a community installed it. If an owner adds a challenge later and hasn't decided on it, the bot notices, stops answering there, and resumes once the install script is re-run.
 - **Registering:** after installing, anyone posts the community address in the registry community.
   - The poster's role doesn't matter: only the owner can set the challenge excludes, so they are the owner's consent. The bot checks that every challenge has a decision, then replies ✅ (listing the challenges that still check its replies) and starts watching.
-  - Otherwise it replies ❌ and explains how to fix a missing address, an unreachable community or a challenge that still needs a decision. Excludes must use the exact bot name. Neither `askwise.eth` nor `AskWise.bso` exempts `askwise.bso`.
+  - Otherwise it replies ❌ with what is wrong and how to fix it: no address in the post, community unreachable, or which challenge has no decision (including a `.eth` or differently-cased spelling of the name).
 - **Mentions** are found by walking whatever page sorts the community publishes. No particular sort (`new`, `hot`, …) is assumed. Pages are content-addressed, so already-walked pages are never fetched twice.
 
 ## Install @askwise in your community
@@ -12825,114 +12826,7 @@ You can run your own instance under your own `.bso` name, e.g. `yourbot.bso`. Co
 BOT_NAME=yourbot.bso npm run install-bot -- --community <address>
 ```
 
-### 1. Requirements
-
-- A machine that stays online, with Node.js 22.19.0 or later (nvm recommended).
-- A [bitsocial-cli](https://github.com/bitsocialnet/bitsocial-cli) daemon with [BSIP-13](https://bsips.bitsocial.net/bsip-13) name resolution for the bot to read and publish through. It does not need to host any community except the registry.
-
-  ```sh
-  npm install -g @bitsocial/bitsocial-cli
-  bitsocial daemon        # pkc RPC on ws://localhost:9138
-  ```
-
-  Or use the Docker setup from the bitsocial-cli README.
-- If the daemon runs on another machine, either:
-  - set `PKC_RPC_URL=ws://host:9138/<auth-key>`, or
-  - set `PKC_RPC_SSH_HOST=myserver` (any ssh destination, including a `~/.ssh/config` alias). The bot then tunnels to the daemon's RPC over ssh and restarts the tunnel if it drops. The RPC needn't be exposed to the internet, and the daemon sees a local connection, so no auth key is needed. Use key-based ssh login; the tunnel runs non-interactively.
-- One of:
-  - an Anthropic API key (`ANTHROPIC_API_KEY`, or `ant auth login`), billed per token;
-  - [Claude Code](https://code.claude.com) logged in with your Claude subscription (`LLM_PROVIDER=claude-code`), **for private testing only**. Anthropic doesn't allow routing other people's requests through Free, Pro or Max plan credentials ([legal and compliance](https://code.claude.com/docs/en/legal-and-compliance.md)). A public bot needs an API key.
-- Your own `.bso` name, e.g. `yourbot.bso`. [Register it on Ethereum](https://chain.bitsocial.net/names/) with your wallet. Use the same name in `BOT_NAME` and the community challenge excludes.
-  - pkc-js compares exclude names as exact strings, so always use the same lowercase `.bso` spelling.
-
-### 2. Install the bot
-
-```sh
-git clone https://github.com/rinse12/askwise-bot.git && cd askwise-bot
-npm ci
-cp .env.example .env
-```
-
-### 3. Create the bot's key and point your name at it
-
-```sh
-npm run create-signer
-```
-
-- This needs no running node. It writes `data/bot-signer.json` (the private key, readable only by you) and prints an address like `12D3KooW...`.
-- Use the wallet that owns `yourbot.bso` to [edit its text record in the .bso registry](https://chain.bitsocial.net/names/). Set these fields.
-  - **Key** — `bitsocial`
-  - **Value** — the `12D3KooW...` address
-
-  That is what makes `yourbot.bso` resolve to the bot's key.
-- Back up `data/bot-signer.json`. If the key ever leaks, run `create-signer` again (after moving the old file away) and re-point the name. Communities don't have to change anything, because they exempt the name, not the key.
-  - Nodes cache name lookups, so for a while after re-pointing, some communities may still reject the bot's replies as signed by the wrong key. Those mentions are marked failed and not retried.
-
-### 4. Create the registry community
-
-On your daemon:
-
-```sh
-bitsocial community create --title "AskWise registry" --description "Post your community address here to activate the bot"
-```
-
-- Give it no challenges, or run `npm run install-bot -- --community <registry-address>` so the bot can reply there.
-- To show a bot badge on the bot's replies, enable author flairs and add a `🤖 bot` author flair (see "Optional bot badge" above).
-
-### 5. Configure `.env`
-
-Every command (`npm start`, `install-bot`, `usage`, `dashboard`, `create-signer`) reads `.env` from the repo root. Variables already set in your shell take precedence.
-
-| Variable | What it is |
-|---|---|
-| `PKC_RPC_URL` | your daemon, default `ws://localhost:9138` |
-| `PKC_RPC_SSH_HOST` / `PKC_RPC_SSH_REMOTE` | reach the daemon through an ssh tunnel instead (remote default `127.0.0.1:9138`) |
-| `BOT_NAME` / `BOT_DISPLAY_NAME` | your name (`yourbot.bso`) and the display name shown on replies |
-| `REGISTRY_ADDRESS` | the registry community from step 4 |
-| `LLM_PROVIDER` | `anthropic-api` (default) or `claude-code` |
-| `ANTHROPIC_API_KEY` | for `anthropic-api`, unless you used `ant auth login` |
-| `CLAUDE_CODE_BIN` | for `claude-code`: path of the `claude` binary, default `claude` |
-| `LLM_MODEL` | defaults to `claude-haiku-5-5`, the cheapest Claude model. Set e.g. `claude-opus-5-5` for better answers, and update `LLM_INPUT_PRICE_PER_MTOK` / `LLM_OUTPUT_PRICE_PER_MTOK` so cost tracking stays right. |
-| `IMAGE_PROXY_URL` | optional, see "Images and privacy" |
-| `PRIVATE_STRINGS` | comma-separated strings no reply may contain, e.g. your name or email |
-| `LIMIT_*` | spend and rate limits; the daily spend cap defaults to $20 |
-
-Optionally add `data/author-profile.json` with `displayName`, an `avatar` (NFT) or `wallets`. Avatar and wallet entries must be signed offline by the wallet that owns the name. The avatar artwork is `assets/avatar.png` (1024×1024); Bitsocial avatars are NFTs, so mint it first.
-
-### 6. Run it
-
-```sh
-npm start
-```
-
-- The bot refuses to start until your name resolves to its key.
-- To keep it running, use a systemd user service:
-
-  ```ini
-  # ~/.config/systemd/user/askwise-bot.service
-  [Unit]
-  Description=AskWise bot
-  After=network-online.target
-
-  [Service]
-  WorkingDirectory=%h/askwise-bot
-  ExecStart=/usr/bin/env npm start
-  Restart=always
-  RestartSec=10
-
-  [Install]
-  WantedBy=default.target
-  ```
-
-  ```sh
-  systemctl --user enable --now askwise-bot
-  loginctl enable-linger "$USER"   # keep it running after you log out
-  journalctl --user -u askwise-bot -f
-  ```
-
-- All state is in `data/`: the key, `bot.db` (installed communities, handled mentions, token usage) and the optional profile. Back up that folder to move the bot to another machine.
-
-Every bot publication carries `author.name`, `displayName`, `previousCommentCid` (chained across all of its comments) and, where the community offers one, a bot flair.
+> The Bitsocial index omits setup steps that predate [BSIP-13](https://bsips.bitsocial.net/bsip-13). Use the [.bso registry](https://chain.bitsocial.net/names/) for name registration.
 
 ### Claude Code backend
 

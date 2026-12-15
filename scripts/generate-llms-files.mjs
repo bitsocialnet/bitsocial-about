@@ -403,7 +403,15 @@ function sanitizeReadme(raw, repo) {
     repo === "bitsocialnet/bitsocial-web"
       ? trimmed
       : stripMarkdownSection(trimmed, "What is Bitsocial?");
-  const cleaned = redactSensitiveRuntimeExamples(withoutProjectBoilerplate)
+  // Keep the privacy and usage sections after the numbered setup guide.
+  const currentReadme =
+    repo === "Rinse12/askwise-bot" && withoutProjectBoilerplate.includes("register `yourbot.eth`")
+      ? withoutProjectBoilerplate.replace(
+          /^### 1\. Requirements\s[\s\S]*?(?=^###? (?!\d+\. ))/mu,
+          "> The Bitsocial index omits setup steps that predate [BSIP-13](https://bsips.bitsocial.net/bsip-13). Use the [.bso registry](https://chain.bitsocial.net/names/) for name registration.\n\n",
+        )
+      : withoutProjectBoilerplate;
+  const cleaned = redactSensitiveRuntimeExamples(currentReadme)
     .replaceAll("https://bitsocial.net/apps?category=", "https://bitsocial.net/projects?category=")
     .replaceAll("Bitsocial app directory", "Bitsocial project directory")
     .replaceAll("[libp2p.direct](https://libp2p.direct)", "`libp2p.direct`")
