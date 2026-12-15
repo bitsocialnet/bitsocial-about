@@ -652,6 +652,26 @@
     border-color: rgba(37, 99, 235, 0.55);
   }
 
+  .concept-figure {
+    color: #27344b;
+    --line: #64748b;
+    --edge: #b5c2d5;
+    --paper: #fff;
+    --shade: #e2e9f3;
+    --signal: #1a4fd0;
+    --tint: #dceaff;
+  }
+
+  .dark .concept-figure {
+    color: #e3ecfb;
+    --line: #9baec8;
+    --edge: #53627a;
+    --paper: #303c50;
+    --shade: #192131;
+    --signal: #77b5ff;
+    --tint: #1a3968;
+  }
+
   .feature-connector-path {
     stroke: var(--glass-border-subtle);
   }

@@ -1,692 +1,213 @@
 import {
-  AppFrame,
-  BLUE_CORE,
-  BLUE_GLOW,
-  BLUE_SOFT,
-  CryptoKey,
-  PeerDot,
-  ShieldEmblem,
-  hexPath,
+  Avatar,
+  blue,
+  Browser,
+  edge,
+  face,
+  Key,
+  line,
+  paper,
+  Peer,
+  People,
+  Plate,
+  Seal,
+  Servers,
+  Shield,
+  signal,
+  tint,
 } from "@/components/concept-figures/primitives";
 
-/**
- * Core Features schematics: 380×210 borderless observatory stages on desktop,
- * and recessed card headers on mobile. Protocol Blue marks Bitsocial's primitives.
- */
-
-export function OpenSourceFigure({ uid }: { uid: string }) {
+export function OpenSourceFigure() {
   return (
     <>
-      <circle cx={260} cy={105} r={92} fill={`url(#${uid}-blue-halo)`} stroke="none" />
-
-      {/* Subtle architectural baseline */}
-      <line x1={18} y1={186} x2={362} y2={186} stroke={`url(#${uid}-fade-rail)`} strokeWidth={1} />
-
-      {/* Public source repository module on left */}
-      <AppFrame x={24} y={48} w={132} h={114} rx={11} uid={uid}>
-        {/* Crisp geometric < / > code emblem + structured inspectable lines */}
-        <g stroke="currentColor" strokeOpacity={0.72} strokeWidth={1.5}>
-          <path d="M56 82 L44 94 L56 106" />
-          <path d="M84 82 L96 94 L84 106" />
-          <path d="M75 78 L65 110" stroke={BLUE_GLOW} strokeOpacity={0.95} />
+      <path
+        d="M133 104H313M192 104C235 104 214 40 260 40H298M192 104C235 104 214 168 260 168H298"
+        stroke={signal}
+        strokeWidth={3}
+      />
+      <Browser x={15} y={34} w={147} h={138}>
+        <g strokeWidth={6}>
+          <path d="M52 42L35 57l17 15M95 42l17 15-17 15" />
+          <path d="M80 36L67 78" stroke={signal} />
         </g>
-        <g stroke="currentColor" strokeOpacity={0.28} strokeWidth={1.4}>
-          <line x1={42} y1={126} x2={116} y2={126} />
-          <line x1={42} y1={136} x2={98} y2={136} />
-          <line x1={42} y1={146} x2={128} y2={146} />
+        <g strokeWidth={5}>
+          <path d="M23 95H47M61 108H91M99 95h24" stroke={signal} />
+          <path d="M58 95h30m-51 13h13m-27 13h40" stroke={line} />
+          <path d="M102 108h11" stroke={edge} />
         </g>
-        {/* Open-inspect commit pulse on right margin */}
-        <circle cx={136} cy={94} r={3.5} fill={BLUE_GLOW} stroke="none" />
-      </AppFrame>
-
-      {/* Permissionless fork & branch topology radiating into independent builds */}
-      <path d="M156 105 H204" stroke={BLUE_GLOW} strokeOpacity={0.85} strokeWidth={1.6} />
-      {/* Upper fork curve */}
-      <path
-        d="M196 105 C224 105 224 48 262 48 H318"
-        stroke={`url(#${uid}-blue-line)`}
-        strokeWidth={1.6}
-      />
-      {/* Center main branch */}
-      <path d="M204 105 H330" stroke={BLUE_GLOW} strokeOpacity={0.92} strokeWidth={1.7} />
-      {/* Lower fork curve */}
-      <path
-        d="M196 105 C224 105 224 162 262 162 H318"
-        stroke={`url(#${uid}-blue-line)`}
-        strokeWidth={1.6}
-      />
-      {/* Secondary sub-fork */}
-      <path
-        d="M254 105 C272 105 276 76 298 76 H328"
-        stroke={BLUE_SOFT}
-        strokeOpacity={0.55}
-        strokeWidth={1.25}
-        strokeDasharray="3 3.5"
-      />
-
-      {/* Downstream community/client fork endpoints */}
-      <rect
-        x={318}
-        y={34}
-        width={38}
-        height={28}
-        rx={7}
-        fill={`url(#${uid}-blue-panel)`}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.68}
-        strokeWidth={1.25}
-      />
-      <path d="M327 45h20M327 52h13" stroke={BLUE_SOFT} strokeOpacity={0.75} strokeWidth={1.3} />
-
-      <rect
-        x={318}
-        y={148}
-        width={38}
-        height={28}
-        rx={7}
-        fill={`url(#${uid}-blue-panel)`}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.68}
-        strokeWidth={1.25}
-      />
-      <path d="M327 159h20M327 166h14" stroke={BLUE_SOFT} strokeOpacity={0.75} strokeWidth={1.3} />
-
-      {/* Commit & branch vertices */}
-      <PeerDot cx={196} cy={105} accent halo r={4.5} />
-      <PeerDot cx={254} cy={105} accent r={3.6} />
-      <PeerDot cx={262} cy={48} accent r={3.6} />
-      <PeerDot cx={262} cy={162} accent r={3.6} />
-      <PeerDot cx={332} cy={105} accent halo r={4.5} />
-      <PeerDot cx={330} cy={76} accent r={3} />
-    </>
-  );
-}
-
-export function PeerToPeerFigure({ uid }: { uid: string }) {
-  // Node 4 is the live browser-tab peer joining the swarm directly on bottom-right.
-  const nodes: Array<[number, number, boolean]> = [
-    [76, 62, false],
-    [152, 36, true],
-    [238, 42, false],
-    [308, 72, true],
-    [318, 152, true],
-    [216, 174, true],
-    [126, 164, false],
-    [68, 126, true],
-    [186, 104, true],
-  ];
-
-  // Rich leaderless mesh chords — every peer connects to 3-4 neighbors
-  const edges: Array<[number, number, boolean]> = [
-    [0, 1, true],
-    [1, 2, true],
-    [2, 3, true],
-    [3, 4, true],
-    [4, 5, true],
-    [5, 6, false],
-    [6, 7, true],
-    [7, 0, false],
-    [0, 8, false],
-    [1, 8, true],
-    [2, 8, false],
-    [3, 8, true],
-    [4, 8, true],
-    [5, 8, true],
-    [6, 8, false],
-    [7, 8, true],
-    [1, 3, false],
-    [5, 7, false],
-  ];
-
-  return (
-    <>
-      <circle cx={190} cy={105} r={96} fill={`url(#${uid}-blue-halo)`} stroke="none" />
-
-      {/* Orbital observatory guide rings */}
-      <circle
-        cx={190}
-        cy={105}
-        r={84}
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity={0.1}
-        strokeWidth={1}
-        strokeDasharray="3 6"
-      />
-      <circle
-        cx={190}
-        cy={105}
-        r={52}
-        fill="none"
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.14}
-        strokeWidth={1}
-      />
-
-      {/* Mesh links */}
-      {edges.map(([a, b, accent]) => {
-        const [x1, y1] = nodes[a];
-        const [x2, y2] = nodes[b];
-        return (
-          <line
-            key={`${a}-${b}`}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke={accent ? BLUE_GLOW : "currentColor"}
-            strokeOpacity={accent ? 0.52 : 0.18}
-            strokeWidth={accent ? 1.35 : 1}
-          />
-        );
-      })}
-
-      {/* Browser-tab peer sitting cleanly as an equal member of the swarm (node 4) */}
-      <rect
-        x={290}
-        y={130}
-        width={56}
-        height={40}
-        rx={8}
-        fill="hsl(var(--background))"
-        stroke="none"
-      />
-      <AppFrame x={290} y={130} w={56} h={40} rx={8} accent uid={uid}>
-        <circle
-          cx={318}
-          cy={154}
-          r={8.5}
-          fill={BLUE_GLOW}
-          fillOpacity={0.12}
-          stroke={BLUE_GLOW}
-          strokeOpacity={0.38}
-          strokeWidth={1}
-        />
-        <PeerDot cx={318} cy={154} accent r={3.6} />
-      </AppFrame>
-
-      {/* Peer nodes (skip index 4, rendered inside the browser-tab peer above) */}
-      {nodes.map(([cx, cy, accent], i) =>
-        i === 4 ? null : (
-          <PeerDot
-            key={`${cx}-${cy}`}
-            cx={cx}
-            cy={cy}
-            accent={accent}
-            halo={i === 1 || i === 3 || i === 5 || i === 7 || i === 8}
-            r={i === 8 ? 4.6 : 3.8}
-          />
-        ),
-      )}
-    </>
-  );
-}
-
-export function SocialAppsFigure({ uid }: { uid: string }) {
-  return (
-    <>
-      <circle cx={190} cy={156} r={86} fill={`url(#${uid}-blue-halo)`} stroke="none" />
-
-      {/* Three distinct competing client apps on the top tier */}
-      {/* App 1: Imageboard grid (5chan style) */}
-      <AppFrame x={22} y={24} w={96} h={76} rx={9} uid={uid}>
-        {[0, 1, 2].map((col) =>
-          [0, 1].map((row) => (
-            <rect
-              key={`${col}-${row}`}
-              x={31 + col * 27}
-              y={45 + row * 24}
-              width={21}
-              height={18}
-              rx={3}
-              fill="currentColor"
-              fillOpacity={col === 1 && row === 0 ? 0.14 : 0.06}
-              stroke="currentColor"
-              strokeOpacity={0.28}
-              strokeWidth={1}
-            />
-          )),
-        )}
-      </AppFrame>
-
-      {/* App 2: Threaded forum (Seedit style) */}
-      <AppFrame x={142} y={24} w={96} h={76} rx={9} uid={uid}>
-        {[48, 64, 80].map((y, idx) => (
-          <g key={y}>
-            <path
-              d={`M${153 + idx * 7} ${y + 3}l3-4 3 4`}
-              fill="none"
-              stroke={idx === 0 ? BLUE_GLOW : "currentColor"}
-              strokeOpacity={idx === 0 ? 0.85 : 0.45}
-              strokeWidth={1.2}
-            />
-            <line
-              x1={165 + idx * 7}
-              y1={y + 1}
-              x2={226}
-              y2={y + 1}
-              stroke="currentColor"
-              strokeOpacity={0.42}
-              strokeWidth={1.4}
-            />
-          </g>
-        ))}
-      </AppFrame>
-
-      {/* App 3: Real-time stream / microblog */}
-      <AppFrame x={262} y={24} w={96} h={76} rx={9} uid={uid}>
-        {[50, 74].map((y) => (
-          <g key={y}>
-            <circle
-              cx={277}
-              cy={y + 3}
-              r={5.5}
-              fill="currentColor"
-              fillOpacity={0.09}
-              stroke="currentColor"
-              strokeOpacity={0.42}
-              strokeWidth={1.1}
-            />
-            <line
-              x1={288}
-              y1={y}
-              x2={346}
-              y2={y}
-              stroke="currentColor"
-              strokeOpacity={0.45}
-              strokeWidth={1.4}
-            />
-            <line
-              x1={288}
-              y1={y + 7}
-              x2={332}
-              y2={y + 7}
-              stroke="currentColor"
-              strokeOpacity={0.25}
-              strokeWidth={1.3}
-            />
-          </g>
-        ))}
-      </AppFrame>
-
-      {/* Clean vertical protocol conduits into the shared Bitsocial swarm below */}
-      {[70, 190, 310].map((x) => (
-        <g key={x}>
-          <line
-            x1={x}
-            y1={100}
-            x2={x}
-            y2={138}
-            stroke={BLUE_GLOW}
-            strokeOpacity={0.62}
-            strokeWidth={1.4}
-            strokeDasharray="3 3"
-          />
-          <circle cx={x} cy={100} r={2.5} fill={BLUE_GLOW} stroke="none" />
-        </g>
-      ))}
-
-      {/* Shared decentralized protocol fabric underneath all apps */}
-      <rect
-        x={44}
-        y={138}
-        width={292}
-        height={48}
-        rx={24}
-        fill={`url(#${uid}-blue-panel)`}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.5}
-        strokeWidth={1.3}
-      />
-      <path
-        d="M70 162 L130 150 L190 166 L250 150 L310 162 M130 150 L250 150 M70 162 L190 166 L310 162"
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.78}
-        strokeWidth={1.35}
-      />
-      {[
-        [70, 162],
-        [130, 150],
-        [190, 166],
-        [250, 150],
-        [310, 162],
-      ].map(([cx, cy], idx) => (
-        <PeerDot key={`${cx}-${cy}`} cx={cx} cy={cy} accent halo={idx === 2} r={3.6} />
-      ))}
-    </>
-  );
-}
-
-export function NoServersFigure({ uid }: { uid: string }) {
-  return (
-    <>
-      <circle cx={238} cy={106} r={86} fill={`url(#${uid}-blue-halo)`} stroke="none" />
-
-      {/* Left: Retired centralized datacenter rack (dashed + clean cancellation slash) */}
-      <g opacity={0.44}>
-        <rect
-          x={36}
-          y={44}
-          width={68}
-          height={122}
-          rx={9}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.25}
-          strokeDasharray="4 4"
-        />
-        {[74, 105, 136].map((y) => (
-          <g key={y}>
-            <line
-              x1={36}
-              y1={y}
-              x2={104}
-              y2={y}
-              stroke="currentColor"
-              strokeOpacity={0.5}
-              strokeWidth={1}
-            />
-            <circle cx={48} cy={y - 15} r={2} fill="currentColor" stroke="none" />
-            <line
-              x1={56}
-              y1={y - 15}
-              x2={92}
-              y2={y - 15}
-              stroke="currentColor"
-              strokeOpacity={0.45}
-              strokeWidth={1.3}
-            />
-          </g>
-        ))}
-        <circle cx={48} cy={151} r={2} fill="currentColor" stroke="none" />
-        <line
-          x1={56}
-          y1={151}
-          x2={92}
-          y2={151}
-          stroke="currentColor"
-          strokeOpacity={0.45}
-          strokeWidth={1.3}
-        />
+      </Browser>
+      <Peer x={192} y={104} r={10} />
+      <path d="M242 104h.1M262 40h.1M262 168h.1" stroke={signal} strokeWidth={12} />
+      <g stroke={signal}>
+        <circle cx={309} cy={40} r={21} fill={tint} />
+        <rect x={293} y={79} width={70} height={50} rx={10} fill={blue} />
+        <circle cx={309} cy={168} r={21} fill={tint} />
+        <path d="M309 32v16M301 40h16M301 170l10-10 6 6-10 10-8 2z" strokeWidth={3} />
+        <path d="M311 95l10 9-10 9m16 0h15" stroke="white" strokeWidth={4} />
       </g>
-      {/* Crisp diagonal strike across retired datacenter */}
-      <line
-        x1={26}
-        y1={164}
-        x2={114}
-        y2={46}
-        stroke="currentColor"
-        strokeOpacity={0.78}
-        strokeWidth={1.7}
-      />
+    </>
+  );
+}
 
-      {/* Right: Compact self-hosted consumer node (e.g. home machine / SBC) reaching peers directly */}
-      {/* Concentric signal arcs radiating from home node */}
-      <circle
-        cx={218}
-        cy={105}
-        r={58}
-        fill="none"
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.18}
-        strokeWidth={1}
-        strokeDasharray="3 5"
-      />
-      <circle
-        cx={218}
-        cy={105}
-        r={84}
-        fill="none"
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.1}
-        strokeWidth={1}
-      />
-
-      {/* Direct peer links from home node */}
-      {[
-        [324, 52],
-        [342, 108],
-        [314, 164],
-        [176, 40],
-        [182, 170],
-      ].map(([tx, ty]) => (
-        <line
-          key={`${tx}-${ty}`}
-          x1={218}
-          y1={105}
-          x2={tx}
-          y2={ty}
-          stroke={BLUE_GLOW}
-          strokeOpacity={0.55}
-          strokeWidth={1.35}
-        />
-      ))}
-      {/* Peer-to-peer cross-links so network doesn't depend on one box */}
+export function PeerToPeerFigure() {
+  return (
+    <>
       <path
-        d="M176 40 L324 52 L342 108 L314 164 L182 170"
-        stroke={BLUE_CORE}
-        strokeOpacity={0.28}
-        strokeWidth={1}
-        strokeDasharray="3 4"
+        d="M52 105 140 43H240L328 105 240 167H140ZM140 43V167L240 43V167"
+        stroke={signal}
+        strokeWidth={2.5}
       />
-
-      {/* Compact consumer hardware node module */}
-      <rect
-        x={186}
-        y={84}
-        width={64}
-        height={42}
-        rx={10}
-        fill={`url(#${uid}-blue-panel)`}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.92}
-        strokeWidth={1.55}
-      />
-      {/* Hardware vents & glowing status LED */}
-      <circle cx={200} cy={105} r={3.5} fill={BLUE_GLOW} stroke="none" />
-      <circle cx={200} cy={105} r={7} fill={BLUE_GLOW} fillOpacity={0.2} stroke="none" />
-      <path
-        d="M214 99h24M214 105h18M214 111h24"
-        stroke={BLUE_SOFT}
-        strokeOpacity={0.8}
-        strokeWidth={1.4}
-      />
-
-      {/* Surrounding peer nodes */}
-      {[
-        [324, 52],
-        [342, 108],
-        [314, 164],
-        [176, 40],
-        [182, 170],
-      ].map(([cx, cy], i) => (
-        <PeerDot key={`${cx}-${cy}`} cx={cx} cy={cy} accent halo={i < 3} r={3.8} />
+      <Browser x={16} y={71} w={72} h={64}>
+        <Peer x={36} y={41} r={12} />
+      </Browser>
+      <Plate x={304} y={64} w={48} h={78}>
+        <path d="M17 9h14m-15 60h16" stroke={line} strokeWidth={3} />
+        <Peer x={24} y={39} r={12} />
+      </Plate>
+      {[140, 240].map((x) => (
+        <g key={x}>
+          <Plate x={x - 32} y={19} w={64} h={45} radius={7}>
+            <Peer x={32} y={22} r={12} />
+          </Plate>
+          <path d={`M${x - 38} 66h76l-5 6h-66z`} fill={line} stroke={line} />
+          <Plate x={x - 32} y={143} w={64} h={45} radius={7}>
+            <Peer x={32} y={22} r={12} />
+          </Plate>
+          <path d={`M${x} 189v9m-16 0h32`} stroke={line} strokeWidth={4} />
+        </g>
       ))}
     </>
   );
 }
 
-export function NoGlobalBansFigure({ uid }: { uid: string }) {
-  const communities = [
-    { cx: 74, cy: 138 },
-    { cx: 190, cy: 138 },
-    { cx: 306, cy: 138 },
-  ];
-
+export function SocialAppsFigure() {
   return (
     <>
-      {/* Equal subtle halo behind every sovereign community so none reads as privileged */}
-      {communities.map(({ cx, cy }) => (
-        <circle
-          key={`halo-${cx}`}
-          cx={cx}
-          cy={cy}
-          r={50}
-          fill={`url(#${uid}-blue-halo)`}
-          stroke="none"
-        />
+      <path d="M69 101v55M190 101v55M311 101v55" stroke={signal} strokeWidth={2.5} />
+      <path d="M69 156L129 186H251L311 156Z" fill={tint} stroke={signal} strokeWidth={2.5} />
+      <path d="M129 186 190 156 251 186" stroke={signal} strokeWidth={2.5} />
+      {[69, 190, 311].map((x) => (
+        <Peer key={x} x={x} y={156} r={10} />
       ))}
-
-      {/* Cancelled top-level global super-admin position */}
-      <g opacity={0.45}>
-        <circle
-          cx={190}
-          cy={38}
-          r={18}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.25}
-          strokeDasharray="3.5 3.5"
+      <Peer x={129} y={186} />
+      <Peer x={251} y={186} />
+      <Browser x={15} y={16} w={108} h={94}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect
+            key={i}
+            x={12 + (i % 3) * 30}
+            y={30 + Math.floor(i / 3) * 29}
+            width={24}
+            height={23}
+            rx={4}
+            fill={i === 1 || i === 3 ? blue : edge}
+            stroke="none"
+          />
+        ))}
+      </Browser>
+      <Browser x={136} y={16} w={108} h={94}>
+        <path
+          d="M13 37q0-8 8-8h41q8 0 8 8v10q0 8-8 8H32L20 65V55q-7 0-7-8z"
+          fill={blue}
+          stroke={signal}
         />
         <path
-          d="M182 42 L185 33 L190 38 L195 33 L198 42 Z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.2}
+          d="M77 46h11q7 0 7 7v14q0 7-7 7v10L76 74H52q-7 0-7-7v-5"
+          stroke={line}
+          strokeWidth={3}
         />
+        <path d="M27 42h.1m13 0h.1m13 0h.1" stroke="white" strokeWidth={5} />
+      </Browser>
+      <Browser x={257} y={16} w={108} h={94}>
+        {[40, 72].map((y) => (
+          <g key={y}>
+            <Avatar x={22} y={y} r={11} accent={y === 40} />
+            <path d={`M43 ${y - 5}h49`} strokeWidth={5} />
+            <path d={`M43 ${y + 5}h31`} stroke={line} strokeWidth={4} />
+          </g>
+        ))}
+      </Browser>
+    </>
+  );
+}
+
+export function NoServersFigure() {
+  return (
+    <>
+      <g opacity={0.8}>
+        <Servers x={78} y={105} />
+        <circle cx={78} cy={105} r={63} stroke={line} strokeWidth={3} />
+        <path d="M34 149l88-88" stroke={paper} strokeWidth={11} />
+        <path d="M34 149l88-88" strokeWidth={5} />
       </g>
-      <line
-        x1={168}
-        y1={56}
-        x2={212}
-        y2={20}
-        stroke="currentColor"
-        strokeOpacity={0.82}
-        strokeWidth={1.65}
+      <path d="M159 105h27m-11-11 11 11-11 11" stroke={line} strokeWidth={3} />
+      <path
+        d="M284 24 217 66V148L284 189 351 148V66Z"
+        fill={tint}
+        fillOpacity={0.45}
+        stroke={signal}
+        strokeWidth={2.5}
       />
+      <path
+        d="M217 66l67 41 67-41M284 24v165M217 148l67-41 67 41"
+        stroke={signal}
+        strokeWidth={2.5}
+      />
+      {[217, 351].map((x) => (
+        <g key={x}>
+          <Peer x={x} y={66} />
+          <Peer x={x} y={148} />
+        </g>
+      ))}
+      <Peer x={284} y={24} />
+      <Peer x={284} y={189} />
+      <path d="M245 98v43h78V98l-39-34z" fill={face} stroke={signal} strokeWidth={3} />
+      <path d="M236 103l48-42 48 42" stroke={signal} strokeWidth={6} />
+      <rect x={260} y={105} width={48} height={23} rx={6} fill={blue} stroke={signal} />
+      <path d="M270 116h.1m12 0h15" stroke="white" strokeWidth={4} />
+    </>
+  );
+}
 
-      {/* Horizontal neutral separator showing zero authority flows downward */}
-      <line x1={38} y1={74} x2={342} y2={74} stroke={`url(#${uid}-fade-rail)`} strokeWidth={1} />
-
-      {/* Three independent sovereign community hex domains with local shields */}
-      {communities.map(({ cx, cy }) => (
-        <g key={cx}>
-          <path
-            d={hexPath(cx, cy, 42)}
-            fill={`url(#${uid}-neutral-panel)`}
-            stroke="currentColor"
-            strokeOpacity={0.34}
-            strokeWidth={1.2}
-          />
-          <path
-            d={hexPath(cx, cy, 34)}
-            fill="none"
-            stroke={BLUE_GLOW}
-            strokeOpacity={0.28}
-            strokeWidth={1}
-            strokeDasharray="3 4"
-          />
-          {/* Local peer nodes inside the community */}
-          <PeerDot cx={cx - 18} cy={cy - 10} muted r={2.5} />
-          <PeerDot cx={cx + 18} cy={cy - 10} muted r={2.5} />
-          <PeerDot cx={cx} cy={cy + 20} muted r={2.5} />
-          {/* Sovereign local moderation shield */}
-          <ShieldEmblem cx={cx} cy={cy - 2} scale={1.08} accent />
+export function NoGlobalBansFigure() {
+  return (
+    <>
+      <g stroke={line} strokeWidth={3}>
+        <path d="M165 35l14 10 11-19 11 19 14-10-6 27h-38zM173 70h34" fill={face} />
+        <circle cx={190} cy={48} r={39} />
+        <path d="M162 76l56-56" stroke={paper} strokeWidth={9} />
+        <path d="M162 76l56-56" stroke="currentColor" strokeWidth={4} />
+      </g>
+      {[65, 190, 315].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={149} r={44} fill={face} stroke={line} />
+          <People x={x} y={147} scale={1.35} />
+          <Shield x={x + 32} y={177} />
         </g>
       ))}
     </>
   );
 }
 
-export function CryptographicPropertyFigure({ uid }: { uid: string }) {
+export function CryptographicPropertyFigure() {
   return (
     <>
-      <circle cx={92} cy={105} r={80} fill={`url(#${uid}-blue-halo)`} stroke="none" />
-
-      {/* Orbital custody ring around the user's private key */}
-      <circle
-        cx={72}
-        cy={105}
-        r={38}
-        fill="none"
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.24}
-        strokeWidth={1.1}
-        strokeDasharray="3 4"
-      />
-      <circle
-        cx={72}
-        cy={105}
-        r={26}
-        fill={BLUE_GLOW}
-        fillOpacity={0.08}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.42}
-        strokeWidth={1.1}
-      />
-
-      {/* Precision cryptographic key emblem owned by the user */}
-      <CryptoKey x={72} y={105} scale={1.15} accent />
-
-      {/* Cryptographic signature rails branching to both profile and community */}
       <path
-        d="M126 105 H162 C188 105 188 60 220 60 H236"
-        stroke={`url(#${uid}-blue-line)`}
-        strokeWidth={1.65}
+        d="M106 105H165C193 105 178 52 209 52H237M165 105C193 105 178 158 209 158H237"
+        stroke={signal}
+        strokeWidth={3}
       />
-      <path
-        d="M126 105 H162 C188 105 188 150 220 150 H236"
-        stroke={`url(#${uid}-blue-line)`}
-        strokeWidth={1.65}
-      />
-      <PeerDot cx={162} cy={105} accent r={3.6} />
-
-      {/* Owned Asset 1: Cryptographic User Profile */}
-      <rect
-        x={236}
-        y={32}
-        width={118}
-        height={56}
-        rx={11}
-        fill={`url(#${uid}-blue-panel)`}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.68}
-        strokeWidth={1.35}
-      />
-      <circle
-        cx={260}
-        cy={60}
-        r={11}
-        fill={BLUE_GLOW}
-        fillOpacity={0.14}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.75}
-        strokeWidth={1.25}
-      />
-      <circle cx={260} cy={60} r={3.2} fill={BLUE_GLOW} stroke="none" />
-      <path d="M280 54h46M280 64h32" stroke="currentColor" strokeOpacity={0.6} strokeWidth={1.5} />
-      <ShieldEmblem cx={338} cy={60} scale={0.72} accent />
-
-      {/* Owned Asset 2: Cryptographic Community Domain */}
-      <rect
-        x={236}
-        y={122}
-        width={118}
-        height={56}
-        rx={11}
-        fill={`url(#${uid}-blue-panel)`}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.68}
-        strokeWidth={1.35}
-      />
-      <path
-        d={hexPath(260, 150, 13)}
-        fill={BLUE_GLOW}
-        fillOpacity={0.14}
-        stroke={BLUE_GLOW}
-        strokeOpacity={0.75}
-        strokeWidth={1.25}
-      />
-      <circle cx={256} cy={150} r={2} fill={BLUE_GLOW} stroke="none" />
-      <circle cx={264} cy={147} r={2} fill={BLUE_GLOW} stroke="none" />
-      <circle cx={263} cy={154} r={2} fill={BLUE_GLOW} stroke="none" />
-      <path
-        d="M280 144h44M280 154h36"
-        stroke="currentColor"
-        strokeOpacity={0.6}
-        strokeWidth={1.5}
-      />
-      <ShieldEmblem cx={338} cy={150} scale={0.72} accent />
+      <Peer x={165} y={105} />
+      <circle cx={79} cy={105} r={61} fill={tint} stroke={signal} />
+      <Key x={79} y={105} scale={1.05} />
+      {[52, 158].map((y) => (
+        <Plate key={y} x={222} y={y - 35} w={132} h={70}>
+          {y === 52 ? <Avatar x={34} y={35} r={21} /> : <People x={34} y={35} />}
+          <path d="M68 26H114" strokeWidth={6} />
+          <path d="M68 40h34m-34 10h22" stroke={line} strokeWidth={4} />
+          <Seal x={125} y={61} />
+        </Plate>
+      ))}
     </>
   );
 }
