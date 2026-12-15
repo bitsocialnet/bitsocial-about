@@ -681,7 +681,7 @@
           "tagline": ".bso adları, bahşişler, ödemeler ve topluluk token'ları için fikir aşamasında bir Ethereum L2."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery; topluluk listeleri, gönderilen öneriler, dizinleyiciler ve ENS kayıtlarından yola çıkar, ardından toplulukların birbirine bıraktığı işaretçileri takip eder: gönderilerde ve açıklamalarda geçen adresler, çapraz gönderiler ve bir yazarın önceki yorumlarından oluşan zincir. Bulduğu her topluluğu, hangilerinin hâlâ canlı olduğunu izlemek için sürekli yeniden kontrol eder ve sonuçları istemciler, dizinleyiciler ve inceleme araçları için bir JSON API olarak sunar. Topluluk meta verilerini saklar, gönderileri asla saklamaz ve pasif durumda dağıtılır: kaynakları ve API'nin neyi göstereceğini işletmeci seçer.",
+          "description": "Bitsocial Discovery; topluluk listeleri, gönderilen öneriler, dizinleyiciler ve .bso ad kayıt defterinden yola çıkar, ardından toplulukların birbirine bıraktığı işaretçileri takip eder: gönderilerde ve açıklamalarda geçen adresler, çapraz gönderiler ve bir yazarın önceki yorumlarından oluşan zincir. Bulduğu her topluluğu, hangilerinin hâlâ canlı olduğunu izlemek için sürekli yeniden kontrol eder ve sonuçları istemciler, dizinleyiciler ve inceleme araçları için bir JSON API olarak sunar. Topluluk meta verilerini saklar, gönderileri asla saklamaz ve pasif durumda dağıtılır: kaynakları ve API'nin neyi göstereceğini işletmeci seçer.",
           "tagline": "Henüz hiçbir listede yer almayan Bitsocial topluluklarını bulur ve hangilerinin canlı olduğunu kontrol eder."
         },
         "bitsocial-forum": {

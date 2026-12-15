@@ -681,7 +681,7 @@
           "tagline": "Ethereum-L2 im Ideenstadium für .bso-Namen, Trinkgelder, Zahlungen und Community-Tokens."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery startet bei Community-Listen, Einreichungen, Indexern und ENS-Einträgen und folgt dann den Verweisen, die Communitys aufeinander hinterlassen: in Beiträgen und Beschreibungen erwähnte Adressen, Crossposts und die Kette der früheren Kommentare eines Autors. Jede gefundene Community prüft es laufend erneut, um zu verfolgen, welche noch aktiv sind, und stellt die Ergebnisse als JSON API für Clients, Indexer und Prüfwerkzeuge bereit. Es speichert Community-Metadaten, niemals Beiträge, und wird inaktiv ausgeliefert: Der Betreiber wählt die Quellen und was die API anzeigt.",
+          "description": "Bitsocial Discovery startet bei Community-Listen, Einreichungen, Indexern und dem .bso-Register und folgt dann den Verweisen, die Communitys aufeinander hinterlassen: in Beiträgen und Beschreibungen erwähnte Adressen, Crossposts und die Kette der früheren Kommentare eines Autors. Jede gefundene Community prüft es laufend erneut, um zu verfolgen, welche noch aktiv sind, und stellt die Ergebnisse als JSON API für Clients, Indexer und Prüfwerkzeuge bereit. Es speichert Community-Metadaten, niemals Beiträge, und wird inaktiv ausgeliefert: Der Betreiber wählt die Quellen und was die API anzeigt.",
           "tagline": "Findet Bitsocial-Communitys, die noch auf keiner Liste stehen, und prüft, welche davon aktiv sind."
         },
         "bitsocial-forum": {

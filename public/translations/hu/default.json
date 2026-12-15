@@ -681,7 +681,7 @@
           "tagline": "Ötletszakaszban lévő Ethereum L2 .bso nevekhez, borravalókhoz, fizetésekhez és közösségi tokenekhez."
         },
         "bitsocial-discovery": {
-          "description": "A Bitsocial Discovery közösséglistákból, beküldésekből, indexelőkből és ENS-rekordokból indul ki, majd követi azokat a hivatkozásokat, amelyeket a közösségek egymásra hagynak: a posztokban és leírásokban említett címeket, a crosspostokat és egy szerző korábbi hozzászólásainak láncát. Minden megtalált közösséget újra és újra ellenőriz, hogy nyomon kövesse, melyek élnek még, az eredményeket pedig JSON API-ként szolgálja ki kliensek, indexelők és ellenőrző eszközök számára. A közösségek metaadatait tárolja, posztokat soha, és tétlen állapotban érkezik: a forrásokat és azt, hogy az API mit mutat, az üzemeltető választja ki.",
+          "description": "A Bitsocial Discovery közösséglistákból, beküldésekből, indexelőkből és a .bso névregiszterből indul ki, majd követi azokat a hivatkozásokat, amelyeket a közösségek egymásra hagynak: a posztokban és leírásokban említett címeket, a crosspostokat és egy szerző korábbi hozzászólásainak láncát. Minden megtalált közösséget újra és újra ellenőriz, hogy nyomon kövesse, melyek élnek még, az eredményeket pedig JSON API-ként szolgálja ki kliensek, indexelők és ellenőrző eszközök számára. A közösségek metaadatait tárolja, posztokat soha, és tétlen állapotban érkezik: a forrásokat és azt, hogy az API mit mutat, az üzemeltető választja ki.",
           "tagline": "Megtalálja azokat a Bitsocial-közösségeket, amelyeket még egyetlen lista sem tartalmaz, és ellenőrzi, melyek élnek közülük."
         },
         "bitsocial-forum": {

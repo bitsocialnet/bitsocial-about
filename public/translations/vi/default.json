@@ -681,7 +681,7 @@
           "tagline": "Ethereum L2 ở giai đoạn ý tưởng cho tên .bso, tiền tip, thanh toán và token cộng đồng."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery bắt đầu từ các danh sách cộng đồng, các đề xuất được gửi, các trình lập chỉ mục và bản ghi ENS, rồi lần theo những dấu vết mà các cộng đồng để lại cho nhau: địa chỉ được nhắc đến trong bài đăng và phần mô tả, bài đăng chéo, và chuỗi bình luận trước đó của một tác giả. Công cụ này liên tục kiểm tra lại mọi cộng đồng tìm thấy để theo dõi cộng đồng nào vẫn còn hoạt động, và cung cấp kết quả dưới dạng JSON API cho client, trình lập chỉ mục và công cụ xét duyệt. Nó lưu siêu dữ liệu của cộng đồng, không bao giờ lưu bài đăng, và khởi đầu ở trạng thái chờ: người vận hành chọn nguồn dữ liệu và những gì API hiển thị.",
+          "description": "Bitsocial Discovery bắt đầu từ các danh sách cộng đồng, các đề xuất được gửi, các trình lập chỉ mục và sổ đăng ký .bso, rồi lần theo những dấu vết mà các cộng đồng để lại cho nhau: địa chỉ được nhắc đến trong bài đăng và phần mô tả, bài đăng chéo, và chuỗi bình luận trước đó của một tác giả. Công cụ này liên tục kiểm tra lại mọi cộng đồng tìm thấy để theo dõi cộng đồng nào vẫn còn hoạt động, và cung cấp kết quả dưới dạng JSON API cho client, trình lập chỉ mục và công cụ xét duyệt. Nó lưu siêu dữ liệu của cộng đồng, không bao giờ lưu bài đăng, và khởi đầu ở trạng thái chờ: người vận hành chọn nguồn dữ liệu và những gì API hiển thị.",
           "tagline": "Tìm các cộng đồng Bitsocial chưa có trong danh sách nào và kiểm tra xem cộng đồng nào còn hoạt động."
         },
         "bitsocial-forum": {

@@ -18,6 +18,13 @@ const chainRoot = path.resolve(
   repoRoot,
   process.env.BITSOCIAL_CHAIN_SITE_DIR || "../bitsocial-chain/site",
 );
+// Optionally include unpublished README changes from selected sibling checkouts.
+const localReadmes = new Set(
+  (process.env.BITSOCIAL_LOCAL_READMES ?? "")
+    .split(",")
+    .map((repo) => repo.trim())
+    .filter(Boolean),
+);
 const aboutPublicDir = path.join(repoRoot, "public");
 const chainPublicDir = path.join(chainRoot, "public");
 const chainIndexPath = path.join(chainRoot, "index.html");
@@ -430,13 +437,11 @@ function runGh(args) {
 }
 
 async function readRepoReadme(repo) {
-  log(`fetching README for ${repo}`);
-  const raw = runGh([
-    "api",
-    `repos/${repo}/readme`,
-    "-H",
-    "Accept: application/vnd.github.raw+json",
-  ]);
+  const local = localReadmes.has(repo);
+  log(`${local ? "reading local" : "fetching"} README for ${repo}`);
+  const raw = local
+    ? await readFile(path.join(repoRoot, "..", path.basename(repo), "README.md"), "utf8")
+    : runGh(["api", `repos/${repo}/readme`, "-H", "Accept: application/vnd.github.raw+json"]);
   const content = sanitizeReadme(raw, repo);
 
   return {

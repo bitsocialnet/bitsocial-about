@@ -674,7 +674,7 @@
           "tagline": "Ethereum-L2 på idéstadiet til .bso-navne, drikkepenge, betalinger og fællesskabstokens."
         },
         "bitsocial-discovery": {
-          "description": "Bitsocial Discovery tager udgangspunkt i fællesskabslister, indsendelser, indeksere og ENS-poster og følger derefter de henvisninger, fællesskaberne efterlader til hinanden: adresser nævnt i opslag og beskrivelser, crossposts og kæden af en forfatters tidligere kommentarer. Den bliver ved med at kontrollere hvert fællesskab, den finder, for at holde styr på, hvilke der stadig er i live, og leverer resultaterne som et JSON API til klienter, indeksere og gennemgangsværktøjer. Den gemmer metadata om fællesskaber, aldrig opslag, og leveres inaktiv: operatøren vælger kilderne, og hvad API'et viser.",
+          "description": "Bitsocial Discovery tager udgangspunkt i fællesskabslister, indsendelser, indeksere og .bso-registret og følger derefter de henvisninger, fællesskaberne efterlader til hinanden: adresser nævnt i opslag og beskrivelser, crossposts og kæden af en forfatters tidligere kommentarer. Den bliver ved med at kontrollere hvert fællesskab, den finder, for at holde styr på, hvilke der stadig er i live, og leverer resultaterne som et JSON API til klienter, indeksere og gennemgangsværktøjer. Den gemmer metadata om fællesskaber, aldrig opslag, og leveres inaktiv: operatøren vælger kilderne, og hvad API'et viser.",
           "tagline": "Finder Bitsocial-fællesskaber, som ingen liste har med endnu, og tjekker, hvilke der er i live."
         },
         "bitsocial-forum": {
