@@ -380,31 +380,32 @@
         "phase": "Fase 1",
         "status": "Sedang berlangsung",
         "title": "Desentralisasi papan gambar dan forum",
-        "description": "<strong>Imageboard adalah bentuk media sosial yang paling sederhana untuk didesentralisasi</strong>: postingan anonim, sedikit papan default, dan tidak ada grafik profil. 5chan membuktikan Bitsocial dapat menggantikan imageboard terpusat sekaligus menghilangkan admin global dari persamaan.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> akan meluncurkan layanan RPC non-penahanan pertama untuk aplikasi Bitsocial. <rpcLink>Forge RPC</rpcLink> akan memungkinkan pengguna mengelola node dari jarak jauh, sambil mempertahankan opsi untuk menghosting sendiri atau menjalankan infrastruktur RPC yang bersaing. <strong>Pengguna akan dapat membuat dan mengelola komunitas p2p yang tak terhentikan dari seluler</strong>.",
-        "forumsDescription": "Forum menambahkan identitas persisten, riwayat postingan, dan pengelolaan komunitas. Seedit is the first prototype Bitsocial app for <strong>Reddit-style discussion</strong>, and public RPC makes those always-on P2P communities practical from anywhere."
+        "description": "<strong>Imageboard dan forum adalah media sosial yang paling sederhana untuk didesentralisasi</strong>: hanya ada beberapa komunitas default dan tidak ada grafik pengikut. 5chan dan Seedit kini berjalan di web, Android, dan desktop, tanpa server perusahaan dan tanpa admin global. Keduanya membawa pengguna dan komunitas pertama ke jaringan.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> sedang membangun <rpcLink>Forge RPC</rpcLink>, hosting non-kustodial pertama untuk aplikasi Bitsocial: node yang selalu aktif untuk setiap pengguna dan komunitas, dengan kunci tetap berada di tangan pemiliknya. <strong>Siapa pun akan dapat membuat dan menjalankan komunitas yang tak terhentikan dari ponsel</strong>, dan siapa pun tetap dapat menghosting sendiri atau menjalankan RPC pesaing.",
+        "directoriesDescription": "Kedua aplikasi dilengkapi <strong>direktori</strong>: nama topik adalah slot yang diperebutkan oleh komunitas, bukan sesuatu yang disimpan selamanya oleh orang pertama yang mengklaimnya. Komunitas dengan peringkat pertama memegang nama itu, dan kehilangan nama tidak menghapus apa pun. Pemungutan suara peer-to-peer untuk slot tersebut sudah berjalan di testnet."
       },
       "phase2": {
         "phase": "Fase 2",
         "title": "Desentralisasi Twitter/X",
-        "description": "Fase 2 harus meluncurkan alternatif Twitter/X yang terfokus dan terdesentralisasi: postingan, balasan, posting ulang, mengikuti, percakapan publik secara real-time, dan komunitas yang dapat memanfaatkan efek jaringan dari setiap klien Bitsocial. <strong>Alternatif ini harus membuat percakapan publik yang mengutamakan teks berfungsi dengan sangat baik</strong>, sembari menjaga agar RPC, feed, instans, algoritma, iklan, dan pemeringkatan tetap dapat diganti.",
-        "rpcNodes": "Melalui RPC yang tidak pernah memperoleh kepemilikan atau kendali atas identitas, profil, maupun kunci pengguna, setiap pengguna tetap dapat berperan sebagai node p2p penuh tanpa menyerahkan kepemilikan kepada penyedia RPC. Siapa pun harus dapat beralih ke node profil miliknya sendiri di perangkat berspesifikasi rendah, termasuk Raspberry Pi, kapan pun mereka mau.",
-        "everythingApp": "Bitsocial Chain dapat menghadirkan penamaan yang tahan lama, pembayaran, tip, penghargaan, dan monetisasi langsung ke dalam percakapan publik."
+        "description": "Aplikasi Bitsocial adalah alternatif Twitter/X yang terfokus: postingan, balasan, posting ulang, mengikuti, dan percakapan publik secara real-time. Aplikasi ini adalah tujuan utama untuk 2027, dan <strong>aplikasi ini diluncurkan ke jaringan yang sudah memiliki pengguna dan komunitas</strong>, karena setiap aplikasi Bitsocial berbagi pengguna dan komunitas yang sama.",
+        "rpcNodes": "Setiap profil adalah node tersendiri, sehingga Anda yang menetapkan aturan dan moderasi untuk ruang Anda sendiri. RPC non-kustodial menjaganya tetap online tanpa memilikinya, dan Anda dapat memindahkan profil ke perangkat berspesifikasi rendah milik Anda sendiri, bahkan Raspberry Pi, kapan pun Anda mau.",
+        "status": "Sudah dimulai",
+        "feedMarket": "<strong>Algoritma feed menjadi sebuah tombol.</strong> Aplikasi ini adalah kode sumber terbuka tanpa server perusahaan di belakangnya, sehingga tidak ada yang bisa memaksakan satu pemeringkatan kepada semua orang. Para penyedia bersaing untuk memeringkat feed Anda, dan Anda memilih salah satu, berganti penyedia, menjalankan milik Anda sendiri, atau mematikan pemeringkatan."
       },
       "phase3": {
         "phase": "Fase 3",
         "title": "Peluncuran Bitsocial Chain",
-        "description": "Untuk mendesentralisasikan semua media sosial, aplikasi Bitsocial memerlukan fitur mematikan dan efek jaringan yang kuat:<strong>struktur keuangan yang tidak dapat dihentikan</strong>, domain Bitsocial terdesentralisasi (.bso), penghargaan dan pemberian tip, likuiditas umum, dan monetisasi praktis. Semua ini akan didukung oleh Bitsocial Chain, a<strong>solusi rantai aplikasi terdesentralisasi</strong> untuk aplikasi Bitsocial."
+        "description": "<strong>Komunikasi yang berdaulat berarti monetisasi yang berdaulat.</strong> Di node Anda sendiri, Anda yang menetapkan aturan soal uang: iklan Anda sendiri, tip yang dikirim dari dompet ke dompet, biaya untuk memposting, akses bagi pemegang token. Nama .bso yang terdesentralisasi sudah aktif di Ethereum. Bitsocial Chain, sebuah <strong>appchain Ethereum L2</strong> yang diusulkan, adalah lapisan ekonomi untuk sisanya: tip dan pembayaran murah, penghargaan, token komunitas, dan likuiditas bersama di semua aplikasi Bitsocial."
       },
       "phase4": {
         "phase": "Fase 4",
         "title": "Skala perekonomian Bitsocial",
-        "description": "Lapisan berikutnya adalah pendanaan ekosistem dan pluralisme infrastruktur. <strong>RPC Bitsocial Forge seharusnya bukan satu-satunya RPC yang sukses</strong>: banyak bisnis, tim independen, operator anonim, dan entitas komunitas harus membangun RPCs, hosting media, penemuan, moderasi, dan layanan lainnya di atas Bitsocial. Pendanaan harus mendorong desentralisasi ke depan, sehingga pengembang dan operator dapat bersaing untuk membuat jaringan lebih cepat, lebih murah, lebih dapat diandalkan, dan lebih sulit untuk ditangkap."
+        "description": "<strong>Bitsocial Forge tidak semestinya menjadi satu-satunya bisnis yang sukses di Bitsocial.</strong> Perusahaan, tim independen, operator anonim, dan komunitas semestinya bersaing menjalankan RPC, hosting, algoritma feed, moderasi AI, media, dan penemuan. Setiap layanan tetap dapat diganti, sehingga penyedia memperoleh pendapatan dengan menjadi berguna dan tidak satu pun dari mereka menjadi platform baru. Pendanaan semestinya mendorong pluralisme itu maju, membuat jaringan lebih cepat, lebih murah, lebih andal, dan lebih sulit dikuasai."
       },
       "phase5": {
         "phase": "Fase 5",
         "title": "Desentralisasi semua media sosial",
-        "description": "Dengan aplikasi inti, RPCs publik, node profil, penemuan, dan monetisasi,<strong>Bitsocial dapat mendanai dan membangun klien sosial jangka panjang</strong>: blogging, crowdfunding, video pembuat konten dan <wetubeLink>alternatif YouTube yang kredibel</wetubeLink>, eksperimen khusus, dan setiap format terlalu dini untuk empat fase pertama. Bitsocial Forge dapat membangun beberapa di antaranya, klien terpusat juga dapat bersaing, tidak semuanya harus FOSS, dan hibah komunitas yang terdesentralisasi dapat mendanai sebanyak mungkin pengembang."
+        "description": "Setelah aplikasi inti, hosting, penyedia feed, dan monetisasi tersedia, <strong>Bitsocial dapat mendanai dan membangun long tail (ekor panjang) aplikasi sosial</strong>: video kreator dan <wetubeLink>alternatif YouTube</wetubeLink> yang kredibel, wiki, hosting kode, blog, crowdfunding, dan setiap format yang terlalu dini untuk empat fase pertama. Bitsocial Forge dapat membangun sebagian di antaranya, klien terpusat juga dapat bersaing, tidak semuanya harus FOSS, dan hibah komunitas yang terdesentralisasi dapat mendanai sebanyak mungkin pengembang."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Coba Seedit",
       "buildYourOwn": "Bangun milik Anda sendiri"
     },
-    "subtitle": "Bitsocial menang dengan menarik sebanyak mungkin pembangun. Jalankan komunitas Anda yang tak terhentikan, kembangkan aplikasi sosial terdesentralisasi Anda sendiri, atau bahkan luncurkan bisnis Anda sendiri di atas Bitsocial. Gelombang pasang meningkat seiring dengan setiap pembangun.",
+    "subtitle": "Bitsocial adalah satu jaringan, bukan satu aplikasi. Setiap fase menambahkan jenis aplikasi baru ke dalamnya, sehingga setiap aplikasi dimulai dengan pengguna dan komunitas yang dibawa oleh aplikasi-aplikasi sebelumnya. Jalankan komunitas Anda sendiri yang tak terhentikan, bangun aplikasi Anda sendiri, atau mulai bisnis di atas Bitsocial. Gelombang pasang meningkat seiring dengan setiap pembangun.",
     "sectionLabel": "Rencana Induk"
   },
   "home": {

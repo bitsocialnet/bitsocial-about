@@ -380,31 +380,32 @@
         "phase": "1. fázis",
         "status": "Folyamatban",
         "title": "Decentralizálja a képtáblákat és a fórumokat",
-        "description": "<strong>Az imageboardok a közösségi média legegyszerűbb decentralizálási formája</strong>: névtelen bejegyzés, kevés alapértelmezett tábla és nincs profilgrafikon. A 5chan bizonyítja, hogy a Bitsocial képes helyettesíteni a központosított képtáblákat, miközben eltávolítja a globális rendszergazdákat az egyenletből.",
-        "rpcDescription": "A <forgeLink>Bitsocial Forge</forgeLink> elindítja az első, szabadságvesztés nélküli RPC szolgáltatást a Bitsocial alkalmazásokhoz. A <rpcLink>Forge RPC</rpcLink> lehetővé teszi a felhasználók számára a csomópontok távoli kezelését, miközben megőrzi a lehetőséget, hogy önállóan hosztolják vagy futtassák a versengő RPC infrastruktúrát. A <strong>Userek képesek lesznek megállíthatatlan p2p közösségeket létrehozni és kezelni a mobile</strong> segítségével.",
-        "forumsDescription": "A fórumok állandó identitást, bejegyzéstörténetet és közösségkezelést adnak hozzá. A Seedit az első Bitsocial prototípus a <strong>Reddit-stílusú beszélgetésekhez</strong>, a nyilvános RPC pedig bárhonnan praktikussá teszi a mindig jelen lévő P2P közösségeket."
+        "description": "<strong>A képtáblák és a fórumok a közösségi média legegyszerűbben decentralizálható formái</strong>: néhány alapértelmezett közösség, követési gráf nélkül. Az 5chan és a Seedit már ma is fut weben, Androidon és asztali gépen, céges szerver és globális adminisztrátorok nélkül. Ezek hozzák a hálózat első felhasználóit és közösségeit.",
+        "rpcDescription": "A <forgeLink>Bitsocial Forge</forgeLink> most építi a <rpcLink>Forge RPC</rpcLink> szolgáltatást, az első nem letétkezelő tárhelyet a Bitsocial-alkalmazásokhoz: folyamatosan működő csomópont minden felhasználónak és közösségnek, miközben a kulcsok a tulajdonos kezében maradnak. <strong>Bárki létrehozhat és működtethet majd megállíthatatlan közösséget egy telefonról</strong>, és továbbra is bárki választhatja a saját üzemeltetést, vagy futtathat versengő RPC-t.",
+        "directoriesDescription": "Mindkét alkalmazásban vannak <strong>címtárak</strong>: egy témanév olyan hely, amelyért a közösségek versengenek, nem pedig olyasmi, amit örökre megtart az, aki elsőként lefoglalja. A nevet az első helyre rangsorolt közösség birtokolja, és az elvesztése semmit sem töröl. Az ezekért a helyekért folyó peer-to-peer szavazás már fut egy teszthálózaton."
       },
       "phase2": {
         "phase": "2. fázis",
         "title": "A Twitter/X decentralizálása",
-        "description": "A 2. fázisban egy célzott, decentralizált Twitter/X-alternatívát kell elindítani: bejegyzésekkel, válaszokkal, újraközlésekkel, követésekkel, valós idejű nyilvános beszélgetésekkel és olyan közösségekkel, amelyek minden Bitsocial-kliens hálózati hatását ki tudják használni. <strong>Kiemelkedően jól kell működtetnie a szövegközpontú nyilvános beszélgetést</strong>, miközben az RPC-k, a hírfolyamok, a példányok, az algoritmusok, a hirdetések és a rangsorolás cserélhetők maradnak.",
-        "rpcNodes": "Olyan RPC-n keresztül, amely soha nem szerez tulajdonjogot vagy ellenőrzést a felhasználó identitása, profilja vagy kulcsai felett, minden felhasználó továbbra is teljes értékű p2p-csomópontként működhet anélkül, hogy tulajdonjogot ruházna át az RPC-szolgáltatóra. Bárki bármikor átköltözhessen a saját profilcsomópontjára egy kis teljesítményű gépen, akár egy Raspberry Pi eszközön is.",
-        "everythingApp": "A Bitsocial Chain tartós neveket, fizetéseket, borravalót, elismeréseket és bevételszerzési lehetőségeket hozhat közvetlenül a nyilvános beszélgetésekbe."
+        "description": "A Bitsocial alkalmazás a Twitter/X célzott alternatívája: bejegyzések, válaszok, újraközlések, követések és valós idejű nyilvános beszélgetés. Ez 2027 fő célja, és <strong>olyan hálózatban indul, amelynek már vannak felhasználói és közösségei</strong>, mert minden Bitsocial-alkalmazás ugyanazokon osztozik.",
+        "rpcNodes": "Minden profil önálló csomópont, így a saját tered szabályait és moderálását te határozod meg. Egy nem letétkezelő RPC online tartja anélkül, hogy birtokolná, és a profilodat bármikor átköltöztetheted a saját kis teljesítményű gépedre, akár egy Raspberry Pi eszközre is.",
+        "status": "Elindult",
+        "feedMarket": "<strong>A hírfolyam-algoritmusból gomb lesz.</strong> Az alkalmazás nyílt forráskód, amely mögött nem áll céges szerver, így senki sem kényszeríthet mindenkire egyetlen rangsorolást. A szolgáltatók versengenek a hírfolyamod rangsorolásáért, te pedig választasz egyet, váltasz, a sajátodat futtatod, vagy kikapcsolod a rangsorolást."
       },
       "phase3": {
         "phase": "3. fázis",
         "title": "A Bitsocial Chain bevezetése",
-        "description": "Az összes közösségi média decentralizálása érdekében a Bitsocial alkalmazásoknak gyilkos funkciókra és erős hálózati hatásokra lesz szükségük:<strong>megállíthatatlan pénzügyi struktúrák</strong>, decentralizált Bitsocial tartományok (.bso), díjak és borravalók, közös likviditás és gyakorlati bevételszerzés. Mindezt a Bitsocial Chain, a<strong>decentralizált appchain megoldás</strong> Bitsocial alkalmazásokhoz."
+        "description": "<strong>A szuverén kommunikáció szuverén monetizációt jelent.</strong> A saját csomópontodon te szabod meg a pénzre vonatkozó szabályokat: saját hirdetések, tárcából tárcába küldött borravaló, díj a posztolásért, hozzáférés a tokentulajdonosoknak. A decentralizált .bso nevek már élnek az Ethereumon. A Bitsocial Chain, egy javasolt <strong>Ethereum L2 appchain</strong>, a gazdasági réteg minden máshoz: olcsó borravalók és fizetések, elismerések, közösségi tokenek és közös likviditás az összes Bitsocial-alkalmazás között."
       },
       "phase4": {
         "phase": "4. fázis",
         "title": "Bitsocial méretgazdaságosság",
-        "description": "A következő réteg az ökoszisztéma finanszírozása és az infrastruktúra pluralizmusa. <strong>A Bitsocial Forge RPC nem lehet az egyetlen sikeres RPC</strong>: sok vállalkozásnak, független csapatnak, névtelen üzemeltetőnek és közösségi entitásnak ki kell építenie a RPCs-t, a médiatárhelyet, a felfedezést, a moderálást és más szolgáltatásokat a Bitsocial-n felül. A finanszírozásnak elő kell vinnie ezt a decentralizációt, hogy a fejlesztők és az üzemeltetők versenyezhessenek a hálózat gyorsabbá, olcsóbbá, megbízhatóbbá és nehezebben rögzíthetővé tételéért."
+        "description": "<strong>A Bitsocial Forge ne legyen az egyetlen sikeres vállalkozás a Bitsocialon.</strong> Cégek, független csapatok, névtelen üzemeltetők és közösségek versengjenek azért, hogy RPC-ket, tárhelyet, hírfolyam-algoritmusokat, MI-moderálást, médiát és tartalomfelfedezést üzemeltessenek. Minden szolgáltatás lecserélhető marad, így a szolgáltatók azzal keresnek, hogy hasznosak, és egyikük sem válik az új platformmá. A finanszírozásnak ezt a pluralizmust kell előrevinnie, hogy a hálózat gyorsabb, olcsóbb, megbízhatóbb és nehezebben kisajátítható legyen."
       },
       "phase5": {
         "phase": "5. fázis",
         "title": "Decentralizálja az összes közösségi médiát",
-        "description": "Az alapalkalmazásokkal, a nyilvános RPCs-val, a profilcsomópontokkal, a felfedezéssel és a bevételszerzéssel,<strong>A Bitsocial képes finanszírozni és felépíteni a közösségi ügyfelek hosszú farkát</strong>: blogírás, közösségi finanszírozás, alkotói videó és egy <wetubeLink>hiteles YouTube alternatíva</wetubeLink>, réskísérletek és minden formátum túl korai az első négy fázishoz. A Bitsocial Forge néhányat meg tud építeni, a központosított ügyfelek is versenyezhetnek, nem kell mindegyiknek FOSS-nak lennie, és a decentralizált közösségi támogatások a lehető legtöbb fejlesztőt finanszírozhatják."
+        "description": "Ha az alapalkalmazások, a tárhely, a hírfolyam-szolgáltatók és a monetizáció a helyükön vannak, <strong>a Bitsocial finanszírozhatja és megépítheti a közösségi alkalmazások hosszú farkát</strong>: alkotói videó és egy hiteles <wetubeLink>YouTube-alternatíva</wetubeLink>, wikik, kódtárhely, blogolás, közösségi finanszírozás és minden olyan formátum, amelyhez az első négy fázis még túl korai. Néhányat a Bitsocial Forge is megépíthet, központosított kliensek is versenyezhetnek, nem kell mindegyiknek FOSS-nak lennie, a decentralizált közösségi támogatások pedig a lehető legtöbb fejlesztőt finanszírozhatják."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Próbáld ki a Seedit-t",
       "buildYourOwn": "Építsd meg a sajátodat"
     },
-    "subtitle": "A Bitsocial úgy nyer, hogy minél több építőt vonz. Futtassa saját megállíthatatlan közösségét, fejlessze saját decentralizált közösségi alkalmazását, vagy akár indítson saját vállalkozást a Bitsocial mellett. A dagály minden építővel együtt emelkedik.",
+    "subtitle": "A Bitsocial egyetlen hálózat, nem egyetlen alkalmazás. Minden fázis újfajta alkalmazással bővíti, így minden alkalmazás azokkal a felhasználókkal és közösségekkel indul, amelyeket a korábbiak hoztak. Működtesd a saját megállíthatatlan közösségedet, építsd meg a saját alkalmazásodat, vagy indíts vállalkozást a Bitsocialra építve. A dagály minden építővel együtt emelkedik.",
     "sectionLabel": "Főterv"
   },
   "home": {

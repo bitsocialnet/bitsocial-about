@@ -380,31 +380,32 @@
         "phase": "Aşama 1",
         "status": "devam ediyor",
         "title": "Resim panolarını ve forumları merkezi olmayan hale getirin",
-        "description": "<strong>Görüntü panoları, merkezi olmayan sosyal medyanın en basit biçimidir</strong>: Anonim paylaşım, az sayıda varsayılan pano ve profil grafiği yok. 5chan, Bitsocial'nun küresel yöneticileri denklemden çıkarırken merkezi görüntü panolarının yerini alabileceğini kanıtlıyor.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink>, Bitsocial uygulamaları için ilk gözetimsiz RPC hizmetini başlatacak. <rpcLink>Forge RPC</rpcLink>, kullanıcıların düğümleri uzaktan yönetmesine olanak tanırken, kendi kendini barındırma veya rakip RPC altyapısını çalıştırma seçeneğini de koruyacak. <strong>Kullanıcılar mobil </strong> üzerinden durdurulamaz p2p toplulukları oluşturup yönetebilecek.",
-        "forumsDescription": "Forumlar kalıcı kimlikler, gönderi geçmişi ve topluluk yönetimi ekler. Seedit, <strong>Reddit tarzı tartışma</strong> için ilk prototip Bitsocial uygulamasıdır ve herkese açık RPC, her zaman açık olan P2P topluluklarını her yerden pratik hale getirir."
+        "description": "<strong>Resim panoları ve forumlar, merkeziyetsizleştirilmesi en basit sosyal medya türüdür</strong>: az sayıda varsayılan topluluk vardır ve takip grafiği yoktur. 5chan ve Seedit bugün web, Android ve masaüstünde çalışıyor; şirket sunucusu da küresel yöneticiler de yok. Ağa ilk kullanıcılarını ve topluluklarını onlar getiriyor.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink>, <rpcLink>Forge RPC</rpcLink> adlı hizmeti geliştiriyor: Bitsocial uygulamaları için ilk gözetimsiz (non-custodial) barındırma. Her kullanıcı ve topluluk için her zaman açık bir düğüm sunuyor, anahtarlar ise sahibinin elinde kalıyor. <strong>Herkes telefonundan durdurulamaz bir topluluk oluşturup yönetebilecek</strong>; ayrıca herkes yine de kendi kendine barındırabilir veya rakip bir RPC işletebilir.",
+        "directoriesDescription": "Her iki uygulamada da <strong>dizinler</strong> bulunur: bir konu adı, onu ilk alan kişinin sonsuza dek elinde tuttuğu bir şey değil, toplulukların uğruna yarıştığı bir yerdir. İlk sırada yer alan topluluk adı elinde tutar ve adı kaybetmek hiçbir şeyi silmez. Bu yerler için eşler arası oylama şimdiden bir test ağında çalışıyor."
       },
       "phase2": {
         "phase": "Aşama 2",
         "title": "Twitter/X platformunu merkeziyetsiz hâle getirin",
-        "description": "2. Aşama, Twitter/X'e belirli bir amaca odaklanan ve merkeziyetsiz bir alternatif sunmalıdır: gönderiler, yanıtlar, yeniden gönderiler, takipler, gerçek zamanlı herkese açık sohbetler ve her Bitsocial istemcisinin ağ etkisinden yararlanabilen topluluklar. <strong>Metin odaklı herkese açık sohbetlerin olağanüstü iyi işlemesini sağlamalıdır</strong>; RPC'ler, akışlar, sunucu örnekleri, algoritmalar, reklamlar ve sıralama ise değiştirilebilir kalmalıdır.",
-        "rpcNodes": "Kullanıcının kimliği, profili veya anahtarları üzerinde hiçbir zaman mülkiyet ya da kontrol sahibi olmayan bir RPC üzerinden her kullanıcı, mülkiyeti RPC sağlayıcısına devretmeden tam bir p2p düğümü olarak çalışmaya devam edebilir. Herkes istediği zaman Raspberry Pi dahil düşük özellikli bir makinede kendi profil düğümüne geçebilmelidir.",
-        "everythingApp": "Bitsocial Chain kalıcı adları, ödemeleri, bahşişleri, ödülleri ve para kazanma olanaklarını doğrudan kamusal sohbete taşıyabilir."
+        "description": "Bitsocial uygulaması, Twitter/X için odaklı bir alternatiftir: gönderiler, yanıtlar, yeniden paylaşımlar, takipler ve gerçek zamanlı herkese açık sohbet. 2027'nin ana hedefi budur ve <strong>halihazırda kullanıcıları ve toplulukları olan bir ağda yayına giriyor</strong>, çünkü tüm Bitsocial uygulamaları aynı kullanıcıları ve toplulukları paylaşır.",
+        "rpcNodes": "Her profil kendi başına bir düğümdür; dolayısıyla kendi alanınızın kurallarını ve moderasyonunu siz belirlersiniz. Gözetimsiz bir RPC, profilinize sahip olmadan onu çevrimiçi tutar ve profilinizi istediğiniz zaman kendi düşük özellikli makinenize, hatta bir Raspberry Pi'ye taşıyabilirsiniz.",
+        "status": "başladı",
+        "feedMarket": "<strong>Akış algoritması bir düğmeye dönüşüyor.</strong> Uygulama, arkasında şirket sunucusu bulunmayan açık kaynak koddur; bu yüzden kimse tek bir sıralamayı herkese dayatamaz. Sağlayıcılar akışınızı sıralamak için yarışır; siz de birini seçer, değiştirir, kendinizinkini çalıştırır veya sıralamayı kapatırsınız."
       },
       "phase3": {
         "phase": "Aşama 3",
         "title": "Bitsocial Chain'in lansmanı",
-        "description": "Tüm sosyal medyayı merkezi olmayan hale getirmek için Bitsocial uygulamalarının mükemmel özelliklere ve güçlü ağ efektlerine ihtiyacı olacak:<strong>durdurulamayan finansal yapılar</strong>, merkezi olmayan Bitsocial alanları (.bso), ödüller ve tüyolar, ortak likidite ve pratik para kazanma. Tüm bunlar Bitsocial Chain tarafından desteklenecek. <strong>merkezi olmayan uygulama zinciri çözümü</strong> Bitsocial uygulamaları için."
+        "description": "<strong>Egemen iletişim, egemen para kazanma demektir.</strong> Kendi düğümünüzde parayla ilgili kuralları siz koyarsınız: kendi reklamlarınız, cüzdandan cüzdana gönderilen bahşişler, gönderi paylaşma ücreti, token sahiplerine erişim. Merkeziyetsiz .bso adları Ethereum üzerinde şimdiden yayında. Önerilen bir <strong>Ethereum L2 uygulama zinciri (appchain)</strong> olan Bitsocial Chain ise geri kalanı için ekonomik katmandır: ucuz bahşişler ve ödemeler, ödüller, topluluk token'ları ve tüm Bitsocial uygulamaları arasında paylaşılan likidite."
       },
       "phase4": {
         "phase": "Aşama 4",
         "title": "Bitsocial ekonomilerini ölçeklendirin",
-        "description": "Bir sonraki katman ekosistem finansmanı ve altyapı çoğulculuğudur. <strong>Bitsocial Forge'nun RPC'su tek başarılı RPC olmamalı</strong>: birçok işletme, bağımsız ekip, anonim operatör ve topluluk kuruluşu RPCs, medya barındırma, keşif, denetleme ve diğer hizmetleri Bitsocial'nun üzerine kurmalıdır. Finansman, bu merkezileşmeyi ileriye taşımalı, böylece geliştiriciler ve operatörler ağı daha hızlı, daha ucuz, daha güvenilir ve ele geçirilmesi daha zor hale getirmek için rekabet edebilir."
+        "description": "<strong>Bitsocial Forge, Bitsocial üzerindeki tek başarılı işletme olmamalı.</strong> Şirketler, bağımsız ekipler, anonim operatörler ve topluluklar; RPC'leri, barındırmayı, akış algoritmalarını, yapay zeka moderasyonunu, medyayı ve keşfi işletmek için rekabet etmeli. Her hizmet değiştirilebilir kalır; bu yüzden sağlayıcılar faydalı oldukları için kazanır ve hiçbiri yeni platform haline gelmez. Finansman bu çoğulculuğu ileriye taşımalı; ağı daha hızlı, daha ucuz, daha güvenilir ve ele geçirilmesi daha zor hale getirmeli."
       },
       "phase5": {
         "phase": "Aşama 5",
         "title": "Tüm sosyal medyayı merkezi olmayan hale getirin",
-        "description": "Temel uygulamalar, genel RPCs, profil düğümleri, keşif ve para kazanma özellikleri mevcut olduğundan,<strong>Bitsocial, sosyal müşterilerin uzun kuyruğunu finanse edebilir ve oluşturabilir</strong>: blog yazma, kitle fonlaması, içerik oluşturucu videosu ve <wetubeLink>güvenilir bir YouTube alternatifi</wetubeLink>, niş deneyler ve her format ilk dört aşama için çok erken. Bitsocial Forge bunlardan bazılarını oluşturabilir, merkezi istemciler de rekabet edebilir, hepsinin FOSS olması gerekmez ve merkezi olmayan topluluk bağışları mümkün olduğu kadar çok geliştiriciye fon sağlayabilir."
+        "description": "Temel uygulamalar, barındırma, akış sağlayıcıları ve para kazanma hazır olduğunda, <strong>Bitsocial sosyal uygulamaların uzun kuyruğunu finanse edip inşa edebilir</strong>: içerik üreticisi videoları ve inandırıcı bir <wetubeLink>YouTube alternatifi</wetubeLink>, wikiler, kod barındırma, blog yazarlığı, kitle fonlaması ve ilk dört aşama için henüz çok erken olan her format. Bitsocial Forge bunların bazılarını geliştirebilir, merkezi istemciler de rekabet edebilir, hepsinin FOSS olması gerekmez ve merkeziyetsiz topluluk hibeleri mümkün olduğunca çok geliştiriciyi finanse edebilir."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Seedit'yu deneyin",
       "buildYourOwn": "Kendinizinkini oluşturun"
     },
-    "subtitle": "Bitsocial mümkün olduğu kadar çok inşaatçının ilgisini çekerek kazanır. Kendi durdurulamaz topluluğunuzu yönetin, kendi merkezi olmayan sosyal uygulamanızı geliştirin, hatta Bitsocial üzerinde kendi işinizi kurun. Her inşaatçıyla birlikte dalga yükseliyor.",
+    "subtitle": "Bitsocial tek bir uygulama değil, tek bir ağdır. Her aşama ağa yeni bir uygulama türü ekler; böylece her uygulama, öncekilerin getirdiği kullanıcılar ve topluluklarla başlar. Kendi durdurulamaz topluluğunuzu yönetin, kendi uygulamanızı geliştirin veya Bitsocial üzerinde bir iş kurun. Her inşaatçıyla birlikte dalga yükseliyor.",
     "sectionLabel": "Master Planı"
   },
   "home": {

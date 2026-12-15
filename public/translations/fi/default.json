@@ -380,31 +380,32 @@
         "phase": "Vaihe 1",
         "status": "Meneillään",
         "title": "Hajauttaa kuvataulut ja foorumit",
-        "description": "<strong>Kuvataulut ovat yksinkertaisin hajautettava sosiaalisen median muoto</strong>: anonyymi lähettäminen, muutama oletustaulu eikä profiilikaaviota. 5chan todistaa, että Bitsocial voi korvata keskitetyt kuvataulut samalla, kun se poistaa globaalit järjestelmänvalvojat yhtälöstä.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> julkaisee ensimmäisen ei-vapauden RPC-palvelun Bitsocial-sovelluksille. <rpcLink>Forge RPC</rpcLink> antaa käyttäjien hallita solmuja etänä, mutta säilyttää mahdollisuuden isännöidä itse tai käyttää kilpailevaa RPC-infrastruktuuria. <strong>U-käyttäjät voivat luoda ja hallita pysäyttämättömiä p2p-yhteisöjä mobile</strong>:sta.",
-        "forumsDescription": "Foorumit lisäävät pysyviä identiteettejä, viestihistoriaa ja yhteisön hallintaa. Seedit on ensimmäinen prototyyppi Bitsocial-sovellus <strong>Reddit-tyyliseen keskusteluun</strong>, ja julkinen RPC tekee niistä aina käytössä olevista P2P-yhteisöistä käytännöllisiä mistä tahansa."
+        "description": "<strong>Kuvataulut ja foorumit ovat sosiaalisen median muodoista yksinkertaisimmat hajauttaa</strong>: muutama oletusyhteisö eikä seuraajaverkostoa. 5chan ja Seedit toimivat jo nyt webissä, Androidilla ja työpöydällä ilman yrityksen palvelinta ja ilman globaaleja ylläpitäjiä. Ne tuovat verkkoon sen ensimmäiset käyttäjät ja yhteisöt.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> rakentaa parhaillaan <rpcLink>Forge RPC</rpcLink> -palvelua, ensimmäistä ei-säilyttävää isännöintiä Bitsocial-sovelluksille: aina päällä oleva solmu jokaiselle käyttäjälle ja yhteisölle niin, että avaimet pysyvät omistajan käsissä. <strong>Kuka tahansa pystyy jatkossa luomaan pysäyttämättömän yhteisön ja pyörittämään sitä puhelimesta käsin</strong>, ja kuka tahansa voi edelleen isännöidä itse tai pyörittää kilpailevaa RPC:tä.",
+        "directoriesDescription": "Molemmissa sovelluksissa on <strong>hakemistot</strong>: aiheen nimi on paikka, josta yhteisöt kilpailevat, ei jotain, minkä ensimmäinen varaaja pitää ikuisesti. Ensimmäiseksi sijoittunut yhteisö pitää nimeä hallussaan, eikä nimen menettäminen poista mitään. Peer-to-peer-äänestys näistä paikoista toimii jo testiverkossa."
       },
       "phase2": {
         "phase": "Vaihe 2",
         "title": "Twitter/X:n hajauttaminen",
-        "description": "Vaiheessa 2 pitäisi julkaista tarkkaan rajattu, hajautettu vaihtoehto Twitter/X:lle: julkaisut, vastaukset, uudelleenjulkaisut, seuraaminen, reaaliaikainen julkinen keskustelu ja yhteisöt, jotka voivat hyödyntää kaikkien Bitsocial-asiakasohjelmien verkostovaikutuksia. <strong>Sen pitäisi saada tekstilähtöinen julkinen keskustelu toimimaan poikkeuksellisen hyvin</strong>, samalla kun RPC:t, syötteet, instanssit, algoritmit, mainokset ja sijoitusjärjestys pysyvät vaihdettavina.",
-        "rpcNodes": "Sellaisen RPC-palvelun kautta, joka ei koskaan saa omistus- tai hallintaoikeutta käyttäjän identiteettiin, profiiliin tai avaimiin, jokainen käyttäjä voi edelleen toimia täysimittaisena p2p-solmuna luovuttamatta omistajuutta RPC-palveluntarjoajalle. Kenen tahansa pitäisi voida milloin tahansa siirtyä omaan profiilisolmuunsa vaatimattomalla laitteella, myös Raspberry Pi -laitteella.",
-        "everythingApp": "Bitsocial Chain voi tuoda pysyvät nimet, maksut, tipit, tunnustukset ja ansaintamahdollisuudet suoraan julkiseen keskusteluun."
+        "description": "Bitsocial-sovellus on tarkkaan rajattu vaihtoehto Twitter/X:lle: julkaisut, vastaukset, uudelleenjulkaisut, seuraaminen ja reaaliaikainen julkinen keskustelu. Se on vuoden 2027 päätavoite, ja <strong>se julkaistaan verkkoon, jossa on jo käyttäjiä ja yhteisöjä</strong>, koska kaikki Bitsocial-sovellukset jakavat samat käyttäjät ja yhteisöt.",
+        "rpcNodes": "Jokainen profiili on oma solmunsa, joten sinä päätät oman tilasi säännöistä ja moderoinnista. Ei-säilyttävä RPC pitää sen verkossa omistamatta sitä, ja voit siirtää profiilisi omalle vaatimattomalle laitteellesi, vaikka Raspberry Pi -laitteelle, milloin haluat.",
+        "status": "Aloitettu",
+        "feedMarket": "<strong>Syötealgoritmista tulee painike.</strong> Sovellus on avointa lähdekoodia, eikä sen takana ole yrityksen palvelinta, joten kukaan ei voi pakottaa kaikille yhtä järjestystä. Palveluntarjoajat kilpailevat syötteesi järjestämisestä, ja sinä valitset yhden, vaihdat toiseen, ajat omaasi tai kytket järjestämisen pois päältä."
       },
       "phase3": {
         "phase": "Vaihe 3",
         "title": "Bitsocial Chainin lanseeraus",
-        "description": "Kaiken sosiaalisen median hajauttamiseksi Bitsocial-sovellukset tarvitsevat tappavia ominaisuuksia ja vahvoja verkkovaikutuksia:<strong>pysäyttämättömiä rahoitusrakenteita</strong>, hajautetut Bitsocial-verkkotunnukset (.bso), palkinnot ja juomarahat, yhteinen likviditeetti ja käytännön kaupallistaminen. Kaikki tämä saa virtansa Bitsocial Chain:sta, a<strong>hajautettu sovellusketjuratkaisu</strong> Bitsocial-sovelluksille."
+        "description": "<strong>Suvereeni viestintä tarkoittaa suvereenia ansaintaa.</strong> Omalla solmullasi sinä päätät rahaa koskevat säännöt: omat mainoksesi, lompakosta lompakkoon lähetetyt tipit, julkaisumaksu, pääsy tokenien haltijoille. Hajautetut .bso-nimet ovat jo käytössä Ethereumissa. Bitsocial Chain, ehdotettu <strong>Ethereum L2 -sovellusketju</strong>, on taloudellinen kerros kaikelle muulle: edulliset tipit ja maksut, tunnustukset, yhteisötokenit ja kaikkien Bitsocial-sovellusten yhteinen likviditeetti."
       },
       "phase4": {
         "phase": "Vaihe 4",
         "title": "Skaalaa Bitsocial-talouksia",
-        "description": "Seuraava kerros on ekosysteemirahoitus ja infrastruktuurien moniarvoisuus. <strong>Bitsocial Forge:n RPC ei pitäisi olla ainoa menestyvä RPC</strong>: monien yritysten, riippumattomien tiimien, nimettömien operaattoreiden ja yhteisökokonaisuuksien tulisi rakentaa RPCs-, mediapalvelu-, etsintä-, moderointi- ja muita palveluita Bitsocial:n päälle. Rahoituksen pitäisi viedä tätä hajauttamista eteenpäin, jotta kehittäjät ja operaattorit voivat kilpailla tehdäkseen verkosta nopeamman, halvemman, luotettavamman ja vaikeammin talteen otettavan."
+        "description": "<strong>Bitsocial Forge ei saisi olla ainoa menestyvä yritys Bitsocialissa.</strong> Yritysten, riippumattomien tiimien, anonyymien operaattoreiden ja yhteisöjen pitäisi kilpailla RPC-palveluiden, isännöinnin, syötealgoritmien, tekoälymoderoinnin, median ja sisällön löytämisen tarjoamisesta. Jokainen palvelu pysyy vaihdettavana, joten palveluntarjoajat ansaitsevat olemalla hyödyllisiä, eikä yhdestäkään niistä tule uutta alustaa. Rahoituksen pitäisi viedä tätä moniarvoisuutta eteenpäin ja tehdä verkosta nopeampi, edullisempi, luotettavampi ja vaikeammin kaapattava."
       },
       "phase5": {
         "phase": "Vaihe 5",
         "title": "Hajauttaa kaikki sosiaalinen media",
-        "description": "Kun ydinsovellukset, julkinen RPCs, profiilisolmut, löytäminen ja kaupallistaminen ovat paikoillaan,<strong>Bitsocial voi rahoittaa ja rakentaa sosiaalisten asiakkaiden pitkän hännän</strong>: bloggaaminen, joukkorahoitus, luojavideo ja <wetubeLink>uskottava YouTube-vaihtoehto</wetubeLink>, erikoiskokeiluja ja jokainen formaatti liian aikaista neljään ensimmäiseen vaiheeseen. Bitsocial Forge voi rakentaa osan niistä, myös keskitetyt asiakkaat voivat kilpailla, kaikkien ei tarvitse olla FOSS, ja hajautetut yhteisön apurahat voivat rahoittaa mahdollisimman monia kehittäjiä."
+        "description": "Kun ydinsovellukset, isännöinti, syötepalveluntarjoajat ja ansainta ovat paikoillaan, <strong>Bitsocial voi rahoittaa ja rakentaa sosiaalisten sovellusten pitkän hännän</strong>: sisällöntekijöiden videot ja uskottavan <wetubeLink>YouTube-vaihtoehdon</wetubeLink>, wikit, koodin isännöinnin, bloggaamisen, joukkorahoituksen ja kaikki formaatit, joille neljä ensimmäistä vaihetta ovat liian aikaisia. Bitsocial Forge voi rakentaa osan niistä, myös keskitetyt asiakasohjelmat voivat kilpailla, kaikkien ei tarvitse olla FOSS-ohjelmistoja, ja hajautetut yhteisöapurahat voivat rahoittaa mahdollisimman monta kehittäjää."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Kokeile Seedit:ta",
       "buildYourOwn": "Rakenna omasi"
     },
-    "subtitle": "Bitsocial voittaa houkuttelemalla mahdollisimman monta rakentajaa. Järjestä omaa pysäyttämätöntä yhteisöäsi, kehitä oma hajautettu sosiaalinen sovellus tai jopa käynnistä oma yritys Bitsocial:n päälle. Vuorovesi nousee jokaisen rakentajan mukana.",
+    "subtitle": "Bitsocial on yksi verkko, ei yksi sovellus. Jokainen vaihe tuo siihen uudenlaisen sovelluksen, joten jokainen sovellus aloittaa niillä käyttäjillä ja yhteisöillä, jotka aiemmat sovellukset toivat mukanaan. Pyöritä omaa pysäyttämätöntä yhteisöäsi, rakenna oma sovelluksesi tai perusta yritys Bitsocialin päälle. Vuorovesi nousee jokaisen rakentajan mukana.",
     "sectionLabel": "Yleissuunnitelma"
   },
   "home": {

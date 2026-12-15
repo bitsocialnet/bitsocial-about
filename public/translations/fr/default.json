@@ -380,31 +380,32 @@
         "phase": "Phase 1",
         "status": "En cours",
         "title": "Décentraliser les tableaux d'images et les forums",
-        "description": "<strong>Les tableaux d'images sont la forme de média social la plus simple à décentraliser</strong>: publication anonyme, quelques forums par défaut et pas de graphique de profil. 5chan prouve que Bitsocial peut remplacer les tableaux d'images centralisés tout en supprimant les administrateurs globaux de l'équation.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> lancera le premier service RPC non dépositaire pour les applications Bitsocial. <rpcLink>Forge RPC</rpcLink> permettra aux utilisateurs de gérer les nœuds à distance, tout en préservant la possibilité de s'auto-héberger ou d'exécuter une infrastructure RPC concurrente. Les utilisateurs de <strong>U pourront créer et gérer des communautés p2p imparables à partir de mobile</strong>.",
-        "forumsDescription": "Les forums ajoutent des identités persistantes, un historique des publications et une gestion de communauté. Seedit est le premier prototype d'application Bitsocial pour les discussions de style <strong>Reddit</strong>, et le public RPC rend ces communautés P2P toujours actives, pratiques depuis n'importe où."
+        "description": "<strong>Les tableaux d'images et les forums sont les médias sociaux les plus simples à décentraliser</strong> : quelques communautés par défaut et aucun graphe d'abonnements. 5chan et Seedit fonctionnent aujourd'hui sur le web, sur Android et sur ordinateur, sans serveur d'entreprise ni administrateurs globaux. Ils apportent au réseau ses premiers utilisateurs et ses premières communautés.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> développe actuellement <rpcLink>Forge RPC</rpcLink>, le premier hébergement non dépositaire pour les applications Bitsocial : un nœud toujours en ligne pour chaque utilisateur et chaque communauté, les clés restant entre les mains du propriétaire. <strong>N'importe qui pourra créer et gérer une communauté imparable depuis un téléphone</strong>, et chacun peut toujours s'auto-héberger ou exploiter un RPC concurrent.",
+        "directoriesDescription": "Les deux applications intègrent des <strong>annuaires</strong> : un nom de sujet est une place que les communautés se disputent, et non quelque chose que la première personne à le revendiquer garde pour toujours. La communauté classée première détient le nom, et le perdre ne supprime rien. Le vote peer-to-peer pour ces places fonctionne déjà sur un testnet."
       },
       "phase2": {
         "phase": "Phase 2",
         "title": "Décentraliser Twitter/X",
-        "description": "La phase 2 devrait lancer une alternative à Twitter/X décentralisée et clairement ciblée : publications, réponses, republications, abonnements, conversation publique en temps réel et communautés capables de tirer parti des effets de réseau de chaque client Bitsocial. <strong>Elle devrait faire fonctionner la conversation publique centrée sur le texte exceptionnellement bien</strong>, tout en gardant les RPC, les fils, les instances, les algorithmes, les publicités et le classement remplaçables.",
-        "rpcNodes": "Grâce à un service RPC qui n'acquiert jamais la propriété ni le contrôle de l'identité, du profil ou des clés de l'utilisateur, chacun peut continuer à agir comme un nœud p2p complet sans céder la propriété au fournisseur RPC. N'importe qui devrait pouvoir passer à son propre nœud de profil sur une machine peu puissante, y compris un Raspberry Pi, quand il le souhaite.",
-        "everythingApp": "Bitsocial Chain peut intégrer des noms durables, des paiements, des pourboires, des récompenses et la monétisation directement dans la conversation publique."
+        "description": "L'application Bitsocial est une alternative à Twitter/X centrée sur l'essentiel : publications, réponses, republications, abonnements et conversation publique en temps réel. C'est l'objectif principal pour 2027, et <strong>elle se lance sur un réseau qui a déjà des utilisateurs et des communautés</strong>, car toutes les applications Bitsocial partagent les mêmes.",
+        "rpcNodes": "Chaque profil est son propre nœud, c'est donc vous qui fixez les règles et la modération de votre propre espace. Un RPC non dépositaire le maintient en ligne sans en être propriétaire, et vous pouvez déplacer votre profil sur votre propre machine peu puissante, même un Raspberry Pi, quand vous le souhaitez.",
+        "status": "Démarrée",
+        "feedMarket": "<strong>L'algorithme du fil d'actualité devient un bouton.</strong> L'application est du code open source sans aucun serveur d'entreprise derrière, donc personne ne peut imposer un classement unique à tout le monde. Les fournisseurs se font concurrence pour classer votre fil, et vous en choisissez un, en changez, faites tourner le vôtre ou désactivez le classement."
       },
       "phase3": {
         "phase": "Phase 3",
         "title": "Lancement de Bitsocial Chain",
-        "description": "Afin de décentraliser tous les médias sociaux, les applications Bitsocial auront besoin de fonctionnalités exceptionnelles et d'effets de réseau puissants :<strong>des structures financières imparables</strong>, domaines Bitsocial décentralisés (.bso), récompenses et pourboires, liquidité commune et monétisation pratique. Tout cela sera alimenté par Bitsocial Chain, un<strong>solution d'application décentralisée</strong> pour les applications Bitsocial."
+        "description": "<strong>Une communication souveraine implique une monétisation souveraine.</strong> Sur votre propre nœud, c'est vous qui fixez les règles en matière d'argent : vos propres publicités, des pourboires envoyés de portefeuille à portefeuille, des frais pour publier, un accès pour les détenteurs de tokens. Les noms .bso décentralisés sont déjà en service sur Ethereum. Bitsocial Chain, une <strong>appchain L2 Ethereum</strong> à l'état de proposition, est la couche économique pour le reste : pourboires et paiements bon marché, récompenses, tokens communautaires et liquidité partagée entre toutes les applications Bitsocial."
       },
       "phase4": {
         "phase": "Phase 4",
         "title": "Échelle des économies Bitsocial",
-        "description": "L’étape suivante est le financement des écosystèmes et le pluralisme des infrastructures. <strong>Le RPC de Bitsocial Forge ne devrait pas être le seul RPC à succès</strong>: de nombreuses entreprises, équipes indépendantes, opérateurs anonymes et entités communautaires devraient créer RPCs, des services d'hébergement multimédia, de découverte, de modération et d'autres services au-dessus de Bitsocial. Le financement devrait faire avancer cette décentralisation, afin que les développeurs et les opérateurs puissent rivaliser pour rendre le réseau plus rapide, moins cher, plus fiable et plus difficile à capturer."
+        "description": "<strong>Bitsocial Forge ne devrait pas être la seule entreprise à succès sur Bitsocial.</strong> Entreprises, équipes indépendantes, opérateurs anonymes et communautés devraient se faire concurrence pour exploiter des RPC, de l'hébergement, des algorithmes de fil d'actualité, de la modération par IA, des médias et de la découverte. Chaque service reste remplaçable, si bien que les fournisseurs gagnent de l'argent en étant utiles et qu'aucun d'eux ne devient la nouvelle plateforme. Le financement devrait faire progresser ce pluralisme, en rendant le réseau plus rapide, moins cher, plus fiable et plus difficile à capturer."
       },
       "phase5": {
         "phase": "Phase 5",
         "title": "Décentraliser tous les médias sociaux",
-        "description": "Avec les applications principales, le RPCs public, les nœuds de profil, la découverte et la monétisation en place,<strong>Bitsocial peut financer et construire une longue traîne de clients sociaux</strong>: blogs, financement participatif, vidéo de créateur et <wetubeLink>alternative crédible à YouTube</wetubeLink>, expériences de niche et chaque format est trop tôt pour les quatre premières phases. Bitsocial Forge peut en construire certains, les clients centralisés peuvent également rivaliser, il n'est pas nécessaire qu'ils soient tous FOSS, et les subventions communautaires décentralisées peuvent financer autant de développeurs que possible."
+        "description": "Une fois les applications principales, l'hébergement, les fournisseurs de fils d'actualité et la monétisation en place, <strong>Bitsocial peut financer et construire la longue traîne des applications sociales</strong> : la vidéo de créateurs et une <wetubeLink>alternative crédible à YouTube</wetubeLink>, les wikis, l'hébergement de code, les blogs, le financement participatif et tous les formats pour lesquels il était trop tôt lors des quatre premières phases. Bitsocial Forge peut en construire certaines, les clients centralisés peuvent aussi rivaliser, elles n'ont pas toutes à être FOSS, et des subventions communautaires décentralisées peuvent financer autant de développeurs que possible."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Essayez Seedit",
       "buildYourOwn": "Construisez le vôtre"
     },
-    "subtitle": "Bitsocial gagne en attirant autant de constructeurs que possible. Gérez votre propre communauté imparable, développez votre propre application sociale décentralisée ou même lancez votre propre entreprise sur Bitsocial. La marée monte avec chaque constructeur.",
+    "subtitle": "Bitsocial est un seul réseau, pas une seule application. Chaque phase y ajoute un nouveau type d'application, si bien que chaque application démarre avec les utilisateurs et les communautés que les précédentes ont attirés. Gérez votre propre communauté imparable, créez votre propre application ou lancez une entreprise sur Bitsocial. La marée monte avec chaque constructeur.",
     "sectionLabel": "Plan directeur"
   },
   "home": {

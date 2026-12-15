@@ -380,31 +380,32 @@
         "phase": "第一阶段",
         "status": "进行中",
         "title": "分散图像板和论坛",
-        "description": "<strong>图片板是最简单的去中心化社交媒体形式</strong>：匿名发帖，很少有默认版块，并且没有个人资料图。 5chan 证明 Bitsocial 可以取代集中式图像板，同时消除全局管理员。",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink>将为Bitsocial应用程序推出首个非托管RPC服务。 <rpcLink>Forge RPC</rpcLink> 将允许用户远程管理节点，同时保留自托管或运行竞争性 RPC 基础设施的选项。 <strong>U用户将能够从mobile</strong>创建和管理势不可挡的p2p社区。",
-        "forumsDescription": "论坛添加了持久身份、帖子历史记录和社区管理。 Seedit 是用于 <strong>Reddit 风格讨论的第一个原型 Bitsocial 应用程序</strong>，而公共 RPC 使那些始终在线的 P2P 社区在任何地方都很实用。"
+        "description": "<strong>图像板和论坛是最容易去中心化的社交媒体</strong>：只有少数几个默认社区，也没有关注图谱。5chan 和 Seedit 如今已在网页、Android 和桌面端运行，没有公司服务器，也没有全局管理员。它们为这个网络带来第一批用户和社区。",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> 正在构建 <rpcLink>Forge RPC</rpcLink>，这是首个面向 Bitsocial 应用的非托管式节点托管服务：为每位用户和每个社区提供一个始终在线的节点，密钥则留在所有者自己手中。<strong>任何人都将能够用一部手机创建并运营一个不可阻挡的社区</strong>，而且任何人仍然可以自托管，或运行与之竞争的 RPC。",
+        "directoriesDescription": "两款应用都内置了<strong>目录</strong>：话题名称是一个由社区竞争的席位，而不是谁先占下就永远归谁的东西。排名第一的社区持有该名称，而失去名称不会删除任何内容。针对这些席位的点对点投票已经在测试网上运行。"
       },
       "phase2": {
         "phase": "第二阶段",
         "title": "让 Twitter/X 去中心化",
-        "description": "第二阶段应推出一个目标明确、去中心化的 Twitter/X 替代方案：帖子、回复、转发、关注、实时公共讨论，以及能够汇聚每个 Bitsocial 客户端网络效应的社区。<strong>它应当把以文字为主的公共讨论做到极致</strong>，同时让 RPC、信息流、实例、算法、广告和排序都可替换。",
-        "rpcNodes": "通过不拥有也不控制用户身份、个人资料或密钥的 RPC，每位用户仍可作为完整的 p2p 节点运行，而无需将所有权交给 RPC 提供商。任何人都应能随时迁移到自己的个人资料节点，并将其运行在包括 Raspberry Pi 在内的低配置设备上。",
-        "everythingApp": "Bitsocial Chain 可以将持久命名、支付、打赏、奖励和变现直接融入公共对话。"
+        "description": "Bitsocial 应用是一款专注的 Twitter/X 替代品：帖子、回复、转发、关注，以及实时的公共对话。它是 2027 年的主要目标，而且<strong>它一上线就进入一个已经拥有用户和社区的网络</strong>，因为所有 Bitsocial 应用共享同一批用户和社区。",
+        "rpcNodes": "每个个人资料都是一个独立的节点，因此你自己空间的规则和审核由你来定。非托管 RPC 让它保持在线，却并不拥有它；你也可以随时把个人资料迁移到自己的低配置设备上，哪怕是一台 Raspberry Pi。",
+        "status": "已启动",
+        "feedMarket": "<strong>信息流算法变成一个按钮。</strong>这款应用是开源代码，背后没有公司服务器，因此没有人能把一种排序强加给所有人。提供方竞相为你的信息流排序，而你可以选择其中一个、随时更换、运行自己的，或者关闭排序。"
       },
       "phase3": {
         "phase": "第三阶段",
         "title": "Bitsocial Chain 的上线",
-        "description": "为了去中心化所有社交媒体，Bitsocial 应用程序将需要杀手级功能和强大的网络效应：<strong>不可阻挡的金融结构</strong>，去中心化的Bitsocial域名（.bso），奖励和小费，共同的流动性和实用的货币化。所有这一切都将由 Bitsocial Chain 提供支持，Bitsocial Chain<strong>去中心化应用链解决方案</strong> 适用于 Bitsocial 应用程序。"
+        "description": "<strong>通信主权意味着变现主权。</strong>在你自己的节点上，关于钱的规则由你来定：你自己的广告、钱包对钱包直接发送的打赏、发帖费用、面向代币持有者的访问权限。去中心化的 .bso 名称已经在 Ethereum 上线。Bitsocial Chain 是一条拟议中的 <strong>Ethereum L2 应用链</strong>，它是其余部分的经济层：低成本的打赏和支付、奖励、社区代币，以及所有 Bitsocial 应用之间共享的流动性。"
       },
       "phase4": {
         "phase": "第四阶段",
         "title": "经济规模 Bitsocial",
-        "description": "下一层是生态系统融资和基础设施多元化。 <strong>Bitsocial Forge的RPC不应该是唯一成功的RPC</strong>：许多企业、独立团队、匿名运营商和社区实体应该在 Bitsocial 之上构建 RPCs、媒体托管、发现、审核和其他服务。资金应该推动去中心化的发展，这样开发商和运营商就可以竞争，让网络更快、更便宜、更可靠、更难被占领。"
+        "description": "<strong>Bitsocial Forge 不应该是 Bitsocial 上唯一成功的企业。</strong>公司、独立团队、匿名运营者和社区应当相互竞争，来运营 RPC、托管、信息流算法、AI 审核、媒体和发现服务。每项服务都始终可以被替换，因此提供方靠有用来赚钱，谁也不会成为新的平台。资金应当推动这种多元化向前发展，让网络更快、更便宜、更可靠，也更难被把持。"
       },
       "phase5": {
         "phase": "第五阶段",
         "title": "去中心化所有社交媒体",
-        "description": "有了核心应用程序、公共 RPCs、配置文件节点、发现和货币化，<strong>Bitsocial可以资助和建立社会客户的长尾</strong>：博客、众筹、创作者视频和<wetubeLink>可靠的 YouTube 替代方案</wetubeLink>、利基实验以及每种格式对于前四个阶段来说还为时过早。 Bitsocial Forge 可以构建其中一些，中心化客户端也可以竞争，它们不必全部是 FOSS，去中心化社区赠款可以为尽可能多的开发者提供资金。"
+        "description": "随着核心应用、托管、信息流提供方和变现就位，<strong>Bitsocial 可以资助并构建社交应用的长尾</strong>：创作者视频和一个可信的 <wetubeLink>YouTube 替代品</wetubeLink>、维基、代码托管、博客、众筹，以及所有对前四个阶段来说还为时过早的形式。Bitsocial Forge 可以构建其中一部分，中心化客户端也可以参与竞争，它们不必全都是 FOSS，而去中心化的社区资助可以为尽可能多的开发者提供资金。"
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "试试Seedit",
       "buildYourOwn": "建立你自己的"
     },
-    "subtitle": "Bitsocial 通过吸引尽可能多的建造者来获胜。运营您自己的不可阻挡的社区，开发您自己的去中心化社交应用程序，甚至在 Bitsocial 之上开展您自己的业务。潮水随着每一位建设者而上涨。",
+    "subtitle": "Bitsocial 是一个网络，而不是一个应用。每个阶段都会为它增添一种新的应用，因此每个应用一开始就拥有先前应用带来的用户和社区。运营你自己的不可阻挡的社区，构建你自己的应用，或者在 Bitsocial 之上创办一家企业。潮水随着每一位建设者而上涨。",
     "sectionLabel": "总体规划"
   },
   "home": {

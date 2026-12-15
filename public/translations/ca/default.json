@@ -380,31 +380,32 @@
         "phase": "Fase 1",
         "status": "En curs",
         "title": "Descentralitzar taulers d'imatges i fòrums",
-        "description": "<strong>Les imatges són la forma més senzilla de descentralitzar les xarxes socials</strong>: publicació anònima, pocs taulers predeterminats i cap gràfic de perfil. 5chan demostra que Bitsocial pot substituir els taulers d'imatges centralitzats alhora que elimina els administradors globals de l'equació.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> llançarà el primer servei RPC sense custòdia per a aplicacions Bitsocial. <rpcLink>Forge RPC</rpcLink> permetrà als usuaris gestionar nodes de forma remota, alhora que conserva l'opció d'acollir-se o executar la infraestructura RPC de la competència. Els usuaris de <strong>U podran crear i gestionar comunitats p2p imparables des del mòbil</strong>.",
-        "forumsDescription": "Els fòrums afegeixen identitats persistents, historial de publicacions i gestió de comunitats. Seedit és el primer prototip d'aplicació Bitsocial per a la discussió a l'estil <strong>Reddit</strong>, i RPC pública fa que les comunitats P2P estiguin sempre en funcionament des de qualsevol lloc."
+        "description": "<strong>Els taulers d'imatges i els fòrums són les xarxes socials més senzilles de descentralitzar</strong>: unes poques comunitats predeterminades i cap graf de seguidors. 5chan i Seedit funcionen avui al web, a Android i a l'escriptori, sense cap servidor d'empresa i sense administradors globals. Aporten a la xarxa els seus primers usuaris i comunitats.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> està construint <rpcLink>Forge RPC</rpcLink>, el primer allotjament sense custòdia per a aplicacions Bitsocial: un node sempre actiu per a cada usuari i cada comunitat, amb les claus en mans del propietari. <strong>Qualsevol persona podrà crear i gestionar una comunitat imparable des d'un telèfon</strong>, i tothom encara pot autoallotjar-se o gestionar un RPC competidor.",
+        "directoriesDescription": "Totes dues aplicacions inclouen <strong>directoris</strong>: el nom d'un tema és una plaça per la qual competeixen les comunitats, no una cosa que la primera persona que el reclama es queda per sempre. La comunitat classificada en primer lloc té el nom, i perdre'l no esborra res. La votació d'igual a igual per aquestes places ja funciona en una testnet."
       },
       "phase2": {
         "phase": "Fase 2",
         "title": "Descentralitzar Twitter/X",
-        "description": "La fase 2 hauria de llançar una alternativa a Twitter/X descentralitzada i amb un objectiu clar: publicacions, respostes, republicacions, seguiments, conversa pública en temps real i comunitats capaces d'aprofitar els efectes de xarxa de tots els clients de Bitsocial. <strong>Hauria de fer que la conversa pública centrada en el text funcioni excepcionalment bé</strong>, tot mantenint substituïbles els RPC, els canals, les instàncies, els algorismes, els anuncis i la classificació.",
-        "rpcNodes": "Mitjançant un servei RPC que no adquireix mai la propietat ni el control sobre la identitat, el perfil o les claus de l'usuari, cada usuari pot continuar actuant com un node p2p complet sense cedir la propietat al proveïdor d'RPC. Tothom hauria de poder passar al seu propi node de perfil en una màquina de prestacions modestes, inclòs un Raspberry Pi, quan vulgui.",
-        "everythingApp": "Bitsocial Chain pot incorporar noms duradors, pagaments, propines, reconeixements i monetització directament a la conversa pública."
+        "description": "L'aplicació Bitsocial és una alternativa a Twitter/X centrada en l'essencial: publicacions, respostes, republicacions, seguiments i conversa pública en temps real. És l'objectiu principal per al 2027, i <strong>es llança en una xarxa que ja té usuaris i comunitats</strong>, perquè totes les aplicacions Bitsocial comparteixen els mateixos.",
+        "rpcNodes": "Cada perfil és el seu propi node, de manera que ets tu qui fixa les regles i la moderació del teu propi espai. Un RPC sense custòdia el manté en línia sense ser-ne el propietari, i pots traslladar el teu perfil a la teva pròpia màquina de prestacions modestes, fins i tot un Raspberry Pi, quan vulguis.",
+        "status": "Iniciada",
+        "feedMarket": "<strong>L'algorisme del feed es converteix en un botó.</strong> L'aplicació és codi obert sense cap servidor d'empresa al darrere, de manera que ningú no pot imposar una única classificació a tothom. Els proveïdors competeixen per classificar el teu feed, i tu en tries un, el canvies, executes el teu propi o desactives la classificació."
       },
       "phase3": {
         "phase": "Fase 3",
         "title": "Llançament de Bitsocial Chain",
-        "description": "Per tal de descentralitzar totes les xarxes socials, les aplicacions Bitsocial necessitaran funcions assassines i efectes de xarxa forts:<strong>estructures financeres imparables</strong>, dominis Bitsocial descentralitzats (.bso), premis i propina, liquiditat comuna i monetització pràctica. Tot això serà impulsat per Bitsocial Chain, a<strong>solució d'appchain descentralitzada</strong> per a les aplicacions Bitsocial."
+        "description": "<strong>Una comunicació sobirana vol dir una monetització sobirana.</strong> Al teu propi node, ets tu qui fixa les regles dels diners: els teus propis anuncis, propines enviades de cartera a cartera, una tarifa per publicar, accés per als titulars de tokens. Els noms .bso descentralitzats ja estan actius a Ethereum. Bitsocial Chain, una <strong>appchain L2 d'Ethereum</strong> en fase de proposta, és la capa econòmica per a la resta: propines i pagaments barats, premis, tokens comunitaris i liquiditat compartida entre totes les aplicacions Bitsocial."
       },
       "phase4": {
         "phase": "Fase 4",
         "title": "Economies d'escala Bitsocial",
-        "description": "La següent capa és el finançament dels ecosistemes i el pluralisme d'infraestructures. <strong>El RPC de Bitsocial Forge no hauria de ser l'únic RPC reeixit</strong>: moltes empreses, equips independents, operadors anònims i entitats de la comunitat haurien de crear RPCs, allotjament de mitjans, descobriment, moderació i altres serveis a sobre de Bitsocial. El finançament hauria d'impulsar aquesta descentralització, de manera que els desenvolupadors i els operadors puguin competir per fer que la xarxa sigui més ràpida, més barata, més fiable i més difícil de capturar."
+        "description": "<strong>Bitsocial Forge no hauria de ser l'únic negoci d'èxit a Bitsocial.</strong> Empreses, equips independents, operadors anònims i comunitats haurien de competir per gestionar RPC, allotjament, algorismes de feed, moderació amb IA, mitjans i descobriment. Cada servei continua sent substituïble, de manera que els proveïdors obtenen ingressos sent útils i cap d'ells es converteix en la nova plataforma. El finançament hauria d'impulsar aquest pluralisme, fent que la xarxa sigui més ràpida, més barata, més fiable i més difícil de capturar."
       },
       "phase5": {
         "phase": "Fase 5",
         "title": "Descentralitzar totes les xarxes socials",
-        "description": "Amb les aplicacions bàsiques, RPCs públics, nodes de perfil, descobriment i monetització al seu lloc,<strong>Bitsocial pot finançar i construir la llarga cua dels clients socials</strong>: blocs, finançament col·lectiu, vídeo del creador i una <wetubeLink>alternativa creïble a YouTube</wetubeLink>, experiments de nínxol i tots els formats massa aviat per a les quatre primeres fases. Bitsocial Forge pot crear-ne alguns, els clients centralitzats també poden competir, no tots han de ser FOSS i les subvencions comunitàries descentralitzades poden finançar tants desenvolupadors com sigui possible."
+        "description": "Amb les aplicacions principals, l'allotjament, els proveïdors de feeds i la monetització en marxa, <strong>Bitsocial pot finançar i construir la llarga cua de les aplicacions socials</strong>: vídeo de creadors i una <wetubeLink>alternativa creïble a YouTube</wetubeLink>, wikis, allotjament de codi, blogs, finançament col·lectiu i tots els formats per als quals era massa aviat en les quatre primeres fases. Bitsocial Forge en pot construir algunes, els clients centralitzats també poden competir, no totes han de ser FOSS, i les subvencions comunitàries descentralitzades poden finançar tants desenvolupadors com sigui possible."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Prova Seedit",
       "buildYourOwn": "Construeix el teu propi"
     },
-    "subtitle": "Bitsocial guanya atraient tants constructors com sigui possible. Dirigeix ​​la teva pròpia comunitat imparable, desenvolupa la teva pròpia aplicació social descentralitzada o, fins i tot, llança el teu propi negoci a sobre de Bitsocial. La marea puja amb cada constructor.",
+    "subtitle": "Bitsocial és una sola xarxa, no una sola aplicació. Cada fase hi afegeix un nou tipus d'aplicació, de manera que cada aplicació comença amb els usuaris i les comunitats que han portat les anteriors. Gestiona la teva pròpia comunitat imparable, crea la teva pròpia aplicació o munta un negoci sobre Bitsocial. La marea puja amb cada constructor.",
     "sectionLabel": "Pla director"
   },
   "home": {

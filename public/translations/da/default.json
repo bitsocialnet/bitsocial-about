@@ -380,31 +380,32 @@
         "phase": "Fase 1",
         "status": "Løbende",
         "title": "Decentraliser imageboards og fora",
-        "description": "<strong>Imageboards er den enkleste form for sociale medier at decentralisere</strong>: anonymt opslag, få standardtavler og ingen profilgraf. 5chan beviser, at Bitsocial kan erstatte centraliserede imageboards og samtidig fjerne globale administratorer fra ligningen.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> vil lancere den første ikke-frihedsberøvede RPC-tjeneste til Bitsocial-apps. <rpcLink>Forge RPC</rpcLink> vil lade brugere fjernadministrere noder, mens de bevarer muligheden for selv at hoste eller køre konkurrerende RPC-infrastruktur. <strong>Usere vil være i stand til at oprette og administrere ustoppelige p2p-fællesskaber fra mobile</strong>.",
-        "forumsDescription": "Fora tilføjer vedvarende identiteter, posthistorik og fællesskabsadministration. Seedit er den første prototype Bitsocial-app til <strong>Reddit-lignende diskussion</strong>, og offentlige RPC gør disse P2P-fællesskaber, der altid er på, praktiske hvor som helst."
+        "description": "<strong>Imageboards og fora er de sociale medier, der er nemmest at decentralisere</strong>: nogle få standardfællesskaber og ingen følgegraf. 5chan og Seedit kører i dag på web, Android og desktop, uden virksomhedsserver og uden globale administratorer. De giver netværket dets første brugere og fællesskaber.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> er ved at bygge <rpcLink>Forge RPC</rpcLink>, den første non-custodial hosting til Bitsocial-apps: en node, der altid er online, til hver bruger og hvert fællesskab, mens nøglerne bliver i ejerens hænder. <strong>Alle vil kunne oprette og drive et ustoppeligt fællesskab fra en telefon</strong>, og alle kan stadig hoste selv eller drive en konkurrerende RPC.",
+        "directoriesDescription": "Begge apps har <strong>kataloger</strong>: et emnenavn er en plads, som fællesskaber konkurrerer om, ikke noget, som den første, der gør krav på det, beholder for evigt. Det fællesskab, der er rangeret først, har navnet, og intet bliver slettet, hvis det mister det. Peer-to-peer-afstemning om de pladser kører allerede på et testnet."
       },
       "phase2": {
         "phase": "Fase 2",
         "title": "Decentraliser Twitter/X",
-        "description": "Fase 2 bør lancere et fokuseret, decentraliseret alternativ til Twitter/X: opslag, svar, genopslag, følgerelationer, offentlig samtale i realtid og fællesskaber, der kan samle netværkseffekter fra alle Bitsocial-klienter. <strong>Det bør få tekstcentreret offentlig samtale til at fungere usædvanligt godt</strong>, samtidig med at RPC'er, feeds, instanser, algoritmer, annoncer og rangering kan udskiftes.",
-        "rpcNodes": "Via en RPC-tjeneste, der aldrig får ejerskab af eller kontrol over brugerens identitet, profil eller nøgler, kan hver bruger fortsat fungere som en fuldgyldig p2p-node uden at overlade ejerskabet til RPC-udbyderen. Alle bør når som helst kunne flytte til deres egen profilnode på en maskine med beskedne specifikationer, også en Raspberry Pi.",
-        "everythingApp": "Bitsocial Chain kan bringe varige navne, betalinger, drikkepenge, belønninger og indtjening direkte ind i den offentlige samtale."
+        "description": "Bitsocial-appen er et fokuseret alternativ til Twitter/X: opslag, svar, genopslag, at følge andre og offentlig samtale i realtid. Den er hovedmålet for 2027, og <strong>den lanceres i et netværk, der allerede har brugere og fællesskaber</strong>, fordi alle Bitsocial-apps deler de samme.",
+        "rpcNodes": "Hver profil er sin egen node, så du bestemmer reglerne og moderationen i dit eget rum. En non-custodial RPC holder den online uden at eje den, og du kan flytte din profil til din egen maskine med beskedne specifikationer, selv en Raspberry Pi, når du vil.",
+        "status": "Påbegyndt",
+        "feedMarket": "<strong>Feedalgoritmen bliver en knap.</strong> Appen er open source-kode uden nogen virksomhedsserver bag sig, så ingen kan påtvinge alle én rangering. Udbydere konkurrerer om at rangere dit feed, og du vælger en, skifter, kører din egen eller slår rangering fra."
       },
       "phase3": {
         "phase": "Fase 3",
         "title": "Lancering af Bitsocial Chain",
-        "description": "For at decentralisere alle sociale medier, har Bitsocial apps brug for dræbende funktioner og stærke netværkseffekter:<strong>ustoppelige finansielle strukturer</strong>, decentraliserede Bitsocial-domæner (.bso), priser og drikkepenge, fælles likviditet og praktisk indtægtsgenerering. Alt dette vil blive drevet af Bitsocial Chain, en<strong>decentraliseret appchain-løsning</strong> til Bitsocial apps."
+        "description": "<strong>Suveræn kommunikation betyder suveræn monetisering.</strong> På din egen node bestemmer du reglerne for penge: dine egne annoncer, drikkepenge sendt fra wallet til wallet, et gebyr for at slå noget op, adgang for tokenindehavere. Decentraliserede .bso-navne er allerede live på Ethereum. Bitsocial Chain, en foreslået <strong>Ethereum L2-appchain</strong>, er det økonomiske lag for resten: billige drikkepenge og betalinger, belønninger, fællesskabstokens og fælles likviditet på tværs af alle Bitsocial-apps."
       },
       "phase4": {
         "phase": "Fase 4",
         "title": "Skala Bitsocial økonomier",
-        "description": "Det næste lag er økosystemfinansiering og infrastrukturpluralisme. <strong>Bitsocial Forge's RPC burde ikke være den eneste succesfulde RPC</strong>: mange virksomheder, uafhængige teams, anonyme operatører og samfundsenheder bør bygge RPCs, mediehosting, opdagelse, moderering og andre tjenester oven på Bitsocial. Finansiering bør skubbe den decentralisering fremad, så udviklere og operatører kan konkurrere om at gøre netværket hurtigere, billigere, mere pålideligt og sværere at fange."
+        "description": "<strong>Bitsocial Forge bør ikke være den eneste succesfulde virksomhed på Bitsocial.</strong> Virksomheder, uafhængige teams, anonyme operatører og fællesskaber bør konkurrere om at drive RPC'er, hosting, feedalgoritmer, AI-moderation, medier og opdagelse. Enhver tjeneste forbliver udskiftelig, så udbydere tjener penge ved at være nyttige, og ingen af dem bliver den nye platform. Finansiering bør drive den pluralisme fremad og gøre netværket hurtigere, billigere, mere pålideligt og sværere at kapre."
       },
       "phase5": {
         "phase": "Fase 5",
         "title": "Decentraliser alle sociale medier",
-        "description": "Med kerneapps, offentlige RPCs, profilknuder, opdagelse og indtægtsgenerering på plads,<strong>Bitsocial kan finansiere og bygge den lange hale af sociale klienter</strong>: blogging, crowdfunding, skabervideo og et troværdigt <wetubeLink>YouTube-alternativ</wetubeLink>, nicheeksperimenter og hvert format for tidligt til de første fire faser. Bitsocial Forge kan bygge nogle af dem, centraliserede kunder kan også konkurrere, de behøver ikke alle at være FOSS, og decentraliserede fællesskabstilskud kan finansiere så mange udviklere som muligt."
+        "description": "Med kerneapps, hosting, feedudbydere og monetisering på plads <strong>kan Bitsocial finansiere og bygge den lange hale af sociale apps</strong>: video fra indholdsskabere og et troværdigt <wetubeLink>YouTube-alternativ</wetubeLink>, wikier, kodehosting, blogging, crowdfunding og alle de formater, som det er for tidligt til i de første fire faser. Bitsocial Forge kan bygge nogle af dem, centraliserede klienter kan også konkurrere, de behøver ikke alle at være FOSS, og decentraliserede fællesskabstilskud kan finansiere så mange udviklere som muligt."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Prøv Seedit",
       "buildYourOwn": "Byg din egen"
     },
-    "subtitle": "Bitsocial vinder ved at tiltrække så mange bygherrer som muligt. Kør dit eget ustoppelige fællesskab, udvikle din egen decentraliserede sociale app, eller start din egen virksomhed oven på Bitsocial. Tidevandet stiger med hver bygherre.",
+    "subtitle": "Bitsocial er ét netværk, ikke én app. Hver fase føjer en ny slags app til det, så hver app starter med de brugere og fællesskaber, som de tidligere har bragt ind. Driv dit eget ustoppelige fællesskab, byg din egen app, eller start en virksomhed oven på Bitsocial. Tidevandet stiger med hver bygherre.",
     "sectionLabel": "Masterplan"
   },
   "home": {

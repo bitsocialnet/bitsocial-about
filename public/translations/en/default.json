@@ -492,31 +492,32 @@
         "phase": "Phase 1",
         "status": "Ongoing",
         "title": "Decentralize imageboards and forums",
-        "description": "<strong>Imageboards are the simplest form of social media to decentralize</strong>: anonymous posting, few default boards, and no profile graph. 5chan proves Bitsocial can replace centralized imageboards while removing global admins from the equation.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> will launch the first non-custodial RPC service for Bitsocial apps. <rpcLink>Forge RPC</rpcLink> will let users manage nodes remotely, while preserving the option to self-host or run competing RPC infrastructure. <strong>Users will be able to create and manage unstoppable p2p communities from mobile</strong>.",
-        "forumsDescription": "Forums add persistent identities, post history, and community management. Seedit is the first prototype Bitsocial app for <strong>Reddit-style discussion</strong>, and public RPC makes those always-on P2P communities practical from anywhere."
+        "description": "<strong>Imageboards and forums are the simplest social media to decentralize</strong>: a few default communities and no follow graph. 5chan and Seedit run today on web, Android, and desktop, with no company server and no global admins. They bring the network its first users and communities.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> is building <rpcLink>Forge RPC</rpcLink>, the first non-custodial hosting for Bitsocial apps: an always-on node for every user and community, with the keys left in the owner's hands. <strong>Anyone will be able to create and run an unstoppable community from a phone</strong>, and anyone can still self-host or run a competing RPC.",
+        "directoriesDescription": "Both apps ship <strong>directories</strong>: a topic name is a slot that communities compete for, not something the first person to claim it keeps forever. The community ranked first holds the name, and losing it deletes nothing. Peer-to-peer voting for those slots already runs on a testnet."
       },
       "phase2": {
         "phase": "Phase 2",
         "title": "Decentralize Twitter/X",
-        "description": "Phase 2 should launch a focused, decentralized alternative to Twitter/X: posts, replies, reposts, follows, real-time public conversation, and communities that can pull network effects from every Bitsocial client. <strong>It should make text-first public conversation work exceptionally well</strong>, while keeping RPCs, feeds, instances, algorithms, ads, and ranking replaceable.",
-        "rpcNodes": "Through non-custodial RPC, each user can still act as a full p2p node without trusting the RPC with ownership. Anyone should be able to move to their own profile node on a low-spec machine, including a Raspberry Pi, whenever they want.",
-        "everythingApp": "Bitsocial Chain can bring durable naming, payments, tipping, awards, and monetization directly into public conversation."
+        "description": "The Bitsocial app is a focused alternative to Twitter/X: posts, replies, reposts, follows, and real-time public conversation. It is the main goal for 2027, and <strong>it launches into a network that already has users and communities</strong>, because every Bitsocial app shares the same ones.",
+        "rpcNodes": "Every profile is its own node, so you set the rules and the moderation for your own space. A non-custodial RPC keeps it online without owning it, and you can move your profile to your own low-spec machine, even a Raspberry Pi, whenever you want.",
+        "status": "Started",
+        "feedMarket": "<strong>The feed algorithm becomes a button.</strong> The app is open-source code with no company server behind it, so nobody can force one ranking on everyone. Providers compete to rank your feed, and you pick one, switch, run your own, or turn ranking off."
       },
       "phase3": {
         "phase": "Phase 3",
         "title": "Launch Bitsocial Chain",
-        "description": "In order to decentralize all social media, Bitsocial apps will need killer features and strong network effects: <strong>unstoppable financial structures</strong>, decentralized Bitsocial domains (.bso), awards and tipping, common liquidity, and practical monetization. All of this will be powered by Bitsocial Chain, the proposed <strong>Ethereum L2 appchain economic layer</strong> for Bitsocial apps."
+        "description": "<strong>Sovereign communication means sovereign monetization.</strong> On your own node, you set the rules for money: your own ads, tips sent wallet to wallet, a fee to post, access for token holders. Decentralized .bso names are already live on Ethereum. Bitsocial Chain, a proposed <strong>Ethereum L2 appchain</strong>, is the economic layer for the rest: cheap tips and payments, awards, community tokens, and shared liquidity across every Bitsocial app."
       },
       "phase4": {
         "phase": "Phase 4",
         "title": "Scale Bitsocial economies",
-        "description": "The next layer is ecosystem funding and infrastructure pluralism. <strong>Bitsocial Forge's RPC should not be the only successful RPC</strong>: many businesses, independent teams, anonymous operators, and community entities should build RPCs, media hosting, discovery, moderation, and other services on top of Bitsocial. Funding should push that decentralization forward, so developers and operators can compete to make the network faster, cheaper, more reliable, and harder to capture."
+        "description": "<strong>Bitsocial Forge should not be the only successful business on Bitsocial.</strong> Companies, independent teams, anonymous operators, and communities should compete to run RPCs, hosting, feed algorithms, AI moderation, media, and discovery. Every service stays replaceable, so providers earn by being useful and none of them becomes the new platform. Funding should push that pluralism forward, making the network faster, cheaper, more reliable, and harder to capture."
       },
       "phase5": {
         "phase": "Phase 5",
         "title": "Decentralize all social media",
-        "description": "With the core apps, public RPCs, profile nodes, discovery, and monetization in place, <strong>Bitsocial can fund and build the long tail of social clients</strong>: blogging, crowdfunding, creator video and a credible <wetubeLink>YouTube alternative</wetubeLink>, niche experiments, and every format too early for the first four phases. Bitsocial Forge can build some of them, centralized clients can compete too, they do not all have to be FOSS, and decentralized community grants can fund as many developers as possible."
+        "description": "With the core apps, hosting, feed providers, and monetization in place, <strong>Bitsocial can fund and build the long tail of social apps</strong>: creator video and a credible <wetubeLink>YouTube alternative</wetubeLink>, wikis, code hosting, blogging, crowdfunding, and every format too early for the first four phases. Bitsocial Forge can build some of them, centralized clients can compete too, they do not all have to be FOSS, and decentralized community grants can fund as many developers as possible."
       }
     },
     "cta": {
@@ -525,7 +526,7 @@
       "trySeedit": "Try Seedit",
       "buildYourOwn": "Build your own"
     },
-    "subtitle": "Bitsocial wins by attracting as many builders as possible. Run your own unstoppable community, develop your own decentralized social app, or even launch your own business on top of Bitsocial. The tide rises with every builder.",
+    "subtitle": "Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial. The tide rises with every builder.",
     "sectionLabel": "Master Plan"
   },
   "faq": {

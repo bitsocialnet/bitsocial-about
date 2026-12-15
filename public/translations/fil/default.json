@@ -380,31 +380,32 @@
         "phase": "Phase 1",
         "status": "Patuloy",
         "title": "I-desentralisa ang mga imageboard at forum",
-        "description": "<strong>Ang mga imageboard ay ang pinakasimpleng anyo ng social media upang i-desentralisa</strong>: anonymous na pag-post, ilang default na board, at walang profile graph. Pinatunayan ng 5chan na kayang palitan ng Bitsocial ang mga sentralisadong imageboard habang inaalis ang mga pandaigdigang admin mula sa equation.",
-        "rpcDescription": "Ilulunsad ng <forgeLink>Bitsocial Forge</forgeLink> ang unang hindi-custodial na serbisyo ng RPC para sa Bitsocial app. Hahayaan ng <rpcLink>Forge RPC</rpcLink> ang mga user na pamahalaan ang mga node nang malayuan, habang pinapanatili ang opsyong mag-self-host o magpatakbo ng nakikipagkumpitensyang imprastraktura ng RPC. Ang mga <strong>Users ay makakagawa at makakapamahala ng hindi mapigilang p2p na komunidad mula sa mobile</strong>.",
-        "forumsDescription": "Ang mga forum ay nagdaragdag ng patuloy na pagkakakilanlan, kasaysayan ng post, at pamamahala ng komunidad. Ang Seedit ay ang unang prototype na Bitsocial app para sa <strong>Reddit-style na talakayan</strong>, at ginagawa ng pampublikong RPC na praktikal ang mga komunidad na palaging nasa P2P kahit saan."
+        "description": "<strong>Ang mga imageboard at forum ang pinakasimpleng social media na i-desentralisa</strong>: iilang default na komunidad at walang follow graph. Tumatakbo na ngayon ang 5chan at Seedit sa web, Android, at desktop, nang walang server ng kumpanya at walang mga pandaigdigang admin. Sila ang nagdadala sa network ng mga unang user at komunidad nito.",
+        "rpcDescription": "Binubuo ng <forgeLink>Bitsocial Forge</forgeLink> ang <rpcLink>Forge RPC</rpcLink>, ang unang non-custodial na hosting para sa mga Bitsocial app: isang laging-online na node para sa bawat user at komunidad, habang nananatili ang mga key sa kamay ng may-ari. <strong>Sinuman ay makakagawa at makakapagpatakbo ng hindi mapipigilang komunidad mula sa telepono</strong>, at sinuman ay maaari pa ring mag-self-host o magpatakbo ng kakumpitensyang RPC.",
+        "directoriesDescription": "May kasamang <strong>mga direktoryo</strong> ang parehong app: ang pangalan ng paksa ay isang puwestong pinaglalabanan ng mga komunidad, hindi bagay na habambuhay na hawak ng unang umangkin dito. Ang komunidad na nangunguna sa ranggo ang may hawak ng pangalan, at walang nabubura kapag nawala ito. Tumatakbo na sa isang testnet ang peer-to-peer na botohan para sa mga puwestong iyon."
       },
       "phase2": {
         "phase": "Phase 2",
         "title": "I-desentralisa ang Twitter/X",
-        "description": "Sa Phase 2, dapat ilunsad ang isang nakatuon at desentralisadong alternatibo sa Twitter/X: mga post, tugon, muling pag-post, pag-follow, real-time na pampublikong usapan, at mga komunidad na kayang gamitin ang mga epekto ng network mula sa bawat Bitsocial client. <strong>Dapat nitong gawing napakahusay ang pampublikong usapang inuuna ang teksto</strong>, habang nananatiling napapalitan ang mga RPC, feed, instance, algorithm, ad, at ranking.",
-        "rpcNodes": "Sa pamamagitan ng RPC na hindi kailanman nagkakaroon ng pagmamay-ari o kontrol sa pagkakakilanlan, profile, o mga key ng user, maaari pa ring gumana ang bawat user bilang isang ganap na p2p node nang hindi ibinibigay ang pagmamay-ari sa RPC provider. Dapat makalipat ang sinuman sa sarili nilang profile node sa isang low-spec na makina, kabilang ang Raspberry Pi, anumang oras na gusto nila.",
-        "everythingApp": "Maaaring direktang dalhin ng Bitsocial Chain sa pampublikong usapan ang pangmatagalang mga pangalan, bayad, tip, parangal, at pagkakakitaan."
+        "description": "Ang Bitsocial app ay isang nakatuong alternatibo sa Twitter/X: mga post, tugon, repost, pag-follow, at real-time na pampublikong usapan. Ito ang pangunahing layunin para sa 2027, at <strong>ilulunsad ito sa isang network na mayroon nang mga user at komunidad</strong>, dahil iisa ang mga user at komunidad na pinagsasaluhan ng bawat Bitsocial app.",
+        "rpcNodes": "Bawat profile ay sarili nitong node, kaya ikaw ang nagtatakda ng mga patakaran at ng moderation para sa sarili mong espasyo. Pinapanatili itong online ng isang non-custodial na RPC nang hindi ito inaangkin, at maaari mong ilipat ang profile mo sa sarili mong low-spec na makina, kahit sa isang Raspberry Pi, kailan mo man gusto.",
+        "status": "Nasimulan na",
+        "feedMarket": "<strong>Nagiging isang button ang feed algorithm.</strong> Ang app ay open-source na code na walang server ng kumpanya sa likod nito, kaya walang makakapagpilit ng iisang ranking sa lahat. Nagkukumpitensya ang mga provider para i-rank ang feed mo, at ikaw ang pumipili ng isa, lumilipat, nagpapatakbo ng sarili mo, o nag-o-off ng ranking."
       },
       "phase3": {
         "phase": "Phase 3",
         "title": "Paglulunsad ng Bitsocial Chain",
-        "description": "Upang ma-desentralisa ang lahat ng social media, ang Bitsocial app ay mangangailangan ng mga pamatay na feature at malalakas na epekto sa network:<strong>hindi mapigilan na mga istrukturang pinansyal</strong>, mga desentralisadong Bitsocial domain (.bso), mga parangal at tipping, karaniwang liquidity, at praktikal na monetization. Ang lahat ng ito ay papaganahin ng Bitsocial Chain, a<strong>desentralisadong solusyon sa appchain</strong> para sa Bitsocial apps."
+        "description": "<strong>Ang soberanong komunikasyon ay nangangahulugan ng soberanong monetization.</strong> Sa sarili mong node, ikaw ang nagtatakda ng mga patakaran sa pera: sarili mong mga ad, mga tip na ipinapadala mula wallet patungong wallet, bayad para makapag-post, access para sa mga may hawak ng token. Live na sa Ethereum ang mga desentralisadong .bso na pangalan. Ang Bitsocial Chain, isang iminumungkahing <strong>Ethereum L2 appchain</strong>, ang pang-ekonomiyang layer para sa iba pa: murang mga tip at bayad, mga parangal, mga token ng komunidad, at pinagsasaluhang liquidity sa bawat Bitsocial app."
       },
       "phase4": {
         "phase": "Phase 4",
         "title": "I-scale ang Bitsocial na ekonomiya",
-        "description": "Ang susunod na layer ay ang pagpopondo ng ecosystem at pluralism ng imprastraktura. <strong>Ang Bitsocial Forge ng RPC ay hindi dapat ang tanging matagumpay na RPC</strong>: maraming negosyo, independent team, anonymous na operator, at community entity ang dapat bumuo ng RPCs, media hosting, discovery, moderation, at iba pang serbisyo sa ibabaw ng Bitsocial. Dapat itulak ng pagpopondo ang desentralisasyong iyon, upang ang mga developer at operator ay maaaring makipagkumpitensya upang gawing mas mabilis, mas mura, mas maaasahan, at mas mahirap makuha ang network."
+        "description": "<strong>Hindi dapat ang Bitsocial Forge lang ang matagumpay na negosyo sa Bitsocial.</strong> Dapat magkumpitensya ang mga kumpanya, independent na team, anonymous na operator, at komunidad sa pagpapatakbo ng mga RPC, hosting, feed algorithm, AI moderation, media, at discovery. Nananatiling napapalitan ang bawat serbisyo, kaya kumikita ang mga provider sa pagiging kapaki-pakinabang at wala sa kanila ang nagiging bagong platform. Dapat itulak ng pagpopondo ang pluralismong iyon, para gawing mas mabilis, mas mura, mas maaasahan, at mas mahirap sakupin ang network."
       },
       "phase5": {
         "phase": "Phase 5",
         "title": "I-desentralisa ang lahat ng social media",
-        "description": "Gamit ang mga pangunahing app, pampublikong RPCs, mga profile node, pagtuklas, at monetization sa lugar,<strong>Maaaring pondohan at itayo ng Bitsocial ang mahabang buntot ng mga social na kliyente</strong>: blogging, crowdfunding, creator video at isang mapagkakatiwalaang <wetubeLink>alternatibong YouTube</wetubeLink>, mga angkop na eksperimento, at bawat format na masyadong maaga para sa unang apat na yugto. Ang Bitsocial Forge ay maaaring bumuo ng ilan sa mga ito, ang mga sentralisadong kliyente ay maaari ding makipagkumpitensya, hindi lahat sila ay kailangang maging FOSS, at ang mga desentralisadong gawad ng komunidad ay maaaring pondohan ang pinakamaraming developer hangga't maaari."
+        "description": "Kapag nakalatag na ang mga pangunahing app, hosting, feed provider, at monetization, <strong>kayang pondohan at buuin ng Bitsocial ang mahabang buntot (long tail) ng mga social app</strong>: creator video at isang kapani-paniwalang <wetubeLink>alternatibo sa YouTube</wetubeLink>, mga wiki, code hosting, blogging, crowdfunding, at bawat format na masyado pang maaga para sa unang apat na phase. Maaaring buuin ng Bitsocial Forge ang ilan sa mga ito, maaari ring makipagkumpitensya ang mga sentralisadong client, hindi kailangang FOSS ang lahat ng ito, at maaaring pondohan ng mga desentralisadong grant ng komunidad ang pinakamaraming developer hangga't maaari."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Subukan ang Seedit",
       "buildYourOwn": "Bumuo ng iyong sarili"
     },
-    "subtitle": "Nanalo ang Bitsocial sa pamamagitan ng pag-akit ng maraming builder hangga't maaari. Patakbuhin ang sarili mong hindi mapipigilan na komunidad, bumuo ng sarili mong desentralisadong social app, o ilunsad ang sarili mong negosyo sa ibabaw ng Bitsocial. Ang pagtaas ng tubig sa bawat tagabuo.",
+    "subtitle": "Ang Bitsocial ay isang network, hindi isang app. Bawat phase ay nagdaragdag dito ng bagong uri ng app, kaya nagsisimula ang bawat app na may mga user at komunidad na dinala ng mga nauna. Patakbuhin ang sarili mong hindi mapipigilang komunidad, bumuo ng sarili mong app, o magsimula ng negosyo sa ibabaw ng Bitsocial. Ang pagtaas ng tubig sa bawat tagabuo.",
     "sectionLabel": "Master Plan"
   },
   "home": {

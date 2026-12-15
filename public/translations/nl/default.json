@@ -380,31 +380,32 @@
         "phase": "Fase 1",
         "status": "Lopend",
         "title": "Decentraliseer imageboards en forums",
-        "description": "<strong>Imageboards zijn de eenvoudigste vorm van sociale media om te decentraliseren</strong>: anoniem posten, weinig standaardborden en geen profielgrafiek. 5chan bewijst dat Bitsocial gecentraliseerde imageboards kan vervangen en tegelijkertijd globale beheerders uit de vergelijking kan verwijderen.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> lanceert de eerste niet-bewarende RPC-service voor Bitsocial-apps. Met <rpcLink>Forge RPC</rpcLink> kunnen gebruikers knooppunten op afstand beheren, terwijl de mogelijkheid behouden blijft om zelf een concurrerende RPC-infrastructuur te hosten of uit te voeren. <strong>Gebruikers kunnen onstuitbare p2p-gemeenschappen creëren en beheren vanaf mobile</strong>.",
-        "forumsDescription": "Forums voegen persistente identiteiten, postgeschiedenis en communitybeheer toe. Seedit is het eerste prototype van de Bitsocial-app voor <strong>Reddit-achtige discussie</strong>, en de openbare RPC maakt de altijd actieve P2P-communities overal praktisch."
+        "description": "<strong>Imageboards en forums zijn de eenvoudigste sociale media om te decentraliseren</strong>: een paar standaardcommunity's en geen volggraaf. 5chan en Seedit draaien vandaag op het web, Android en desktop, zonder bedrijfsserver en zonder globale beheerders. Ze brengen het netwerk zijn eerste gebruikers en community's.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> bouwt aan <rpcLink>Forge RPC</rpcLink>, de eerste niet-bewarende hosting voor Bitsocial-apps: een knooppunt dat altijd online is voor elke gebruiker en elke community, waarbij de sleutels in handen van de eigenaar blijven. <strong>Iedereen zal vanaf een telefoon een onstuitbare community kunnen aanmaken en beheren</strong>, en iedereen kan nog steeds zelf hosten of een concurrerende RPC draaien.",
+        "directoriesDescription": "Beide apps bevatten <strong>directory's</strong>: een onderwerpnaam is een plek waar community's om strijden, niet iets wat de eerste persoon die hem claimt voor altijd houdt. De community die als eerste is gerangschikt, heeft de naam in handen, en bij verlies ervan wordt er niets verwijderd. Peer-to-peer stemmen om die plekken draait al op een testnet."
       },
       "phase2": {
         "phase": "Fase 2",
         "title": "Twitter/X decentraliseren",
-        "description": "Fase 2 moet een gericht, gedecentraliseerd alternatief voor Twitter/X lanceren: berichten, reacties, reposts, volgen, realtime openbare gesprekken en communities die de netwerkeffecten van elke Bitsocial-client kunnen benutten. <strong>Het moet tekstgerichte openbare gesprekken uitzonderlijk goed laten werken</strong>, terwijl RPC's, feeds, instanties, algoritmen, advertenties en rangschikking vervangbaar blijven.",
-        "rpcNodes": "Via een RPC-dienst die nooit eigendomsrechten op of zeggenschap over de identiteit, het profiel of de sleutels van de gebruiker verkrijgt, kan elke gebruiker als volwaardig p2p-knooppunt blijven functioneren zonder eigendom aan de RPC-aanbieder over te dragen. Iedereen moet wanneer diegene dat wil kunnen overstappen op een eigen profielknooppunt op een machine met bescheiden specificaties, waaronder een Raspberry Pi.",
-        "everythingApp": "Bitsocial Chain kan duurzame namen, betalingen, fooien, onderscheidingen en verdienmogelijkheden rechtstreeks in het publieke gesprek integreren."
+        "description": "De Bitsocial-app is een gericht alternatief voor Twitter/X: berichten, reacties, reposts, volgen en openbare gesprekken in realtime. Het is het hoofddoel voor 2027, en <strong>de app gaat van start in een netwerk dat al gebruikers en community's heeft</strong>, omdat alle Bitsocial-apps dezelfde delen.",
+        "rpcNodes": "Elk profiel is zijn eigen knooppunt, dus jij bepaalt de regels en de moderatie voor je eigen ruimte. Een niet-bewarende RPC houdt het online zonder er eigenaar van te zijn, en je kunt je profiel wanneer je maar wilt verhuizen naar je eigen machine met bescheiden specificaties, zelfs een Raspberry Pi.",
+        "status": "Gestart",
+        "feedMarket": "<strong>Het feedalgoritme wordt een knop.</strong> De app is open-sourcecode zonder bedrijfsserver erachter, dus niemand kan iedereen één rangschikking opleggen. Aanbieders concurreren om je feed te rangschikken, en jij kiest er een, stapt over, draait er zelf een of zet de rangschikking uit."
       },
       "phase3": {
         "phase": "Fase 3",
         "title": "Lancering van Bitsocial Chain",
-        "description": "Om alle sociale media te decentraliseren, hebben Bitsocial-apps geweldige functies en sterke netwerkeffecten nodig:<strong>onstuitbare financiële structuren</strong>, gedecentraliseerde Bitsocial-domeinen (.bso), prijzen en fooien, gemeenschappelijke liquiditeit en praktisch genereren van inkomsten. Dit alles wordt mogelijk gemaakt door Bitsocial Chain, een<strong>gedecentraliseerde appchain-oplossing</strong> voor Bitsocial-apps."
+        "description": "<strong>Soevereine communicatie betekent soevereine monetisatie.</strong> Op je eigen knooppunt bepaal jij de regels voor geld: je eigen advertenties, fooien die van wallet naar wallet worden verstuurd, een vergoeding om te posten, toegang voor tokenhouders. Gedecentraliseerde .bso-namen zijn al live op Ethereum. Bitsocial Chain, een voorgestelde <strong>Ethereum-L2-appchain</strong>, is de economische laag voor de rest: goedkope fooien en betalingen, onderscheidingen, communitytokens en gedeelde liquiditeit tussen alle Bitsocial-apps."
       },
       "phase4": {
         "phase": "Fase 4",
         "title": "Schaal Bitsocial-economieën",
-        "description": "De volgende laag is ecosysteemfinanciering en pluralisme in de infrastructuur. <strong>Bitsocial Forge's RPC zou niet de enige succesvolle RPC moeten zijn</strong>: veel bedrijven, onafhankelijke teams, anonieme operators en gemeenschapsentiteiten zouden RPCs, mediahosting, detectie, moderatie en andere services bovenop Bitsocial moeten bouwen. Financiering moet die decentralisatie bevorderen, zodat ontwikkelaars en operators kunnen concurreren om het netwerk sneller, goedkoper, betrouwbaarder en moeilijker te veroveren te maken."
+        "description": "<strong>Bitsocial Forge zou niet het enige succesvolle bedrijf op Bitsocial moeten zijn.</strong> Bedrijven, onafhankelijke teams, anonieme operators en community's zouden moeten concurreren om RPC's, hosting, feedalgoritmen, AI-moderatie, media en vindbaarheid te leveren. Elke dienst blijft vervangbaar, zodat aanbieders verdienen door nuttig te zijn en geen van hen het nieuwe platform wordt. Financiering zou dat pluralisme vooruit moeten helpen en het netwerk sneller, goedkoper, betrouwbaarder en moeilijker te veroveren moeten maken."
       },
       "phase5": {
         "phase": "Fase 5",
         "title": "Decentraliseer alle sociale media",
-        "description": "Met de kernapps, openbare RPCs, profielknooppunten, detectie en het genereren van inkomsten,<strong>Bitsocial kan de lange staart van sociale klanten financieren en opbouwen</strong>: bloggen, crowdfunding, video van makers en een <wetubeLink>geloofwaardig YouTube-alternatief</wetubeLink>, niche-experimenten en elk format te vroeg voor de eerste vier fasen. Bitsocial Forge kan er enkele bouwen, gecentraliseerde klanten kunnen ook concurreren, ze hoeven niet allemaal FOSS te zijn, en gedecentraliseerde gemeenschapssubsidies kunnen zoveel mogelijk ontwikkelaars financieren."
+        "description": "Met de kernapps, hosting, feedaanbieders en monetisatie op hun plek <strong>kan Bitsocial de lange staart van sociale apps financieren en bouwen</strong>: video van makers en een <wetubeLink>geloofwaardig YouTube-alternatief</wetubeLink>, wiki's, codehosting, bloggen, crowdfunding en elk format waarvoor het in de eerste vier fasen te vroeg was. Bitsocial Forge kan er een aantal bouwen, gecentraliseerde clients kunnen ook meedingen, ze hoeven niet allemaal FOSS te zijn, en gedecentraliseerde communitysubsidies kunnen zo veel mogelijk ontwikkelaars financieren."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Probeer Seedit",
       "buildYourOwn": "Bouw je eigen"
     },
-    "subtitle": "Bitsocial wint door zoveel mogelijk bouwers aan te trekken. Beheer uw eigen onstuitbare community, ontwikkel uw eigen gedecentraliseerde sociale app of start zelfs uw eigen bedrijf bovenop Bitsocial. Bij elke bouwer komt het tij op.",
+    "subtitle": "Bitsocial is één netwerk, niet één app. Elke fase voegt er een nieuw soort app aan toe, zodat elke app begint met de gebruikers en community's die de eerdere apps hebben binnengebracht. Beheer je eigen onstuitbare community, bouw je eigen app of begin een bedrijf bovenop Bitsocial. Bij elke bouwer komt het tij op.",
     "sectionLabel": "Masterplan"
   },
   "home": {

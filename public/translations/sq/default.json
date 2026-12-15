@@ -380,31 +380,32 @@
         "phase": "Faza 1",
         "status": "Në vazhdim",
         "title": "Decentralizoni tabelat e imazheve dhe forumet",
-        "description": "<strong>Tabelat e imazheve janë forma më e thjeshtë e mediave sociale për t'u decentralizuar</strong>: postim anonim, pak tabela të paracaktuara dhe asnjë grafik profili. 5chan dëshmon se Bitsocial mund të zëvendësojë tabelat e centralizuara të imazheve duke hequr administratorët globalë nga ekuacioni.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> do të nisë shërbimin e parë jo-kujdestar RPC për aplikacionet Bitsocial. <rpcLink>Forge RPC</rpcLink> do t'i lejojë përdoruesit të menaxhojnë nyjet nga distanca, duke ruajtur opsionin për të vetë-strehuar ose drejtuar infrastrukturën konkurruese RPC. Përdoruesit e <strong>Q do të jenë në gjendje të krijojnë dhe menaxhojnë komunitete të pandalshme p2p nga celulari</strong>.",
-        "forumsDescription": "Forumet shtojnë identitete të vazhdueshme, histori të postimeve dhe menaxhim të komunitetit. Seedit është prototipi i parë i aplikacionit Bitsocial për diskutim të stilit <strong>Reddit</strong> dhe RPC publik i bën ato komunitete P2P gjithmonë të ndezura praktike nga kudo."
+        "description": "<strong>Tabelat e imazheve dhe forumet janë mediat sociale më të thjeshta për t'u decentralizuar</strong>: pak komunitete të paracaktuara dhe asnjë graf ndjekjesh. 5chan dhe Seedit funksionojnë sot në web, në Android dhe në desktop, pa asnjë server kompanie dhe pa administratorë globalë. Ato i sjellin rrjetit përdoruesit dhe komunitetet e tij të para.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> po ndërton <rpcLink>Forge RPC</rpcLink>, strehimin e parë jo-kujdestar për aplikacionet Bitsocial: një nyje gjithmonë aktive për çdo përdorues dhe çdo komunitet, me çelësat që mbeten në duart e pronarit. <strong>Çdokush do të mund të krijojë dhe të drejtojë një komunitet të pandalshëm nga një telefon</strong>, dhe çdokush mund ende të zgjedhë vetë-strehimin ose të drejtojë një RPC konkurrues.",
+        "directoriesDescription": "Të dy aplikacionet përfshijnë <strong>drejtori</strong>: emri i një teme është një vend për të cilin komunitetet konkurrojnë, jo diçka që personi i parë që e kërkon e mban përgjithmonë. Komuniteti i renditur i pari e mban emrin, dhe humbja e tij nuk fshin asgjë. Votimi peer-to-peer për këto vende funksionon tashmë në një testnet."
       },
       "phase2": {
         "phase": "Faza 2",
         "title": "Decentralizoni Twitter/X",
-        "description": "Faza 2 duhet të lançojë një alternativë të fokusuar dhe të decentralizuar ndaj Twitter/X: postime, përgjigje, ripostime, ndjekje, bisedë publike në kohë reale dhe komunitete që mund të shfrytëzojnë efektet e rrjetit nga çdo klient Bitsocial. <strong>Ajo duhet ta bëjë bisedën publike me tekstin në qendër të funksionojë jashtëzakonisht mirë</strong>, duke mbajtur të zëvendësueshme RPC-të, feed-et, instancat, algoritmet, reklamat dhe renditjen.",
-        "rpcNodes": "Nëpërmjet një shërbimi RPC që nuk fiton kurrë pronësinë ose kontrollin mbi identitetin, profilin apo çelësat e përdoruesit, çdo përdorues mund të vazhdojë të veprojë si një nyje e plotë p2p pa ia kaluar pronësinë ofruesit RPC. Çdokush duhet të mund të kalojë kur të dëshirojë te nyja e vet e profilit në një pajisje me specifika modeste, përfshirë Raspberry Pi.",
-        "everythingApp": "Bitsocial Chain mund të sjellë emra të qëndrueshëm, pagesa, bakshishe, çmime dhe monetizim drejtpërdrejt në bisedat publike."
+        "description": "Aplikacioni Bitsocial është një alternativë e fokusuar ndaj Twitter/X: postime, përgjigje, ripostime, ndjekje dhe bisedë publike në kohë reale. Është synimi kryesor për vitin 2027, dhe <strong>lançohet në një rrjet që tashmë ka përdorues dhe komunitete</strong>, sepse të gjitha aplikacionet Bitsocial ndajnë të njëjtët përdorues dhe të njëjtat komunitete.",
+        "rpcNodes": "Çdo profil është nyje më vete, kështu që ti vendos rregullat dhe moderimin për hapësirën tënde. Një RPC jo-kujdestar e mban online pa e zotëruar, dhe mund ta zhvendosësh profilin në pajisjen tënde me specifika modeste, madje edhe në një Raspberry Pi, kurdo që të duash.",
+        "status": "Ka nisur",
+        "feedMarket": "<strong>Algoritmi i feed-it bëhet një buton.</strong> Aplikacioni është kod me burim të hapur, pa asnjë server kompanie pas tij, kështu që askush nuk mund t'u imponojë të gjithëve një renditje të vetme. Ofruesit konkurrojnë për të renditur feed-in tënd, dhe ti zgjedh njërin, e ndërron, vë në punë tëndin ose e çaktivizon renditjen."
       },
       "phase3": {
         "phase": "Faza 3",
         "title": "Lansimi i Bitsocial Chain",
-        "description": "Për të decentralizuar të gjitha mediat sociale, aplikacionet Bitsocial do të kenë nevojë për veçori vrasëse dhe efekte të forta rrjeti:<strong>struktura financiare të pandalshme</strong>, domenet e decentralizuara Bitsocial (.bso), çmimet dhe bakshishi, likuiditeti i përbashkët dhe fitimi praktik. E gjithë kjo do të mundësohet nga Bitsocial Chain, a<strong>zgjidhje e decentralizuar e zinxhirit të aplikacioneve</strong> për aplikacionet Bitsocial."
+        "description": "<strong>Komunikimi sovran do të thotë monetizim sovran.</strong> Në nyjën tënde, ti vendos rregullat për paratë: reklamat e tua, bakshishe të dërguara nga portofoli në portofol, një tarifë për të postuar, qasje për mbajtësit e tokenëve. Emrat e decentralizuar .bso janë tashmë aktivë në Ethereum. Bitsocial Chain, një <strong>zinxhir aplikacionesh L2 i Ethereum</strong> në fazë propozimi, është shtresa ekonomike për pjesën tjetër: bakshishe dhe pagesa të lira, çmime, tokenë të komunitetit dhe likuiditet i përbashkët mes të gjitha aplikacioneve Bitsocial."
       },
       "phase4": {
         "phase": "Faza 4",
         "title": "Shkalla e ekonomive Bitsocial",
-        "description": "Shtresa tjetër është financimi i ekosistemit dhe pluralizmi i infrastrukturës. <strong>RPC i Bitsocial Forge nuk duhet të jetë i vetmi RPC i suksesshëm</strong>: shumë biznese, ekipe të pavarura, operatorë anonimë dhe entitete të komunitetit duhet të ndërtojnë RPCs, pritjen e mediave, zbulimin, moderimin dhe shërbime të tjera në krye të Bitsocial. Financimi duhet ta shtyjë këtë decentralizim përpara, në mënyrë që zhvilluesit dhe operatorët të mund të konkurrojnë për ta bërë rrjetin më të shpejtë, më të lirë, më të besueshëm dhe më të vështirë për t'u kapur."
+        "description": "<strong>Bitsocial Forge nuk duhet të jetë i vetmi biznes i suksesshëm në Bitsocial.</strong> Kompanitë, ekipet e pavarura, operatorët anonimë dhe komunitetet duhet të konkurrojnë për të operuar RPC-të, strehimin, algoritmet e feed-it, moderimin me AI, mediat dhe zbulimin. Çdo shërbim mbetet i zëvendësueshëm, kështu që ofruesit fitojnë duke qenë të dobishëm dhe asnjëri prej tyre nuk bëhet platforma e re. Financimi duhet ta shtyjë përpara këtë pluralizëm, duke e bërë rrjetin më të shpejtë, më të lirë, më të besueshëm dhe më të vështirë për t'u kapur."
       },
       "phase5": {
         "phase": "Faza 5",
         "title": "Decentralizoni të gjitha mediat sociale",
-        "description": "Me aplikacionet kryesore, RPCs publike, nyjet e profilit, zbulimin dhe fitimin e parave,<strong>Bitsocial mund të financojë dhe të ndërtojë bishtin e gjatë të klientëve socialë</strong>: Blogging, Crowdfunding, video e krijuesit dhe një <wetubeLink>alternativë e besueshme YouTube</wetubeLink>, eksperimente të veçanta dhe çdo format shumë herët për katër fazat e para. Bitsocial Forge mund të ndërtojë disa prej tyre, klientët e centralizuar mund të konkurrojnë gjithashtu, ata nuk duhet të jenë të gjithë FOSS dhe grantet e decentralizuara të komunitetit mund të financojnë sa më shumë zhvillues të jetë e mundur."
+        "description": "Me aplikacionet kryesore, strehimin, ofruesit e feed-eve dhe monetizimin në vend, <strong>Bitsocial mund të financojë dhe të ndërtojë bishtin e gjatë të aplikacioneve sociale</strong>: video nga krijuesit dhe një <wetubeLink>alternativë e besueshme ndaj YouTube</wetubeLink>, wiki, strehim kodi, blogje, crowdfunding dhe çdo format për të cilin ishte shumë herët në katër fazat e para. Bitsocial Forge mund të ndërtojë disa prej tyre, klientët e centralizuar mund të konkurrojnë gjithashtu, nuk është e nevojshme të jenë të gjitha FOSS, dhe grantet e decentralizuara të komunitetit mund të financojnë sa më shumë zhvillues të jetë e mundur."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Provoni Seedit",
       "buildYourOwn": "Ndërtoni tuajën"
     },
-    "subtitle": "Bitsocial fiton duke tërhequr sa më shumë ndërtues të jetë e mundur. Drejtoni komunitetin tuaj të pandalshëm, zhvilloni aplikacionin tuaj social të decentralizuar ose madje nisni biznesin tuaj në krye të Bitsocial. Batica rritet me çdo ndërtues.",
+    "subtitle": "Bitsocial është një rrjet i vetëm, jo një aplikacion i vetëm. Çdo fazë i shton një lloj të ri aplikacioni, kështu që çdo aplikacion nis me përdoruesit dhe komunitetet që sollën të mëparshmet. Drejto komunitetin tënd të pandalshëm, ndërto aplikacionin tënd ose nis një biznes mbi Bitsocial. Batica rritet me çdo ndërtues.",
     "sectionLabel": "Master Plani"
   },
   "home": {

@@ -380,31 +380,32 @@
         "phase": "Giai đoạn 1",
         "status": "Đang thực hiện",
         "title": "Phân cấp bảng hình ảnh và diễn đàn",
-        "description": "<strong>Bảng hình ảnh là hình thức truyền thông xã hội đơn giản nhất để phân cấp</strong>: đăng bài ẩn danh, ít bảng mặc định và không có biểu đồ hồ sơ. 5chan chứng minh Bitsocial có thể thay thế bảng hình ảnh tập trung đồng thời loại bỏ quản trị viên toàn cầu khỏi phương trình.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> sẽ ra mắt dịch vụ RPC không giám sát đầu tiên cho các ứng dụng Bitsocial. <rpcLink>Forge RPC</rpcLink> sẽ cho phép người dùng quản lý các nút từ xa, đồng thời duy trì tùy chọn tự lưu trữ hoặc chạy cơ sở hạ tầng RPC cạnh tranh. <strong>Người dùng sẽ có thể tạo và quản lý các cộng đồng p2p không thể ngăn cản từ mobile</strong>.",
-        "forumsDescription": "Diễn đàn thêm danh tính liên tục, lịch sử bài đăng và quản lý cộng đồng. Seedit là ứng dụng Bitsocial nguyên mẫu đầu tiên dành cho cuộc thảo luận theo phong cách <strong>Reddit</strong> và RPC công khai giúp các cộng đồng P2P luôn hoạt động trở nên thiết thực từ mọi nơi."
+        "description": "<strong>Bảng hình ảnh (imageboard) và diễn đàn là loại mạng xã hội dễ phi tập trung hóa nhất</strong>: chỉ có vài cộng đồng mặc định và không có đồ thị theo dõi. 5chan và Seedit hiện đang chạy trên web, Android và máy tính để bàn, không có máy chủ của công ty nào và không có quản trị viên toàn cầu. Chúng mang về cho mạng lưới những người dùng và cộng đồng đầu tiên.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> đang xây dựng <rpcLink>Forge RPC</rpcLink>, dịch vụ lưu trữ phi lưu ký (non-custodial) đầu tiên cho các ứng dụng Bitsocial: một nút luôn hoạt động cho mọi người dùng và cộng đồng, trong khi khóa vẫn nằm trong tay chủ sở hữu. <strong>Bất kỳ ai cũng sẽ có thể tạo và điều hành một cộng đồng không thể ngăn cản ngay từ điện thoại</strong>, và ai cũng vẫn có thể tự lưu trữ hoặc vận hành một RPC cạnh tranh.",
+        "directoriesDescription": "Cả hai ứng dụng đều có sẵn <strong>danh mục</strong>: tên chủ đề là một vị trí mà các cộng đồng cạnh tranh để giành lấy, chứ không phải thứ mà người đầu tiên đăng ký sẽ giữ mãi mãi. Cộng đồng xếp hạng nhất sẽ giữ tên đó, và việc mất tên không xóa đi bất cứ thứ gì. Việc bỏ phiếu ngang hàng cho các vị trí này đã chạy trên testnet."
       },
       "phase2": {
         "phase": "Giai đoạn 2",
         "title": "Phi tập trung hóa Twitter/X",
-        "description": "Giai đoạn 2 nên ra mắt một lựa chọn thay thế Twitter/X phi tập trung và có mục tiêu rõ ràng: bài đăng, câu trả lời, bài đăng lại, lượt theo dõi, trò chuyện công khai theo thời gian thực và các cộng đồng có thể tận dụng hiệu ứng mạng từ mọi ứng dụng khách Bitsocial. <strong>Lựa chọn này nên giúp trò chuyện công khai lấy văn bản làm trọng tâm hoạt động thật xuất sắc</strong>, đồng thời giữ cho RPC, bảng tin, phiên bản, thuật toán, quảng cáo và xếp hạng có thể thay thế.",
-        "rpcNodes": "Thông qua một RPC không bao giờ có quyền sở hữu hoặc kiểm soát danh tính, hồ sơ hay khóa của người dùng, mỗi người dùng vẫn có thể hoạt động như một nút p2p đầy đủ mà không phải trao quyền sở hữu cho nhà cung cấp RPC. Bất kỳ ai cũng phải có thể chuyển sang nút hồ sơ của riêng mình trên một máy cấu hình thấp, kể cả Raspberry Pi, bất cứ khi nào họ muốn.",
-        "everythingApp": "Bitsocial Chain có thể đưa tên định danh bền vững, thanh toán, tiền tip, phần thưởng và khả năng kiếm tiền trực tiếp vào các cuộc trò chuyện công khai."
+        "description": "Ứng dụng Bitsocial là một lựa chọn thay thế Twitter/X có trọng tâm rõ ràng: bài đăng, trả lời, đăng lại, theo dõi và trò chuyện công khai theo thời gian thực. Đây là mục tiêu chính của năm 2027, và <strong>ứng dụng ra mắt trong một mạng lưới đã có sẵn người dùng và cộng đồng</strong>, vì mọi ứng dụng Bitsocial đều dùng chung những người dùng và cộng đồng đó.",
+        "rpcNodes": "Mỗi hồ sơ là một nút riêng, nên bạn tự đặt ra quy tắc và cách kiểm duyệt cho không gian của mình. Một RPC phi lưu ký giữ cho hồ sơ luôn trực tuyến mà không sở hữu nó, và bạn có thể chuyển hồ sơ sang máy cấu hình thấp của riêng mình, kể cả một chiếc Raspberry Pi, bất cứ khi nào bạn muốn.",
+        "status": "Đã bắt đầu",
+        "feedMarket": "<strong>Thuật toán bảng tin trở thành một nút bấm.</strong> Ứng dụng là mã nguồn mở, không có máy chủ của công ty nào đứng sau, nên không ai có thể áp đặt một cách xếp hạng duy nhất lên tất cả mọi người. Các nhà cung cấp cạnh tranh để xếp hạng bảng tin của bạn, còn bạn chọn một nhà cung cấp, đổi sang nhà cung cấp khác, tự chạy thuật toán của riêng mình hoặc tắt xếp hạng."
       },
       "phase3": {
         "phase": "Giai đoạn 3",
         "title": "Ra mắt Bitsocial Chain",
-        "description": "Để phân cấp tất cả các phương tiện truyền thông xã hội, ứng dụng Bitsocial sẽ cần các tính năng tuyệt vời và hiệu ứng mạng mạnh mẽ:<strong>cấu trúc tài chính không thể ngăn cản</strong>, miền Bitsocial phi tập trung (.bso), giải thưởng và tiền thưởng, tính thanh khoản chung và khả năng kiếm tiền thực tế. Tất cả điều này sẽ được cung cấp bởi Bitsocial Chain, một<strong>giải pháp chuỗi ứng dụng phi tập trung</strong> cho các ứng dụng Bitsocial."
+        "description": "<strong>Giao tiếp có chủ quyền nghĩa là kiếm tiền có chủ quyền.</strong> Trên nút của riêng mình, bạn đặt ra quy tắc về tiền bạc: quảng cáo của riêng bạn, tiền tip gửi thẳng từ ví đến ví, phí đăng bài, quyền truy cập dành cho người nắm giữ token. Tên .bso phi tập trung đã hoạt động trên Ethereum. Bitsocial Chain, một <strong>chuỗi ứng dụng (appchain) Ethereum L2</strong> đang được đề xuất, là tầng kinh tế cho phần còn lại: tiền tip và thanh toán giá rẻ, phần thưởng, token cộng đồng và thanh khoản dùng chung trên mọi ứng dụng Bitsocial."
       },
       "phase4": {
         "phase": "Giai đoạn 4",
         "title": "Quy mô nền kinh tế Bitsocial",
-        "description": "Lớp tiếp theo là tài trợ hệ sinh thái và đa nguyên cơ sở hạ tầng. <strong>RPC của Bitsocial Forge không phải là RPC thành công duy nhất</strong>: nhiều doanh nghiệp, nhóm độc lập, nhà điều hành ẩn danh và tổ chức cộng đồng nên xây dựng RPCs, lưu trữ phương tiện, khám phá, kiểm duyệt và các dịch vụ khác trên Bitsocial. Nguồn tài trợ sẽ thúc đẩy quá trình phân cấp đó tiến lên phía trước, để các nhà phát triển và nhà khai thác có thể cạnh tranh để làm cho mạng nhanh hơn, rẻ hơn, đáng tin cậy hơn và khó nắm bắt hơn."
+        "description": "<strong>Bitsocial Forge không nên là doanh nghiệp thành công duy nhất trên Bitsocial.</strong> Các công ty, nhóm độc lập, nhà vận hành ẩn danh và cộng đồng nên cạnh tranh để vận hành RPC, dịch vụ lưu trữ, thuật toán bảng tin, kiểm duyệt bằng AI, phương tiện và khám phá. Mọi dịch vụ đều luôn có thể thay thế, nên các nhà cung cấp kiếm tiền nhờ hữu ích và không ai trong số họ trở thành nền tảng mới. Nguồn tài trợ nên thúc đẩy sự đa nguyên đó, giúp mạng lưới nhanh hơn, rẻ hơn, đáng tin cậy hơn và khó bị thâu tóm hơn."
       },
       "phase5": {
         "phase": "Giai đoạn 5",
         "title": "Phân cấp tất cả các phương tiện truyền thông xã hội",
-        "description": "Với các ứng dụng cốt lõi, RPCs công khai, nút hồ sơ, khả năng khám phá và kiếm tiền đã có sẵn,<strong>Bitsocial có thể tài trợ và xây dựng mối quan hệ lâu dài với các khách hàng xã hội</strong>: viết blog, huy động vốn từ cộng đồng, video của người sáng tạo và <wetubeLink>giải pháp thay thế YouTube đáng tin cậy</wetubeLink>, các thử nghiệm thích hợp và mọi định dạng còn quá sớm cho bốn giai đoạn đầu tiên. Bitsocial Forge có thể xây dựng một số trong số đó, các khách hàng tập trung cũng có thể cạnh tranh, không nhất thiết phải là FOSS và các khoản tài trợ cộng đồng phi tập trung có thể tài trợ cho nhiều nhà phát triển nhất có thể."
+        "description": "Khi các ứng dụng cốt lõi, dịch vụ lưu trữ, nhà cung cấp bảng tin và khả năng kiếm tiền đã sẵn sàng, <strong>Bitsocial có thể tài trợ và xây dựng cái đuôi dài (long tail) của các ứng dụng xã hội</strong>: video của nhà sáng tạo và một <wetubeLink>lựa chọn thay thế YouTube</wetubeLink> đáng tin cậy, wiki, lưu trữ mã nguồn, blog, gây quỹ cộng đồng và mọi định dạng còn quá sớm đối với bốn giai đoạn đầu. Bitsocial Forge có thể xây dựng một số trong đó, các ứng dụng khách tập trung cũng có thể cạnh tranh, không phải tất cả đều cần là FOSS, và các khoản tài trợ cộng đồng phi tập trung có thể cấp vốn cho càng nhiều nhà phát triển càng tốt."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Hãy thử Seedit",
       "buildYourOwn": "Xây dựng của riêng bạn"
     },
-    "subtitle": "Bitsocial chiến thắng bằng cách thu hút càng nhiều nhà xây dựng càng tốt. Điều hành cộng đồng không thể ngăn cản của riêng bạn, phát triển ứng dụng xã hội phi tập trung của riêng bạn hoặc thậm chí khởi động hoạt động kinh doanh của riêng bạn trên Bitsocial. Thủy triều dâng cao với mỗi người xây dựng.",
+    "subtitle": "Bitsocial là một mạng lưới, không phải một ứng dụng. Mỗi giai đoạn bổ sung một loại ứng dụng mới vào mạng lưới đó, nên mọi ứng dụng đều khởi đầu với những người dùng và cộng đồng mà các ứng dụng trước đã mang về. Hãy điều hành cộng đồng không thể ngăn cản của riêng bạn, xây dựng ứng dụng của riêng bạn hoặc khởi nghiệp trên nền Bitsocial. Thủy triều dâng cao với mỗi người xây dựng.",
     "sectionLabel": "Kế hoạch tổng thể"
   },
   "home": {

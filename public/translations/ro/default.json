@@ -380,31 +380,32 @@
         "phase": "Faza 1",
         "status": "În curs de desfășurare",
         "title": "Descentralizați panourile de imagini și forumurile",
-        "description": "<strong>Imageboard-urile sunt cea mai simplă formă de social media de descentralizat</strong>: postare anonimă, puține panouri implicite și niciun grafic de profil. 5chan demonstrează că Bitsocial poate înlocui panourile de imagine centralizate în timp ce elimină administratorii globali din ecuație.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> va lansa primul serviciu RPC fără custodie pentru aplicațiile Bitsocial. <rpcLink>Forge RPC</rpcLink> va permite utilizatorilor să gestioneze nodurile de la distanță, păstrând în același timp opțiunea de auto-găzduire sau de a rula infrastructura RPC concurentă. Utilizatorii <strong>U vor putea crea și gestiona comunități p2p de neoprit de pe mobil</strong>.",
-        "forumsDescription": "Forumurile adaugă identități persistente, istoricul postărilor și managementul comunității. Seedit este primul prototip de aplicație Bitsocial pentru discuții în stil <strong>Reddit</strong>, iar RPC publică face comunitățile P2P mereu active de oriunde."
+        "description": "<strong>Imageboardurile și forumurile sunt cele mai simple rețele sociale de descentralizat</strong>: câteva comunități implicite și niciun graf de urmăriri. 5chan și Seedit rulează astăzi pe web, pe Android și pe desktop, fără niciun server al vreunei companii și fără administratori globali. Ele aduc rețelei primii utilizatori și primele comunități.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> construiește în prezent <rpcLink>Forge RPC</rpcLink>, prima găzduire fără custodie pentru aplicațiile Bitsocial: un nod mereu activ pentru fiecare utilizator și fiecare comunitate, cu cheile rămase în mâinile proprietarului. <strong>Oricine va putea crea și administra o comunitate de neoprit de pe un telefon</strong>, iar oricine poate în continuare să aleagă auto-găzduirea sau să ruleze un RPC concurent.",
+        "directoriesDescription": "Ambele aplicații vin cu <strong>directoare</strong>: numele unui subiect este o poziție pentru care comunitățile concurează, nu ceva ce prima persoană care îl revendică păstrează pentru totdeauna. Comunitatea clasată pe primul loc deține numele, iar pierderea lui nu șterge nimic. Votul peer-to-peer pentru aceste poziții rulează deja pe un testnet."
       },
       "phase2": {
         "phase": "Faza 2",
         "title": "Descentralizarea Twitter/X",
-        "description": "Faza 2 ar trebui să lanseze o alternativă la Twitter/X descentralizată și cu un scop clar: postări, răspunsuri, redistribuiri, urmăriri, conversație publică în timp real și comunități care pot valorifica efectele de rețea ale fiecărui client Bitsocial. <strong>Ar trebui să facă conversația publică axată pe text să funcționeze excepțional de bine</strong>, păstrând posibilitatea de a înlocui RPC-urile, fluxurile, instanțele, algoritmii, reclamele și clasamentul.",
-        "rpcNodes": "Printr-un serviciu RPC care nu dobândește niciodată dreptul de proprietate sau controlul asupra identității, profilului ori cheilor utilizatorului, fiecare utilizator poate continua să funcționeze ca un nod p2p complet fără a transfera dreptul de proprietate furnizorului RPC. Oricine ar trebui să poată trece oricând la propriul nod de profil pe un dispozitiv cu specificații modeste, inclusiv un Raspberry Pi.",
-        "everythingApp": "Bitsocial Chain poate integra nume durabile, plăți, bacșișuri, premii și monetizare direct în conversația publică."
+        "description": "Aplicația Bitsocial este o alternativă la Twitter/X concentrată pe esențial: postări, răspunsuri, redistribuiri, urmăriri și conversație publică în timp real. Este obiectivul principal pentru 2027 și <strong>se lansează într-o rețea care are deja utilizatori și comunități</strong>, pentru că toate aplicațiile Bitsocial împart aceiași utilizatori și aceleași comunități.",
+        "rpcNodes": "Fiecare profil este propriul său nod, așa că tu stabilești regulile și moderarea pentru propriul spațiu. Un RPC fără custodie îl ține online fără să îl dețină, iar tu îți poți muta profilul oricând vrei pe propriul dispozitiv cu specificații modeste, chiar și un Raspberry Pi.",
+        "status": "Începută",
+        "feedMarket": "<strong>Algoritmul de feed devine un buton.</strong> Aplicația este cod open source, fără niciun server al vreunei companii în spate, așa că nimeni nu poate impune tuturor un singur clasament. Furnizorii concurează pentru a-ți ordona feed-ul, iar tu alegi unul, îl schimbi cu altul, rulezi unul propriu sau dezactivezi clasamentul."
       },
       "phase3": {
         "phase": "Faza 3",
         "title": "Lansarea Bitsocial Chain",
-        "description": "Pentru a descentraliza toate rețelele sociale, aplicațiile Bitsocial vor avea nevoie de funcții ucigașe și efecte de rețea puternice:<strong>structuri financiare de neoprit</strong>, domenii descentralizate Bitsocial (.bso), premii și bacșișuri, lichiditate comună și monetizare practică. Toate acestea vor fi alimentate de Bitsocial Chain, a<strong>soluție descentralizată Appchain</strong> pentru aplicațiile Bitsocial."
+        "description": "<strong>Comunicarea suverană înseamnă monetizare suverană.</strong> Pe propriul nod, tu stabilești regulile pentru bani: propriile reclame, bacșișuri trimise de la portofel la portofel, o taxă pentru a posta, acces pentru deținătorii de tokenuri. Numele .bso descentralizate sunt deja active pe Ethereum. Bitsocial Chain, un <strong>appchain L2 Ethereum</strong> aflat în stadiu de propunere, este stratul economic pentru rest: bacșișuri și plăți ieftine, premii, tokenuri comunitare și lichiditate comună între toate aplicațiile Bitsocial."
       },
       "phase4": {
         "phase": "Faza 4",
         "title": "Scala economiile Bitsocial",
-        "description": "Următorul nivel este finanțarea ecosistemelor și pluralismul infrastructurii. <strong>Bitsocial Forge RPC nu ar trebui să fie singurul RPC de succes</strong>: multe companii, echipe independente, operatori anonimi și entități comunitare ar trebui să creeze RPCs, găzduire media, descoperire, moderare și alte servicii pe deasupra Bitsocial. Finanțarea ar trebui să impulsioneze această descentralizare, astfel încât dezvoltatorii și operatorii să poată concura pentru a face rețeaua mai rapidă, mai ieftină, mai fiabilă și mai greu de captat."
+        "description": "<strong>Bitsocial Forge nu ar trebui să fie singura afacere de succes de pe Bitsocial.</strong> Companiile, echipele independente, operatorii anonimi și comunitățile ar trebui să concureze pentru a opera RPC-uri, găzduire, algoritmi de feed, moderare cu AI, media și descoperire. Fiecare serviciu rămâne înlocuibil, așa că furnizorii câștigă fiind utili și niciunul dintre ei nu devine noua platformă. Finanțarea ar trebui să împingă înainte acest pluralism, făcând rețeaua mai rapidă, mai ieftină, mai fiabilă și mai greu de capturat."
       },
       "phase5": {
         "phase": "Faza 5",
         "title": "Descentralizați toate rețelele sociale",
-        "description": "Cu aplicațiile de bază, RPCs publice, nodurile de profil, descoperirea și generarea de bani activate,<strong>Bitsocial poate finanța și construi coada lungă a clienților sociali</strong>: blogging, crowdfunding, video pentru creatori și o <wetubeLink>alternativă credibilă YouTube</wetubeLink>, experimente de nișă și fiecare format prea devreme pentru primele patru faze. Bitsocial Forge poate construi unele dintre ele, clienții centralizați pot concura și ei, nu trebuie să fie toți FOSS, iar granturile comunitare descentralizate pot finanța cât mai mulți dezvoltatori."
+        "description": "Cu aplicațiile de bază, găzduirea, furnizorii de feed-uri și monetizarea puse la punct, <strong>Bitsocial poate finanța și construi coada lungă a aplicațiilor sociale</strong>: videoclipuri ale creatorilor și o <wetubeLink>alternativă credibilă la YouTube</wetubeLink>, wikiuri, găzduire de cod, blogging, crowdfunding și toate formatele pentru care era prea devreme în primele patru faze. Bitsocial Forge poate construi unele dintre ele, clienții centralizați pot concura și ei, nu trebuie să fie toate FOSS, iar granturile comunitare descentralizate pot finanța cât mai mulți dezvoltatori."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Încercați Seedit",
       "buildYourOwn": "Construiește-ți propriul tău"
     },
-    "subtitle": "Bitsocial câștigă atrăgând cât mai mulți constructori. Conduceți-vă propria comunitate de neoprit, dezvoltați propria aplicație socială descentralizată sau chiar lansați-vă propria afacere pe Bitsocial. Valul crește cu fiecare constructor.",
+    "subtitle": "Bitsocial este o singură rețea, nu o singură aplicație. Fiecare fază îi adaugă un nou tip de aplicație, astfel încât fiecare aplicație pornește cu utilizatorii și comunitățile aduse de cele dinainte. Condu-ți propria comunitate de neoprit, construiește-ți propria aplicație sau pornește o afacere pe Bitsocial. Valul crește cu fiecare constructor.",
     "sectionLabel": "Master Plan"
   },
   "home": {

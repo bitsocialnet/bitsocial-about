@@ -380,31 +380,32 @@
         "phase": "Fáze 1",
         "status": "Probíhá",
         "title": "Decentralizovat imageboardy a fóra",
-        "description": "<strong>Imageboardy jsou nejjednodušší formou sociálních médií, kterou lze decentralizovat</strong>: anonymní příspěvky, několik výchozích nástěnek a žádný graf profilu. 5chan dokazuje, že Bitsocial může nahradit centralizované obrazové desky a zároveň z rovnice odstranit globální správce.",
-        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> spustí první službu RPC bez úschovy pro aplikace Bitsocial. <rpcLink>Forge RPC</rpcLink> umožní uživatelům vzdáleně spravovat uzly, přičemž si zachová možnost vlastního hostování nebo provozování konkurenční infrastruktury RPC. Uživatelé <strong> budou moci vytvářet a spravovat nezastavitelné komunity p2p z mobilu</strong>.",
-        "forumsDescription": "Fóra přidávají trvalé identity, historii příspěvků a správu komunity. Seedit je první prototyp aplikace Bitsocial pro diskusi ve stylu <strong>Reddit</strong> a veřejná RPC dělá tyto komunity P2P, které jsou stále aktivní, praktickou odkudkoli."
+        "description": "<strong>Imageboardy a fóra jsou sociální média, která je nejjednodušší decentralizovat</strong>: několik výchozích komunit a žádný graf sledování. 5chan a Seedit dnes běží na webu, Androidu a desktopu, bez firemního serveru a bez globálních správců. Přivádějí do sítě její první uživatele a komunity.",
+        "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> buduje <rpcLink>Forge RPC</rpcLink>, první hosting bez úschovy pro aplikace Bitsocial: stále zapnutý uzel pro každého uživatele a každou komunitu, přičemž klíče zůstávají v rukou vlastníka. <strong>Kdokoli bude moci vytvořit a provozovat nezastavitelnou komunitu z telefonu</strong> a kdokoli může i nadále hostovat sám nebo provozovat konkurenční RPC.",
+        "directoriesDescription": "Obě aplikace obsahují <strong>adresáře</strong>: název tématu je místo, o které komunity soutěží, ne něco, co si navždy ponechá ten, kdo si ho zabere první. Název drží komunita na prvním místě v pořadí a jeho ztrátou se nic nesmaže. Peer-to-peer hlasování o tato místa už běží na testovací síti."
       },
       "phase2": {
         "phase": "Fáze 2",
         "title": "Decentralizovat Twitter/X",
-        "description": "Ve 2. fázi by měla být spuštěna cíleně zaměřená, decentralizovaná alternativa k Twitter/X: příspěvky, odpovědi, sdílení, sledování, veřejná konverzace v reálném čase a komunity, které mohou využívat síťové efekty ze všech klientů Bitsocial. <strong>Měla by zajistit, aby veřejná konverzace zaměřená především na text fungovala mimořádně dobře</strong>, přičemž RPC, kanály, instance, algoritmy, reklamy a řazení zůstanou nahraditelné.",
-        "rpcNodes": "Prostřednictvím služby RPC, která nikdy nezískává vlastnictví ani kontrolu nad identitou, profilem či klíči uživatele, může každý uživatel nadále fungovat jako plnohodnotný uzel p2p, aniž by poskytovateli RPC svěřil vlastnická práva. Každý by měl mít možnost kdykoli přejít na vlastní profilový uzel provozovaný na nenáročném zařízení, včetně Raspberry Pi.",
-        "everythingApp": "Bitsocial Chain může přímo do veřejné konverzace přinést trvalá jména, platby, spropitné, ocenění a monetizaci."
+        "description": "Aplikace Bitsocial je úzce zaměřená alternativa k Twitter/X: příspěvky, odpovědi, sdílení, sledování a veřejná konverzace v reálném čase. Je to hlavní cíl pro rok 2027 a <strong>startuje v síti, která už má uživatele i komunity</strong>, protože všechny aplikace Bitsocial sdílejí tytéž.",
+        "rpcNodes": "Každý profil je samostatným uzlem, takže pravidla a moderování ve svém prostoru určujete vy. RPC bez úschovy ho udržuje online, aniž by ho vlastnilo, a svůj profil můžete kdykoli přesunout na vlastní nenáročné zařízení, třeba i na Raspberry Pi.",
+        "status": "Zahájeno",
+        "feedMarket": "<strong>Z algoritmu feedu se stává tlačítko.</strong> Aplikace je open-source kód, za kterým nestojí žádný firemní server, takže nikdo nemůže všem vnutit jedno řazení. Poskytovatelé soutěží o to, kdo bude řadit váš feed, a vy si jednoho vyberete, přepnete na jiného, provozujete vlastního, nebo řazení vypnete."
       },
       "phase3": {
         "phase": "Fáze 3",
         "title": "Uvedení Bitsocial Chain",
-        "description": "Aby bylo možné decentralizovat všechna sociální média, budou aplikace Bitsocial potřebovat zabijácké funkce a silné síťové efekty:<strong>nezastavitelné finanční struktury</strong>, decentralizované domény Bitsocial (.bso), ocenění a spropitné, běžná likvidita a praktická monetizace. To vše bude pohánět společnost Bitsocial Chain, a<strong>decentralizované řešení appchain</strong> pro aplikace Bitsocial."
+        "description": "<strong>Suverénní komunikace znamená suverénní monetizaci.</strong> Na vlastním uzlu určujete pravidla pro peníze vy: vlastní reklamy, spropitné posílané z peněženky do peněženky, poplatek za přispívání, přístup pro držitele tokenů. Decentralizovaná jména .bso už fungují v síti Ethereum. Bitsocial Chain, navrhovaný <strong>appchain na Ethereum L2</strong>, je ekonomickou vrstvou pro všechno ostatní: levné spropitné a platby, ocenění, komunitní tokeny a sdílená likvidita napříč všemi aplikacemi Bitsocial."
       },
       "phase4": {
         "phase": "Fáze 4",
         "title": "Měřítko Bitsocial úspor",
-        "description": "Další vrstvou je financování ekosystémů a pluralita infrastruktury. <strong>RPC od Bitsocial Forge by neměl být jediným úspěšným RPC</strong>: Mnoho firem, nezávislých týmů, anonymních operátorů a komunitních subjektů by mělo na Bitsocial postavit RPCs, mediální hosting, objevování, moderování a další služby. Financování by mělo posunout tuto decentralizaci kupředu, takže vývojáři a operátoři mohou soutěžit o to, aby byla síť rychlejší, levnější, spolehlivější a obtížněji zachytitelná."
+        "description": "<strong>Bitsocial Forge by neměl být jediným úspěšným podnikem na Bitsocial.</strong> Firmy, nezávislé týmy, anonymní provozovatelé a komunity by měli soutěžit v provozování RPC, hostingu, algoritmů feedu, moderování pomocí AI, médií a objevování obsahu. Každá služba zůstává nahraditelná, takže poskytovatelé vydělávají tím, že jsou užiteční, a žádný z nich se nestane novou platformou. Financování by mělo tuto pluralitu posouvat kupředu, aby byla síť rychlejší, levnější, spolehlivější a hůře ovladnutelná."
       },
       "phase5": {
         "phase": "Fáze 5",
         "title": "Decentralizovat všechna sociální média",
-        "description": "Díky základním aplikacím, veřejným RPCs, uzlům profilu, zjišťování a monetizaci,<strong>Bitsocial může financovat a budovat long tail sociálních klientů</strong>: blogování, crowdfunding, video pro tvůrce a <wetubeLink>důvěryhodná alternativa YouTube</wetubeLink>, specializované experimenty a každý formát příliš brzy na první čtyři fáze. Bitsocial Forge může postavit některé z nich, centralizovaní klienti mohou také soutěžit, nemusí být všichni FOSS a decentralizované komunitní granty mohou financovat co nejvíce vývojářů."
+        "description": "Se základními aplikacemi, hostingem, poskytovateli feedů a monetizací na svém místě <strong>může Bitsocial financovat a budovat long tail sociálních aplikací</strong>: video tvůrců a důvěryhodnou <wetubeLink>alternativu k YouTube</wetubeLink>, wiki, hosting kódu, blogování, crowdfunding a každý formát, na který je v prvních čtyřech fázích příliš brzy. Některé z nich může postavit Bitsocial Forge, soutěžit mohou i centralizovaní klienti, ne všechno musí být FOSS a decentralizované komunitní granty mohou financovat co nejvíce vývojářů."
       }
     },
     "cta": {
@@ -413,7 +414,7 @@
       "trySeedit": "Zkuste Seedit",
       "buildYourOwn": "Sestavte si vlastní"
     },
-    "subtitle": "Bitsocial vyhrává tím, že přiláká co nejvíce stavitelů. Provozujte svou vlastní nezastavitelnou komunitu, vyvíjejte svou vlastní decentralizovanou sociální aplikaci nebo dokonce rozjeďte vlastní podnikání nad Bitsocial. S každým stavitelem stoupá příliv.",
+    "subtitle": "Bitsocial je jedna síť, ne jedna aplikace. Každá fáze do ní přidává nový druh aplikace, takže každá aplikace začíná s uživateli a komunitami, které přivedly ty předchozí. Provozujte vlastní nezastavitelnou komunitu, postavte si vlastní aplikaci nebo rozjeďte podnikání nad Bitsocial. S každým stavitelem stoupá příliv.",
     "sectionLabel": "Hlavní plán"
   },
   "home": {

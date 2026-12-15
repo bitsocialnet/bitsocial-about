@@ -124,19 +124,19 @@ function getPhases(t: TFunction): PhaseItem[] {
       },
       extraDescriptions: [
         {
-          id: "phase1-rpc-description",
+          id: "phase1-directories-description",
           content: (
             <Trans
-              i18nKey="masterPlan.phases.phase1.rpcDescription"
+              i18nKey="masterPlan.phases.phase1.directoriesDescription"
               components={richTextComponents}
             />
           ),
         },
         {
-          id: "phase1-forums-description",
+          id: "phase1-rpc-description",
           content: (
             <Trans
-              i18nKey="masterPlan.phases.phase1.forumsDescription"
+              i18nKey="masterPlan.phases.phase1.rpcDescription"
               components={richTextComponents}
             />
           ),
@@ -154,6 +154,7 @@ function getPhases(t: TFunction): PhaseItem[] {
       id: "master-plan-phase-2",
       figure: "plan-feed",
       phase: t("masterPlan.phases.phase2.phase"),
+      status: t("masterPlan.phases.phase2.status"),
       title: t("masterPlan.phases.phase2.title"),
       description: {
         id: "phase2-description",
@@ -163,18 +164,15 @@ function getPhases(t: TFunction): PhaseItem[] {
       },
       extraDescriptions: [
         {
-          id: "phase2-rpc-nodes",
+          id: "phase2-feed-market",
           content: (
-            <Trans i18nKey="masterPlan.phases.phase2.rpcNodes" components={richTextComponents} />
+            <Trans i18nKey="masterPlan.phases.phase2.feedMarket" components={richTextComponents} />
           ),
         },
         {
-          id: "phase2-everything-app",
+          id: "phase2-rpc-nodes",
           content: (
-            <Trans
-              i18nKey="masterPlan.phases.phase2.everythingApp"
-              components={richTextComponents}
-            />
+            <Trans i18nKey="masterPlan.phases.phase2.rpcNodes" components={richTextComponents} />
           ),
         },
       ],
