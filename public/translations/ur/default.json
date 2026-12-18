@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial ایک اوپن سورس</openSource> <p2p>peer-to-peer نیٹ ورک</p2p> <socialApps>سوشل ایپس کے لیے ہے</socialApps>، <noServers>بغیر مرکزی سرورز کے</noServers>، <noBans>عالمی پابندیوں کے بغیر</noBans>، <crypto>جہاں صارفین اور کمیونٹیز کرپٹوگرافک ملکیت ہیں۔</crypto>",
-    "readDocs": "دستاویزات پڑھیں",
     "exploreApps": "ایپس دریافت کریں",
     "taglineSegments": {
       "openSource": "Bitsocial ایک اوپن سورس",
@@ -441,19 +440,12 @@
     "sectionLabel": "پروجیکٹس ڈائریکٹری",
     "directoryLabel": "پروجیکٹ کے زمرے",
     "notFoundDescription": "جس ایپ کی آپ تلاش کر رہے ہیں وہ ڈائریکٹری میں موجود نہیں ہے۔",
-    "emptyCategoryDescription": "اس زمرے میں ابھی کوئی ایپ نہیں ہے۔ پہلا ایپ بنانے والے بنیں!",
-    "emptyCategory": "جلد آ رہا ہے",
-    "allCategories": "سب",
     "title": "Bitsocial پروجیکٹس",
     "submitApp": "ایپ جمع کروائیں",
-    "visit": "ملاحظہ کریں",
-    "backToApps": "تمام ایپس",
-    "submitAppDescription": "کیا آپ کے پاس Bitsocial ایپ یا ٹول ہے؟ اسے ڈائریکٹری میں جمع کریں۔",
     "linksAndMirrors": "لنکس اور مررز",
     "relatedApps": "متعلقہ ایپس",
     "sourceCode": "سورس کوڈ",
     "notFound": "ایپ نہیں ملی",
-    "notFoundBack": "Apps پر واپس جائیں",
     "mirrors": "مررز",
     "catalog": {
       "categories": {

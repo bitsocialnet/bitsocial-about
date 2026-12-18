@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial, açık kaynaklı bir</openSource> <p2p>peer-to-peer ağdır</p2p> <socialApps>sosyal uygulamalar için</socialApps>; <noServers>merkezi sunucuları yoktur</noServers>, <noBans>herkesi susturacak küresel yasaklar da yoktur</noBans>; <crypto>kullanıcılar ve topluluklar kriptografik mülkiyettir.</crypto>",
-    "readDocs": "Dokümantasyonu Oku",
     "exploreApps": "Uygulamaları Keşfet",
     "taglineSegments": {
       "openSource": "Bitsocial, açık kaynaklı bir",
@@ -441,19 +440,12 @@
     "sectionLabel": "Proje dizini",
     "directoryLabel": "Proje kategorileri",
     "notFoundDescription": "Aradığınız uygulama dizinde yok.",
-    "emptyCategoryDescription": "Bu kategoride henüz uygulama yok. İlkini siz oluşturun!",
-    "emptyCategory": "Yakında",
-    "allCategories": "Tümü",
     "title": "Bitsocial Projeleri",
     "submitApp": "Uygulamayı gönder",
-    "visit": "Ziyaret et",
-    "backToApps": "Tüm uygulamalar",
-    "submitAppDescription": "Bir Bitsocial uygulamanız veya aracınız mı var? Dizine gönderin.",
     "linksAndMirrors": "Bağlantılar ve aynalar",
     "relatedApps": "İlgili uygulamalar",
     "sourceCode": "Kaynak kodu",
     "notFound": "Uygulama bulunamadı",
-    "notFoundBack": "Apps'e geri dön",
     "mirrors": "Yansımalar",
     "catalog": {
       "categories": {

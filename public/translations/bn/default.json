@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial একটি ওপেন সোর্স</openSource> <p2p>peer-to-peer নেটওয়ার্ক</p2p> <socialApps>সোশ্যাল অ্যাপের জন্য</socialApps>, <noServers>কোনো সেন্ট্রাল সার্ভার ছাড়াই</noServers>, <noBans>বিশ্বব্যাপী নিষেধাজ্ঞা নেই</noBans>, <crypto>যেখানে ব্যবহারকারী ও কমিউনিটি হলো ক্রিপ্টোগ্রাফিক সম্পত্তি।</crypto>",
-    "readDocs": "ডকুমেন্টেশন পড়ুন",
     "exploreApps": "অ্যাপস অন্বেষণ করুন",
     "taglineSegments": {
       "openSource": "Bitsocial একটি ওপেন সোর্স",
@@ -441,19 +440,12 @@
     "sectionLabel": "প্রকল্প নির্দেশিকা",
     "directoryLabel": "প্রকল্পের বিভাগসমূহ",
     "notFoundDescription": "আপনি যে অ্যাপটি খুঁজছেন সেটি ডিরেক্টরিতে নেই।",
-    "emptyCategoryDescription": "এই বিভাগে এখনো কোনো অ্যাপ নেই। প্রথমটি তৈরি করুন!",
-    "emptyCategory": "শীঘ্রই আসছে",
-    "allCategories": "সব",
     "title": "Bitsocial প্রকল্পসমূহ",
     "submitApp": "অ্যাপ জমা দিন",
-    "visit": "ভিজিট",
-    "backToApps": "সব অ্যাপ",
-    "submitAppDescription": "আপনার কি Bitsocial অ্যাপ বা টুল আছে? ডিরেক্টরিতে জমা দিন।",
     "linksAndMirrors": "লিঙ্ক ও মিরর",
     "relatedApps": "সংশ্লিষ্ট অ্যাপ",
     "sourceCode": "সোর্স কোড",
     "notFound": "অ্যাপটি পাওয়া যায়নি",
-    "notFoundBack": "অ্যাপসে ফিরে যান",
     "mirrors": "মিরর",
     "catalog": {
       "categories": {

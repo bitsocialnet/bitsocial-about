@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial është një rrjet me burim të hapur</openSource> <p2p>peer-to-peer</p2p> <socialApps>për aplikacione sociale</socialApps>, <noServers>pa serverë qendrorë</noServers>, <noBans>pa ndalime globale nga një qendër</noBans>, <crypto>ku përdoruesit dhe komunitetet janë pronë kriptografike.</crypto>",
-    "readDocs": "Lexo Dokumentacionin",
     "exploreApps": "Eksploro Aplikacionet",
     "taglineSegments": {
       "openSource": "Bitsocial është një rrjet me burim të hapur",
@@ -441,19 +440,12 @@
     "sectionLabel": "Drejtoria e projekteve",
     "directoryLabel": "Kategoritë e projekteve",
     "notFoundDescription": "Aplikacioni që po kërkon nuk ekziston në direktori.",
-    "emptyCategoryDescription": "Nuk ka ende aplikacione në këtë kategori. Bëhu i pari që ndërton një!",
-    "emptyCategory": "Së shpejti",
-    "allCategories": "Të gjitha",
     "title": "Projektet e Bitsocial",
     "submitApp": "Dërgo aplikacionin",
-    "visit": "Vizito",
-    "backToApps": "Të gjitha aplikacionet",
-    "submitAppDescription": "Ke një aplikacion ose mjet Bitsocial? Dërgoje në drejtori.",
     "linksAndMirrors": "Lidhje dhe pasqyra",
     "relatedApps": "Aplikacione të ngjashme",
     "sourceCode": "Kodi burim",
     "notFound": "Aplikacioni nuk u gjet",
-    "notFoundBack": "Kthehu te Apps",
     "mirrors": "Pasqyrat",
     "catalog": {
       "categories": {

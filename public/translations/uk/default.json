@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial — це відкрита</openSource> <p2p>peer-to-peer-мережа</p2p> <socialApps>для соціальних застосунків</socialApps>, <noServers>без центральних серверів</noServers>, <noBans>без глобальних банів згори</noBans>, <crypto>де користувачі та спільноти є криптографічною власністю.</crypto>",
-    "readDocs": "Читати Документацію",
     "exploreApps": "Дослідити Додатки",
     "taglineSegments": {
       "openSource": "Bitsocial — це відкрита",
@@ -441,19 +440,12 @@
     "sectionLabel": "Каталог проєктів",
     "directoryLabel": "Категорії проєктів",
     "notFoundDescription": "Застосунку, який ви шукаєте, немає в каталозі.",
-    "emptyCategoryDescription": "У цій категорії ще немає застосунків. Будьте першим, хто створить один!",
-    "emptyCategory": "Скоро",
-    "allCategories": "Усі",
     "title": "Проєкти Bitsocial",
     "submitApp": "Надіслати застосунок",
-    "visit": "Відвідати",
-    "backToApps": "Усі застосунки",
-    "submitAppDescription": "Маєте застосунок або інструмент Bitsocial? Надішліть його до каталогу.",
     "linksAndMirrors": "Посилання та дзеркала",
     "relatedApps": "Пов’язані застосунки",
     "sourceCode": "Вихідний код",
     "notFound": "Додаток не знайдено",
-    "notFoundBack": "Назад до Apps",
     "mirrors": "Дзеркала",
     "catalog": {
       "categories": {

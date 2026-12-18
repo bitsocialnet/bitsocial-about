@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Το Bitsocial είναι ένα ανοιχτού κώδικα</openSource> <p2p>δίκτυο peer-to-peer</p2p> <socialApps>για εφαρμογές κοινωνικής δικτύωσης</socialApps>, <noServers>χωρίς κεντρικούς διακομιστές</noServers>, <noBans>χωρίς παγκόσμιους αποκλεισμούς</noBans>, <crypto>όπου οι χρήστες και οι κοινότητες είναι κρυπτογραφική ιδιοκτησία.</crypto>",
-    "readDocs": "Διάβασε Τεκμηρίωση",
     "exploreApps": "Εξερεύνησε Εφαρμογές",
     "taglineSegments": {
       "openSource": "Το Bitsocial είναι ένα ανοιχτού κώδικα",
@@ -441,19 +440,12 @@
     "sectionLabel": "Κατάλογος έργων",
     "directoryLabel": "Κατηγορίες έργων",
     "notFoundDescription": "Η εφαρμογή που ψάχνεις δεν υπάρχει στον κατάλογο.",
-    "emptyCategoryDescription": "Δεν υπάρχουν ακόμη εφαρμογές σε αυτήν την κατηγορία. Γίνε ο πρώτος που θα φτιάξει μία!",
-    "emptyCategory": "Σύντομα",
-    "allCategories": "Όλα",
     "title": "Έργα Bitsocial",
     "submitApp": "Υποβολή εφαρμογής",
-    "visit": "Επίσκεψη",
-    "backToApps": "Όλες οι εφαρμογές",
-    "submitAppDescription": "Έχεις εφαρμογή ή εργαλείο Bitsocial; Υπέβαλέ το στον κατάλογο.",
     "linksAndMirrors": "Σύνδεσμοι και καθρέφτες",
     "relatedApps": "Σχετικές εφαρμογές",
     "sourceCode": "Πηγαίος κώδικας",
     "notFound": "Η εφαρμογή δεν βρέθηκε",
-    "notFoundBack": "Πίσω στις εφαρμογές",
     "mirrors": "Καθρεφτίσματα",
     "catalog": {
       "categories": {

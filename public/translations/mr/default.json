@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial हा ओपन-सोर्स</openSource> <p2p>peer-to-peer नेटवर्क</p2p> <socialApps>सोशल अ‍ॅप्ससाठी आहे</socialApps>, <noServers>मध्यवर्ती सर्व्हर नाहीत</noServers>, <noBans>जागतिक बंदी नाही</noBans>, <crypto>जिथे वापरकर्ते आणि समुदाय हे क्रिप्टोग्राफिक मालमत्ता आहेत.</crypto>",
-    "readDocs": "दस्तऐवज वाचा",
     "exploreApps": "अॅप्स एक्सप्लोर करा",
     "taglineSegments": {
       "openSource": "Bitsocial हा ओपन-सोर्स",
@@ -441,19 +440,12 @@
     "sectionLabel": "प्रकल्प निर्देशिका",
     "directoryLabel": "प्रकल्प श्रेणी",
     "notFoundDescription": "तुम्ही शोधत असलेले अॅप डायरेक्टरीमध्ये अस्तित्वात नाही.",
-    "emptyCategoryDescription": "या श्रेणीत अजून कोणतेही अॅप नाही. पहिलं अॅप तयार करणारे तुम्हीच व्हा!",
-    "emptyCategory": "लवकरच येत आहे",
-    "allCategories": "सर्व",
     "title": "Bitsocial प्रकल्प",
     "submitApp": "अॅप सबमिट करा",
-    "visit": "भेट द्या",
-    "backToApps": "सर्व अॅप्स",
-    "submitAppDescription": "तुमच्याकडे Bitsocial अॅप किंवा टूल आहे का? ते निर्देशिकेत सबमिट करा.",
     "linksAndMirrors": "लिंक्स आणि मिरर्स",
     "relatedApps": "संबंधित अॅप्स",
     "sourceCode": "सोर्स कोड",
     "notFound": "अॅप सापडले नाही",
-    "notFoundBack": "Apps वर परत जा",
     "mirrors": "मिरर",
     "catalog": {
       "categories": {

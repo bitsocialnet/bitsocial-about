@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Ang Bitsocial ay open-source na</openSource> <p2p>peer-to-peer network</p2p> <socialApps>para sa mga social app</socialApps>, <noServers>walang sentral na mga server</noServers>, <noBans>walang pandaigdigang pagbabawal mula sa isang sentro</noBans>, <crypto>kung saan ang mga user at komunidad ay cryptographic property.</crypto>",
-    "readDocs": "Basahin ang Dokumento",
     "exploreApps": "Tuklasin ang Mga App",
     "taglineSegments": {
       "openSource": "Ang Bitsocial ay open-source na",
@@ -441,19 +440,12 @@
     "sectionLabel": "Direktoryo ng mga proyekto",
     "directoryLabel": "Mga kategorya ng proyekto",
     "notFoundDescription": "Hindi umiiral sa direktoryo ang app na hinahanap mo.",
-    "emptyCategoryDescription": "Wala pang app sa kategoryang ito. Ikaw ang mauna na bumuo ng isa!",
-    "emptyCategory": "Malapit na",
-    "allCategories": "Lahat",
     "title": "Mga Proyekto ng Bitsocial",
     "submitApp": "Isumite ang app",
-    "visit": "Bisitahin",
-    "backToApps": "Lahat ng app",
-    "submitAppDescription": "May Bitsocial app o tool ka ba? Isumite ito sa direktoryo.",
     "linksAndMirrors": "Mga link at mirror",
     "relatedApps": "Mga kaugnay na app",
     "sourceCode": "Source code",
     "notFound": "Hindi nahanap ang app",
-    "notFoundBack": "Bumalik sa Apps",
     "mirrors": "Mga salamin",
     "catalog": {
       "categories": {

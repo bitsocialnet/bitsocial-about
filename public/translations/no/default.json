@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial er et åpen kildekode-</openSource> <p2p>peer-to-peer-nettverk</p2p> <socialApps>for sosiale apper</socialApps>, <noServers>uten sentrale servere</noServers>, <noBans>uten globale utestengelser</noBans>, <crypto>der brukere og fellesskap er kryptografisk eiendom.</crypto>",
-    "readDocs": "Les Dokumentasjon",
     "exploreApps": "Utforsk Apper",
     "taglineSegments": {
       "openSource": "Bitsocial er et åpen kildekode-",
@@ -441,19 +440,12 @@
     "sectionLabel": "Prosjektkatalog",
     "directoryLabel": "Prosjektkategorier",
     "notFoundDescription": "Appen du leter etter finnes ikke i katalogen.",
-    "emptyCategoryDescription": "Det finnes ingen apper i denne kategorien ennå. Vær den første til å bygge en!",
-    "emptyCategory": "Kommer snart",
-    "allCategories": "Alle",
     "title": "Bitsocial-prosjekter",
     "submitApp": "Send inn app",
-    "visit": "Besøk",
-    "backToApps": "Alle apper",
-    "submitAppDescription": "Har du en Bitsocial-app eller et verktøy? Send det inn i katalogen.",
     "linksAndMirrors": "Lenker og speil",
     "relatedApps": "Relaterte apper",
     "sourceCode": "Kildekode",
     "notFound": "Appen ble ikke funnet",
-    "notFoundBack": "Tilbake til Apps",
     "mirrors": "Speil",
     "catalog": {
       "categories": {

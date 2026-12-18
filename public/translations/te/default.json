@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial ఓపెన్ సోర్స్</openSource> <p2p>peer-to-peer నెట్‌వర్క్</p2p> <socialApps>సోషల్ యాప్‌ల కోసం</socialApps>, <noServers>కేంద్రీకృత సర్వర్లు లేకుండా</noServers>, <noBans>ప్రపంచవ్యాప్త నిషేధాలు లేకుండా</noBans>, <crypto>ఇక్కడ వినియోగదారులు మరియు కమ్యూనిటీలు క్రిప్టోగ్రాఫిక్ ఆస్తి.</crypto>",
-    "readDocs": "పత్రాలు చదవండి",
     "exploreApps": "యాప్‌లను అన్వేషించండి",
     "taglineSegments": {
       "openSource": "Bitsocial ఓపెన్ సోర్స్",
@@ -441,19 +440,12 @@
     "sectionLabel": "ప్రాజెక్టుల డైరెక్టరీ",
     "directoryLabel": "ప్రాజెక్ట్ విభాగాలు",
     "notFoundDescription": "మీరు వెతుకుతున్న యాప్ డైరెక్టరీలో లేదు.",
-    "emptyCategoryDescription": "ఈ వర్గంలో ఇంకా యాప్‌లు లేవు. మొదటిదాన్ని నిర్మించండి!",
-    "emptyCategory": "త్వరలో రానుంది",
-    "allCategories": "అన్నీ",
     "title": "Bitsocial ప్రాజెక్టులు",
     "submitApp": "యాప్‌ను సమర్పించండి",
-    "visit": "సందర్శించండి",
-    "backToApps": "అన్ని యాప్‌లు",
-    "submitAppDescription": "మీ వద్ద Bitsocial యాప్ లేదా టూల్ ఉందా? దాన్ని డైరెక్టరీకి సమర్పించండి.",
     "linksAndMirrors": "లింకులు మరియు మిరర్లు",
     "relatedApps": "సంబంధిత యాప్‌లు",
     "sourceCode": "సోర్స్ కోడ్",
     "notFound": "యాప్ కనుగొనబడలేదు",
-    "notFoundBack": "Apps కి తిరిగి వెళ్ళు",
     "mirrors": "మిరర్లు",
     "catalog": {
       "categories": {

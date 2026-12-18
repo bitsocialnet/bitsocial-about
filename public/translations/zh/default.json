@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial 是一个开源</openSource> <p2p>peer-to-peer网络</p2p> <socialApps>面向社交应用</socialApps>，<noServers>没有中心化服务器</noServers>，<noBans>也没有自上而下的全网封禁</noBans>，<crypto>用户与社区是加密资产。</crypto>",
-    "readDocs": "阅读文档",
     "exploreApps": "探索应用",
     "taglineSegments": {
       "openSource": "Bitsocial 是一个开源",
@@ -441,19 +440,12 @@
     "sectionLabel": "项目目录",
     "directoryLabel": "项目分类",
     "notFoundDescription": "你要找的应用在目录中不存在。",
-    "emptyCategoryDescription": "这个分类里还没有应用。成为第一个构建一个的人吧！",
-    "emptyCategory": "即将推出",
-    "allCategories": "全部",
     "title": "Bitsocial 项目",
     "submitApp": "提交应用",
-    "visit": "访问",
-    "backToApps": "所有应用",
-    "submitAppDescription": "你有 Bitsocial 应用或工具吗？提交到目录中。",
     "linksAndMirrors": "链接与镜像",
     "relatedApps": "相关应用",
     "sourceCode": "源代码",
     "notFound": "未找到应用",
-    "notFoundBack": "返回 Apps",
     "mirrors": "镜像",
     "catalog": {
       "categories": {

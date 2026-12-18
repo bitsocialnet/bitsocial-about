@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial je open-source</openSource> <p2p>peer-to-peer síť</p2p> <socialApps>pro sociální aplikace</socialApps>, <noServers>bez centrálních serverů</noServers>, <noBans>bez globálních zákazů</noBans>, <crypto>kde uživatelé a komunity jsou kryptografický majetek.</crypto>",
-    "readDocs": "Číst Dokumentaci",
     "exploreApps": "Prozkoumat Aplikace",
     "taglineSegments": {
       "openSource": "Bitsocial je open-source",
@@ -441,19 +440,12 @@
     "sectionLabel": "Adresář projektů",
     "directoryLabel": "Kategorie projektů",
     "notFoundDescription": "Aplikace, kterou hledáte, v adresáři neexistuje.",
-    "emptyCategoryDescription": "V této kategorii zatím nejsou žádné aplikace. Buďte první, kdo jednu vytvoří!",
-    "emptyCategory": "Již brzy",
-    "allCategories": "Všechny",
     "title": "Projekty Bitsocial",
     "submitApp": "Odeslat aplikaci",
-    "visit": "Navštívit",
-    "backToApps": "Všechny aplikace",
-    "submitAppDescription": "Máte aplikaci nebo nástroj pro Bitsocial? Odešlete jej do adresáře.",
     "linksAndMirrors": "Odkazy a zrcadla",
     "relatedApps": "Související aplikace",
     "sourceCode": "Zdrojový kód",
     "notFound": "Aplikace nenalezena",
-    "notFoundBack": "Zpět na Apps",
     "mirrors": "Zrcadla",
     "catalog": {
       "categories": {

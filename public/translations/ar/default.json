@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial شبكة مفتوحة المصدر</openSource> <p2p>peer-to-peer</p2p> <socialApps>مخصصة لتطبيقات التواصل الاجتماعي</socialApps>، <noServers>من دون خوادم مركزية</noServers>، <noBans>ولا رقابة مركزية يمكنها حظر الجميع</noBans>، <crypto>حيث يكون المستخدمون والمجتمعات ملكية تشفيرية.</crypto>",
-    "readDocs": "قراءة الوثائق",
     "exploreApps": "استكشف التطبيقات",
     "taglineSegments": {
       "openSource": "Bitsocial شبكة مفتوحة المصدر",
@@ -441,19 +440,12 @@
     "sectionLabel": "دليل المشاريع",
     "directoryLabel": "فئات المشاريع",
     "notFoundDescription": "التطبيق الذي تبحث عنه غير موجود في الدليل.",
-    "emptyCategoryDescription": "لا توجد تطبيقات في هذه الفئة بعد. كن أول من يبني واحدًا!",
-    "emptyCategory": "قريبًا",
-    "allCategories": "الكل",
     "title": "مشاريع Bitsocial",
     "submitApp": "إرسال التطبيق",
-    "visit": "زيارة",
-    "backToApps": "كل التطبيقات",
-    "submitAppDescription": "هل لديك تطبيق أو أداة على Bitsocial؟ أرسلها إلى الدليل.",
     "linksAndMirrors": "الروابط والمرايا",
     "relatedApps": "تطبيقات ذات صلة",
     "sourceCode": "الشيفرة المصدرية",
     "notFound": "التطبيق غير موجود",
-    "notFoundBack": "العودة إلى التطبيقات",
     "mirrors": "مرايا",
     "catalog": {
       "categories": {

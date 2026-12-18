@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial is an open-source</openSource> <p2p>peer-to-peer network</p2p> <socialApps>for social apps</socialApps>, <noServers>with no servers</noServers>, <noBans>no global bans</noBans>, <crypto>where users and communities are cryptographic property.</crypto>",
-    "readDocs": "Read Docs",
     "exploreApps": "Explore Apps",
     "taglineSegments": {
       "openSource": "Bitsocial is an open-source",
@@ -576,22 +575,15 @@
   "apps": {
     "title": "Bitsocial Projects",
     "subtitle": "Bitsocial is meant to grow into thousands of apps, tools, and services built by anyone, not approved by gatekeepers. If you’re a dev, submit your own app.",
-    "allCategories": "All",
     "allProjects": "All Projects",
     "allProjectsDescription": "The full Bitsocial ecosystem, from user-facing clients to protocol tools.",
     "submitApp": "Submit App",
-    "submitAppDescription": "Have a Bitsocial app or tool? Submit it to the directory.",
-    "visit": "Visit",
-    "backToApps": "All Apps",
     "linksAndMirrors": "Links & Mirrors",
     "linksSectionDescription": "Launch the app, grab a build, or use a mirror without leaving the directory.",
     "relatedApps": "Related Apps",
     "sourceCode": "Source Code",
     "notFound": "App not found",
     "notFoundDescription": "The app you're looking for doesn't exist in the directory.",
-    "notFoundBack": "Back to Apps",
-    "emptyCategory": "Coming Soon",
-    "emptyCategoryDescription": "No apps in this category yet. Be the first to build one!",
     "searchPlaceholder": "Search apps, tools, or tags",
     "clearSearch": "Clear search",
     "clearFilters": "Clear filters",

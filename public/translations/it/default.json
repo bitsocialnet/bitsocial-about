@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial è una rete open source</openSource> <p2p>peer-to-peer</p2p> <socialApps>per le app social</socialApps>, <noServers>senza server centrali</noServers>, <noBans>senza ban globali</noBans>, <crypto>dove utenti e comunità sono proprietà crittografica.</crypto>",
-    "readDocs": "Leggi Documentazione",
     "exploreApps": "Esplora App",
     "taglineSegments": {
       "openSource": "Bitsocial è una rete open source",
@@ -441,19 +440,12 @@
     "sectionLabel": "Directory dei progetti",
     "directoryLabel": "Categorie di progetti",
     "notFoundDescription": "L'app che stai cercando non esiste nella directory.",
-    "emptyCategoryDescription": "Non ci sono ancora app in questa categoria. Sii il primo a crearne una!",
-    "emptyCategory": "Prossimamente",
-    "allCategories": "Tutti",
     "title": "Progetti Bitsocial",
     "submitApp": "Invia app",
-    "visit": "Visita",
-    "backToApps": "Tutte le app",
-    "submitAppDescription": "Hai un'app o uno strumento Bitsocial? Inviarlo all'elenco.",
     "linksAndMirrors": "Link e mirror",
     "relatedApps": "App correlate",
     "sourceCode": "Codice sorgente",
     "notFound": "App non trovata",
-    "notFoundBack": "Torna ad Apps",
     "mirrors": "Mirror",
     "catalog": {
       "categories": {

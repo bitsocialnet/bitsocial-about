@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial یک شبکهٔ متن‌باز</openSource> <p2p>peer-to-peer</p2p> <socialApps>برای اپ‌های اجتماعی است</socialApps>، <noServers>بدون سرور مرکزی</noServers>، <noBans>بدون ممنوعیت سراسری از یک مرکز</noBans>، <crypto>جایی که کاربران و جوامع دارایی رمزنگاری‌شده هستند.</crypto>",
-    "readDocs": "مطالعه مستندات",
     "exploreApps": "کاوش برنامه‌ها",
     "taglineSegments": {
       "openSource": "Bitsocial یک شبکهٔ متن‌باز",
@@ -441,19 +440,12 @@
     "sectionLabel": "فهرست پروژه‌ها",
     "directoryLabel": "دسته‌بندی پروژه‌ها",
     "notFoundDescription": "برنامه‌ای که دنبالش هستید در فهرست وجود ندارد.",
-    "emptyCategoryDescription": "هنوز هیچ اپی در این دسته نیست. شما اولین نفر باشید که یکی می‌سازد!",
-    "emptyCategory": "به‌زودی",
-    "allCategories": "همه",
     "title": "پروژه‌های Bitsocial",
     "submitApp": "ارسال برنامه",
-    "visit": "بازدید",
-    "backToApps": "همهٔ اپ‌ها",
-    "submitAppDescription": "یک اپ یا ابزار Bitsocial دارید؟ آن را به فهرست ارسال کنید.",
     "linksAndMirrors": "پیوندها و آینه‌ها",
     "relatedApps": "اپ‌های مرتبط",
     "sourceCode": "کد منبع",
     "notFound": "برنامه پیدا نشد",
-    "notFoundBack": "بازگشت به برنامه‌ها",
     "mirrors": "آینه‌ها",
     "catalog": {
       "categories": {

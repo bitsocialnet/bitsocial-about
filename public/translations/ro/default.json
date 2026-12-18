@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial este o rețea open source</openSource> <p2p>peer-to-peer</p2p> <socialApps>pentru aplicații sociale</socialApps>, <noServers>fără servere centrale</noServers>, <noBans>fără interdicții globale</noBans>, <crypto>în care utilizatorii și comunitățile sunt proprietate criptografică.</crypto>",
-    "readDocs": "Citește Documentația",
     "exploreApps": "Explorează Aplicațiile",
     "taglineSegments": {
       "openSource": "Bitsocial este o rețea open source",
@@ -441,19 +440,12 @@
     "sectionLabel": "Director de proiecte",
     "directoryLabel": "Categorii de proiecte",
     "notFoundDescription": "Aplicația pe care o cauți nu există în director.",
-    "emptyCategoryDescription": "Nu există încă aplicații în această categorie. Fii primul care construiește una!",
-    "emptyCategory": "În curând",
-    "allCategories": "Toate",
     "title": "Proiecte Bitsocial",
     "submitApp": "Trimite aplicația",
-    "visit": "Vizitează",
-    "backToApps": "Toate aplicațiile",
-    "submitAppDescription": "Ai o aplicație sau un instrument Bitsocial? Trimite-l în director.",
     "linksAndMirrors": "Linkuri și oglinzi",
     "relatedApps": "Aplicații similare",
     "sourceCode": "Cod sursă",
     "notFound": "Aplicația nu a fost găsită",
-    "notFoundBack": "Înapoi la Apps",
     "mirrors": "Oglinzi",
     "catalog": {
       "categories": {

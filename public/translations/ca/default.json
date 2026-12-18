@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial és de codi obert:</openSource> <p2p>una xarxa peer-to-peer</p2p> <socialApps>per a aplicacions socials</socialApps>, <noServers>sense servidors centrals</noServers>, <noBans>sense vetos globals</noBans>, <crypto>on usuaris i comunitats són propietat criptogràfica.</crypto>",
-    "readDocs": "Llegir la documentació",
     "exploreApps": "Explorar aplicacions",
     "taglineSegments": {
       "openSource": "Bitsocial és de codi obert:",
@@ -441,19 +440,12 @@
     "sectionLabel": "Directori de projectes",
     "directoryLabel": "Categories de projectes",
     "notFoundDescription": "L'app que busques no existeix al directori.",
-    "emptyCategoryDescription": "Encara no hi ha cap app en aquesta categoria. Sigues el primer a crear-ne una!",
-    "emptyCategory": "Properament",
-    "allCategories": "Tots",
     "title": "Projectes de Bitsocial",
     "submitApp": "Envia l'app",
-    "visit": "Visita",
-    "backToApps": "Totes les apps",
-    "submitAppDescription": "Tens una app o eina de Bitsocial? Envia-la al directori.",
     "linksAndMirrors": "Enllaços i miralls",
     "relatedApps": "Apps relacionades",
     "sourceCode": "Codi font",
     "notFound": "No s'ha trobat l'app",
-    "notFoundBack": "Torna a Apps",
     "mirrors": "Miralls",
     "catalog": {
       "categories": {

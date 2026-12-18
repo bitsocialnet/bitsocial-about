@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial היא רשת בקוד פתוח</openSource> <p2p>peer-to-peer</p2p> <socialApps>לאפליקציות חברתיות</socialApps>, <noServers>בלי שרתים מרכזיים</noServers>, <noBans>בלי חסימות גלובליות ממרכז אחד</noBans>, <crypto>שבה משתמשים וקהילות הם רכוש קריפטוגרפי.</crypto>",
-    "readDocs": "קרא תיעוד",
     "exploreApps": "חקור אפליקציות",
     "taglineSegments": {
       "openSource": "Bitsocial היא רשת בקוד פתוח",
@@ -441,19 +440,12 @@
     "sectionLabel": "מדריך הפרויקטים",
     "directoryLabel": "קטגוריות פרויקטים",
     "notFoundDescription": "האפליקציה שאתם מחפשים לא קיימת בספרייה.",
-    "emptyCategoryDescription": "עדיין אין אפליקציות בקטגוריה הזו. היו הראשונים לבנות אחת!",
-    "emptyCategory": "בקרוב",
-    "allCategories": "הכל",
     "title": "פרויקטים של Bitsocial",
     "submitApp": "שליחת אפליקציה",
-    "visit": "בקרו",
-    "backToApps": "כל האפליקציות",
-    "submitAppDescription": "יש לך אפליקציה או כלי של Bitsocial? שלח אותו לספרייה.",
     "linksAndMirrors": "קישורים ומראות",
     "relatedApps": "אפליקציות קשורות",
     "sourceCode": "קוד מקור",
     "notFound": "האפליקציה לא נמצאה",
-    "notFoundBack": "חזרה לאפליקציות",
     "mirrors": "מראות",
     "catalog": {
       "categories": {

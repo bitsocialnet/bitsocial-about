@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocialはオープンソースの</openSource> <p2p>peer-to-peerネットワーク</p2p> <socialApps>ソーシャルアプリ向けで</socialApps>、<noServers>中央サーバーはなく</noServers>、<noBans>誰かが一律に締め出す仕組みもなく</noBans>、<crypto>ユーザーとコミュニティは暗号学的な所有物です。</crypto>",
-    "readDocs": "ドキュメントを読む",
     "exploreApps": "アプリを探索",
     "taglineSegments": {
       "openSource": "Bitsocialはオープンソースの",
@@ -441,19 +440,12 @@
     "sectionLabel": "プロジェクトディレクトリ",
     "directoryLabel": "プロジェクトのカテゴリ",
     "notFoundDescription": "お探しのアプリはディレクトリに存在しません。",
-    "emptyCategoryDescription": "このカテゴリにはまだアプリがありません。最初のひとつを作ってみてください！",
-    "emptyCategory": "近日公開",
-    "allCategories": "すべて",
     "title": "Bitsocial プロジェクト",
     "submitApp": "アプリを送信",
-    "visit": "訪問",
-    "backToApps": "すべてのアプリ",
-    "submitAppDescription": "Bitsocialのアプリやツールがありますか？ ディレクトリに投稿してください。",
     "linksAndMirrors": "リンクとミラー",
     "relatedApps": "関連アプリ",
     "sourceCode": "ソースコード",
     "notFound": "アプリが見つかりません",
-    "notFoundBack": "Apps に戻る",
     "mirrors": "ミラー",
     "catalog": {
       "categories": {

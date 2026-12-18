@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial là mạng mã nguồn mở</openSource> <p2p>peer-to-peer</p2p> <socialApps>dành cho ứng dụng xã hội</socialApps>, <noServers>không có máy chủ trung tâm</noServers>, <noBans>không có lệnh cấm toàn cầu từ một trung tâm</noBans>, <crypto>nơi người dùng và cộng đồng là tài sản mã hóa.</crypto>",
-    "readDocs": "Đọc Tài liệu",
     "exploreApps": "Khám phá Ứng dụng",
     "taglineSegments": {
       "openSource": "Bitsocial là mạng mã nguồn mở",
@@ -441,19 +440,12 @@
     "sectionLabel": "Thư mục dự án",
     "directoryLabel": "Danh mục dự án",
     "notFoundDescription": "Ứng dụng bạn đang tìm không tồn tại trong danh mục.",
-    "emptyCategoryDescription": "Danh mục này hiện chưa có ứng dụng nào. Hãy là người đầu tiên tạo ra một!",
-    "emptyCategory": "Sắp ra mắt",
-    "allCategories": "Tất cả",
     "title": "Dự án Bitsocial",
     "submitApp": "Gửi ứng dụng",
-    "visit": "Truy cập",
-    "backToApps": "Tất cả ứng dụng",
-    "submitAppDescription": "Bạn có ứng dụng hoặc công cụ Bitsocial? Hãy gửi nó vào thư mục.",
     "linksAndMirrors": "Liên kết và bản sao",
     "relatedApps": "Ứng dụng liên quan",
     "sourceCode": "Mã nguồn",
     "notFound": "Không tìm thấy ứng dụng",
-    "notFoundBack": "Quay lại Apps",
     "mirrors": "Bản sao",
     "catalog": {
       "categories": {

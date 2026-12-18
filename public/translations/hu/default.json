@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>A Bitsocial nyílt forráskódú</openSource> <p2p>peer-to-peer hálózat</p2p> <socialApps>közösségi alkalmazásokhoz</socialApps>, <noServers>központi szerverek nélkül</noServers>, <noBans>globális kitiltások nélkül</noBans>, <crypto>ahol a felhasználók és közösségek kriptográfiai tulajdon.</crypto>",
-    "readDocs": "Dokumentáció Olvasása",
     "exploreApps": "Alkalmazások Felfedezése",
     "taglineSegments": {
       "openSource": "A Bitsocial nyílt forráskódú",
@@ -441,19 +440,12 @@
     "sectionLabel": "Projektkönyvtár",
     "directoryLabel": "Projektkategóriák",
     "notFoundDescription": "A keresett app nem létezik a könyvtárban.",
-    "emptyCategoryDescription": "Ebben a kategóriában még nincsenek appok. Légy te az első, aki készít egyet!",
-    "emptyCategory": "Hamarosan",
-    "allCategories": "Összes",
     "title": "Bitsocial-projektek",
     "submitApp": "App beküldése",
-    "visit": "Megtekintés",
-    "backToApps": "Összes app",
-    "submitAppDescription": "Van Bitsocial appod vagy eszközöd? Küldd be a könyvtárba.",
     "linksAndMirrors": "Hivatkozások és tükrök",
     "relatedApps": "Kapcsolódó appok",
     "sourceCode": "Forráskód",
     "notFound": "Az app nem található",
-    "notFoundBack": "Vissza az Appshez",
     "mirrors": "Tükrök",
     "catalog": {
       "categories": {

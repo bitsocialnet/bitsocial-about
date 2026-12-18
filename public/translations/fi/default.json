@@ -1,7 +1,6 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial on avoimen lähdekoodin</openSource> <p2p>peer-to-peer-verkko</p2p> <socialApps>sosiaalisille sovelluksille</socialApps>, <noServers>ilman keskitettyjä palvelimia</noServers>, <noBans>ilman maailmanlaajuisia porttikieltoja</noBans>, <crypto>jossa käyttäjät ja yhteisöt ovat kryptografista omaisuutta.</crypto>",
-    "readDocs": "Lue Dokumentaatio",
     "exploreApps": "Tutki Sovelluksia",
     "taglineSegments": {
       "openSource": "Bitsocial on avoimen lähdekoodin",
@@ -441,19 +440,12 @@
     "sectionLabel": "Projektihakemisto",
     "directoryLabel": "Projektiluokat",
     "notFoundDescription": "Etsimääsi sovellusta ei ole hakemistossa.",
-    "emptyCategoryDescription": "Tässä kategoriassa ei ole vielä sovelluksia. Ole ensimmäinen, joka rakentaa sellaisen!",
-    "emptyCategory": "Tulossa pian",
-    "allCategories": "Kaikki",
     "title": "Bitsocial-projektit",
     "submitApp": "Lähetä sovellus",
-    "visit": "Käy",
-    "backToApps": "Kaikki sovellukset",
-    "submitAppDescription": "Onko sinulla Bitsocial-sovellus tai -työkalu? Lähetä se hakemistoon.",
     "linksAndMirrors": "Linkit ja peilit",
     "relatedApps": "Aiheeseen liittyvät sovellukset",
     "sourceCode": "Lähdekoodi",
     "notFound": "Sovellusta ei löytynyt",
-    "notFoundBack": "Takaisin Appseihin",
     "mirrors": "Peilit",
     "catalog": {
       "categories": {
