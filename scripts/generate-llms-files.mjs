@@ -489,8 +489,14 @@ function extractReadmeSummary(content) {
       if (candidates.length > 0) break;
       continue;
     }
-    // A dictionary-style tagline opens with an italic part of speech ("*noun* ..."): drop the label.
-    const prose = line.replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
+    // Badges and images are not prose: a row of them is not a description. A dictionary-style
+    // tagline opens with an italic part of speech ("*noun* ..."): the label is dropped too.
+    const prose = line
+      .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/gu, "")
+      .replace(/!\[[^\]]*\]\([^)]*\)/gu, "")
+      .trim()
+      .replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
+    if (!prose) continue;
     const text = markdownToSingleLine(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, ""));
     const full = markdownToSingleLine(prose);
     if (text.replace(/[^\p{L}\p{N}]/gu, "").length < full.replace(/[^\p{L}\p{N}]/gu, "").length / 2)
