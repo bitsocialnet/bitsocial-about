@@ -11057,9 +11057,9 @@ instance. To run one:
 2. Set `COMMUNITIES` / `COMMUNITIES_SOURCE` to the communities you want.
 3. To mirror an existing archive with its full history, import its latest
    snapshot before the first start (see
-[Importing a snapshot](https://github.com/bitsocialnet/bitsocial-indexer#importing-a-snapshot)).
+   [Importing a snapshot](https://github.com/bitsocialnet/bitsocial-indexer#importing-a-snapshot)).
 4. Optionally re-skin `webui` (override the theme tokens in
-[`webui/app/globals.css`](https://github.com/bitsocialnet/bitsocial-indexer/blob/HEAD/webui/app/globals.css)) and add your own branding,
+   [`webui/app/globals.css`](https://github.com/bitsocialnet/bitsocial-indexer/blob/HEAD/webui/app/globals.css)) and add your own branding,
    ads, or analytics in your own deployment repo.
 
 Because this engine is **GPL-3.0-or-later** (copyleft on *distribution*, not on
@@ -11398,9 +11398,9 @@ Seedit Archive does **not** crawl every community known to the shared Bitsocial
 daemon. `scripts/build-communities.mts` generates a deterministic union of:
 
 - exact communities in
-[`seedit-default-subscriptions.json`](https://github.com/bitsocialnet/lists/blob/master/seedit-default-subscriptions.json); and
+  [`seedit-default-subscriptions.json`](https://github.com/bitsocialnet/lists/blob/master/seedit-default-subscriptions.json); and
 - every candidate in
-[`seedit-directories/`](https://github.com/bitsocialnet/lists/tree/master/seedit-directories).
+  [`seedit-directories/`](https://github.com/bitsocialnet/lists/tree/master/seedit-directories).
 
 That is currently 10 unique communities. Future directory candidates become
 eligible when the generated list is refreshed, while unrelated 5chan boards
@@ -11453,7 +11453,7 @@ Two deployments share this repository:
 - **API + crawler** run beside the Bitsocial daemon and use its local-only PKC
   RPC endpoint; the daemon's remote auth key is not needed or stored here.
 - **Web UI** is a GPL-3.0-or-later fork of the public
-[`bitsocial-indexer`](https://github.com/bitsocialnet/bitsocial-indexer)
+  [`bitsocial-indexer`](https://github.com/bitsocialnet/bitsocial-indexer)
   web UI, deployed to Vercel and pointed at the public read-only API.
 - **Seedit remains separate.** This repository does not change the Seedit
   client; the client's in-app search lives in the Seedit repo and consumes the
@@ -17388,7 +17388,7 @@ law.
 
 - [X For You algorithm, August 13, 2026 release](https://github.com/xai-org/x-algorithm/tree/a389166f6cf5da70a286b568c87695d4dcdce3a1)
   publishes candidate sourcing, scoring, visibility, labels, and a transparency-report path. See the
-[research note](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/research/x-algorithm-2026.md).
+  [research note](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/research/x-algorithm-2026.md).
 - [Bluesky custom feeds](https://docs.bsky.app/docs/starter-templates/custom-feeds) use a feed
   generator that returns a skeleton of post references and a cursor for later hydration. This is the
   closest deployed interface precedent.

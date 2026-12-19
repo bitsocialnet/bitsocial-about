@@ -477,9 +477,6 @@ function convertReadmeHtml(value) {
       .replace(/<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>/giu, "")
       .replaceAll("&nbsp;", " ")
       .replaceAll("&amp;", "&")
-      // Link rows inside a stripped wrapper keep its indentation. Four or more spaces is an
-      // indented code block or list content, and is left alone.
-      .replace(/^ {1,3}(?=\*\*\[|\[)/gmu, "")
       .replace(/[ \t]+$/gmu, "")
       .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)])
   );
