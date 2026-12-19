@@ -420,6 +420,9 @@ function parseAppsFromAppsData(source, translations) {
   return apps;
 }
 
+// A Markdown link, inline or reference-style. Its label may hold one level of brackets.
+const LINK_PATTERN = /\[(?:[^[\]]|\[[^\]]*\])*\](?:\([^)]*\)|\[[^\]]*\])/gu;
+
 // A fenced code block: backticks or tildes, indented or not (fences inside list items are
 // indented), closed by a fence of the same character that is at least as long. A fence that is
 // never closed runs to the end of the text. The info string of a backtick fence holds no backtick, so
@@ -452,6 +455,8 @@ function convertReadmeHtml(value) {
       .replace(/<!--[\s\S]*?-->/gu, "")
       .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
       .replace(/<(?:img|source)\b[^>]*>/giu, "")
+      // A link wrapped around a heading would leave the heading inside link syntax.
+      .replace(/<a\b[^>]*>\s*(<h([1-6])\b[^>]*>[\s\S]*?<\/h\2>)\s*<\/a>/giu, "$1")
       .replace(
         /<a(?:\s[^>]*?)?\shref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/giu,
         (_match, doubleQuoted, singleQuoted, text) => {
@@ -465,10 +470,21 @@ function convertReadmeHtml(value) {
       .replace(/<\/?(?:strong|b)>/giu, "**")
       .replace(/<\/?(?:em|i)>/giu, "*")
       .replace(/<br\s*\/?>/giu, " ")
-      // A closing block tag ends its paragraph, whether or not the line ends there too.
-      .replace(/<\/(?:p|div|center|details|summary)>[ \t]*\n?/giu, "\n\n")
+      // A closing block tag ends its paragraph, whether or not the line ends there too. Inside a
+      // table row it becomes a space, because a line break would split the row.
+      .replace(/<\/(?:p|div|center|details|summary)>[ \t]*\n?/giu, (match, offset, whole) => {
+        const lineStart = whole.lastIndexOf("\n", offset - 1) + 1;
+        if (!/^[ \t]*\|/u.test(whole.slice(lineStart, offset))) return "\n\n";
+        return match.endsWith("\n") ? "\n" : " ";
+      })
       .replace(/[ \t]*<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>[ \t]*/giu, (_match, level, text) => {
-        const heading = text.replace(/\s+/gu, " ").trim();
+        // A linked title is still just a title: the heading keeps the link's text.
+        const heading = text
+          .replace(LINK_PATTERN, (link) =>
+            link.replace(/^\[([\s\S]*)\](?:\([^)]*\)|\[[^\]]*\])$/u, "$1"),
+          )
+          .replace(/\s+/gu, " ")
+          .trim();
         return heading ? `\n\n${"#".repeat(Number(level))} ${heading}\n\n` : "";
       })
       .replace(
@@ -482,9 +498,6 @@ function convertReadmeHtml(value) {
       .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)])
   );
 }
-
-// A Markdown link, inline or reference-style. Its label may hold one level of brackets.
-const LINK_PATTERN = /\[(?:[^[\]]|\[[^\]]*\])*\](?:\([^)]*\)|\[[^\]]*\])/gu;
 
 // READMEs that open with setup steps: the description is the line that starts with this text.
 const readmeSummaryStarts = new Map([
