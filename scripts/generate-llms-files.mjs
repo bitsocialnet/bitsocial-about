@@ -445,6 +445,12 @@ function convertReadmeHtml(value) {
     value
       .replace(CODE_FENCE_PATTERN, protect)
       .replace(INLINE_CODE_PATTERN, protect)
+      // Inline <code> and <kbd> become code spans, protected like any other.
+      .replace(/<(code|kbd)\b[^>]*>([^\n`]*?)<\/\1>/giu, (_match, _tag, code) =>
+        protect(
+          `\`${code.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&")}\``,
+        ),
+      )
       // Lines inside a wrapper that is about to be stripped lose its indentation, and a line break
       // that ends a line becomes a paragraph break (elsewhere, as in a table cell, a space).
       .replace(/<(p|div)\b[^>]*>([\s\S]*?)<\/\1>/giu, (match, _tag, inner) =>
