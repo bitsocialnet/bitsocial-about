@@ -422,9 +422,10 @@ function parseAppsFromAppsData(source, translations) {
 
 // A fenced code block: backticks or tildes, indented or not (fences inside list items are
 // indented), closed by a fence of the same character that is at least as long. A fence that is
-// never closed runs to the end of the text.
+// never closed runs to the end of the text. The info string of a backtick fence holds no backtick, so
+// "```literal```" on a line of its own is an inline span, not a fence.
 const CODE_FENCE_PATTERN =
-  /^[ \t]*((`|~)\2{2,})[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm;
+  /^[ \t]*((`|~)\2{2,})(?!(?<=`)[^\n]*`)[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm;
 // An inline code span, delimited by backtick runs of equal length. It may wrap onto the next
 // line, but does not cross a blank line.
 const INLINE_CODE_PATTERN = /(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g;
@@ -452,7 +453,7 @@ function convertReadmeHtml(value) {
       .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
       .replace(/<(?:img|source)\b[^>]*>/giu, "")
       .replace(
-        /<a\b[^>]*?\bhref=(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/giu,
+        /<a(?:\s[^>]*?)?\shref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/giu,
         (_match, doubleQuoted, singleQuoted, text) => {
           // A link around nothing but a removed image has no text left to show.
           const label = text.replace(/\s+/gu, " ").trim();
@@ -481,6 +482,9 @@ function convertReadmeHtml(value) {
       .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)])
   );
 }
+
+// A Markdown link, inline or reference-style. Its label may hold one level of brackets.
+const LINK_PATTERN = /\[(?:[^[\]]|\[[^\]]*\])*\](?:\([^)]*\)|\[[^\]]*\])/gu;
 
 // READMEs that open with setup steps: the description is the line that starts with this text.
 const readmeSummaryStarts = new Map([
@@ -524,12 +528,7 @@ function extractReadmeSummary(content) {
       .replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
     if (!prose) continue;
     // A row of links has no words of its own. A sentence that carries links is still prose.
-    if (
-      !markdownToSingleLine(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(
-        /[^\p{L}\p{N}]/gu,
-        "",
-      )
-    )
+    if (!markdownToSingleLine(prose.replace(LINK_PATTERN, "")).replace(/[^\p{L}\p{N}]/gu, ""))
       continue;
     const full = markdownToSingleLine(prose);
     if (full.length >= 40) return full;

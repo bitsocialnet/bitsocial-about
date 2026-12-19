@@ -118,7 +118,10 @@ for (const outputPath of outputPaths) {
 
   // HTML shown as an example inside code is correct output, so code is blanked for those rules.
   const withoutCode = contents
-    .replace(/^[ \t]*((`|~)\2{2,})[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm, "")
+    .replace(
+      /^[ \t]*((`|~)\2{2,})(?!(?<=`)[^\n]*`)[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm,
+      "",
+    )
     .replace(/(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g, "");
   const htmlRules = new Set(["raw README header markup", "raw HTML in a description line"]);
 
