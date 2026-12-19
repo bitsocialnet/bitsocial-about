@@ -115,11 +115,12 @@ for (const outputPath of outputPaths) {
 
   // HTML shown as an example inside code is correct output, so code is blanked for those rules.
   const withoutCode = contents
-    .replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n(?:[\s\S]*?\n)??[ \t]*\1[`~]*[ \t]*$/gm, "")
-    .replace(/(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g, "");
+    .replace(/^[ \t]*((`|~)\2{2,})[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm, "")
+    .replace(/(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g, "");
+  const htmlRules = new Set(["raw README header markup", "raw HTML in a description line"]);
 
   for (const [label, pattern] of stalePatterns) {
-    const subject = label === "raw README header markup" ? withoutCode : contents;
+    const subject = htmlRules.has(label) ? withoutCode : contents;
     assert(!pattern.test(subject), `${outputPath} contains ${label}`);
   }
 }

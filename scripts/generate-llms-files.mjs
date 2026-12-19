@@ -185,6 +185,8 @@ function resolveDocsLink(target, relativePath) {
 }
 
 function resolveRepoLink(target, repo) {
+  // The corpus holds many READMEs, so a bare fragment such as "#development" is ambiguous in it.
+  if (target.startsWith("#")) return `https://github.com/${repo}${target}`;
   if (isAbsoluteOrLocalAnchor(target)) return target;
 
   const match = target.match(/^([^?#]*)([?#].*)?$/u);
@@ -402,10 +404,13 @@ function parseAppsFromAppsData(source, translations) {
 }
 
 // A fenced code block: backticks or tildes, indented or not (fences inside list items are
-// indented), closed by a fence of the same character that is at least as long.
-const CODE_FENCE_PATTERN = /^[ \t]*(`{3,}|~{3,})[^\n]*\n(?:[\s\S]*?\n)??[ \t]*\1[`~]*[ \t]*$/gm;
-// An inline code span, delimited by backtick runs of equal length.
-const INLINE_CODE_PATTERN = /(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g;
+// indented), closed by a fence of the same character that is at least as long. A fence that is
+// never closed runs to the end of the text.
+const CODE_FENCE_PATTERN =
+  /^[ \t]*((`|~)\2{2,})[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm;
+// An inline code span, delimited by backtick runs of equal length. It may wrap onto the next
+// line, but does not cross a blank line.
+const INLINE_CODE_PATTERN = /(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g;
 
 // READMEs may open with an HTML header (centered logo, tagline, link row). Outside code fences
 // and inline code spans, turn the inline HTML into Markdown and drop image-only markup, so that
@@ -437,6 +442,8 @@ function convertReadmeHtml(value) {
       .replace(/<\/?(?:strong|b)>/giu, "**")
       .replace(/<\/?(?:em|i)>/giu, "*")
       .replace(/<br\s*\/?>/giu, " ")
+      // A block that closes in the middle of a line still ends its paragraph.
+      .replace(/<\/(?:p|div|center|details|summary)>(?=[ \t]*\S)/giu, "\n\n")
       .replace(/[ \t]*<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>[ \t]*/giu, (_match, level, text) => {
         const heading = text.replace(/\s+/gu, " ").trim();
         return heading ? `\n\n${"#".repeat(Number(level))} ${heading}\n\n` : "";
@@ -497,10 +504,18 @@ function extractReadmeSummary(content) {
       .trim()
       .replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
     if (!prose) continue;
-    const text = markdownToSingleLine(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, ""));
-    const full = markdownToSingleLine(prose);
-    if (text.replace(/[^\p{L}\p{N}]/gu, "").length < full.replace(/[^\p{L}\p{N}]/gu, "").length / 2)
+    // Code that mentions a tag keeps its backticks, so the description never shows a raw tag.
+    const codeSpans = [];
+    const flatten = (value) =>
+      markdownToSingleLine(
+        value.replace(INLINE_CODE_PATTERN, (span) =>
+          /[<>]/u.test(span) ? `\uE000${codeSpans.push(span) - 1}\uE000` : span,
+        ),
+      ).replace(/\uE000(\d+)\uE000/gu, (_match, index) => codeSpans[Number(index)]);
+    // A row of links has no words of its own. A sentence that carries links is still prose.
+    if (!flatten(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(/[^\p{L}\p{N}]/gu, ""))
       continue;
+    const full = flatten(prose);
     if (full.length >= 40) return full;
     candidates.push(full);
     if (candidates.length >= 3) break;
