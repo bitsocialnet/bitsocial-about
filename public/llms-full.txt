@@ -4718,12 +4718,12 @@ To have your board appear in a directory on the 5chan homepage:
 
 ### Prerequisites
 
-- Node.js 22.24.0, pinned in [`.nvmrc`](https://github.com/bitsocialnet/5chan/blob/HEAD/.nvmrc)
+- Node.js 24.24.0 for local HTTPS development. Portless requires Node.js 24 or newer. With Node.js 22.24.0 from [`.nvmrc`](https://github.com/bitsocialnet/5chan/blob/HEAD/.nvmrc), use `PORTLESS=0 yarn start` to run Vite directly.
 - Corepack enabled once per machine: `corepack enable`
 
 ### Contributor Setup
 
-1. Run `nvm install && nvm use`
+1. Run `nvm install 24.24.0 && nvm use 24.24.0`
 2. Run `corepack enable` once
 3. Use plain `yarn install`, `yarn build`, and `yarn test`
 
@@ -4733,7 +4733,9 @@ To have your board appear in a directory on the 5chan homepage:
 2. Install dependencies: `yarn install`
 3. Start the web client: `yarn start`
 
-The dev server normally runs at https://5chan.localhost via [Portless](https://github.com/vercel-labs/portless), which gives each Bitsocial project a stable, named URL instead of a random port. Portless 0.11 serves this URL through an HTTPS proxy on port 443, so the first `yarn start` after install or proxy reset may prompt for sudo; accept the prompt so the URL can stay portless. On non-`master` branches, or when another legacy process is already holding the canonical route, `yarn start` will automatically use a branch-scoped `*.5chan.localhost` URL instead of failing. To bypass Portless and use a plain Vite dev server, run `PORTLESS=0 yarn start`; it will start at `http://localhost:3000` and automatically fall forward to the next free port if `3000` is already in use.
+The dev server normally runs at https://5chan.localhost via [Portless](https://github.com/vercel-labs/portless), which gives each Bitsocial project a stable, named URL instead of a random port. Portless serves this URL over HTTPS on port 443. The first `yarn start` after installation or a proxy restart may prompt for sudo. On non-`master` branches, or when another legacy process is already holding the canonical route, `yarn start` will automatically use a branch-scoped `*.5chan.localhost` URL instead of failing. To bypass Portless and use a plain Vite dev server, run `PORTLESS=0 yarn start`; it will start at `http://localhost:3000` and automatically fall forward to the next free port if `3000` is already in use.
+
+Installing Portless leaves an existing proxy running with its old network settings. Once the shared proxy is idle, run `yarn portless proxy stop`, then `yarn start`. The updated proxy listens on loopback by default.
 
 For device testing on a USB-connected Android phone (without relying on `5chan.localhost` DNS from the device):
 
@@ -4872,12 +4874,12 @@ Directory assignment only affects discovery. Even without it, anyone can reach y
 
 ### Prerequisites
 
-- Node.js 22.24.0, pinned in [`.nvmrc`](https://github.com/bitsocialnet/seedit/blob/HEAD/.nvmrc)
+- Node.js 24.24.0 for local HTTPS development. Portless requires Node.js 24 or newer. With Node.js 22.24.0 from [`.nvmrc`](https://github.com/bitsocialnet/seedit/blob/HEAD/.nvmrc), use `PORTLESS=0 yarn start` to run Vite directly.
 - Corepack enabled once per machine: `corepack enable`
 
 ### Contributor Setup
 
-1. `nvm install && nvm use`
+1. `nvm install 24.24.0 && nvm use 24.24.0`
 2. `corepack enable` (once per machine)
 3. Use plain `yarn install`, `yarn build`, and `yarn test` from then on — never npm, so `yarn.lock` stays valid
 
@@ -4887,6 +4889,8 @@ Directory assignment only affects discovery. Even without it, anyone can reach y
 2. `yarn start` to run the web client
 
 The dev server runs at https://seedit.localhost via [Portless](https://github.com/vercel-labs/portless), which gives each Bitsocial project a stable, named URL instead of a random port, and serves it through an HTTPS proxy on port 443. On non-`master` branches, or when another process already holds the canonical route, `yarn start` automatically uses a branch-scoped `*.seedit.localhost` URL instead of failing, suffixing (`-2`, `-3`, ...) until it finds a free route. To bypass Portless and use plain Vite, run `PORTLESS=0 yarn start`; it probes from port `3000` unless you pin `PORT` yourself.
+
+Installing Portless leaves an existing proxy running with its old network settings. Once the shared proxy is idle, run `yarn portless proxy stop`, then `yarn start`. The updated proxy listens on loopback by default.
 
 ### Scripts
 
@@ -7404,7 +7408,7 @@ Edit your community to use the challenge:
 bitsocial community edit your-community.bso \
   '--settings.challenges[0].name' @bitsocial/evm-contract-challenge \
   '--settings.challenges[0].options.chainTicker' eth \
-  '--settings.challenges[0].options.address' '0xEA81DaB2e0EcBc6B5c4172DE4c22B6Ef6E55Bd8f' \
+  '--settings.challenges[0].options.address' '0xB50cea4c109dc223A10d44c14f521CaeD91DaB5A' \
   '--settings.challenges[0].options.abi' '{"constant":true,"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"}' \
   '--settings.challenges[0].options.condition' '>10000000000000000000' \
   '--settings.challenges[0].options.error' 'You need at least 10 Bitsocial tokens to post.'
@@ -7436,7 +7440,7 @@ await community.edit({
         name: "@bitsocial/evm-contract-challenge",
         options: {
           chainTicker: "eth",
-          address: "0xEA81DaB2e0EcBc6B5c4172DE4c22B6Ef6E55Bd8f",
+          address: "0xB50cea4c109dc223A10d44c14f521CaeD91DaB5A",
           abi: '{"constant":true,"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"}',
           condition: ">10000000000000000000",
           error: "You need at least 10 Bitsocial tokens to post."
@@ -7472,7 +7476,7 @@ await community.edit({
         name: "@bitsocial/evm-contract-challenge",
         options: {
           chainTicker: "eth",
-          address: "0xEA81DaB2e0EcBc6B5c4172DE4c22B6Ef6E55Bd8f",
+          address: "0xB50cea4c109dc223A10d44c14f521CaeD91DaB5A",
           abi: '{"constant":true,"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"}',
           condition: ">10000000000000000000",
           error: "You need at least 10 Bitsocial tokens to post."
@@ -7505,7 +7509,7 @@ Each example uses a read-only contract function that takes a single `address` ar
 
 | Description | `chainTicker` | `address` | ABI | `condition` |
 |---|---|---|---|---|
-| At least 10 Bitsocial (BSO) tokens | `eth` | `0xEA81DaB2e0EcBc6B5c4172DE4c22B6Ef6E55Bd8f` | [`balanceOf`](#balanceof-abi) | `>10000000000000000000` |
+| At least 10 Bitsocial (BSO) tokens | `eth` | `0xB50cea4c109dc223A10d44c14f521CaeD91DaB5A` | [`balanceOf`](#balanceof-abi) | `>10000000000000000000` |
 | Minimum 10 USDC | `eth` | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` | [`balanceOf`](#balanceof-abi) | `>10000000` |
 | Any WETH balance | `eth` | `0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2` | [`balanceOf`](#balanceof-abi) | `>0` |
 | Gitcoin Passport score above 20 (proof of personhood) | `op` | `0xd6c51bB9E23bD7f1fEa22A3F2f85E3BFC8338Cb0` | [`getScore`](#getscore-abi) | `>200000` |
@@ -7691,11 +7695,20 @@ Other consequences to keep in mind:
 - `updatedAt` is 0 or in the future;
 - answer is older than `maxStaleness`.
 
+### Cancelling a pending payout handover
+
+Pending proposals never expire. Make both calls from the current payout address. If the payout is a Safe, execute them through that Safe.
+
+1. **Replace the nominee.** Call `proposePayout(currentPayout)` with the address returned by `payout()`. The previous nominee can still accept until this call succeeds. After that, only the current payout can accept.
+2. **Clear the proposal.** Call `acceptPayout()`. This resets `pendingPayout()` to the zero address and leaves `payout()` unchanged.
+
 ## Develop
+
+Use the Node.js version in `.nvmrc` and Corepack-managed Yarn 4 for both the contract and the website.
 
 ```sh
 yarn install
-yarn test          # 78 unit tests (the fork test is skipped)
+yarn test          # 79 unit tests (the fork tests are skipped)
 yarn test:fork     # mainnet-fork test against the real feed (FORK_TEST_RPC_URL, default publicnode)
 yarn gas           # deterministic gas numbers
 yarn test:gas      # hardhat-gas-reporter over the unit tests
@@ -7766,7 +7779,7 @@ The real Chainlink proxy adds about 5.5k gas per purchase. The fork test measure
   - There is no admin to switch feeds. If Chainlink ever deprecates this proxy, the contract can no longer sell passes. The fix is a new deployment, and consumers (voting criteria, challenge config) would have to point at it.
 - **Payout key loss.**
   - Only the payout can propose a new payout. If its key is lost, all future proceeds go to the lost address, and no one can redirect them.
-  - A mistyped proposal changes nothing: only the proposed address can accept it, and the payout can replace the proposal.
+  - Anyone who controls a mistyped address can accept the handover. [Cancel the proposal](#cancelling-a-pending-payout-handover) before they accept.
   - A payout that rejects ETH blocks every purchase until it hands the role over.
 - **Price feed malfunction.** A wildly wrong feed answer could make passes nearly free until Chainlink corrects it. Passes cannot be revoked, so `MAX_PREPAID` caps how far ahead any pass can be paid (10 years).
 - **No refunds.** Time is prepaid and cannot be cancelled. Renewals stack.
@@ -7784,6 +7797,8 @@ yarn start
 ```
 
 `yarn start` opens `https://mintpass.localhost` through Portless. Linked worktrees get a branch-prefixed URL. `BROWSER=none yarn start` skips browser opening; `PORTLESS=0 yarn start` runs Vite directly. From the repository root, first install the website dependencies with `corepack yarn --cwd web install --immutable`; then `yarn start` delegates to the website.
+
+Installing Portless leaves an existing proxy running with its old network settings. Once the shared proxy is idle, run `yarn portless proxy stop` from `web/`, then `yarn start`. The updated proxy listens on loopback by default.
 
 Agentation and element-source run only in development. Agentation provides visual annotations, while `window.__ELEMENT_SOURCE__.resolveElementInfo(element)` maps DOM elements back to React source. `yarn agent:verify` runs lint, formatting, strict type checking, the production build, and React Doctor. Shared agent skills are in `.agents/skills/`, with website guidance in `web/AGENTS.md`.
 
@@ -8402,7 +8417,7 @@ services:
     restart: unless-stopped
     ports:
       - "9138:9138"    # PKC RPC + Web UI
-      - "50019:50019"  # Kubo IPFS API
+      - "127.0.0.1:50019:50019"  # Kubo IPFS API: no authentication, so this machine only
       - "6473:6473"    # IPFS Gateway
     volumes:
       - bitsocial-data:/data
@@ -8428,7 +8443,7 @@ docker run -d \
   --name bitsocial \
   --restart unless-stopped \
   -p 9138:9138 \
-  -p 50019:50019 \
+  -p 127.0.0.1:50019:50019 \
   -p 6473:6473 \
   -v bitsocial-data:/data \
   -v bitsocial-logs:/logs \
@@ -8442,7 +8457,7 @@ docker run -d \
   --name bitsocial \
   --restart unless-stopped \
   -p 9138:9138 \
-  -p 50019:50019 \
+  -p 127.0.0.1:50019:50019 \
   -p 6473:6473 \
   -v bitsocial-data:/data \
   -v bitsocial-logs:/logs \
@@ -8454,7 +8469,7 @@ docker run -d \
 
 ```sh-session
 docker build -t bitsocial-cli .
-docker run -p 9138:9138 -p 50019:50019 -p 6473:6473 bitsocial-cli
+docker run -p 9138:9138 -p 127.0.0.1:50019:50019 -p 6473:6473 bitsocial-cli
 ```
 
 ## Usage
@@ -8489,14 +8504,15 @@ pkc rpc: listening on ws://localhost:9138/ (local connections only)
 pkc rpc: listening on ws://localhost:9138/<auth-key> (secret auth key for remote connections)
 Bitsocial data path: /root/.local/share/bitsocial
 Communities in data path:  [ 'anime-and-manga.bso' ]
+Only this machine can connect. To accept connections from other machines, restart with --pkcRpcUrl ws://0.0.0.0:9138
 WebUI (5chan - Imageboard-style UI): http://localhost:9138/<auth-key>/5chan
-WebUI (5chan - Imageboard-style UI): http://<your-ip>:9138/<auth-key>/5chan
 WebUI (seedit - Similar to old reddit UI): http://localhost:9138/<auth-key>/seedit
-WebUI (seedit - Similar to old reddit UI): http://<your-ip>:9138/<auth-key>/seedit
 
 ```
 
 Once `bitsocial daemon` is running, open one of the printed WebUI URLs in your normal browser to browse the network and to create and manage your communities, through either seedit or 5chan. Developers can open bitbones to see the protocol data behind every view. You don't need the separate 5chan or Seedit desktop apps: the daemon runs the full P2P node and serves the web UIs itself. All the interfaces are interoperable. If you're a power user and prefer CLI, then you can take a look at the commands below.
+
+The daemon only accepts connections from the machine it runs on. To open the web UIs or use the RPC from another machine, start it with `bitsocial daemon --pkcRpcUrl ws://0.0.0.0:9138` and use the printed URLs that contain the auth key. The Docker image already does this, but the address it prints is the container's own: from another machine, replace it with the Docker host's address and keep the port and auth key.
 
 If you need to view detailed protocol or IPFS logs for debugging, you can use `bitsocial logs`. For example, `bitsocial logs --tail 50` shows the last 50 entries, or `bitsocial logs --since 1h` shows logs from the past hour.
 
@@ -8725,7 +8741,7 @@ EXAMPLES
   $ bitsocial challenge install ./my-local-challenge
 ```
 
-_See code: [src/cli/commands/challenge/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/challenge/install.ts)_
+_See code: [src/cli/commands/challenge/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/challenge/install.ts)_
 
 ## `bitsocial challenge list`
 
@@ -8751,7 +8767,7 @@ EXAMPLES
   $ bitsocial challenge list -q
 ```
 
-_See code: [src/cli/commands/challenge/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/challenge/list.ts)_
+_See code: [src/cli/commands/challenge/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/challenge/list.ts)_
 
 ## `bitsocial challenge ls`
 
@@ -8811,7 +8827,7 @@ EXAMPLES
   $ bitsocial challenge remove my-challenge --force
 ```
 
-_See code: [src/cli/commands/challenge/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/challenge/remove.ts)_
+_See code: [src/cli/commands/challenge/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/challenge/remove.ts)_
 
 ## `bitsocial challenge rm NAME`
 
@@ -8943,7 +8959,7 @@ EXAMPLES
     $ bitsocial community create --jsonFile ./create-options.json
 ```
 
-_See code: [src/cli/commands/community/create.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/create.ts)_
+_See code: [src/cli/commands/community/create.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/create.ts)_
 
 ## `bitsocial community delete ADDRESSES`
 
@@ -8968,7 +8984,7 @@ EXAMPLES
   $ bitsocial community delete 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/delete.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/delete.ts)_
+_See code: [src/cli/commands/community/delete.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/delete.ts)_
 
 ## `bitsocial community edit ADDRESS`
 
@@ -9045,7 +9061,7 @@ EXAMPLES
     $ bitsocial community edit bitsocial.bso --jsonFile ./edit-options.json
 ```
 
-_See code: [src/cli/commands/community/edit.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/edit.ts)_
+_See code: [src/cli/commands/community/edit.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/edit.ts)_
 
 ## `bitsocial community export [ADDRESS]`
 
@@ -9086,7 +9102,7 @@ EXAMPLES
   $ bitsocial community export --publicKey 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/export.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/export.ts)_
+_See code: [src/cli/commands/community/export.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/export.ts)_
 
 ## `bitsocial community get [ADDRESS]`
 
@@ -9117,7 +9133,7 @@ EXAMPLES
   $ bitsocial community get --publicKey 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/get.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/get.ts)_
+_See code: [src/cli/commands/community/get.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/get.ts)_
 
 ## `bitsocial community list`
 
@@ -9140,7 +9156,7 @@ EXAMPLES
   $ bitsocial community list
 ```
 
-_See code: [src/cli/commands/community/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/list.ts)_
+_See code: [src/cli/commands/community/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/list.ts)_
 
 ## `bitsocial community start ADDRESSES`
 
@@ -9174,7 +9190,7 @@ EXAMPLES
     $ bitsocial community start $(bitsocial community list -q) --concurrency 1
 ```
 
-_See code: [src/cli/commands/community/start.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/start.ts)_
+_See code: [src/cli/commands/community/start.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/start.ts)_
 
 ## `bitsocial community stop ADDRESSES`
 
@@ -9199,11 +9215,11 @@ EXAMPLES
   $ bitsocial community stop Qmb99crTbSUfKXamXwZBe829Vf6w5w5TktPkb6WstC9RFW
 ```
 
-_See code: [src/cli/commands/community/stop.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/community/stop.ts)_
+_See code: [src/cli/commands/community/stop.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/stop.ts)_
 
 ## `bitsocial daemon`
 
-Run a network-connected Bitsocial node. Once the daemon is running you can create and start your communities and receive publications from users. The daemon will also serve web ui on http that can be accessed through a browser on any machine. Within the web ui users are able to browse, create and manage their communities fully P2P.
+Run a network-connected Bitsocial node. Once the daemon is running you can create and start your communities and receive publications from users. The daemon will also serve web ui on http that can be accessed through a browser on this machine, or on any machine with --pkcRpcUrl ws://0.0.0.0:9138. Within the web ui users are able to browse, create and manage their communities fully P2P.
 
 ```
 USAGE
@@ -9229,7 +9245,9 @@ FLAGS
                                      --logMaxFileSize
   --logPath=<value>                  (required) [default: /home/runner/.local/state/bitsocial] Specify a directory which
                                      will be used to store logs
-  --pkcRpcUrl=<value>                (required) [default: ws://localhost:9138/] Specify PKC RPC URL to listen on
+  --pkcRpcUrl=<value>                (required) [default: ws://localhost:9138/] PKC RPC URL to listen on. The default
+                                     accepts connections from this machine only; use ws://0.0.0.0:9138 to accept them
+                                     from other machines, which need the auth key
   --wssCheckIntervalMinutes=<value>  [default: 15] How often to check that this node's announced browser (WSS) addresses
                                      still complete a handshake within the 6 seconds a browser allows, in minutes. Warns
                                      when one has become slow or stopped working. 0 turns the check off
@@ -9237,7 +9255,8 @@ FLAGS
 DESCRIPTION
   Run a network-connected Bitsocial node. Once the daemon is running you can create and start your communities and
   receive publications from users. The daemon will also serve web ui on http that can be accessed through a browser on
-  any machine. Within the web ui users are able to browse, create and manage their communities fully P2P.
+  this machine, or on any machine with --pkcRpcUrl ws://0.0.0.0:9138. Within the web ui users are able to browse, create
+  and manage their communities fully P2P.
   Options can be passed to the RPC's instance through flag --pkcOptions.optionName. For a list of pkc options
   (https://github.com/pkcprotocol/pkc-js?tab=readme-ov-file#pkcoptions)
   If you need to modify ipfs config, you should head to {bitsocial-data-path}/.bitsocial-cli.ipfs/config (or
@@ -9248,6 +9267,8 @@ EXAMPLES
 
   $ bitsocial daemon --pkcRpcUrl ws://localhost:53812
 
+  $ bitsocial daemon --pkcRpcUrl ws://0.0.0.0:9138
+
   $ bitsocial daemon --pkcOptions.dataPath /tmp/bitsocial-datapath/
 
   $ bitsocial daemon '--pkcOptions.kuboRpcClientsOptions[0]' https://remoteipfsnode.com
@@ -9257,7 +9278,7 @@ EXAMPLES
   $ bitsocial daemon --no-allowPrivateKeyExport
 ```
 
-_See code: [src/cli/commands/daemon.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/daemon.ts)_
+_See code: [src/cli/commands/daemon.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/daemon.ts)_
 
 ## `bitsocial help [COMMAND]`
 
@@ -9343,7 +9364,7 @@ EXAMPLES
     $ bitsocial logs --json --level error | jq -r 'select(.tags.publicKey == "'"$PUBLIC_KEY"'") | .msg'
 ```
 
-_See code: [src/cli/commands/logs.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/logs.ts)_
+_See code: [src/cli/commands/logs.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/logs.ts)_
 
 ## `bitsocial page-sort add PACKAGE`
 
@@ -9435,7 +9456,7 @@ EXAMPLES
   $ bitsocial page-sort install ./my-local-page-sort
 ```
 
-_See code: [src/cli/commands/page-sort/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/page-sort/install.ts)_
+_See code: [src/cli/commands/page-sort/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/page-sort/install.ts)_
 
 ## `bitsocial page-sort list`
 
@@ -9461,7 +9482,7 @@ EXAMPLES
   $ bitsocial page-sort list -q
 ```
 
-_See code: [src/cli/commands/page-sort/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/page-sort/list.ts)_
+_See code: [src/cli/commands/page-sort/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/page-sort/list.ts)_
 
 ## `bitsocial page-sort ls`
 
@@ -9519,7 +9540,7 @@ EXAMPLES
   $ bitsocial page-sort remove @pkcprotocol/active-page-sort --force
 ```
 
-_See code: [src/cli/commands/page-sort/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/page-sort/remove.ts)_
+_See code: [src/cli/commands/page-sort/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/page-sort/remove.ts)_
 
 ## `bitsocial page-sort rm NAME`
 
@@ -9640,7 +9661,7 @@ EXAMPLES
   $ bitsocial reachability disable --purge
 ```
 
-_See code: [src/cli/commands/reachability/disable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/disable.ts)_
+_See code: [src/cli/commands/reachability/disable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/disable.ts)_
 
 ## `bitsocial reachability enable`
 
@@ -9660,7 +9681,7 @@ EXAMPLES
   $ bitsocial reachability enable
 ```
 
-_See code: [src/cli/commands/reachability/enable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/enable.ts)_
+_See code: [src/cli/commands/reachability/enable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/enable.ts)_
 
 ## `bitsocial reachability setup`
 
@@ -9701,7 +9722,7 @@ EXAMPLES
   $ bitsocial reachability setup --no-autotls
 ```
 
-_See code: [src/cli/commands/reachability/setup.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/setup.ts)_
+_See code: [src/cli/commands/reachability/setup.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/setup.ts)_
 
 ## `bitsocial reachability status`
 
@@ -9727,7 +9748,7 @@ EXAMPLES
   $ bitsocial reachability status --json
 ```
 
-_See code: [src/cli/commands/reachability/status.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/reachability/status.ts)_
+_See code: [src/cli/commands/reachability/status.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/status.ts)_
 
 ## `bitsocial update check`
 
@@ -9744,7 +9765,7 @@ EXAMPLES
   $ bitsocial update check
 ```
 
-_See code: [src/cli/commands/update/check.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/update/check.ts)_
+_See code: [src/cli/commands/update/check.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/update/check.ts)_
 
 ## `bitsocial update install [VERSION]`
 
@@ -9776,7 +9797,7 @@ EXAMPLES
   $ bitsocial update install --no-restart-daemons
 ```
 
-_See code: [src/cli/commands/update/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/update/install.ts)_
+_See code: [src/cli/commands/update/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/update/install.ts)_
 
 ## `bitsocial update versions`
 
@@ -9798,7 +9819,7 @@ EXAMPLES
   $ bitsocial update versions --limit 5
 ```
 
-_See code: [src/cli/commands/update/versions.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.25.1/src/cli/commands/update/versions.ts)_
+_See code: [src/cli/commands/update/versions.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/update/versions.ts)_
 
 ## Contribution
 
@@ -10226,7 +10247,7 @@ SEEDER_UPDATE_CHECK_INTERVAL_MS=86400000
 SEEDER_UPDATE_CHECK_TIMEOUT_MS=5000
 # Default; 'none' disables votes seeding (communities-only seeder)
 VOTES_MANIFEST_SOURCES=https://raw.githubusercontent.com/bitsocialnet/lists/master/5chan-directory-criteria.jsonc
-VOTES_HTTP_ROUTER_URLS=https://peers.pleb.bot,https://routing.lol,https://peers.forumindex.com,https://peers.plebpubsub.xyz,https://routerofbitsocial.xyz,https://bsotracker.online
+VOTES_HTTP_ROUTER_URLS=https://peers.pleb.bot,https://routing.lol,https://routerofbitsocial.xyz,https://bsotracker.online
 VOTES_LIBP2P_HOST=0.0.0.0
 VOTES_LIBP2P_TCP_PORT=6742
 VOTES_LIBP2P_WS_PORT=6743
@@ -10745,8 +10766,10 @@ defaults to `comment`; `thread` takes down a post **and all its replies** by
 the post's CID). Add a CID to the file and it is redacted within a minute —
 the file is re-read whenever it changes, no restart needed; remove the entry
 and the stored content is served again (the redaction never destroys the
-archived data). Blocklisted comments leave listings and search but stay in
-threads as redacted tombstones, marked `takedown: 1` (plus the optional
+archived data). Takedowns that came with an imported snapshot are the
+exception: they stay (see [Importing a snapshot](#importing-a-snapshot)).
+Blocklisted comments leave listings and search but stay in threads as
+redacted tombstones, marked `takedown: 1` (plus the optional
 `takedown_reason`) on the API so UIs can distinguish them from upstream
 moderation, and they stay redacted across re-crawls. The bundled web UI shows
 them as `[removed — takedown request]` and documents the policy on its
@@ -10921,6 +10944,53 @@ Content taken down after a snapshot is published remains in that copy. Publish
 snapshots somewhere you can replace them, and generate a new one after each
 takedown.
 
+## Importing a snapshot
+
+`npm run import-snapshot -- <dir-or-url>` (or
+`node dist/import-snapshot.js <dir-or-url>` in the Docker image) loads a
+published snapshot into a fresh database. A new mirror then starts with the
+source's full history, including threads already gone from the network,
+instead of only what is live when it first crawls. The source is a snapshot
+directory or its `manifest.json`, on disk or over HTTP(S), for example
+`https://api.5archive.org/snapshots/latest/`.
+
+Nothing is written until the manifest names format
+`bitsocial-indexer-snapshot` version 1 and each file matches the size and
+SHA-256 it lists. A URL is downloaded to a temporary directory first, each
+file capped at its listed size. Communities and comments then go in in one
+transaction that also checks the record counts, so a failed import leaves the
+database as it was.
+
+The import only accepts an empty database, with no communities and no
+comments, and refuses anything else. It never merges into or overwrites what
+an instance crawled itself. Run it before the server's first start; with
+Docker Compose:
+
+```bash
+docker compose run --rm server node dist/import-snapshot.js https://api.5archive.org/snapshots/latest/
+```
+
+Imported comments keep their first and last seen times, `upstream_archived`,
+`nsfw` and moderation flags, and each community keeps its last complete crawl
+time. Threads the source had archived stay archived. A thread still live at
+export time is archived after this instance's first complete crawl if it is
+gone from the network by then.
+
+Tombstones stay redacted: removed, deleted and taken-down comments are stored
+with their content nulled, even if a file carries content for them. A takedown
+in the snapshot is permanent here. `BLOCKLIST_SOURCE` can add takedowns but
+never lifts one that came with the snapshot, and a later crawl that finds the
+comment upstream does not serve it again. Your own `BLOCKLIST_SOURCE` is
+applied to the imported rows during the import (an unreadable file aborts it)
+and keeps working as usual afterwards. A thread-scope takedown on the source
+covers the replies in the snapshot; replies this instance crawls later fall
+under its own blocklist only.
+
+A community's resolved NSFW flag is recomputed at startup from this
+instance's own signals: its `NSFW_OVERRIDES_SOURCE` and
+`DIRECTORY_DEFAULTS_SOURCE`, plus the declared `safeForWork` and comment
+`nsfw` flags the snapshot carries.
+
 ## Running your own instance
 
 `bitsocial-indexer` is a **tool, not a hosted service** — there is no central
@@ -10928,7 +10998,10 @@ instance. To run one:
 
 1. Deploy this engine (Docker, a VPS, etc.).
 2. Set `COMMUNITIES` / `COMMUNITIES_SOURCE` to the communities you want.
-3. Optionally re-skin `webui` (override the theme tokens in
+3. To mirror an existing archive with its full history, import its latest
+   snapshot before the first start (see
+   [Importing a snapshot](#importing-a-snapshot)).
+4. Optionally re-skin `webui` (override the theme tokens in
    [`webui/app/globals.css`](https://github.com/bitsocialnet/bitsocial-indexer/blob/HEAD/webui/app/globals.css)) and add your own branding,
    ads, or analytics in your own deployment repo.
 
@@ -12049,7 +12122,7 @@ The library never starts a node and never takes a host SDK (there is no `pkc` ar
 | `nameResolvers` | `NameResolver[]` | no | community-name resolvers (same interface and instances as pkc-js's `nameResolvers`, e.g. `@bitsocial/bso-resolver` for `name.bso`); each vote's `community.name` claim is verified through them — inline at the forward-gate for live votes, in the background verifier for cold-join admits — and a bundle whose name resolves to a different `publicKey` than claimed is dropped/evicted. Several resolvers for one TLD (e.g. one `BsoResolver` per RPC URL) are a **redundant set**: a fresh cached answer from any of them is used first, otherwise they are asked one at a time in the order given, the first to *answer* is final (a record or "no record") and only a throw moves on to the next; a resolver that threw is tried last for the next 60 s. When all of them throw, the outcome depends on the path: a cold-join admit (or this node's own publish) stays pending in the background verifier and the contest's `error` event gets an `AllNameResolversFailedError` — see [Rejection feedback](#rejection-feedback) — while a **live** gossip vote is simply `ignore`d by the forward-gate (not forwarded, not merged, not cached, sender unpenalized, no error event) and counts only once it is delivered again. Every `resolve` call is handed a `log` (required by `@bitsocial/bso-resolver` ≥ 0.1.0): the child `pubsub-voting:name-resolver:<key>` of the voter's logger. A name whose TLD no injected resolver handles is dropped — `BsoResolver` ≥ 0.2.0 handles `.bso` only. Every resolver must implement `normalize({ name })` (as pkc-js requires; `BsoResolver` ≥ 0.3.0 does, and construction throws a `TypeError` for one that does not): a name that is not its own normalized spelling under every resolver that handles it is refused before any resolution — dropped at the gate, evicted by the background verifier, `InvalidCommunityNameError` at `publish()` — because `BsoResolver.resolve` throws for it, and a throw would otherwise read as an outage |
 | `logger` | `{ instance?: Logger; buffer?: { maxBytes: number } }` | no | where the voter logs — the same shape as pkc-js's `logger` option, a [`@pkcprotocol/pkc-logger`](https://github.com/pkcprotocol/pkc-logger) `Logger` (the type is re-exported here). Pass `logger: { instance: pkc.logger }` to put the voter's lines in the same buffer as pkc-js's; omitted ⇒ the voter creates its own root (`buffer` bounds it). Readable either way as `voter.logger` (e.g. `voter.logger.getLogs()`). The library's only own line today is a trace on `pubsub-voting:name-resolver:<key>` when one resolver throws and the next is tried — otherwise the logger is what the injected `nameResolvers` report to |
 | `dataPath` | `string \| false` | no | directory for the voter's persistent state (gate-result + name-resolution caches, and each joined contest's **checkpoint snapshot** — its last fully-verified winner-set, reloaded at join so a restart with no other peer online keeps the tally), the pkc-js `dataPath` equivalent. Node default: `{cwd}/.bitsocial-pubsub-voting` (better-sqlite3 under `{dataPath}/lru-storage/` + `{dataPath}/checkpoints.db`); in the browser the path is ignored and everything lives in IndexedDB. Pass `false` for in-memory-only (the pkc-js `noData` equivalent). A restart re-serves settled gate reads and fresh name resolutions from the store instead of the RPC, and restores each contest's checkpoint before the cold-start pull. A seeder should always set a stable path |
-| `httpRouterUrls` | `string[]` | no | Delegated Routing V1 router base URLs to **announce provider records to** (one signed `PUT /routing/v1/providers` per router — IPIP-0526: the record carries a `Signature` made by the node's own libp2p key and a fresh `Payload.Timestamp`, both required by [pkc-http-router](https://github.com/pkcprotocol/pkc-http-router), the router implementation this library targets, which rejects the whole PUT with 403 otherwise; `Keys` batches every joined contest's criteria CID + current checkpoint root + chunk CIDs — hourly, debounced on root changes, and on address changes). **Seeders only**: absent/empty means never announce (the default — plain clients are not dialable), and the browser build never announces regardless. The node must be publicly **reachable** (its listening port open/forwarded/published), but it does not need to know its own public IP: private, loopback, and link-local addrs are filtered client-side, and when nothing survives — the normal zero-config case behind NAT or a Docker bridge, and even on public-IP hosts, since libp2p withholds unconfirmed public addrs pending AutoNAT — the announcer sends the wildcard sentinels (`/ip4/0.0.0.0/...`, `/ip6/::/...`) that the router rewrites to the PUT's observed source IP, exactly as kubo announces work. Configured `addresses.announce` values (concrete public addrs, DNS/AutoTLS, or a kubo-style wildcard) are used as-is. Only a loopback-only node announces nothing. *Querying* needs no URLs here — cold-join discovery uses the injected node's `libp2p.contentRouting`, which the host wires its routers into |
+| `httpRouterUrls` | `string[]` | no | Delegated Routing V1 router base URLs to **announce provider records to** (signed `PUT /routing/v1/providers/` requests of at most 100 CIDs, in the format Kubo sends — IPIP-0526: the record carries a `Signature` made by the node's own libp2p key and a fresh `Payload.Timestamp`, both required by [pkc-http-router](https://github.com/pkcprotocol/pkc-http-router), the router implementation this library targets, which rejects the whole PUT with 403 otherwise; `Keys` batches every joined contest's criteria CID + current checkpoint root + chunk CIDs — hourly, debounced on root changes, and on address changes). **Seeders only**: absent/empty means never announce (the default — plain clients are not dialable), and the browser build never announces regardless. The node must be publicly **reachable** (its listening port open/forwarded/published), but it does not need to know its own public IP: private, loopback, and link-local addrs are filtered client-side, and when nothing survives — the normal zero-config case behind NAT or a Docker bridge, and even on public-IP hosts, since libp2p withholds unconfirmed public addrs pending AutoNAT — the announcer sends the wildcard sentinels (`/ip4/0.0.0.0/...`, `/ip6/::/...`) that the router rewrites to the PUT's observed source IP, exactly as kubo announces work. Configured `addresses.announce` values (concrete public addrs, DNS/AutoTLS, or a kubo-style wildcard) are used as-is. Only a loopback-only node announces nothing. *Querying* needs no URLs here — cold-join discovery uses the injected node's `libp2p.contentRouting`, which the host wires its routers into |
 
 A contest is addressed by its **full criteria document**, passed to `createContest` / `createContestVote`. The document is strictly validated there (`CriteriaSchema` + the rule registry + the `chains` factory: an unimplemented rule throws `UnknownRuleError`, an unresolvable required chain throws `MissingChainClientError` — recuse, don't miscount), and its canonical bytes derive the topic — so the exact document every participant shares is the only contest configuration that exists. The document names its chain only by `bucketChainId`; RPC endpoints stay out of it, so operators can swap gateways without forking the topic.
 
@@ -13022,7 +13095,7 @@ A community can also open on **what Reddit removed**: with `hotSort: "removed-on
     sqlite3 data/state.sqlite "select origin, source, status, publishStatus, count(*) from items group by 1,2,3,4"
     ```
 
-- The daemon exports `data/sort-data/<communityAddress>.json` for the page sorts, one file per community (copied to the node with `rpcSshHost`) (see [Scores](#scores-custom-page-sorts-not-copied-numbers)).
+- The daemon exports `data/sort-data/<communityAddress>.jsonl` for the page sorts, one file per community (copied to the node with `rpcSshHost`) (see [Scores](#scores-custom-page-sorts-not-copied-numbers)).
 - Signers live in `data/signers/`, one per community.
 
 ## The community
@@ -13082,11 +13155,11 @@ Sorts published by each mirror community, set through `settings.pages` by the da
 
 - `nativeWeight` is a public option, default `"1"`.
 - Native Bitsocial posts have no Reddit data. They are scored with the same formulas from their native votes and Bitsocial timestamp, so they mix in instead of sinking.
-- **The `flaired` pages are a flair filter, nothing Reddit-specific**: [@pkcprotocol/flair-page-sort](https://github.com/Rinse12/mirror-subreddit-on-pkc), one file listed once per page. The daemon gives every entry the four removal flairs as its `flairs` option (`Removed by mods on Reddit`, `Removed by Reddit admins`, `Removed on Reddit`, `Removed or deleted on Reddit`, `REMOVAL_FLAIRS` in `src/content.ts`; author deletions and locks are left out), the wire key as `sortName`, and an `order`: `flaired` (most recently removed first, from `flairedAt` in the sort data) or `hot` (**busiest threads first**, the number of replies present under the post, most recently removed first among equals; votes and age play no part, so a big removed thread stays at the top until a bigger one comes along). A post is kept when it or any reply under it is flaired. The reply pages are the flat `flaired` (`layout: "flat"`, only the flaired replies, one list) and the nested `flaired-tree` (`layout: "tree"`: a reply stays when it or any reply under it is flaired, and a declined reply takes its subtree with it, so the thread is cut down to its removed replies and the parent chains above them), both in `best` order. Every option but the data path is public, so a client can read `flairs` off `community.pageSorts` and tell what the page is about; the package's README has the contract.
+- **The `flaired` pages are a flair filter, nothing Reddit-specific**: [@pkcprotocol/flair-page-sort](https://github.com/Rinse12/mirror-subreddit-on-pkc), one file listed once per page. The daemon gives every entry the four removal flairs as its `flairs` option (`Removed by mods on Reddit`, `Removed by Reddit admins`, `Removed on Reddit`, `Removed or deleted on Reddit`, `REMOVAL_FLAIRS` in `src/content.ts`; author deletions and locks are left out) and an `order`, and sets the wire key in the entry's own `sortName` field: `flaired` (most recently removed first, from `flairedAt` in the sort data) or `hot` (**busiest threads first**, the number of replies present under the post, most recently removed first among equals; votes and age play no part, so a big removed thread stays at the top until a bigger one comes along). A post is kept when it or any reply under it is flaired. The reply pages are the flat `flaired` (`layout: "flat"`, only the flaired replies, one list) and the nested `flaired-tree` (`layout: "tree"`: a reply stays when it or any reply under it is flaired, and a declined reply takes its subtree with it, so the thread is cut down to its removed replies and the parent chains above them), both in `best` order. Every option but the data path is public, so a client can read `flairs` off `community.pageSorts` and tell what the page is about; the package's README has the contract.
 - **Why the built-in names.** The wire key of a sort is its file's `sortName`, and Seedit's sort menu is hard-coded to `hot`, `new`, `active` and `top`, opening on `hot` (`src/constants/sort-types.ts`); it never asks for a custom name. A community that publishes only custom names has nothing to serve a Seedit request once it outgrows one page. So the post sorts take the built-in names, and `hotSort: "removed-only"` is the one lever that makes a community _open_ on the removed view: the filter is published as `hot`. `top` is not served (nothing meaningful to put there yet).
 - **What clients do with the order** (bitsocial-react-hooks 0.1.62, 2026-10-30; Seedit pins 0.1.57, same code): a post feed keeps the community's order for a path file, under a custom name or a built-in one (`isBuiltInPostSortType` is false for a `path:` entry, `src/lib/page-sorts.ts`), and for any name it has no sorter for. A _reply_ feed has no such check: a reply file published as `best` would be re-sorted by the client's own `best` (native votes only), which is why the reply sort keeps its own name. Seedit renders the preloaded reply page as the community ordered it, whatever its key, and offers no reply sort switch, so the flat `flaired` reply page is for clients that list `community.pageSorts`, and `replySort: "removed-only"` is the one lever that makes a thread _open_ on its removals in Seedit: `flaired-tree` is published as the preloaded reply sort and `mirrored-reddit-best` moves off the preload.
 
-**Where the scores come from.** A page sort's `score()` is synchronous and gets no database access. So the daemon writes `data/sort-data/<communityAddress>.json`, `{ "<cid>": { "score", "createdUtc", "status", "removedBy", "flairedAt" } }` (`flairedAt`: when the daemon first saw the item gone, null while it is up), atomically (temp file + rename) whenever scores change. Each sort file holds a module-level `Map` that it refreshes from that file every 60 s _outside_ `score()`, and `score()` only looks the cid up. The file's path is a private option, so it isn't published in `community.pageSorts`. This assumes clients don't re-sort these pages themselves, and that the file reaches the community node's filesystem (directly, or pushed with `rpcSshHost`). Post pages are rebuilt at least every 15 min, so Reddit scores show up on the community with at most that much lag.
+**Where the scores come from.** A page sort's `score()` is synchronous and gets no database access. So every 5 minutes the daemon brings `data/sort-data/<communityAddress>.jsonl` up to date, the log format of [@pkcprotocol/flair-page-sort](https://github.com/Rinse12/mirror-subreddit-on-pkc): a header line with the file's `generation`, then one `["<cid>", { "score", "createdUtc", "status", "removedBy", "flairedAt" }]` per line, the last one for a cid winning (`flairedAt`: when the daemon first saw the item gone, null while it is up), and `["<cid>", null]` dropping it. It **appends only the entries that changed**, and nothing when none did. When a change would leave the file with more than twice as many lines as entries, and more than 1,000 (the header not counted), it is written anew instead, atomically (temp file + rename), under a new `generation`. The sorts check the file every 60 s _outside_ `score()`, and `score()` only looks the cid up: an unchanged file isn't read, an appended one costs its new lines, and only a new generation is read in full, in pieces, so a refresh doesn't block the node's only JS thread for the size of the community (a full parse took it 0.4 to 0.6 s at 57k entries). The one read that does block is the first, when the node starts: without it the first pages would be built without scores. All sorts share one loader and one copy in memory, the flair package's: `sorts/sort-data.js` imports it from `sorts/flair-page-sort/`, the copy of the package's `dist/` that `npm install` (and the daemon, on the node) puts there. The file's path is a private option, so it isn't published in `community.pageSorts`. This assumes clients don't re-sort these pages themselves, and that the file reaches the community node's filesystem (directly, or pushed with `rpcSshHost`). Post pages are rebuilt at least every 15 min, so Reddit scores show up on the community with at most that much lag.
 
 **Reply pages and update cost.** A comment's reply pages are part of its CommentUpdate, which pkc-js only recalculates when the comment is flagged. It is flagged by a new vote, edit, moderation or reply on it, by a change below it in the thread, and also whenever _any other comment by the same author_ is flagged, because CommentUpdates carry per-author aggregates. Every mirrored item has the bot as its author, so as long as the mirror publishes anything (a new reply, a label), every mirrored CommentUpdate is recalculated in that cycle, reply pages included, with the sort data current at that moment. Reply order therefore keeps up with Reddit scores while a subreddit is active. The cost is that each update cycle recalculates every mirrored item, so the node's work per cycle grows with the total number of items mirrored into the community. Changing `settings.pages` (which an upgrade that renames sorts does on the daemon's next start) regenerates every CommentUpdate once.
 
@@ -13287,16 +13360,24 @@ Keep `flairs` public: a UI reads it off `publicOptions` to tell what the page is
 
 Optional. Without it the filter works as described and the orders use what the entry carries: the comment's own timestamp for `flaired` and `new`, native votes alone for `best`. With it, the community's owner can rank by things pkc-js does not know, such as when a flair was set or a score from elsewhere:
 
-```json
-{
-    "QmcidOfOneComment": { "score": 42, "createdUtc": 1793296000, "flairedAt": 1793299600 },
-    "QmcidOfAnother": { "score": null, "createdUtc": 1793200000, "flairedAt": null }
-}
+```jsonl
+{"generation":"2026-12-18T10:00:00.000Z"}
+["QmcidOfOneComment",{"score":42,"createdUtc":1793296000,"flairedAt":1793299600}]
+["QmcidOfAnother",{"score":null,"createdUtc":1793200000,"flairedAt":null}]
+["QmcidOfOneComment",{"score":57,"createdUtc":1793296000,"flairedAt":1793299600}]
+["QmcidOfAnother",null]
 ```
 
-Keyed by the comment's CID. Every field is optional: `score` (a number for `best`), `createdUtc` (unix seconds, used by `new` and as the tie-break), `flairedAt` (unix seconds, when the flair was set, for `flaired` and the `hot` tie-break). The file is read when the entry is loaded and re-read in the background every 60 seconds, never inside `score`; write it atomically (temp file and rename). A missing or broken file leaves the last good content.
+A log, one JSON value per line (`.jsonl`):
 
-A file that cannot be used is logged at `error` through the log pkc-js gives the page sort (`page-sort:<name>`, tagged with the community's `publicKey`, so `pkc.getLogs({ tags: { publicKey } })` returns it): a missing or unreadable file, invalid JSON, or JSON that is not an object keyed by CID. The line holds the error as Node reports it: a file error (`ENOENT`, `EACCES`) names the path, a JSON error does not. The first read logs through the entry being loaded, and every later load of an entry naming a broken file logs it again: that the orders fall back to timestamps and votes when the file has never been read, or that the last good data is in use when it was read before and a re-read is failing. The background re-read logs once when the file breaks, again only if the error changes, and once when it is good again; its lines start with `sortDataPath refresh` and say whether the last good data is kept or, when the file was never read, the orders fall back. Entries naming the same path share one cache, so a re-read reports through the most recently loaded of them.
+- **The first line is the header.** `generation` is any non-empty string that names this version of the file; the line must end within 1024 bytes.
+- **Every other line is one comment**, `["<cid>", entry]`. The last line for a CID wins, and `null` drops the CID. Every field of an entry is optional: `score` (a number for `best`), `createdUtc` (unix seconds, used by `new` and as the tie-break), `flairedAt` (unix seconds, when the flair was set, for `flaired` and the `hot` tie-break).
+- **To change entries, append lines** and leave everything before them as it is, the header included. Only the appended lines are read, so an update costs what changed, not the size of the file.
+- **To start over**, such as to shed lines that later ones replaced, write a whole new file with a new `generation` to a temp file and rename it into place. The file is then read in full. Never change existing lines under the same `generation`: they are not read again.
+
+The file is read in full when the entry is loaded, and checked in the background every 60 seconds, never inside `score`: nothing is read while it is the same file with the same size and modification time. A background read works through the file in pieces, so even a full one does not hold up the community. A last line without its newline is taken as still being written and left for the next check. A missing or broken file leaves the last good content; of an append with a broken line, nothing is applied. Before 0.2.0 the file was a single JSON object keyed by CID; that format is no longer read and is reported as a missing header.
+
+A file that cannot be used is logged at `error` through the log pkc-js gives the page sort (`page-sort:<name>`, tagged with the community's `publicKey`, so `pkc.getLogs({ tags: { publicKey } })` returns it): a missing or unreadable file, a missing header, or a line that is not JSON or not an entry. The line holds the error as Node reports it: a file error (`ENOENT`, `EACCES`) names the path, a JSON error does not. The first read logs through the entry being loaded, and every later load of an entry naming a broken file logs it again: that the orders fall back to timestamps and votes when the file has never been read, or that the last good data is in use when it was read before and a re-read is failing. The background re-read logs once when the file breaks, again only if the error changes, and once when it is good again; its lines start with `sortDataPath refresh` and say whether the last good data is kept or, when the file was never read, the orders fall back. Entries naming the same path share one cache, so a re-read reports through the most recently loaded of them.
 
 ### Validation
 
@@ -13348,7 +13429,8 @@ community.pageSorts = {
 | `hasFlair`, `flairTexts`, `splitFlairs`, `isPresent` | The matching and the "reply present on the community" test the `hot` order uses |
 | `FLAIRS_OPTION`, `ORDER_OPTION`, `LAYOUT_OPTION`, `SORT_DATA_PATH_OPTION`, `NATIVE_WEIGHT_OPTION` | The option names |
 | `ORDERS`, `LAYOUTS`, `DEFAULT_SORT_NAME`, `DEFAULT_ORDER`, `DEFAULT_LAYOUT` | The lists and defaults |
-| `sortData(path, log)`, `resetSortData()` | The data file cache (tests) |
+| `sortData(path, log)` | The data file's map, read once and shared by every caller naming the same path: `.map` is the current one, read it again on every `score`. For page sorts that rank by the same file |
+| `resetSortData()` | Forgets every cached file (tests) |
 | types | `SortDataEntry`, `FlairCommentLike`, and pkc-js's page sort types re-exported |
 
 ## Development
@@ -15198,7 +15280,7 @@ EXAMPLES
   $ 5chan board add my-board.bso --apply-defaults --defaults-preset ./my-preset.json
 ```
 
-_See code: [src/commands/board/add.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.3/src/commands/board/add.ts)_
+_See code: [src/commands/board/add.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/add.ts)_
 
 ## `5chan board edit BOARD`
 
@@ -15249,7 +15331,7 @@ EXAMPLES
   $ 5chan board edit random.bso -i
 ```
 
-_See code: [src/commands/board/edit.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.3/src/commands/board/edit.ts)_
+_See code: [src/commands/board/edit.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/edit.ts)_
 
 ## `5chan board list`
 
@@ -15273,7 +15355,7 @@ EXAMPLES
   $ 5chan board list
 ```
 
-_See code: [src/commands/board/list.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.3/src/commands/board/list.ts)_
+_See code: [src/commands/board/list.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/list.ts)_
 
 ## `5chan board remove BOARD`
 
@@ -15303,7 +15385,7 @@ EXAMPLES
   $ 5chan board remove random.bso
 ```
 
-_See code: [src/commands/board/remove.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.3/src/commands/board/remove.ts)_
+_See code: [src/commands/board/remove.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/remove.ts)_
 
 ## `5chan defaults set`
 
@@ -15343,7 +15425,7 @@ EXAMPLES
   $ 5chan defaults set -i
 ```
 
-_See code: [src/commands/defaults/set.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.3/src/commands/defaults/set.ts)_
+_See code: [src/commands/defaults/set.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/defaults/set.ts)_
 
 ## `5chan help [COMMAND]`
 
@@ -15407,7 +15489,7 @@ EXAMPLES
   $ 5chan logs --stdout -f
 ```
 
-_See code: [src/commands/logs.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.3/src/commands/logs.ts)_
+_See code: [src/commands/logs.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/logs.ts)_
 
 ## `5chan start`
 
@@ -15445,7 +15527,7 @@ EXAMPLES
   $ 5chan start --log-path /var/log/5chan
 ```
 
-_See code: [src/commands/start.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.3/src/commands/start.ts)_
+_See code: [src/commands/start.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/start.ts)_
 
 ## Config Hot-Reload
 
@@ -16050,11 +16132,11 @@ Articles live on IPFS; only small global facts go on the chain. That is the same
 
 Repository: bitsocialnet/gitcommons
 Source: https://github.com/bitsocialnet/gitcommons#readme
-Description: A repository browser with peer to peer Discussions, and research into a decentralized alternative to GitHub.
+Description: Create Git repositories in your browser, exchange entire branches directly with peers and discuss changes on Bitsocial.
 
 # GitCommons
 
-A repository browser with peer-to-peer Discussions, and research into a decentralized alternative to GitHub.
+Create Git repositories in your browser, exchange entire branches directly with peers and discuss changes on Bitsocial.
 
 [Run the prototype](#run-gitcommons) · [Architecture brief](https://github.com/bitsocialnet/gitcommons/blob/HEAD/architecture-brief.md) · [Radicle research](https://github.com/bitsocialnet/gitcommons/blob/HEAD/radicle-research.md) · [Master plan context](https://github.com/bitsocialnet/gitcommons/blob/HEAD/master-plan-context.md)
 
@@ -16066,7 +16148,7 @@ The likely architecture combines a Git-native peer-to-peer code layer with Bitso
 - **Code stays Git.** Repositories replicate peer to peer, Radicle-style, and existing projects can start by mirroring from GitHub.
 
 > [!NOTE]
-> **Prototype.** The static app serves repository files, commit history and Discussions. The larger forge belongs in [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5) and depends on Phase 2 profile nodes plus practical public RPC infrastructure.
+> **Prototype.** The default app creates, stores and replicates Git repositories between browsers, reads any repository on public Radicle seeds and copies it with full history, and signs in with a Bitsocial account shared with Seedit (beta). Bitsocial powers discussions. A separate optional export supports static snapshots. The larger forge belongs in [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5) and depends on Phase 2 profile nodes plus practical public RPC infrastructure.
 
 > [!IMPORTANT]
 > GitCommons is a working name (see [Naming](#naming)). This project is independent and is not affiliated with or endorsed by GitHub, Inc. or the Git project.
@@ -16077,22 +16159,123 @@ Use Node 22.24.0 (see `.nvmrc`) and Corepack to run GitCommons.
 
 ```sh
 corepack yarn install --immutable
-corepack yarn dev
+corepack yarn start
 ```
 
-Open the local URL printed by Vite. The homepage opens GitCommons Files. Select **Open repository → bitsocialnet/seedit** to read AskSeedit discussions. Choose **Open repository → bitsocialnet/5chan** to read 5chan Feedback. These [example connections](https://github.com/bitsocialnet/gitcommons/blob/HEAD/examples) live in GitCommons until a project sets its own. Click a thread and choose **Reply in Seedit** to open the same Bitsocial post. Return to GitCommons to see replies once the community publishes its update.
+The dev server runs via [Portless](https://github.com/vercel-labs/portless). Open the URL it prints. On `main` or `master` that is https://gitcommons.localhost while the route is free. Other branches, or a busy route, get a different `.localhost` hostname, which is a separate origin. To bypass Portless and use plain Vite, run `PORTLESS=0 corepack yarn start`.
+
+The default app needs no Git server, GitHub API, repository registry or prebuilt mirror. Each browser origin has its own IndexedDB library. The app works on HTTPS or localhost.
+
+### Replicate a repository
+
+1. Choose **New repository** to create a real local Git commit. To bring an existing branch, run the following in a checkout, then choose **Import Git bundle** and select the resulting file.
+
+   ```sh
+   git bundle create project.bundle HEAD "$(git symbolic-ref HEAD)"
+   ```
+
+2. Select **Share with peers**. **Pair directly** exchanges two one-time codes with no tracker, STUN, TURN, repository server or registry. It works best on a shared network. NATs and firewalls can prevent connections. **Start seeding** uses public WebTorrent trackers and STUN for connection setup while that page stays open. Git data travels between peers over WebRTC.
+3. On another device, paste the invite in **Get from a peer**. Compare the publisher key with a trusted source on first use. That device remembers the key for this name and branch. Peers can see network addresses. Anyone with an invite can fetch and reshare the entire branch history while a seeder is reachable.
+4. On the publisher’s device, choose **Edit file → Preview changes → Commit to local branch** or import a newer complete bundle under the same name. Followers can **Commit to a fork** under a new name and key or send a patch. Diverging histories need a Git merge outside the app.
+5. Select **Keep seeding & syncing** on each browser that should share automatically. It resumes when the app reopens. To fetch once, choose **Check for updates** on a following device. Automatic discovery uses a stable room across signed revisions. Direct pairing needs fresh codes for each transfer.
+
+New repositories get an Ed25519 key pair. The browser signs the repository label, branch, public key, room secret, revision number, Git tip, byte length and SHA-256 of the bundle. Receivers check the signature, Git objects, ancestry and checksum before replacing their copy. They reject key changes, conflicting revisions, rollbacks and history rewrites. A signature establishes continuity with a publisher key. It cannot establish who owns a name or authenticate individual Git authors.
+
+### Back up and restore publishing access
+
+1. In a repository where you are the publisher, select **Back up signing key**. Enter a long, unique passphrase twice and download the encrypted `.gckey` file. It includes the signing credential, peer discovery secret and complete signed branch at the displayed revision. Save a fresh backup after important commits.
+2. Keep the file and passphrase separate. Use **Check backup** to reopen it before clearing site data. Anyone with both can publish. There is no account, recovery server, passphrase reset or revocation of older backups. Keep the original installation until you have verified recovery.
+3. In a trusted installation, choose **Restore signing key** on the homepage. Select the file, enter the passphrase, review the publisher fingerprint and confirm. This works offline. Restoration checks the signature, key, bundle checksum and Git history. It keeps a newer verified local fast-forward and refuses unrelated repositories or an existing local signing key.
+4. Check for newer commits under **Share with peers → Check for updates** or pair directly before publishing. An offline backup cannot tell whether another device published later. Use one publishing device at a time to avoid conflicting revisions.
+
+New repositories use a non-exportable active Ed25519 key and a locally wrapped copy. IndexedDB also holds the non-exportable wrapping key, so code running under this origin can create backups. Only use an installation you trust. The backup passphrase protects the downloaded file. The app does not store the passphrase. The v1 file uses AES-256-GCM, a random 96-bit IV and a key derived with PBKDF2-HMAC-SHA-256, 600,000 iterations and a fresh 128-bit salt. Git bundles, seeder files and peer invites never include signing credentials.
+
+A publisher created before backup support has no wrapped copy. While that browser still has its original key, it can authorize a recovery signer for the same repository, branch and discovery room. Updated peers verify its certificate against the original publisher key. Update older apps and seeders before using that recovery path. An already lost key cannot be recreated from a public copy. Pre-signature copies can create an independent identity under **Share with peers**.
+
+### Keep a repository online
+
+A browser can seed while the app is running. To keep a copy available when browsers close, choose **Share with peers → Seed with the browser closed → Download seeder file**. Treat this file and the printed invite as private share links. Both include the room secret. Neither includes a signing key.
+
+On a machine with a GitCommons checkout and dependencies installed, run the first command once. On later starts use the second command. Give each repository a separate private directory outside the web root and run one writer per directory.
+
+```sh
+corepack yarn seed --store ~/gc/alice/grove ~/Downloads/alice-grove.gcseed
+corepack yarn seed --store ~/gc/alice/grove
+```
+
+The foreground process checks the saved copy on startup, follows signed fast-forwards, saves updates by atomic rename and serves peers over WebRTC. Leave it running or use your own process supervisor. Any number of independent machines can do this. At least one updated copy must be reachable for a new peer to catch up.
+
+Append `--direct` for tracker-free serving. Paste the recipient’s reply into the terminal and enter `new` for the next invite. In this mode, restart with a newer seeder file to update the store. For automatic discovery with a specific tracker and no STUN, use `--tracker ws://127.0.0.1:9000/` with a compatible WebTorrent tracker reachable by your peers.
+
+The reader supports complete v2/v3 SHA-1 bundles with one branch, UTF-8 paths, up to 128 MiB per bundle, 64 MiB per object and 150,000 objects. Additional expansion and traversal limits protect the browser. Tags, thin bundles, LFS payloads and submodule repositories are outside this transfer. Export your local branch using **Download Git bundle** before clearing site data or moving to another origin.
+
+### Use Bitsocial discussions
+
+Open the URL Vite prints. Choose **Open repository → bitsocialnet/5chan → Discussions** for live feedback or **bitsocialnet/seedit → Discussions** for AskSeedit. Use **New discussion** or **Reply** to publish publicly with the Bitsocial account stored in this browser on this origin. To post as the same person you are on Seedit, log in with your Bitsocial account first. A reachable community peer is needed to read current conversations and accept posts. Review the destination and local account before posting.
+
+### Browse and copy Radicle repositories
+
+Open **Open repository → Browse Radicle**, or paste a Radicle ID (`rad:z…`) or a radicle.network link into **Open repository**. GitCommons reads files, history, issues, patches, reviews and diffs straight from a public seed's HTTP API, which answers any origin. Pick another seed from the page if one is slow or does not carry the repository.
+
+**Copy into GitCommons** fetches the canonical default branch with its full history over Git smart HTTP (protocol v0) and imports it through the same verifier as a bundle. The copy is signed by a new key in your browser and can be shared with peers like any other repository. The 128 MiB bundle limit applies.
+
+Opening issues, commenting, reviewing and sending patches publish signed objects to the Radicle network. Seeds have had no write API since 2024 and nodes only speak Noise over TCP, so the pages show the matching `rad` command instead. Writing from the browser needs a bridge node or the user's own node.
+
+### Sign in with a Bitsocial account
+
+**Log in** in the header opens the Bitsocial account dialog, the same [BSIP-26](https://github.com/bitsocialnet/BSIPs) flow Seedit uses. One email and password unlock the same account key and profile in both apps. The password derives the login secret and the key that unwraps the account key in the browser (Argon2id), so the service stores only an encrypted copy. Sign-up creates the account's profile node: a BSIP-14 community anchored at the account key, run by the account host and signed locally.
+
+Accounts use `wss://rpc.bitsocialforge.com` by default. Set `VITE_FORGE_RPC_URL` to another host, or to `off` to hide accounts. Sign-up needs the app's hostname on the service's Turnstile widget. The **Account service** field in the dialog selects another BSIP-26 service.
+
+### Contribute in the browser
+
+Open a saved project under **Files**, select a regular UTF-8 text file up to 1 MiB and choose **Edit file**. Drafts stay in local storage for this origin, path and commit. **Preview changes** generates a unified Git patch. Download it or copy the review link. The link contains the proposed text in its fragment. Treat it as public and use a host that has the same project and base commit. The reviewer’s browser checks the original Git blob and recreates the diff. Large changes may require the patch download.
+
+On projects with a linked community, **Submit to …** opens a public Bitsocial post for small changes. **Publish patch** starts the normal community challenge flow. Reviewers can open the patch from the discussion and reply in the thread. The GitCommons pilot has no linked community yet. Share its patches directly.
+
+### Run offline
+
+The static React app uses Vite, strict TypeScript and React Strict Mode. Production builds cache the application and Git worker on HTTPS or localhost. **Advanced settings → P2P stats** separates direct WebRTC Git transfers from Bitsocial browser libp2p connections. Saved Git data is independent of the service worker cache. The worker loads the page itself from the network first and falls back to its cached copy offline, so a new deployment or a rollback takes effect on the next visit. Browser storage can still be evicted.
+
+**Download app** provides the app ZIP with instructions in `START.txt`. Browser repositories, drafts and accounts are excluded. Use a Git bundle for a portable repository copy.
+
+### Optional static mirror export
+
+From this checkout, run the following with one or more public repositories. The homepage lists every included mirror.
+
+```sh
+corepack yarn mirror bitsocialnet/gitcommons bitsocialnet/seedit bitsocialnet/5chan
+corepack yarn preview
+```
+
+The command anonymously fetches each default branch and builds a static site in `dist/`. Re-run it to refresh. Budget about 2.3 GB for these three projects including the downloadable ZIP, plus temporary space. The exporter writes individual objects for the browser, so check file count and size limits before choosing a host. The examples alone are much larger than the default build.
+
+**Download Git bundle** saves a cloneable copy of the selected branch with its full history. Run the displayed command in your download folder. For example, `git clone ./gitcommons.bundle` works with the network disconnected. A bundle is a point-in-time copy. It excludes other refs, Git LFS payloads, submodule repositories, forge records and build dependencies. After cloning, configure a writable remote before pushing.
+
+For a public project already replicated in your Radicle store, run `corepack yarn mirror OWNER/REPO rad:z…` with the real project ID. The label determines the browser route. The exporter reads the repository and collaboration records from the local Radicle node. Update the replica and rebuild to refresh it. For live records, use **Browse Radicle** instead. Creating a signed Radicle patch, reviewing it on Radicle and merging it still require a node and the CLI.
 
 ### Connect your repository
 
-Add `gitcommons.json` at the root of a public GitHub repository's default branch:
+Add `gitcommons.json` at the root of your default branch.
 
 ```json
 { "community": "your-project.bso" }
 ```
 
-Use the community's actual `.bso` name or its `12D3KooW…` public key. Open `/#/OWNER/REPO/discussions` on your GitCommons instance and link to that URL from your README. The reader loads the manifest directly from GitHub and uses it ahead of any bundled example. No GitCommons registry or rebuild is required.
+Use the community's actual `.bso` name or its `12D3KooW…` public key. Link to `/#/OWNER/REPO/discussions`. The optional [5chan example](https://github.com/bitsocialnet/gitcommons/blob/HEAD/examples/5chan/gitcommons.json) links a thread CID to an implementation commit, release label and release commit. These are maintainer-supplied links. Use full commit IDs from the mirrored branch.
 
-GitCommons loads a root Markdown README from GitHub’s raw-file endpoint. Other README formats, repository metadata and the latest commit use GitHub’s public API. If its anonymous quota is exhausted, the reader labels the last known details and their date. The two examples include a dated snapshot for first-time visitors. The discussion reader loads on demand and uses Bitsocial peers. A community needs a reachable peer to serve its latest data. Posting uses the account and moderation challenges in Seedit. To test and serve a production build, run `corepack yarn test`, `corepack yarn build`, and `corepack yarn preview`. The built `dist/` directory can be served by any static web server over HTTPS or localhost.
+The default client reads manifests and READMEs from local Git objects. The 5chan and Seedit discussion examples include community bindings and dated metadata. Only the optional mirror build can look up additional projects on GitHub by name.
+
+### Try an isolated contribution
+
+On macOS with the tools below, run the demo and its preview.
+
+```sh
+corepack yarn mirror --demo
+corepack yarn preview --outDir dist-demo
+```
+
+This creates temporary loopback-only Radicle nodes, verifies a fresh clone, opens an issue, sends a patch between peers, records a review and merges in a disposable copy. It checks that the contributor received the merge, approval and issue closure. Open **Issues** and follow the link to the merged patch. The preview includes the current local branch's history. Keep `dist-demo/` local. The temporary node homes are discarded. Append public project names after `--demo` to browse their mirrors alongside the isolated example.
 
 ### Verify a Radicle mirror
 
@@ -16102,15 +16285,13 @@ On macOS, with Python 3.9+, Git and the [Radicle 1.10.3 CLI and node](https://ra
 python3 scripts/verify-radicle-mirror.py .radicle
 ```
 
-The verifier records the checked-out branch’s commit, imports all local branches and tags into a private seed, and clones by Radicle ID from a fresh peer. macOS restricts both nodes to loopback. The peer checks that GitHub is unreachable and that it cannot read the source Git database or seed files. The proof compares the clone’s HEAD and all received branch and tag IDs with the source, then runs `git fsck --full` on the checkout and the receiving object store.
+Pass `--patch /path/to/README.md.patch` to exercise a browser-created recovery documentation patch against this branch in the isolated replica. The verifier records the checked-out branch’s commit, imports all local branches and tags into a private seed, and clones by Radicle ID from a fresh peer. macOS restricts both nodes to loopback. The peer checks that GitHub is unreachable and that it cannot read the source Git database or seed files. The proof compares the clone’s HEAD and all received branch and tag IDs with the source, then runs `git fsck --full` on the checkout and the receiving object store.
 
-Both nodes stop after the check. The ignored `.radicle/` directory retains `result.json`, the verified `clone/`, and the local identities and stores. Each run takes a new output directory and creates a new private RID.
+Pass `--collaboration` to also run the contribution check and save the record IDs in `collaboration.json`. Both nodes stop after the check. The ignored `.radicle/` directory retains `result.json`, the verified `clone/`, and the local identities and stores. Each run takes a new output directory and creates a new private RID.
 
-### Browse the published mirror
+### Verify the browser build
 
-Open **History**, choose a commit, then browse its directories and files. **Path history** shows the commits that touched a file or directory. File permalinks pin the full commit SHA.
-
-The build exports only the Git objects reachable from the public `master` revision pinned in `snapshot.json`. It uses the verified receiving Radicle store when available, or the identical objects from a full checkout. Archive and shallow builds fetch the pinned public revision during the build. Update the pin to publish a newer snapshot. Vercel serves `dist/` as static files. Files and History work with GitHub unreachable at runtime.
+Run `corepack yarn type-check`, `corepack yarn test`, `corepack yarn build` and `corepack yarn test:p2p`. The last command needs Chrome or `CHROMIUM_PATH` pointing to Chromium. It caches the production build in six isolated profiles, shuts down the HTTP server and exercises signed updates, forks, encrypted backups, recovery, seeder restarts and automatic sync over real WebRTC. A loopback tracker handles test offers and answers. Use `corepack yarn preview` to try the app.
 
 ## Documents
 
@@ -16119,6 +16300,7 @@ The build exports only the Git objects reachable from the public `master` revisi
 | [architecture-brief.md](https://github.com/bitsocialnet/gitcommons/blob/HEAD/architecture-brief.md) | A second architecture synthesis covering project pages, identity, discussions, issues, CI and a minimal prototype |
 | [radicle-research.md](https://github.com/bitsocialnet/gitcommons/blob/HEAD/radicle-research.md) | A deep dive on Radicle: its peer-to-peer architecture, Collaborative Objects, CI broker, social-layer gap and collaboration options |
 | [master-plan-context.md](https://github.com/bitsocialnet/gitcommons/blob/HEAD/master-plan-context.md) | The relevant Bitsocial master plan phases and the protocol primitives this project depends on |
+| [funded-issues.md](https://github.com/bitsocialnet/gitcommons/blob/HEAD/funded-issues.md) | A plan for funded issues and agent bounties paid out on signed merges, and how project tokens relate to Bitsocial Chain community tokens |
 | [design/logo](https://github.com/bitsocialnet/gitcommons/blob/HEAD/design/logo/README.md) | The logo, its files and how it is built |
 
 ## The idea in one paragraph
@@ -16357,14 +16539,16 @@ React 19, TypeScript, Vite, Zustand, React Router (hash routing), [`@bitsocial/b
 
 ## Development
 
-Use Node 22.24.0 (see `.nvmrc`) and Corepack.
+Use Node 24.24.0 and Corepack for local HTTPS development. Portless requires Node 24 or newer. With Node 22.24.0 from `.nvmrc`, use `PORTLESS=0 yarn start` to run Vite directly.
 
 ```sh
 corepack yarn install
 corepack yarn start
 ```
 
-`yarn start` serves the app at `https://bitsocial-forum.localhost` through Portless. Use `PORTLESS=0 yarn start` to run Vite directly.
+`yarn start` serves the app at `https://bitsocial-forum.localhost` through Portless.
+
+Installing Portless leaves an existing proxy running with its old network settings. Once the shared proxy is idle, run `yarn portless proxy stop`, then `yarn start`. The updated proxy listens on loopback by default.
 
 Set `VITE_FORGE_RPC_URL` in `.env.local` to the default BSIP-26 service's WebSocket origin and restart Vite. For local tests use `ws://127.0.0.1:9876`. For remote services use `wss://`. Use the same host as Seedit to restore the same identity. Configure the Forum page’s origin in Forge's `FORGE_APP_ACCOUNT_ORIGINS`. Discovery supplies the API, optional hosting node and any Turnstile site key. You can choose another service by host name in the login dialog.
 
