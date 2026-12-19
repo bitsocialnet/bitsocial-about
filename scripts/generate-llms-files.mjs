@@ -395,52 +395,58 @@ function parseAppsFromAppsData(source, translations) {
   return apps;
 }
 
-// READMEs may open with an HTML header (centered logo, tagline, link row). Outside code fences,
-// turn the inline HTML into Markdown and drop image-only markup, so that none of it reaches the
-// corpus or the description line as raw tags.
+// A fenced code block: backticks or tildes, indented or not (fences inside list items are
+// indented), closed by a fence of the same character that is at least as long.
+const CODE_FENCE_PATTERN = /^[ \t]*(`{3,}|~{3,})[^\n]*\n(?:[\s\S]*?\n)??[ \t]*\1[`~]*[ \t]*$/gm;
+// An inline code span, delimited by backtick runs of equal length.
+const INLINE_CODE_PATTERN = /(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g;
+
+// READMEs may open with an HTML header (centered logo, tagline, link row). Outside code fences
+// and inline code spans, turn the inline HTML into Markdown and drop image-only markup, so that
+// none of it reaches the corpus or the description line as raw tags.
 function convertReadmeHtml(value) {
+  // Code is swapped for placeholders while the HTML is converted, then put back unchanged.
+  const protectedCode = [];
+  const protect = (code) => `\uE000${protectedCode.push(code) - 1}\uE000`;
+
   return value
-    .split(/(^```[\s\S]*?^```[^\n]*$)/mu)
-    .map((part, index) => {
-      if (index % 2 === 1) return part;
-      return part
-        .replace(/<!--[\s\S]*?-->/gu, "")
-        .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
-        .replace(/<(?:img|source)\b[^>]*>/giu, "")
-        .replace(/<a\b[^>]*?\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/giu, (_match, href, text) => {
-          // A link around nothing but a removed image has no text left to show.
-          const label = text.replace(/\s+/gu, " ").trim();
-          return label ? `[${label}](${href})` : "";
-        })
-        .replace(/<\/?(?:strong|b)>/giu, "**")
-        .replace(/<\/?(?:em|i)>/giu, "*")
-        .replace(/<br\s*\/?>/giu, " ")
-        .replace(
-          /^[ \t]*<\/?(?:p|div|details|summary|sub|sup|span|center|h\d)\b[^>]*>[ \t]*/gimu,
-          "",
-        )
-        .replace(/<\/?(?:p|div|details|summary|sub|sup|span|center)\b[^>]*>/giu, "")
-        .replaceAll("&nbsp;", " ")
-        .replaceAll("&amp;", "&")
-        .replace(/^[ \t]+(?=\*\*\[|\[)/gmu, "")
-        .replace(/[ \t]+$/gmu, "");
+    .replace(CODE_FENCE_PATTERN, protect)
+    .replace(INLINE_CODE_PATTERN, protect)
+    .replace(/<!--[\s\S]*?-->/gu, "")
+    .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
+    .replace(/<(?:img|source)\b[^>]*>/giu, "")
+    .replace(/<a\b[^>]*?\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/giu, (_match, href, text) => {
+      // A link around nothing but a removed image has no text left to show.
+      const label = text.replace(/\s+/gu, " ").trim();
+      return label ? `[${label}](${href})` : "";
     })
-    .join("");
+    .replace(/<\/?(?:strong|b)>/giu, "**")
+    .replace(/<\/?(?:em|i)>/giu, "*")
+    .replace(/<br\s*\/?>/giu, " ")
+    .replace(/[ \t]*<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>[ \t]*/giu, (_match, level, text) => {
+      const heading = text.replace(/\s+/gu, " ").trim();
+      return heading ? `\n\n${"#".repeat(Number(level))} ${heading}\n\n` : "";
+    })
+    .replace(
+      /^[ \t]*<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>[ \t]*/gimu,
+      "",
+    )
+    .replace(/<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>/giu, "")
+    .replaceAll("&nbsp;", " ")
+    .replaceAll("&amp;", "&")
+    .replace(/^[ \t]+(?=\*\*\[|\[)/gmu, "")
+    .replace(/[ \t]+$/gmu, "")
+    .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)]);
 }
 
 // The description of a README is its first line of prose: link rows and short taglines are
 // passed over while a longer line follows.
 function extractReadmeSummary(content) {
   const candidates = [];
-  let inFence = false;
 
-  for (const rawLine of collapseBlankLines(content).split("\n")) {
+  for (const rawLine of collapseBlankLines(blankCodeFences(content)).split("\n")) {
     const line = rawLine.trim();
-    if (line.startsWith("```")) {
-      inFence = !inFence;
-      continue;
-    }
-    if (inFence || !line || line.startsWith("#")) continue;
+    if (!line || line.startsWith("#")) continue;
     const text = markdownToSingleLine(line.replace(/\[([^\]]*)\]\([^)]*\)/gu, ""));
     const full = markdownToSingleLine(line);
     if (text.replace(/[^\p{L}\p{N}]/gu, "").length < full.replace(/[^\p{L}\p{N}]/gu, "").length / 2)
@@ -453,9 +459,10 @@ function extractReadmeSummary(content) {
   return candidates[0] ?? "";
 }
 
-// A "# comment" inside a code fence is not a heading. Blanking keeps every offset in place.
+// A "# comment" inside a code fence is not a heading. Blanking works per UTF-16 unit (no "u"
+// flag), so every offset in the result matches the original string.
 function blankCodeFences(value) {
-  return value.replace(/^```[\s\S]*?^```[^\n]*$/gmu, (fence) => fence.replace(/[^\n]/gu, " "));
+  return value.replace(CODE_FENCE_PATTERN, (fence) => fence.replace(/[^\n]/g, " "));
 }
 
 function sanitizeReadme(raw, repo) {
