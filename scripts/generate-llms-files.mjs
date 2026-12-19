@@ -395,9 +395,72 @@ function parseAppsFromAppsData(source, translations) {
   return apps;
 }
 
+// READMEs may open with an HTML header (centered logo, tagline, link row). Outside code fences,
+// turn the inline HTML into Markdown and drop image-only markup, so that none of it reaches the
+// corpus or the description line as raw tags.
+function convertReadmeHtml(value) {
+  return value
+    .split(/(^```[\s\S]*?^```[^\n]*$)/mu)
+    .map((part, index) => {
+      if (index % 2 === 1) return part;
+      return part
+        .replace(/<!--[\s\S]*?-->/gu, "")
+        .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
+        .replace(/<(?:img|source)\b[^>]*>/giu, "")
+        .replace(/<a\b[^>]*?\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/giu, (_match, href, text) => {
+          // A link around nothing but a removed image has no text left to show.
+          const label = text.replace(/\s+/gu, " ").trim();
+          return label ? `[${label}](${href})` : "";
+        })
+        .replace(/<\/?(?:strong|b)>/giu, "**")
+        .replace(/<\/?(?:em|i)>/giu, "*")
+        .replace(/<br\s*\/?>/giu, " ")
+        .replace(
+          /^[ \t]*<\/?(?:p|div|details|summary|sub|sup|span|center|h\d)\b[^>]*>[ \t]*/gimu,
+          "",
+        )
+        .replace(/<\/?(?:p|div|details|summary|sub|sup|span|center)\b[^>]*>/giu, "")
+        .replaceAll("&nbsp;", " ")
+        .replaceAll("&amp;", "&")
+        .replace(/^[ \t]+(?=\*\*\[|\[)/gmu, "")
+        .replace(/[ \t]+$/gmu, "");
+    })
+    .join("");
+}
+
+// The description of a README is its first line of prose: link rows and short taglines are
+// passed over while a longer line follows.
+function extractReadmeSummary(content) {
+  const candidates = [];
+  let inFence = false;
+
+  for (const rawLine of collapseBlankLines(content).split("\n")) {
+    const line = rawLine.trim();
+    if (line.startsWith("```")) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence || !line || line.startsWith("#")) continue;
+    const text = markdownToSingleLine(line.replace(/\[([^\]]*)\]\([^)]*\)/gu, ""));
+    const full = markdownToSingleLine(line);
+    if (text.replace(/[^\p{L}\p{N}]/gu, "").length < full.replace(/[^\p{L}\p{N}]/gu, "").length / 2)
+      continue;
+    if (full.length >= 40) return full;
+    candidates.push(full);
+    if (candidates.length >= 3) break;
+  }
+
+  return candidates[0] ?? "";
+}
+
+// A "# comment" inside a code fence is not a heading. Blanking keeps every offset in place.
+function blankCodeFences(value) {
+  return value.replace(/^```[\s\S]*?^```[^\n]*$/gmu, (fence) => fence.replace(/[^\n]/gu, " "));
+}
+
 function sanitizeReadme(raw, repo) {
-  const normalized = normalizeLineEndings(raw);
-  const firstHeadingIndex = normalized.search(/^#\s+/m);
+  const normalized = convertReadmeHtml(normalizeLineEndings(raw)).replace(/^\s+/u, "");
+  const firstHeadingIndex = blankCodeFences(normalized).search(/^#\s+/m);
   const trimmed = firstHeadingIndex >= 0 ? normalized.slice(firstHeadingIndex) : normalized;
   const withoutProjectBoilerplate =
     repo === "bitsocialnet/bitsocial-web"
@@ -444,7 +507,7 @@ function runGh(args) {
   return result.stdout;
 }
 
-async function readRepoReadme(repo) {
+async function readRepoReadme(repo, name) {
   const local = localReadmes.has(repo);
   log(`${local ? "reading local" : "fetching"} README for ${repo}`);
   const raw = local
@@ -454,9 +517,9 @@ async function readRepoReadme(repo) {
 
   return {
     content,
-    description: extractSummary(content),
+    description: extractReadmeSummary(content),
     repo,
-    title: extractFirstHeading(content) || repo,
+    title: extractFirstHeading(blankCodeFences(content)) || name || repo,
     url: `https://github.com/${repo}#readme`,
   };
 }
@@ -466,7 +529,8 @@ async function collectRepoReadmes(apps) {
   const readmes = [];
 
   for (const repo of repos) {
-    readmes.push(await readRepoReadme(repo));
+    // A README without a top-level heading takes its title from the app that links to it.
+    readmes.push(await readRepoReadme(repo, apps.find((app) => app.repo === repo)?.title));
   }
 
   return readmes;

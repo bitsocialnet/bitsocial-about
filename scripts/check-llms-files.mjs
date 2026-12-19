@@ -52,6 +52,11 @@ const stalePatterns = [
   ],
   ["unredacted RPC auth segment", /:9138\/[A-Za-z0-9_-]{16,}/u],
   ["raw Docusaurus directive", /^:::/mu],
+  [
+    "raw HTML in a description line",
+    /^Description: .*<\/?(?:a|b|i|p|em|strong|picture|source|img|div|span|sub|sup)\b/mu,
+  ],
+  ["raw README header markup", /^\s*<\/?(?:p|picture|source|div)\b/mu],
   ["stale whitepaper URL", /github\.com\/pkc\/whitepaper\/discussions\/2/u],
   ["stale generated oclif source URL", /github\.com\/oclif\/plugin-help\/blob/u],
   ["non-resolving libp2p.direct apex link", /\]\(https:\/\/libp2p\.direct\)/u],
