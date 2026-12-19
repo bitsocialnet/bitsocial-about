@@ -4625,39 +4625,27 @@ Each new repository keeps the commit history of its part of this one. Open issue
 
 Repository: bitsocialnet/5chan
 Source: https://github.com/bitsocialnet/5chan#readme
-Description: 5chan is meant to replace 4chan for people who already use it. It's a decentralized, open source imageboard built on the Bitsocial protocol. It features the classic imageboard directory structure, but with a crucial difference: anyone can create and own boards, and multiple boards can compete for each directory slot .
+Description: 5chan is an open source, peer to peer imageboard built on Bitsocial. Anyone can run a board, set its rules and choose its moderators. Several boards can compete for the same spot on the front page.
 
-# 5chan
+[ [Home](https://5chan.app/) / [Catalog](https://5chan.app/#/an/catalog) / [Downloads](#downloads) / [New board](#creating-a-board) ]
 
-5chan is meant to replace 4chan for people who already use it. It's a decentralized, open-source imageboard built on the [Bitsocial protocol](https://bitsocial.net). It features the classic imageboard directory structure, but with a crucial difference: **anyone can create and own boards, and multiple boards can compete for each directory slot**.
+5chan is an open-source, peer-to-peer imageboard built on [Bitsocial](https://bitsocial.net). Anyone can run a board, set its rules and choose its moderators. Several boards can compete for the same spot on the front page.
 
-## Key Features
+## Browse 5chan
 
-### Decentralized Board Ownership
-Unlike traditional imageboards, 5chan has no global admins or central authority. Anyone can create unlimited boards using [5chan Board Manager](https://github.com/bitsocialnet/5chan-board-manager). Each board owner runs their own P2P node that users connect to peer-to-peer, giving them complete control over their board's content, moderation, and rules.
+[**Catalog**](https://5chan.app/#/an/catalog) · Scan a board by thumbnail. Each image opens a thread.
 
-### Competitive Directory System
-5chan maintains the familiar imageboard directory structure (Japanese Culture, Video Games, Interests, Creative, etc.), but introduces competition: **multiple boards can compete for each directory slot**. For example, there can be unlimited "Business & Finance" boards, but only the highest-voted one appears in the directory on the homepage.
+[**Thread**](https://5chan.app/#/photography-posting.bso/thread/QmeBdPYLT8hgB4tXMWwcQicoGRtj7cbfZgLx6KhzWba84t) · Open an image, follow a quoted reply or post one of your own.
 
-Currently, directory assignments are temporarily handpicked by developers through GitHub pull requests. In the future, each directory will have its own voting page. 5chan Pass holders are expected to participate in directory voting, while final governance mechanics are still being designed to include BSO-holder alignment instead of pass-only final control.
+### How directories work
 
-### How It Works
+Take [`/biz/`](https://5chan.app/#/biz/). Only one board gets the Business & Finance slot on the front page, but you can [see the other candidates](https://5chan.app/#/biz/directory). Open any board by its address or subscribe to pin it to your top bar, even if it never wins a slot.
 
-- **Current System**: Developers manually curate directory assignments by reviewing pull requests to the [5chan directory files](https://github.com/bitsocialnet/lists/tree/master/5chan-directories).
+Today, developers review [directory submissions](#submitting-your-board-to-a-directory) through pull requests to [bitsocialnet/lists](https://github.com/bitsocialnet/lists/tree/master/5chan-directories). Directory voting is planned. The design for 5chan Pass and BSO holder participation is still open.
 
-- **Future System**: Each directory will have its own voting page listing the boards competing for that slot. 5chan Pass holders are expected to participate in directory voting, while final governance mechanics are still being designed to include BSO-holder alignment instead of pass-only final control.
+### Hosting a board
 
-- **Accessing Boards**: Users can access any board at any time using its address, regardless of directory assignment. Boards can be accessed via the search bar, by subscribing to them (which adds them to the top bar), or by directly navigating to their address.
-
-### Future Roadmap
-
-#### Board Creation Without Running a Node
-
-Board creation already works in the desktop app and in any 5chan client connected via RPC to a bitsocial node, but the web app (5chan.app) has no default RPC connection configured. A default connection would require a public RPC service (similar to what Infura provides for crypto wallets, but for bitsocial nodes). This would allow all users to be connected to a P2P node by default using a free tier subscription in the background, potentially monetized via ads injected in the RPC service-owned boards.
-
-#### Directory Voting
-
-Directory voting pages are planned for each slot on 5chan. These pages will list the competing boards for that directory, and 5chan Pass holders are expected to participate in voting. Final governance mechanics are still being designed to include BSO-holder alignment instead of pass-only final control.
+If Forge hosting is configured, you can create a board without running a node. Forge runs [5chan Board Manager](https://github.com/bitsocialnet/5chan-board-manager) for you. To [host your own board](#creating-a-board), use the desktop app or connect the web client to your node over RPC. Keep the node online and run the board manager for bump limits, archiving and retention.
 
 ## Downloads
 
@@ -4668,7 +4656,7 @@ Directory voting pages are planned for each slot on 5chan. These pages will list
 >
 > The default directory is `~/Library/Application Support/pkc` on macOS, `%LOCALAPPDATA%\pkc\Data` on Windows, and `~/.local/share/pkc` on Linux (`$XDG_DATA_HOME/pkc` if configured). Account exports omit local board data. If 5chan restarts after an update and prompts you to back up, choose **Quit to back up** before copying the folder. Reopen 5chan once you have a backup.
 
-<summary>Extra step for databases older than version 37</summary>
+Extra step for databases older than version 37
 
 Keep your backup untouched. Use [Bitsocial CLI 0.22.0](https://github.com/bitsocialnet/bitsocial-cli/tree/v0.22.0#bitsocial-community-start-addresses), which includes pkc-js 0.0.171, to start each affected community once. This puts the community online. With Node 22.24.0, run the following in a terminal, replacing the quoted path with the absolute path of the original PKC directory your desktop app uses (see the paths above).
 
@@ -4739,6 +4727,8 @@ To have your board appear in a directory on the 5chan homepage:
 
 ## Development
 
+[Join the 5chan developer group on Telegram](https://t.me/fivechandev)
+
 ### Prerequisites
 
 - Node.js 24.24.0 for local HTTPS development. Portless requires Node.js 24 or newer. With Node.js 22.24.0 from [`.nvmrc`](https://github.com/bitsocialnet/5chan/blob/HEAD/.nvmrc), use `PORTLESS=0 yarn start` to run Vite directly.
@@ -4793,17 +4783,27 @@ The Linux/Windows/macOS/Android build scripts are in [.github/workflows/release.
 
 Repository: bitsocialnet/seedit
 Source: https://github.com/bitsocialnet/seedit#readme
-Description: Seedit is a serverless, adminless, decentralized and open source reddit alternative built on the Bitsocial protocol, with a modern interface by default and the classic old.reddit style interface one click away. Like reddit, anyone can create a community and browse a front page of the communities they joined. Unlike reddit, every community is independently owned and hosted by its own peer to peer node , and a subscription points directly at that community's address instead of at a platform account.
+Description: Seedit is an open source Reddit alternative built on the Bitsocial protocol. Anyone can start a community, host it on their own node and set the rules. Join a few and their posts become your front page.
 
-# Seedit
+**Your communities, one front page.**
 
-Seedit is a serverless, adminless, decentralized and open-source reddit alternative built on the [Bitsocial protocol](https://bitsocial.net), with a modern interface by default and the classic old.reddit-style interface one click away. Like reddit, anyone can create a community and browse a front page of the communities they joined. Unlike reddit, **every community is independently owned and hosted by its own peer-to-peer node**, and a subscription points directly at that community's address instead of at a platform account.
+[Open Modern](https://seedit.app/?ui=modern) · [Open Old](https://seedit.app/?ui=old) · [Downloads](#downloads)
+
+Seedit is an open-source Reddit alternative built on the [Bitsocial protocol](https://bitsocial.net). Anyone can start a community, host it on their own node and set the rules. Join a few and their posts become your front page.
+
+## Seedit in two layouts
+
+[**Modern**](https://seedit.app/?ui=modern) opens by default. Switch between cards and compact rows, with your communities one click away in the sidebar.
+
+[**Old**](https://seedit.app/?ui=old) fits more posts on screen with small type, voting arrows and the familiar sort tabs from old.reddit.
+
+Switch in the account menu or settings. Your account, subscriptions and links work in both layouts, and each has light and dark themes. See [DESIGN.md](https://github.com/bitsocialnet/seedit/blob/HEAD/DESIGN.md) and [PRODUCT.md](https://github.com/bitsocialnet/seedit/blob/HEAD/PRODUCT.md) for the thinking behind them.
 
 ## Key Features
 
 ### Independently Owned Communities
 
-Seedit has no global administrator and no backend to sign up to. A community is a Bitsocial community run by its owner's own node; the owner controls its content, moderation, rules, and anti-spam challenges. The web app is a static app shell: it loads from any host, and all community data arrives from peers.
+When you [create a community](#creating-a-community), you control its content, moderation, rules and anti-spam challenges. Seedit has no global administrator or central signup service. The web app can load from any static host and fetches community data from peers.
 
 Your identity is a local key pair, not an account on a server. Subscriptions, votes, and drafts live in your client and travel with you between Bitsocial clients.
 
@@ -4814,16 +4814,6 @@ Short discovery routes are separate from subscriptions. A route such as `/s/pics
 Joining from that route subscribes to the winner's **exact** community address. A later winner change never silently replaces the subscription: Seedit offers to switch, keep both, or keep the current community, and automatic switching is an explicit per-directory preference that leaves an undoable notice. Post permalinks also use exact addresses, so shared links stay durable.
 
 The directory model is designed for decentralized voting. During bootstrap, finalized snapshots are published through [bitsocialnet/lists](https://github.com/bitsocialnet/lists). See the [directory routes architecture decision](https://github.com/bitsocialnet/seedit/blob/HEAD/docs/architecture/directory-routes.md) for the complete model, including snapshot rules and rejected alternatives.
-
-### Two Interfaces, One App
-
-Seedit ships two interfaces from the same build. Both share your account, subscriptions, and links, so you can switch at any time from settings or the account menu, or open [seedit.app/?ui=old](https://seedit.app/?ui=old) to go straight to the old interface.
-
-**Modern** (the default) reads like a current community app: a header with search and create, your communities in a left navigation, a centered feed with a card or compact view, and a right rail for context.
-
-**Old** keeps the old.reddit interaction language Seedit started with: dense feed rows, the familiar voting and metadata order, square legacy controls, small browser-native typography, sort tabs and time filters, and a practical sidebar.
-
-Both have light and dark themes. The visual system is documented in [DESIGN.md](https://github.com/bitsocialnet/seedit/blob/HEAD/DESIGN.md), and the product intent in [PRODUCT.md](https://github.com/bitsocialnet/seedit/blob/HEAD/PRODUCT.md).
 
 ### Search
 
@@ -4844,7 +4834,7 @@ The search box matches communities from the lists Seedit ships, from your own su
 >
 > The default directory is `~/Library/Application Support/pkc` on macOS, `%LOCALAPPDATA%\pkc\Data` on Windows, and `~/.local/share/pkc` on Linux (`$XDG_DATA_HOME/pkc` if configured). An account export does not include this data.
 
-<summary>Extra step for databases older than version 37</summary>
+Extra step for databases older than version 37
 
 Keep your backup untouched. Use [Bitsocial CLI 0.22.0](https://github.com/bitsocialnet/bitsocial-cli/tree/v0.22.0#bitsocial-community-start-addresses), which includes pkc-js 0.0.171, to start each affected community once. This puts the community online. With Node 22.24.0, run the following in a terminal, replacing the quoted path with the absolute path of the original PKC directory your desktop app uses (see the paths above).
 
@@ -4894,6 +4884,8 @@ To propose a community, open a pull request in [bitsocialnet/lists](https://gith
 Directory assignment only affects discovery. Even without it, anyone can reach your community at any time through its address, the search box, or a subscription.
 
 ## Development
+
+[Join the Seedit developer group on Telegram](https://t.me/seeditreact)
 
 ### Prerequisites
 
@@ -4964,7 +4956,7 @@ bitbones works like a browser's devtools for the [Bitsocial protocol](https://bi
 >
 > The default directory is `~/Library/Application Support/pkc` on macOS, `%LOCALAPPDATA%\pkc\Data` on Windows, and `~/.local/share/pkc` on Linux (`$XDG_DATA_HOME/pkc` if configured). An account export does not include this data.
 
-<summary>Extra step for databases older than version 37</summary>
+Extra step for databases older than version 37
 
 Keep your backup untouched. Use [Bitsocial CLI 0.22.0](https://github.com/bitsocialnet/bitsocial-cli/tree/v0.22.0#bitsocial-community-start-addresses), which includes pkc-js 0.0.171, to start each affected community once. This puts the community online. With Node 22.24.0, run the following in a terminal, replacing the quoted path with the absolute path of the original PKC directory your desktop app uses (see the paths above).
 
@@ -5047,30 +5039,51 @@ GPL-3.0-or-later — see [LICENSE](https://github.com/bitsocialnet/bitbones/blob
 
 Repository: bitsocialnet/modelswarm
 Source: https://github.com/bitsocialnet/modelswarm#readme
-Description: Find open weight AI models, run them locally and share what worked. ModelSwarm takes its name from BitTorrent swarms. People who have a model can share its pieces with one another. Publishers can sign releases using a key they control, and different websites can show the same conversation.
+Description: noun Open weight AI models, distributed by a swarm of peers as in a BitTorrent swarm.
 
-# ModelSwarm
+*noun*   Open-weight AI models, distributed by a swarm of peers as in a BitTorrent swarm.
 
-**Find open-weight AI models, run them locally and share what worked.** ModelSwarm takes its name from BitTorrent swarms. People who have a model can share its pieces with one another. Publishers can sign releases using a key they control, and different websites can show the same conversation.
+**[Try Qwen](https://modelswarm.org/#/release#try)** ·
+[Models](https://modelswarm.org/#/models) ·
+[How it works](https://modelswarm.org/#/how) ·
+[CLI](#download-and-verify-qwen-from-the-command-line)
+
+**Will this model run on my machine?** Check reports for the exact file you want before you download it. Get the weights from a BitTorrent swarm or a mirror, run them locally and share what worked.
+
+Publishers sign releases with their own Bitsocial keys. Anyone can host a catalogue, and different sites can show the same conversation.
 
 ## Getting Started
 
-1. [Try Qwen](https://modelswarm.org/#/release). Choose **Download & run** for the 491 MB GGUF, or select an existing copy. The browser verifies its SHA-256 and runs it locally on the CPU. A recent desktop browser with free memory works best. Your prompt and answer stay on your device.
-2. [Compare run reports](https://modelswarm.org/#/release#run-reports). Start with the saved results. Choose **Check live replies** for the public Bitsocial thread. Peers and network services may see your IP address. You can review your measurements and choose whether to publish. Qwen has a public thread. Each curated GGUF supports private reports and can use a [verified discussion](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md#connect-a-curated-file-to-a-signed-discussion).
-3. [Find another model](https://modelswarm.org/#/models). Filter by download size and format. Choose one GGUF file or open a torrent with a compatible client. Check the license before sharing. The signed Qwen torrent requires BitTorrent v2 support, such as qBittorrent with libtorrent 2.x.
+**[Run Qwen in your browser](https://modelswarm.org/#/release#try).** In a recent desktop browser, choose **Download & run** (491 MB) or **Use a local GGUF**. Your browser checks the file's SHA-256 and runs Qwen on your CPU. Your prompt and answer stay on your device.
+
+**[Compare run reports](https://modelswarm.org/#/release#run-reports).** In two short project tests on an Apple M3 Max, Qwen generated **235 tokens/s** in llama.cpp and **34 tokens/s** in Chrome on one CPU thread. Both used the same file. Expand either row to see the test settings.
+
+Save your own result privately or review it before publishing to Qwen's public Bitsocial thread. The page shows saved reports first. Choosing **Check live replies** connects to peers and network services that can see your IP address.
+
+What does “same file” mean?
+
+A [run report](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/discussion.md) must match the file's SHA-256, BitTorrent pieces root and quantization. Hardware and performance are self-reported. Check the app, settings and prompt length before comparing numbers.
+
+Qwen and three [SmolLM2 variants](https://github.com/bitsocialnet/modelswarm/blob/HEAD/src/data/smollm2-runs.json) have project measurements. Each curated GGUF supports private reports and can use a [verified discussion](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md#connect-a-curated-file-to-a-signed-discussion).
+
+**[Find another model](https://modelswarm.org/#/models).** Start with [models up to 1 GB](https://modelswarm.org/#/models?size=1000000000) or filter by file format. Download one GGUF or open a torrent in a compatible client. The signed Qwen torrent needs BitTorrent v2 support, such as qBittorrent with libtorrent 2.x.
+
+What's in the catalogue?
+
+The bundled catalogue includes one signed Qwen release, 53 single-file options from 20 curated OpenFace repositories and 104 imported Pirate Face torrent records. Some entries share a model family.
+
+Verified NostrFace listings point to the same 20 swarms and one additional Qwen torrent. [Source matching](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/model-sources.md) preserves upstream authorship, revision and distinct swarms.
 
 ## What You Can Do
 
-- **Select a file.** The bundled catalogue contains one signed Qwen release, twenty curated repositories with 53 single-file options, and 104 imported torrent records. Verified NostrFace listings link to the same twenty swarms and one additional Qwen torrent. Some entries share a model family. [Source matching](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/model-sources.md) preserves upstream authorship, revision and distinct swarms.
-- **Compare the same bytes.** A report names the file's SHA-256, BitTorrent pieces root and quantization. A verified signature identifies the key that made a claim. Check its hardware and settings before relying on the numbers. Qwen and the three [SmolLM2 variants](https://github.com/bitsocialnet/modelswarm/blob/HEAD/src/data/smollm2-runs.json) have project measurements. Use the hardware, runtime and peak memory filters to compare results. See [discussion](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/discussion.md).
-- **Keep a local copy.** The [Apple Silicon desktop alpha](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md) bundles the site, libtorrent and llama.cpp. It supports resume, local inference and optional seeding. It can also [share existing files](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md#share-models-you-already-have) from Hugging Face, LM Studio, Ollama and OpenAgents caches. Automatic sharing and capped preservation downloads require opt-in. The additional curated GGUF downloads use HTTPS. This is a source build. Public installers are pending.
-- **Share a swarm.** [Pack a hybrid torrent](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/interop/README.md) for use across compatible clients. Keep an existing torrent when the archive already has peers. A shared infohash identifies an archive independently of its social listing.
-- **Sign a release.** The [CLI](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/RELEASES.md) currently requires a publisher-operated Bitsocial node. A hub can crosspost the signed release and moderate its own thread. Readers and other hubs can choose different listings.
-- **Host a mirror.** Download the [static site archive](https://modelswarm.org/modelswarm.zip) and [checksum](https://modelswarm.org/modelswarm.zip.sha256). See [hosting and IPFS](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/mirrors.md). A copy includes saved reports. New replies require a reachable community and new downloads need peers or an HTTP source.
+- **[Run offline on a Mac](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md).** Build the Apple Silicon alpha from source to resume downloads and run models locally with llama.cpp. It bundles libtorrent for Qwen and uses HTTPS for the other curated GGUFs. Public installers are pending.
+- **[Seed models you already have](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md#share-models-you-already-have).** The Mac app can share matching files from Hugging Face, LM Studio, Ollama and OpenAgents caches. Automatic sharing and capped preservation downloads are opt-in. Check the license before sharing.
+- **[Share a torrent](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/interop/README.md).** Reuse an existing torrent to keep its peers together. For a new archive, pack a hybrid torrent that works with both BitTorrent v1 and v2 clients.
+- **[Sign a release](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/RELEASES.md).** Publishing with the CLI currently requires a Bitsocial node you operate. Hubs can crosspost your signed release and moderate their own threads.
 
-## Verify a Signed Release From the Command Line
+## Download and Verify Qwen From the Command Line
 
-Install the experimental CLI from source. This downloads and verifies Qwen2.5-0.5B-Instruct in Q4_K_M GGUF format (491 MB, Apache-2.0) from a pinned Hugging Face mirror, and needs Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and at least 2 GB of free disk space. It needs no account or RPC connection.
+The experimental CLI downloads Qwen2.5-0.5B-Instruct in Q4_K_M GGUF format (491 MB, Apache-2.0) from Hugging Face and verifies it against the [pinned manifest](https://github.com/bitsocialnet/modelswarm/blob/HEAD/public/demo/qwen-q4-k-m.json). You need Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and at least 2 GB of free disk space. No account or RPC connection is required.
 
 ```sh
 git clone https://github.com/bitsocialnet/modelswarm.git
@@ -5083,13 +5096,17 @@ cli/.venv/bin/modelswarm pull public/demo/qwen-q4-k-m.json \
   --no-discovery --timeout 900
 ```
 
-On a terminal the CLI draws each piece as it is verified and ends with the verified `snapshot` directory; with stdout redirected it prints a JSON result containing `snapshot` instead. The GGUF file and its license are inside that directory. Rerun the same pull to resume an interrupted download.
+The CLI draws each piece as it verifies it, then prints the `snapshot` directory containing the GGUF and its license. Redirecting stdout gives you a JSON result with a `snapshot` field. Rerun the same pull to resume an interrupted download.
 
-Source installation has been verified on Apple Silicon macOS. See the [CLI guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/README.md) for cache controls and [signed releases](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/RELEASES.md) for publisher verification. [Upstream Qwen model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67).
+To verify a publisher's signature, [pull a signed release](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/RELEASES.md#read-a-publisher-release) using its `pkc://` address. Source installation has been verified on Apple Silicon macOS. See the [CLI guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/README.md) for cache controls and the [upstream Qwen model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) for model details.
 
 ## Run Your Own Catalogue
 
-Serve the same files from any static host. To change the communities or catalogue data, follow the [self-hosting guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md) before rebuilding.
+**If modelswarm.org disappears, your copy still works.** Download the [static site archive](https://modelswarm.org/modelswarm.zip) and [checksum](https://modelswarm.org/modelswarm.zip.sha256), then [serve a copy locally, on a static host or through IPFS](https://github.com/bitsocialnet/modelswarm/blob/HEAD/docs/reference/mirrors.md). You can search the catalogue, read saved reports and run Qwen with your own copy of the weights without contacting modelswarm.org.
+
+Independent mirrors can follow the same Bitsocial thread. Peers who keep copies can help serve replies as readership grows. New replies need a reachable community, and new downloads need peers or an HTTP source.
+
+To change the communities or catalogue data, follow the [self-hosting guide](https://github.com/bitsocialnet/modelswarm/blob/HEAD/catalogue/README.md) before rebuilding.
 
 ## FAQ
 
@@ -5129,7 +5146,9 @@ Use it: ModelSwarm can download from it. But one company holds the files, the li
 
 ### How does ModelSwarm compare with other catalogues?
 
-[Pirate Face](https://pirateface.co/) and [OpenFace](https://github.com/openface-ai/openface) list torrents that ModelSwarm can reuse. [NostrFace](https://github.com/nostrface/nostrface) also supports signed listings and discussion through Nostr relays. ModelSwarm uses Bitsocial communities to collect results for the exact file you want to run. [Compare the five projects](https://modelswarm.org/#/how#compare) or [see the Qwen reports](https://modelswarm.org/#/release#run-reports).
+[Pirate Face](https://pirateface.co/) and [OpenFace](https://github.com/openface-ai/openface) list torrents that ModelSwarm can reuse. [Bit Face](https://bitface.co/) lists model revisions and shows you how to seed files you already have. [NostrFace](https://github.com/nostrface/nostrface) supports signed listings and discussion through Nostr relays.
+
+ModelSwarm uses Bitsocial communities to collect results for the exact file you want to run. [Compare all six projects](https://modelswarm.org/#/how#compare) or [see the Qwen reports](https://modelswarm.org/#/release#run-reports).
 
 ### Is a signed model safe to run?
 
@@ -5489,11 +5508,11 @@ If the problem is the post's link (not an image, too large, a host outside `allo
 
 - A bitsocial daemon (bitsocial-cli) running the community, reachable over pkc RPC. Running the bot on the same machine needs no RPC auth key.
 - The [Immich machine-learning container](https://github.com/immich-app/immich/tree/main/machine-learning) as model server, which serves CLIP/SigLIP models on CPU. `deploy/docker-compose.yml` runs it on `127.0.0.1:3003` with the recommended model preloaded. It needs about 1 GB RAM, 1 GB disk and no GPU. One image takes about 0.1 s on a modern CPU.
-- Node.js 22.19+.
+- Node.js 22.23.5+ (22.x) or 24.22.3+ (24.x).
 
 ## Set it up for your own community
 
-You need to own the community (it runs on your bitsocial daemon) and be able to run Docker and Node.js 22.19+ on the same machine. The bot can also run elsewhere and reach the daemon over RPC with its auth key (`ws://host:9138/<auth-key>`), but the model server should sit next to the bot.
+You need to own the community (it runs on your bitsocial daemon) and be able to run Docker and Node.js 22.23.5+ (22.x) or 24.22.3+ (24.x) on the same machine. The bot can also run elsewhere and reach the daemon over RPC with its auth key (`ws://host:9138/<auth-key>`), but the model server should sit next to the bot.
 
 ### 1. Start the model server
 
@@ -6937,6 +6956,8 @@ Both rewrite server-side at post time and keep no copy of the original.
 
 ## Development
 
+For development with pkc-js 0.0.194, use Node 22.23.5+ on 22.x or 24.22.3+ on 24.x.
+
 ```bash
 npm install
 npm run typecheck
@@ -7249,6 +7270,10 @@ npm run build
 npm test
 ```
 
+## Development
+
+For development with pkc-js 0.0.194, use Node 22.23.5+ on 22.x or 24.22.3+ on 24.x.
+
 ### @bitsocial/voucher-challenge
 
 Repository: bitsocialnet/voucher-challenge
@@ -7368,6 +7393,10 @@ npm run typecheck
 npm run build
 npm test
 ```
+
+## Development
+
+For development with pkc-js 0.0.194, use Node 22.23.5+ on 22.x or 24.22.3+ on 24.x.
 
 ### @bitsocial/evm-contract-challenge
 
@@ -8294,7 +8323,7 @@ MIT, as upstream. See [LICENSE](https://github.com/bitsocialnet/bso-names/blob/H
 
 Repository: bitsocialnet/bitsocial-cli
 Source: https://github.com/bitsocialnet/bitsocial-cli#readme
-Description: What is Bitsocial?
+Description: bitsocial cli is an interface to the backend of PKC protocol using pkc js. Users can run and manage their communities using it. It is written in Typescript and designed to receive commands via CLI and WebSocket.
 
 # bitsocial-cli: A Bitsocial Node with WebSocket and Command Line Interface
 
@@ -8320,7 +8349,7 @@ Description: What is Bitsocial?
 
 ## Install
 
-Requires Node.js 22.23.5 or a later 22.x, 24.22.3 or a later 24.x, or 26.13.1 or later. We recommend using [nvm](https://github.com/nvm-sh/nvm) to install and manage Node.js versions. On any other Node.js that can still load the CLI, every `bitsocial` command prints the required and the running version and exits with code 1, instead of failing later with an unrelated error. `bitsocial update` is the exception: it prints the warning and runs, so an install updated onto the wrong Node.js can go back with `bitsocial update install <version>`.
+Requires Node.js 22.23.5 or a later 22.x, 24.22.3 or a later 24.x, or 26.15.1 or later. We recommend using [nvm](https://github.com/nvm-sh/nvm) to install and manage Node.js versions. On any other Node.js that can still load the CLI, every `bitsocial` command prints the required and the running version and exits with code 1, instead of failing later with an unrelated error. `bitsocial update` is the exception: it prints the warning and runs, so an install updated onto the wrong Node.js can go back with `bitsocial update install <version>`.
 
 ```sh-session
 npm install -g @bitsocial/bitsocial-cli
@@ -8386,7 +8415,7 @@ cp docker-compose.example.yml docker-compose.yml
 docker compose up -d
 ```
 
-View the startup logs to find your auth key URL:
+View the startup logs, then retrieve the auth key from the data volume when you need remote access:
 
 ```sh-session
 docker compose logs -f
@@ -8395,12 +8424,12 @@ docker compose logs -f
 The output will include lines like:
 
 ```
-pkc rpc: listening on ws://localhost:9138/<auth-key> (secret auth key for remote connections)
-WebUI (5chan - Imageboard-style UI): http://<your-ip>:9138/<auth-key>/5chan
-WebUI (seedit - Similar to old reddit UI): http://<your-ip>:9138/<auth-key>/seedit
+pkc rpc: remote connections require the auth key in /data/bitsocial/auth-key
+WebUI (5chan - Imageboard-style UI): http://localhost:9138/<auth-key>/5chan (read auth-key from the data directory)
+WebUI (seedit - Similar to old reddit UI): http://localhost:9138/<auth-key>/seedit (read auth-key from the data directory)
 ```
 
-Open the 5chan or Seedit WebUI URL in your browser to start using Bitsocial.
+Read `/data/bitsocial/auth-key` inside the container, then open `http://localhost:9138/<auth-key>/5chan` or `/seedit` in your browser. The key-bearing URL is required from the Docker host and from remote machines; do not put the key in logs or shell history.
 
 #### Viewing logs
 
@@ -8524,18 +8553,18 @@ $ bitsocial daemon
 Kubo IPFS API listening on: http://127.0.0.1:50019/api/v0
 Kubo IPFS Gateway listening on: http://127.0.0.1:6473/
 pkc rpc: listening on ws://localhost:9138/ (local connections only)
-pkc rpc: listening on ws://localhost:9138/<auth-key> (secret auth key for remote connections)
+pkc rpc: remote connections require the auth key in /root/.local/share/bitsocial/auth-key
 Bitsocial data path: /root/.local/share/bitsocial
 Communities in data path:  [ 'anime-and-manga.bso' ]
 Only this machine can connect. To accept connections from other machines, restart with --pkcRpcUrl ws://0.0.0.0:9138
-WebUI (5chan - Imageboard-style UI): http://localhost:9138/<auth-key>/5chan
-WebUI (seedit - Similar to old reddit UI): http://localhost:9138/<auth-key>/seedit
+WebUI (5chan - Imageboard-style UI): http://localhost:9138/5chan (remote access requires the auth key)
+WebUI (seedit - Similar to old reddit UI): http://localhost:9138/seedit (remote access requires the auth key)
 
 ```
 
-Once `bitsocial daemon` is running, open one of the printed WebUI URLs in your normal browser to browse the network and to create and manage your communities, through either seedit or 5chan. Developers can open bitbones to see the protocol data behind every view. You don't need the separate 5chan or Seedit desktop apps: the daemon runs the full P2P node and serves the web UIs itself. All the interfaces are interoperable. If you're a power user and prefer CLI, then you can take a look at the commands below.
+Once `bitsocial daemon` is running, replace `<auth-key>` in a printed WebUI URL with the value from the owner-only data-directory file, then open it in your normal browser to browse the network and to create and manage your communities, through either seedit or 5chan. Developers can open bitbones to see the protocol data behind every view. You don't need the separate 5chan or Seedit desktop apps: the daemon runs the full P2P node and serves the web UIs itself. All the interfaces are interoperable. If you're a power user and prefer CLI, then you can take a look at the commands below.
 
-The daemon only accepts connections from the machine it runs on. To open the web UIs or use the RPC from another machine, start it with `bitsocial daemon --pkcRpcUrl ws://0.0.0.0:9138` and use the printed URLs that contain the auth key. The Docker image already does this, but the address it prints is the container's own: from another machine, replace it with the Docker host's address and keep the port and auth key.
+The daemon only accepts connections from the machine it runs on. To open the web UIs or use the RPC from another machine, start it with `bitsocial daemon --pkcRpcUrl ws://0.0.0.0:9138`, retrieve the owner-only `auth-key` file in the data directory, and add it as the first URL path segment. The Docker image already does this, but remote users must use the Docker host's address with that key.
 
 If you need to view detailed protocol or IPFS logs for debugging, you can use `bitsocial logs`. For example, `bitsocial logs --tail 50` shows the last 50 entries, or `bitsocial logs --since 1h` shows logs from the past hour.
 
@@ -8764,7 +8793,7 @@ EXAMPLES
   $ bitsocial challenge install ./my-local-challenge
 ```
 
-_See code: [src/cli/commands/challenge/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/challenge/install.ts)_
+_See code: [src/cli/commands/challenge/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/challenge/install.ts)_
 
 ## `bitsocial challenge list`
 
@@ -8790,7 +8819,7 @@ EXAMPLES
   $ bitsocial challenge list -q
 ```
 
-_See code: [src/cli/commands/challenge/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/challenge/list.ts)_
+_See code: [src/cli/commands/challenge/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/challenge/list.ts)_
 
 ## `bitsocial challenge ls`
 
@@ -8850,7 +8879,7 @@ EXAMPLES
   $ bitsocial challenge remove my-challenge --force
 ```
 
-_See code: [src/cli/commands/challenge/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/challenge/remove.ts)_
+_See code: [src/cli/commands/challenge/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/challenge/remove.ts)_
 
 ## `bitsocial challenge rm NAME`
 
@@ -8982,7 +9011,7 @@ EXAMPLES
     $ bitsocial community create --jsonFile ./create-options.json
 ```
 
-_See code: [src/cli/commands/community/create.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/create.ts)_
+_See code: [src/cli/commands/community/create.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/create.ts)_
 
 ## `bitsocial community delete ADDRESSES`
 
@@ -9007,7 +9036,7 @@ EXAMPLES
   $ bitsocial community delete 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/delete.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/delete.ts)_
+_See code: [src/cli/commands/community/delete.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/delete.ts)_
 
 ## `bitsocial community edit ADDRESS`
 
@@ -9084,7 +9113,7 @@ EXAMPLES
     $ bitsocial community edit bitsocial.bso --jsonFile ./edit-options.json
 ```
 
-_See code: [src/cli/commands/community/edit.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/edit.ts)_
+_See code: [src/cli/commands/community/edit.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/edit.ts)_
 
 ## `bitsocial community export [ADDRESS]`
 
@@ -9125,7 +9154,7 @@ EXAMPLES
   $ bitsocial community export --publicKey 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/export.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/export.ts)_
+_See code: [src/cli/commands/community/export.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/export.ts)_
 
 ## `bitsocial community get [ADDRESS]`
 
@@ -9156,7 +9185,7 @@ EXAMPLES
   $ bitsocial community get --publicKey 12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu
 ```
 
-_See code: [src/cli/commands/community/get.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/get.ts)_
+_See code: [src/cli/commands/community/get.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/get.ts)_
 
 ## `bitsocial community list`
 
@@ -9179,7 +9208,7 @@ EXAMPLES
   $ bitsocial community list
 ```
 
-_See code: [src/cli/commands/community/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/list.ts)_
+_See code: [src/cli/commands/community/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/list.ts)_
 
 ## `bitsocial community start ADDRESSES`
 
@@ -9213,7 +9242,7 @@ EXAMPLES
     $ bitsocial community start $(bitsocial community list -q) --concurrency 1
 ```
 
-_See code: [src/cli/commands/community/start.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/start.ts)_
+_See code: [src/cli/commands/community/start.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/start.ts)_
 
 ## `bitsocial community stop ADDRESSES`
 
@@ -9238,7 +9267,7 @@ EXAMPLES
   $ bitsocial community stop Qmb99crTbSUfKXamXwZBe829Vf6w5w5TktPkb6WstC9RFW
 ```
 
-_See code: [src/cli/commands/community/stop.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/community/stop.ts)_
+_See code: [src/cli/commands/community/stop.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/community/stop.ts)_
 
 ## `bitsocial daemon`
 
@@ -9301,7 +9330,7 @@ EXAMPLES
   $ bitsocial daemon --no-allowPrivateKeyExport
 ```
 
-_See code: [src/cli/commands/daemon.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/daemon.ts)_
+_See code: [src/cli/commands/daemon.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/daemon.ts)_
 
 ## `bitsocial help [COMMAND]`
 
@@ -9387,7 +9416,7 @@ EXAMPLES
     $ bitsocial logs --json --level error | jq -r 'select(.tags.publicKey == "'"$PUBLIC_KEY"'") | .msg'
 ```
 
-_See code: [src/cli/commands/logs.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/logs.ts)_
+_See code: [src/cli/commands/logs.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/logs.ts)_
 
 ## `bitsocial page-sort add PACKAGE`
 
@@ -9479,7 +9508,7 @@ EXAMPLES
   $ bitsocial page-sort install ./my-local-page-sort
 ```
 
-_See code: [src/cli/commands/page-sort/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/page-sort/install.ts)_
+_See code: [src/cli/commands/page-sort/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/page-sort/install.ts)_
 
 ## `bitsocial page-sort list`
 
@@ -9505,7 +9534,7 @@ EXAMPLES
   $ bitsocial page-sort list -q
 ```
 
-_See code: [src/cli/commands/page-sort/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/page-sort/list.ts)_
+_See code: [src/cli/commands/page-sort/list.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/page-sort/list.ts)_
 
 ## `bitsocial page-sort ls`
 
@@ -9563,7 +9592,7 @@ EXAMPLES
   $ bitsocial page-sort remove @pkcprotocol/active-page-sort --force
 ```
 
-_See code: [src/cli/commands/page-sort/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/page-sort/remove.ts)_
+_See code: [src/cli/commands/page-sort/remove.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/page-sort/remove.ts)_
 
 ## `bitsocial page-sort rm NAME`
 
@@ -9684,7 +9713,7 @@ EXAMPLES
   $ bitsocial reachability disable --purge
 ```
 
-_See code: [src/cli/commands/reachability/disable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/disable.ts)_
+_See code: [src/cli/commands/reachability/disable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/reachability/disable.ts)_
 
 ## `bitsocial reachability enable`
 
@@ -9704,7 +9733,7 @@ EXAMPLES
   $ bitsocial reachability enable
 ```
 
-_See code: [src/cli/commands/reachability/enable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/enable.ts)_
+_See code: [src/cli/commands/reachability/enable.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/reachability/enable.ts)_
 
 ## `bitsocial reachability setup`
 
@@ -9745,7 +9774,7 @@ EXAMPLES
   $ bitsocial reachability setup --no-autotls
 ```
 
-_See code: [src/cli/commands/reachability/setup.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/setup.ts)_
+_See code: [src/cli/commands/reachability/setup.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/reachability/setup.ts)_
 
 ## `bitsocial reachability status`
 
@@ -9771,7 +9800,7 @@ EXAMPLES
   $ bitsocial reachability status --json
 ```
 
-_See code: [src/cli/commands/reachability/status.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/reachability/status.ts)_
+_See code: [src/cli/commands/reachability/status.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/reachability/status.ts)_
 
 ## `bitsocial update check`
 
@@ -9788,7 +9817,7 @@ EXAMPLES
   $ bitsocial update check
 ```
 
-_See code: [src/cli/commands/update/check.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/update/check.ts)_
+_See code: [src/cli/commands/update/check.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/update/check.ts)_
 
 ## `bitsocial update install [VERSION]`
 
@@ -9820,7 +9849,7 @@ EXAMPLES
   $ bitsocial update install --no-restart-daemons
 ```
 
-_See code: [src/cli/commands/update/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/update/install.ts)_
+_See code: [src/cli/commands/update/install.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/update/install.ts)_
 
 ## `bitsocial update versions`
 
@@ -9842,7 +9871,7 @@ EXAMPLES
   $ bitsocial update versions --limit 5
 ```
 
-_See code: [src/cli/commands/update/versions.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.26.1/src/cli/commands/update/versions.ts)_
+_See code: [src/cli/commands/update/versions.ts](https://github.com/bitsocialnet/bitsocial-cli/blob/v0.27.1/src/cli/commands/update/versions.ts)_
 
 ## Contribution
 
@@ -9950,13 +9979,13 @@ Compose pulls `ghcr.io/bitsocialnet/bitsocial-seeder:latest` by default. To pin 
 
 ### Run without Docker (npm)
 
-For local testing or Node-first operators (Node.js 24.22.3+ or 26.13.1+ and npm 11 required):
+For local testing or Node-first operators (Node.js 24.22.3+ or 26.15.1+ and npm 11 required):
 
 ```sh
 npx @bitsocial/bitsocial-seeder
 ```
 
-Or install globally with Node.js 24.22.3+ (or 26.13.1+) and npm 11:
+Or install globally with Node.js 24.22.3+ (or 26.15.1+) and npm 11:
 
 ```sh
 npm install -g @bitsocial/bitsocial-seeder
@@ -11023,9 +11052,9 @@ instance. To run one:
 2. Set `COMMUNITIES` / `COMMUNITIES_SOURCE` to the communities you want.
 3. To mirror an existing archive with its full history, import its latest
    snapshot before the first start (see
-   [Importing a snapshot](#importing-a-snapshot)).
+[Importing a snapshot](#importing-a-snapshot)).
 4. Optionally re-skin `webui` (override the theme tokens in
-   [`webui/app/globals.css`](https://github.com/bitsocialnet/bitsocial-indexer/blob/HEAD/webui/app/globals.css)) and add your own branding,
+[`webui/app/globals.css`](https://github.com/bitsocialnet/bitsocial-indexer/blob/HEAD/webui/app/globals.css)) and add your own branding,
    ads, or analytics in your own deployment repo.
 
 Because this engine is **GPL-3.0-or-later** (copyleft on *distribution*, not on
@@ -11041,39 +11070,37 @@ built on open Ethereum.
 
 Repository: bitsocialforge/5archive
 Source: https://github.com/bitsocialforge/5archive#readme
-Description: The permanent public archive and search engine for 5chan
+Description: A searchable record of 5chan threads and replies.
 
-# 5archive
+A searchable record of [5chan](https://5chan.app) threads and replies.
 
-The permanent public archive and search engine for [5chan](https://5chan.app)
-boards — **[5archive.org](https://5archive.org)**, a
-[Bitsocial Forge](https://bitsocialforge.com) product.
+**[Search the archive](https://5archive.org/search)** ·
+[All boards](https://5archive.org/all) ·
+[Daily snapshot](https://5archive.org/faq#download) ·
+[Run locally](#local-development)
 
-5chan purges archived threads 48 hours after archival. 5archive crawls every
-5chan board continuously, so threads that vanish upstream stay readable — and
-searchable — here forever. Server-rendered pages give 5chan content what the
-network itself can't: SEO and permanence.
+5chan purges threads 48 hours after archiving them. 5archive keeps a
+read-only copy, so you can still find a reply by a few words you remember.
 
-5chan embeds this instance's API to power in-app search (a `/search/` board).
+Try [searching `/q/` for “session”](https://5archive.org/search?q=session&board=q). The word appears
+in reply **No. 44**. The original post above it explains the problem.
 
-This is the public source repository for the full 5archive app: the frontend
-(`webui/`, a vendored fork of the engine's web UI) plus deploy config, the
-board list, and deploy docs. The API/crawler is the open
-[`bitsocial-indexer`](https://github.com/bitsocialnet/bitsocial-indexer) engine
-(GPL-3.0-or-later) — that part is **not** forked; Docker pulls its published
-image, pinned to a release tag.
+Read the archived thread with all three replies
+
+[Open the thread on 5archive](https://5archive.org/q/thread/QmbERwwYfF79aaBo6Sk3NQLXYu48rFSy6SFP1mLKue8Grt) · [How thread labels work](https://5archive.org/faq#archived-or-gone)
 
 ## Open source, centralized service
 
-5archive is centralized in operation: Bitsocial Forge runs the crawler, index,
-API, and public website. Its source is open because the archive is
-infrastructure for the Bitsocial ecosystem, not a proprietary data moat. The
-GPL-licensed code and reproducible configuration make it easier to launch
-independent mirrors, forks, alternative frontends, and related side projects.
+[Bitsocial Forge](https://bitsocialforge.com) runs the crawler, index, API
+and public website. The crawler follows the 5chan board directory. Search
+engines can index the server-rendered pages, and 5chan uses the same API for
+its `/search/` board.
 
-That is the useful role of Bitsocial Forge here: run dependable centralized
-infrastructure where it helps, while publishing the implementation so others
-can reproduce and extend it. In the Forge's words: **accelerate Bitsocial**.
+You can [run a mirror](https://5archive.org/faq#run-your-own) or build another
+frontend. This repo contains the [web UI](https://github.com/bitsocialforge/5archive/blob/HEAD/webui/), board list and
+[deployment instructions](https://github.com/bitsocialforge/5archive/blob/HEAD/DEPLOY.md). Docker pulls a pinned release of
+[`bitsocial-indexer`](https://github.com/bitsocialnet/bitsocial-indexer)
+(GPL-3.0-or-later) for the API and crawler.
 
 ## Architecture
 
@@ -11336,24 +11363,29 @@ The separately built indexer engine is also GPL-3.0-or-later at
 
 Repository: bitsocialforge/seeditarchive
 Source: https://github.com/bitsocialforge/seeditarchive#readme
-Description: The permanent public archive and search engine for
+Description: Full text search across public Seedit communities.
 
-# Seedit Archive
+Full-text search across public [Seedit](https://seedit.app) communities.
 
-The permanent public archive and search engine for
-[Seedit](https://seedit.app) communities —
-**[seeditarchive.org](https://seeditarchive.org)**, a
-[Bitsocial Forge](https://bitsocialforge.com) product.
+**[Search the archive](https://seeditarchive.org/search)** ·
+[Community directories](https://seeditarchive.org/communities/directories) ·
+[Daily snapshot](https://seeditarchive.org/faq#download) ·
+[Run locally](#local-development)
 
-Seedit is a peer-to-peer client: it can open any community when a user already
-knows its address, but it does not have a global content index. Seedit Archive
-crawls the maintained Seedit discovery set continuously, keeps posts searchable
-after they leave active community pages, and renders server-side pages for
-search engines and durable public links.
+**Pancakes or waffles?** [Search for “pancakes”](https://seeditarchive.org/search?q=pancakes)
+and you’ll find both the AskSeedit question and a reply that takes sides.
 
-The archive API is also the integration seam for Seedit's in-app full-text
-search: the Seedit client's search bar queries this instance instead of turning
-Seedit itself into a centralized crawler.
+See the question and reply together
+
+[Open the archived conversation](https://seeditarchive.org/c/QmVZ62VuHYXavTwe9UN2kSMGy9SxxvYDn6jBfg4FpRPrfi)
+
+Seedit can open any community by address. To find a post when you don’t know
+where it was published, Seedit’s search bar queries the same read-only API
+as this archive.
+
+[Bitsocial Forge](https://bitsocialforge.com) continuously indexes communities
+on Seedit’s discovery lists. Server-rendered pages give posts stable links
+and keep them searchable after they leave the active feed.
 
 ## Crawl scope
 
@@ -11361,9 +11393,9 @@ Seedit Archive does **not** crawl every community known to the shared Bitsocial
 daemon. `scripts/build-communities.mts` generates a deterministic union of:
 
 - exact communities in
-  [`seedit-default-subscriptions.json`](https://github.com/bitsocialnet/lists/blob/master/seedit-default-subscriptions.json); and
+[`seedit-default-subscriptions.json`](https://github.com/bitsocialnet/lists/blob/master/seedit-default-subscriptions.json); and
 - every candidate in
-  [`seedit-directories/`](https://github.com/bitsocialnet/lists/tree/master/seedit-directories).
+[`seedit-directories/`](https://github.com/bitsocialnet/lists/tree/master/seedit-directories).
 
 That is currently 10 unique communities. Future directory candidates become
 eligible when the generated list is refreshed, while unrelated 5chan boards
@@ -11416,7 +11448,7 @@ Two deployments share this repository:
 - **API + crawler** run beside the Bitsocial daemon and use its local-only PKC
   RPC endpoint; the daemon's remote auth key is not needed or stored here.
 - **Web UI** is a GPL-3.0-or-later fork of the public
-  [`bitsocial-indexer`](https://github.com/bitsocialnet/bitsocial-indexer)
+[`bitsocial-indexer`](https://github.com/bitsocialnet/bitsocial-indexer)
   web UI, deployed to Vercel and pointed at the public read-only API.
 - **Seedit remains separate.** This repository does not change the Seedit
   client; the client's in-app search lives in the Seedit repo and consumes the
@@ -11988,14 +12020,24 @@ GPL-3.0-or-later
 
 Repository: bitsocialforge/forge-images
 Source: https://github.com/bitsocialforge/forge-images#readme
-Description: Free, permanent media hosting by Bitsocial Forge, and the upload provider behind
+Description: Free, anonymous image and video hosting for 5chan and the web.
 
-# Forge Images
+Free, anonymous image and video hosting for [5chan](https://5chan.app) and the web.
 
-Free, permanent media hosting by [Bitsocial Forge](https://bitsocialforge.com), and the upload provider behind
-[5chan](https://5chan.app). Anonymous uploads, no paid tiers, no expiry.
+**[Upload a file](https://images.bitsocialforge.com/)** ·
+[FAQ](https://images.bitsocialforge.com/faq) ·
+[API](https://github.com/bitsocialforge/forge-images/blob/HEAD/docs/API.md) ·
+[JavaScript client](https://github.com/bitsocialforge/forge-images/blob/HEAD/packages/client/README.md) ·
+[Report a file](https://images.bitsocialforge.com/report)
 
-This repository is the public surface of the service:
+**Paste a screenshot, drop a video or upload from a URL.** If you want to
+leave the filename out of the link, tick the box before you upload.
+
+The example shows a **Live** link ready to copy. A pending link returns
+`404` until the file passes review. [Bitsocial Forge](https://bitsocialforge.com)
+runs the service with no paid tiers and no expiry.
+
+## In this repository
 
 | Path | What |
 |---|---|
@@ -12513,21 +12555,26 @@ src/
 
 GPL-3.0-or-later, matching 5chan.
 
-### challenge-composer
+### Challenge Composer
 
 Repository: bitsocialnet/challenge-composer
 Source: https://github.com/bitsocialnet/challenge-composer#readme
-Description: Live app: <https://bitsocialnet.github.io/challenge composer/
+Description: Choose who gets a CAPTCHA, who can skip it and which posts need moderator approval.
 
-# challenge-composer
+Choose who gets a CAPTCHA, who can skip it and which posts need moderator approval.
 
-**Live app: <https://bitsocialnet.github.io/challenge-composer/>**
+**[Open the editor](https://bitsocialnet.github.io/challenge-composer/)** ·
+[Build for offline use](#getting-started) ·
+[Settings format](#what-it-edits) ·
+[Sharing safely](#security-notes)
 
-A standalone, offline-first web app for **visualizing and editing** the `challenges` array of a PKC community's `settings` (pkc-js format). Inspired by the challenges section of seedit's community-settings view.
+**Try it with a preset.** Start with a fresh draft or **Download** your current settings first. Loading a preset replaces the draft.
 
-- Ships as **one self-contained `dist/index.html`** with every JS/CSS chunk inlined by `vite-plugin-singlefile`. Drop it anywhere — USB stick, email attachment, static host — and open from `file://`.
-- Zero outward HTTP at runtime. Everything works from the bundled app and user-supplied data.
-- Fully typed, ESM, Node ≥22, Vitest for tests.
+1. Choose **Load preset → Captcha only**, then **Known → captcha-canvas** to select the package shown above.
+2. Change `characters` from `6` to `8` and watch the JSON update. You can also edit the JSON directly.
+3. **Download** saves your PKC community’s `settings.challenges` array as `challenges.jsonc`.
+
+The editor runs entirely in your browser. The build packs the app, presets and styles into a single `dist/index.html` that opens from `file://` and makes no HTTP requests. Anyone with a **Share URL** can read the full settings it contains.
 
 ## Requirements
 
@@ -12580,9 +12627,9 @@ A JSON array of `CommunityChallengeSetting`, the same shape pkc-js accepts in `c
 
 ### Challenges shipped with pkc-js
 
-A challenge name is "built-in" iff it is a key of `PKC.challenges` (= `pkcJsChallenges`) in `@pkcprotocol/pkc-js` — these resolve by `name` without any install step on the community node. The list is extracted at build time by the `pkcBuiltinNamesPlugin` Vite plugin (see `vite.config.ts`) and exposed to the app as `PKC_BUILTIN_CHALLENGE_NAMES` in `src/lib/knownChallenges.ts`, so adding or removing a built-in in pkc-js propagates on next rebuild without any manual edits here.
+A built-in challenge resolves by `name` without an install step on the community node. At build time, [`challengeMetadataPlugin`](https://github.com/bitsocialnet/challenge-composer/blob/HEAD/vite.config.ts) reads the built-in challenges from pkc-js and the [external packages](https://github.com/bitsocialnet/challenge-composer/blob/HEAD/src/lib/externalChallengePackages.ts). The editor uses this [catalog](https://github.com/bitsocialnet/challenge-composer/blob/HEAD/src/lib/knownChallenges.ts) for the **Known** menu and option hints.
 
-Anything not in that list — `captcha-canvas-v3`, `evm-contract-call`, `mintpass`, … — is an **external** challenge that the community operator must install on their node separately, e.g. `bitsocial challenge install @bitsocial/captcha-canvas-challenge`. The **Export CLI** button uses the same `PKC.challenges` list (via `isBuiltinChallenge`) to decide which names need a `challenge install` line prepended.
+Community operators install external challenges separately. For the example above, **Export CLI** includes `bitsocial challenge install @bitsocial/captcha-canvas-challenge`. The bundled preset uses the older name `captcha-canvas-v3`, which is why the example selects the package from **Known** before exporting.
 
 ### Validation
 
@@ -12604,6 +12651,8 @@ Anything not in that list — `captcha-canvas-v3`, `evm-contract-call`, `mintpas
 - The `?raw` preset imports are bundled at build time. The runtime bundle performs no `fetch()` calls to third-party hosts.
 
 ## Architecture
+
+This TypeScript app uses ES modules and Vitest. The interface draws on Seedit’s community settings. `vite-plugin-singlefile` inlines the JavaScript and CSS into the HTML file.
 
 ```
 src/
@@ -13017,7 +13066,7 @@ Copyright (C) 2026 Rinse
 
 Repository: Rinse12/mirror-subreddit-on-pkc
 Source: https://github.com/Rinse12/mirror-subreddit-on-pkc#readme
-Description: ```bash
+Description: A mirror with backfillSince set also mirrors the subreddit's history from Arctic Shift, inside the same daemon (see Backfill).
 
 # pkc_community_mirroring_subreddit
 
@@ -13798,6 +13847,8 @@ Treat `community.pageSorts[].name` as data: look it up in your own registry, nev
 | `PageSortSettingsEntry` | Alias of `CommunityPageSortSetting`, the `settings.pages` entry the factory receives |
 
 ## Development
+
+Use Node 22.23.5+ on 22.x or 24.22.3+ on 24.x to run the SDK tests. The published sort does not require the test SDK.
 
 ```bash
 npm install
@@ -14763,6 +14814,8 @@ Every client of the node's RPC server can read that buffer, so no line carries p
 
 ## Development
 
+For development with pkc-js 0.0.194, use Node 22.23.5+ on 22.x or 24.22.3+ on 24.x.
+
 ```bash
 npm install
 npm run typecheck
@@ -15303,7 +15356,7 @@ EXAMPLES
   $ 5chan board add my-board.bso --apply-defaults --defaults-preset ./my-preset.json
 ```
 
-_See code: [src/commands/board/add.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/add.ts)_
+_See code: [src/commands/board/add.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.5/src/commands/board/add.ts)_
 
 ## `5chan board edit BOARD`
 
@@ -15354,7 +15407,7 @@ EXAMPLES
   $ 5chan board edit random.bso -i
 ```
 
-_See code: [src/commands/board/edit.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/edit.ts)_
+_See code: [src/commands/board/edit.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.5/src/commands/board/edit.ts)_
 
 ## `5chan board list`
 
@@ -15378,7 +15431,7 @@ EXAMPLES
   $ 5chan board list
 ```
 
-_See code: [src/commands/board/list.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/list.ts)_
+_See code: [src/commands/board/list.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.5/src/commands/board/list.ts)_
 
 ## `5chan board remove BOARD`
 
@@ -15408,7 +15461,7 @@ EXAMPLES
   $ 5chan board remove random.bso
 ```
 
-_See code: [src/commands/board/remove.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/board/remove.ts)_
+_See code: [src/commands/board/remove.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.5/src/commands/board/remove.ts)_
 
 ## `5chan defaults set`
 
@@ -15448,7 +15501,7 @@ EXAMPLES
   $ 5chan defaults set -i
 ```
 
-_See code: [src/commands/defaults/set.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/defaults/set.ts)_
+_See code: [src/commands/defaults/set.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.5/src/commands/defaults/set.ts)_
 
 ## `5chan help [COMMAND]`
 
@@ -15512,7 +15565,7 @@ EXAMPLES
   $ 5chan logs --stdout -f
 ```
 
-_See code: [src/commands/logs.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/logs.ts)_
+_See code: [src/commands/logs.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.5/src/commands/logs.ts)_
 
 ## `5chan start`
 
@@ -15550,7 +15603,7 @@ EXAMPLES
   $ 5chan start --log-path /var/log/5chan
 ```
 
-_See code: [src/commands/start.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.4/src/commands/start.ts)_
+_See code: [src/commands/start.ts](https://github.com/bitsocialnet/5chan-board-manager/blob/v0.3.5/src/commands/start.ts)_
 
 ## Config Hot-Reload
 
@@ -15945,21 +15998,34 @@ Reference: `pkc-js/src/community/community-client-manager.ts`, `pkc-js/src/runti
 
 Repository: bitsocialnet/wetube
 Source: https://github.com/bitsocialnet/wetube#readme
-Description: WeTube is a future YouTube alternative built on Bitsocial. Every channel is a Bitsocial community owned and hosted by its creator, videos are censorship resistant through redundant embed sources, curation happens through decentralized voting, and monetization runs on Bitsocial Chain — with no giant corporation that can ban channels, no global admins, and no global rules.
+Description: Peer to peer video on Bitsocial. Creators hold the keys to their channels.
 
-# WeTube
+*Peer-to-peer video on Bitsocial. Creators hold the keys to their channels.*
 
-**WeTube is a future YouTube alternative built on Bitsocial.** Every channel is a Bitsocial community owned and hosted by its creator, videos are censorship-resistant through redundant embed sources, curation happens through decentralized voting, and monetization runs on Bitsocial Chain — with no giant corporation that can ban channels, no global admins, and no global rules.
+**[Run locally](#development)** ·
+[How it works](https://github.com/bitsocialnet/wetube/blob/HEAD/how-it-works.md) ·
+[Video sources](https://github.com/bitsocialnet/wetube/blob/HEAD/video-sources.md) ·
+[Roadmap](https://github.com/bitsocialnet/wetube/blob/HEAD/roadmap.md)
 
-WeTube is part of [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5): decentralize all social media. Phase 5 explicitly names "creator video and a credible YouTube alternative" as one of the formats Bitsocial apps will rival. WeTube is that app.
+**What happens when a video disappears?** Open *Sintel* on the Open Movies demo channel. Its first link is deliberately broken. When YouTube reports the video missing, WeTube tries the next source. The watch page, comments and likes stay put.
 
-> **Status: early preview.** A read-only web client is in `src/`: it browses channels and plays videos peer-to-peer, falling back between each video's sources, with no uploads, view counts or monetization yet. Progress is tracked in [roadmap.md](https://github.com/bitsocialnet/wetube/blob/HEAD/roadmap.md). The full product targets Phase 5 and depends on infrastructure from earlier master plan phases (public RPCs, Bitsocial Chain, pubsub voting).
+See all four sources for *Sintel*
+
+In this example, choose **4 sources** beside the title to switch hosts yourself. You can also open a source directly. A channel owner can replace a broken mirror without reposting the video.
+
+## Browse the preview
+
+Each channel is a Bitsocial community. Pick **Open Movies** on the home page or type a community address into search. Choose **Filters** → **Mirrored (2+ sources)** to find videos with a backup.
+
+Screenshots show the preview client with sample posts based on [Blender Open Movies](https://video.blender.org/video-channels/blender_open_movies) and the [Sintel fallback test](https://github.com/bitsocialnet/wetube/blob/HEAD/src/components/player/__tests__/player-state.test.ts). Film artwork by Blender Foundation and Blender Studio.
+
+**Early preview.** You can watch videos, subscribe to channels and save videos for later in your browser. Uploads, posting, view counts and monetization are [planned](https://github.com/bitsocialnet/wetube/blob/HEAD/roadmap.md).
 
 ## Development
 
-The client is a static React app using the same stack as 5chan: Vite, TypeScript, `@bitsocial/bitsocial-react-hooks` and pkc-js running in the browser. Agents working on it follow [AGENTS.md](https://github.com/bitsocialnet/wetube/blob/HEAD/AGENTS.md), the same workflow as the other Bitsocial clients.
+The static React client uses Vite, TypeScript, `@bitsocial/bitsocial-react-hooks` and pkc-js in the browser. See [AGENTS.md](https://github.com/bitsocialnet/wetube/blob/HEAD/AGENTS.md) for the development workflow.
 
-Use Node 22.24.0 (see `.nvmrc`) and Corepack.
+Use [Node.js 22.24.0](https://github.com/bitsocialnet/wetube/blob/HEAD/.nvmrc) and Corepack.
 
 ```sh
 corepack yarn install
@@ -15968,9 +16034,11 @@ corepack yarn test
 corepack yarn build   # static output in build/
 ```
 
-Home page channels are listed in [src/data/channels.ts](https://github.com/bitsocialnet/wetube/blob/HEAD/src/data/channels.ts): the Open Movies demo channel (the Blender open movies, each mirrored on several hosts) and Seedit's `videos-posting.bso`. Any community opens by typing its address in the search box.
+[Home page channels](https://github.com/bitsocialnet/wetube/blob/HEAD/src/data/channels.ts) include Open Movies and Seedit’s `videos-posting.bso`.
 
-Until the [video post BSIP](https://github.com/bitsocialnet/wetube/blob/HEAD/video-sources.md#the-post-format-now-and-in-the-bsip) exists, a video is an ordinary post: `title` is the video title, `link` is the primary source, and `content` is the description, optionally followed by mirror sources. The client plays YouTube, Invidious, Vimeo, PeerTube, Odysee, Bitchute and Streamable embeds, direct video files and `ipfs://` links:
+### Video posts
+
+The [current format](https://github.com/bitsocialnet/wetube/blob/HEAD/video-sources.md#the-post-format-now-and-in-the-bsip) uses an ordinary Bitsocial post. The `link` field holds the primary source. In `content`, put the description first, then list any mirrors on separate lines.
 
 ```text
 What this video is about.
@@ -15980,17 +16048,13 @@ https://vimeo.com/76979871
 ipfs://bafy…/video.mp4
 ```
 
-Authors can edit `content` but not `link`, so the mirror list is the part that can change after posting.
-
-## Look and Feel
-
-Concept mockups with placeholder videos and channels, showing the [WeTube logo](https://github.com/bitsocialnet/wetube/blob/HEAD/design/logo/) in use. App icons, the player watermark, a share card, sizes and colors are in the [logo showcase](https://github.com/bitsocialnet/wetube/blob/HEAD/design/logo/README.md#showcase).
+Authors can edit the mirror list in `content`. The original `link` stays fixed. WeTube supports YouTube, Invidious, Vimeo, PeerTube, Odysee, Bitchute and Streamable embeds, direct video files and `ipfs://` links through a [public gateway](https://github.com/bitsocialnet/wetube/blob/HEAD/video-sources.md#source-types-and-availability).
 
 ## The Thesis
 
-YouTube is a single company that hosts every video, ranks every video, monetizes every video, and can delete any channel at will. Creators build audiences of millions on infrastructure they do not control and can lose overnight.
+WeTube is the YouTube alternative in [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5). Today a single company can host videos, rank them, sell the ads and remove a creator’s channel. WeTube gives those jobs to different parties.
 
-WeTube splits YouTube into its parts and decentralizes each one:
+The table describes the full design. Several parts depend on earlier phases of the plan, including public RPCs, pubsub voting and Bitsocial Chain.
 
 | YouTube function | WeTube equivalent |
 |---|---|
@@ -16005,18 +16069,13 @@ WeTube splits YouTube into its parts and decentralizes each one:
 | Monetization | Bitsocial Chain: tipping, revenue sharing; ads run by RPCs or by channel owners themselves |
 | Terms of service, global bans | None. Each channel sets its own rules; no one can set rules for all channels |
 
-The key insight: **Bitsocial does not need to host video files to make video censorship-resistant.** It only needs to host the *list of sources* for each video — and that list is text, which is exactly what the Bitsocial protocol already makes censorship-resistant. See [video-sources.md](https://github.com/bitsocialnet/wetube/blob/HEAD/video-sources.md).
+**Bitsocial carries the [list of sources](https://github.com/bitsocialnet/wetube/blob/HEAD/video-sources.md).** Video hosts and peers serve the files. A video remains watchable as long as at least one working source is reachable.
 
-## What Makes a Channel Unbannable
+## What Channel Owners Control
 
-A WeTube channel is a Bitsocial community: addressed by a public key, hosted by the owner's node, and moderated only by the owner. There is no registrar, platform, or admin above the channel owner. The owner can:
+The channel owner controls the community’s key and sets its moderation rules. They can run their own node and list copies of a video on independent hosts. The design also calls for [non-custodial hosting](https://github.com/bitsocialnet/wetube/blob/HEAD/how-it-works.md) and [creator-run monetization](https://github.com/bitsocialnet/wetube/blob/HEAD/monetization.md).
 
-- run their own full node for maximum censorship resistance, or use a public RPC like Forge RPC (non-custodial — they can exit to self-hosting at any time),
-- post videos that no one else can take down,
-- moderate comments under their own videos, under their own rules,
-- monetize however they want — their channel is effectively their own site.
-
-Viewers connect to channels purely peer-to-peer, exactly like 5chan users connect to boards. And because channels are ordinary Bitsocial communities, they are browsable from other Bitsocial clients too (Seedit, 5chan, the flagship app) — WeTube just renders them as a video experience.
+Viewers connect to channels peer-to-peer. Because a channel is an ordinary Bitsocial community, you can open it in Seedit or 5chan too.
 
 ## Documents
 
@@ -16027,7 +16086,7 @@ Viewers connect to channels purely peer-to-peer, exactly like 5chan users connec
 - [roadmap.md](https://github.com/bitsocialnet/wetube/blob/HEAD/roadmap.md) — what is built, what is next, and the decisions behind it
 - [monetization.md](https://github.com/bitsocialnet/wetube/blob/HEAD/monetization.md) — tipping, revenue sharing, and ads via Bitsocial Chain and RPCs
 - [open-questions.md](https://github.com/bitsocialnet/wetube/blob/HEAD/open-questions.md) — design decisions not yet made
-- [design/logo](https://github.com/bitsocialnet/wetube/blob/HEAD/design/logo/README.md) — the WeTube logo: files, colors, construction, and mockups
+- [design/logo](https://github.com/bitsocialnet/wetube/blob/HEAD/design/logo/README.md) — the WeTube logo: files, colors, construction and [concept mockups](https://github.com/bitsocialnet/wetube/blob/HEAD/design/logo/README.md#showcase)
 
 ## License
 
@@ -16044,29 +16103,41 @@ Viewers connect to channels purely peer-to-peer, exactly like 5chan users connec
 
 Repository: bitsocialnet/infinipedia
 Source: https://github.com/bitsocialnet/infinipedia#readme
-Description: An idea for an encyclopedia on Bitsocial that nobody owns.
+Description: An encyclopedia nobody owns. You choose whose version you read.
 
-# Infinipedia
+*An encyclopedia nobody owns. You choose whose version you read.*
 
-An idea for an encyclopedia on Bitsocial that nobody owns.
+**[Try the demo](https://infinipedia.net/)** ·
+[Compare Pluto](https://infinipedia.net/#/wiki/Pluto/compare?a=baseline&b=geoscience) ·
+[How it could work](https://github.com/bitsocialnet/infinipedia/blob/HEAD/how-it-could-work.md) ·
+[Run locally](#run-locally)
 
-[How it could work](https://github.com/bitsocialnet/infinipedia/blob/HEAD/how-it-could-work.md) · [Open questions](https://github.com/bitsocialnet/infinipedia/blob/HEAD/open-questions.md) · [Logo](https://github.com/bitsocialnet/infinipedia/blob/HEAD/design/logo/README.md)
+**Pluto is a ~~dwarf~~ planet.** In the demo, two editorial groups drop one word from Wikipedia’s opening sentence. Read why they changed it, compare the definitions and decide which version you want to see first.
 
-Editorial groups each maintain their own version of the encyclopedia, and readers choose whose versions they trust. No foundation, company or AI model decides what the encyclopedia says.
+Text adapted from [Pluto by Wikipedia contributors](https://en.wikipedia.org/w/index.php?oldid=1387738753) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-- **Plural versions.** Each group publishes its own version of the articles it edits, over a shared Wikipedia baseline.
-- **Signed revisions.** Every revision is signed by its author and names its parent, so history is verifiable.
-- **Forkable.** Anyone can fork any version and start a group of their own.
-- **The reader decides.** On a contested article, the reader sees which versions disagree and where.
+## Compare versions
 
-> [!NOTE]
-> **Idea stage.** This repository reserves the name and collects the design. The only code is a demo client, live at [infinipedia.net](https://infinipedia.net), that runs in the browser with Planetary Desk and example groups over real Wikipedia text (`corepack yarn install && corepack yarn start`). You can fork a sample proposal, cite a source, and send a signed edit in a link. The recipient verifies it against the bundled proposal. The demo does not publish to the Bitsocial network. It fits [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5), the long tail of Bitsocial clients, and depends on earlier phases: public RPCs, `.bso` names, an indexer and, for voting and payments, Bitsocial Chain.
+1. [Choose your editors](https://infinipedia.net/#/groups). Rank the groups you trust. For each article, you’ll see the version from the highest-ranked group that covers it. Wikipedia is always the fallback.
+2. [Read Planetary Desk’s edition](https://infinipedia.net/#/wiki/Pluto?v=planetary). It cites both definitions. Follow the group to have your browser check its signed index for updates over IPNS. See the [publisher guide](https://github.com/bitsocialnet/infinipedia/blob/HEAD/docs/planetary-desk.md).
+3. [Open Pluto’s history](https://infinipedia.net/#/wiki/Pluto/history?v=geoscience). Find the proposal to restore “dwarf planet” and choose **Start my version from this edit**. Cite a source and share your signed revision in a link. The recipient’s browser verifies it against the original proposal.
 
-Follow **Planetary Desk** on the homepage to read its sourced edits to Pluto, Ceres and Eris. The browser verifies the group’s signed index and checks its stable IPNS address for later revisions. [Publisher guide](https://github.com/bitsocialnet/infinipedia/blob/HEAD/docs/planetary-desk.md)
+**Demo status.** Planetary Desk signs its editions of Pluto, Ceres and Eris. The other groups are examples. Edits you make travel in share links. The demo doesn’t publish them to Bitsocial.
+
+## Run locally
+
+With Node.js and Corepack installed, run these commands from the repository root.
+
+```sh
+corepack yarn install
+corepack yarn start
+```
 
 To run the demo tests, install the test browser once with `corepack yarn playwright install chromium --only-shell`, then run `corepack yarn test`.
 
 ## The thesis
+
+Infinipedia is a proposal for an encyclopedia on [Bitsocial](https://bitsocial.net/#master-plan-phase-5). Each editorial group would run a community and publish only the articles it changes. Each signed revision would name its parent, so readers could trace a change or fork any version to start a new group. The design depends on public RPCs, `.bso` names and an indexer, with Bitsocial Chain for voting and payments.
 
 Wikipedia's text is already impossible to delete. It is licensed CC BY-SA 4.0, published as public dumps, copied offline by Kiwix and has been mirrored on IPFS. What is centralized is the editorial process: one community of editors and admins settles contested articles, decides which sources count as reliable and publishes one version of each title.
 
@@ -16084,17 +16155,6 @@ Neither problem is solved by hosting the same single version somewhere harder to
 | Can one party stop editing | Yes | Yes | No |
 
 The goal is not an unbiased encyclopedia. Every editor has views. The goal is that biases are plural and visible: on a contested article, the reader sees that versions disagree, sees exactly where, and decides whom to trust.
-
-## Compare versions
-
-The feature neither Wikipedia nor Grokipedia can offer is the comparison view. For any article, the client shows:
-
-- The version from the reader's default group.
-- How many other groups have their own version, and which ones.
-- A diff between any two versions, including the Wikipedia baseline.
-- Each version's signed history: who changed what, and which group accepted it.
-
-Uncontested articles, which are most of them, look like an ordinary encyclopedia. Contested ones show the disagreement instead of hiding it behind one group's decision.
 
 ## Why now
 
@@ -16536,15 +16596,22 @@ Before this is buildable, the network needs:
 
 Repository: bitsocialnet/bitsocial-forum
 Source: https://github.com/bitsocialnet/bitsocial-forum#readme
-Description: The official forum for Bitsocial projects, and the third Bitsocial client after Seedit and 5chan. It will be served at forum.bitsocial.net.
+Description: A place to discuss the projects behind Bitsocial.
 
-# Bitsocial Forum
+Bitsocial Forum
 
-The official forum for Bitsocial projects, and the third Bitsocial client after [Seedit](https://github.com/bitsocialnet/seedit) and [5chan](https://github.com/bitsocialnet/5chan). It will be served at `forum.bitsocial.net`.
+  A place to discuss the projects behind Bitsocial.
+[Run locally](#development) · [Browse sections](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/docs/sections.md) · [Roadmap](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/docs/roadmap.md)
 
-Bitsocial discussion is currently split across Telegram, Twitter and GitHub. The forum gives every major project a section of its own, in a client that works like Bitsocial's other apps: serverless, with no global admins, and with content loaded peer-to-peer in the browser.
+Bitsocial Forum is the official forum for Bitsocial projects. It reads the same peer-to-peer communities as [Seedit](https://github.com/bitsocialnet/seedit) and [5chan](https://github.com/bitsocialnet/5chan), with a forum view for browsing topics and following discussions.
 
-> **Public prerelease.** The forum reads Bitsocial communities and supports creating a Forge-hosted profile. Posting, public author pages and section communities are still in development. Progress is tracked in [docs/roadmap.md](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/docs/roadmap.md).
+> **Public prerelease.** You can read communities and create a Forge-hosted profile. Posting, public author pages and the communities behind the sections are still in development. The planned home is `forum.bitsocial.net`.
+
+## One discussion, two clients
+
+Open `#/c/askseedit.bso` in a [local build](#development) to browse AskSeedit. Choose **Pancakes or waffles?** and you’ll see the same question and reply you can [read in Seedit](https://seedit.app/#/s/askseedit.bso/comments/QmVZ62VuHYXavTwe9UN2kSMGy9SxxvYDn6jBfg4FpRPrfi).
+
+_The topic list and thread show archived data from [AskSeedit](https://seeditarchive.org/c/QmVZ62VuHYXavTwe9UN2kSMGy9SxxvYDn6jBfg4FpRPrfi) on Seedit Archive._
 
 ## How sections work
 
@@ -17308,7 +17375,7 @@ law.
 
 - [X For You algorithm, August 13, 2026 release](https://github.com/xai-org/x-algorithm/tree/a389166f6cf5da70a286b568c87695d4dcdce3a1)
   publishes candidate sourcing, scoring, visibility, labels, and a transparency-report path. See the
-  [research note](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/research/x-algorithm-2026.md).
+[research note](https://github.com/bitsocialnet/bitsocial-algorithms/blob/HEAD/research/x-algorithm-2026.md).
 - [Bluesky custom feeds](https://docs.bsky.app/docs/starter-templates/custom-feeds) use a feed
   generator that returns a skeleton of post references and a cursor for later hydration. This is the
   closest deployed interface precedent.
