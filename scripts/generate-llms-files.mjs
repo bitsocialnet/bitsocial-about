@@ -159,12 +159,22 @@ function isAbsoluteOrLocalAnchor(value) {
 }
 
 function rewriteMarkdownLinks(value, resolveTarget) {
-  return value.replace(/(!?\[[^\]]*\]\()([^)]+)(\))/gu, (match, prefix, rawTarget, suffix) => {
+  const rewrite = (match, prefix, rawTarget, suffix) => {
     const targetMatch = rawTarget.match(/^(\S+)([\s\S]*)$/u);
     if (!targetMatch) return match;
     const [, target, title] = targetMatch;
     return `${prefix}${resolveTarget(target)}${title}${suffix}`;
-  });
+  };
+
+  // The second pass reaches a link whose label holds brackets of its own, as in
+  // "[`cmd [ARG]`](#cmd-arg)" or a linked image. Targets resolved by the first pass are already
+  // absolute, and stay as they are.
+  return value
+    .replace(/(!?\[[^\]]*\]\()([^)]+)(\))/gu, rewrite)
+    .replace(
+      /(\[(?:[^[\]]|\[[^\]]*\])*\[[^\]]*\](?:[^[\]]|\[[^\]]*\])*\]\()([^)]+)(\))/gu,
+      rewrite,
+    );
 }
 
 function resolveDocsLink(target, relativePath) {
