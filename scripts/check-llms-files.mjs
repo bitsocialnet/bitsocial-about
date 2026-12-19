@@ -56,7 +56,10 @@ const stalePatterns = [
     "raw HTML in a description line",
     /^Description: .*<\/?(?:a|b|i|p|em|strong|picture|source|img|div|span|sub|sup|h[1-6])\b/mu,
   ],
-  ["raw README header markup", /^\s*<\/?(?:p|picture|source|div|h[1-6])\b|<\/h[1-6]>/mu],
+  [
+    "raw README header markup",
+    /^\s*<\/?(?:p|picture|source|div|h[1-6])\b|<\/h[1-6]>|<\/?a(?:\s[^>]*)?>/mu,
+  ],
   ["stale whitepaper URL", /github\.com\/pkc\/whitepaper\/discussions\/2/u],
   ["stale generated oclif source URL", /github\.com\/oclif\/plugin-help\/blob/u],
   ["non-resolving libp2p.direct apex link", /\]\(https:\/\/libp2p\.direct\)/u],

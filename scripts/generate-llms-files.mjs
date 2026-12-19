@@ -451,11 +451,16 @@ function convertReadmeHtml(value) {
       .replace(/<!--[\s\S]*?-->/gu, "")
       .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
       .replace(/<(?:img|source)\b[^>]*>/giu, "")
-      .replace(/<a\b[^>]*?\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/giu, (_match, href, text) => {
-        // A link around nothing but a removed image has no text left to show.
-        const label = text.replace(/\s+/gu, " ").trim();
-        return label ? `[${label}](${href})` : "";
-      })
+      .replace(
+        /<a\b[^>]*?\bhref=(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/giu,
+        (_match, doubleQuoted, singleQuoted, text) => {
+          // A link around nothing but a removed image has no text left to show.
+          const label = text.replace(/\s+/gu, " ").trim();
+          return label ? `[${label}](${doubleQuoted ?? singleQuoted})` : "";
+        },
+      )
+      // An anchor without a link target (a named anchor) has nothing to convert: its tags go.
+      .replace(/<\/?a\b[^>]*>/giu, "")
       .replace(/<\/?(?:strong|b)>/giu, "**")
       .replace(/<\/?(?:em|i)>/giu, "*")
       .replace(/<br\s*\/?>/giu, " ")

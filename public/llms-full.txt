@@ -7545,13 +7545,13 @@ Each example uses a read-only contract function that takes a single `address` ar
 
 ### Common ABIs
 
-<a id="balanceof-abi"></a>**`balanceOf`** — standard ERC-20 / ERC-721 token balance:
+**`balanceOf`** — standard ERC-20 / ERC-721 token balance:
 
 ```json
 {"constant":true,"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"}
 ```
 
-<a id="getscore-abi"></a>**`getScore`** — Gitcoin Passport score (returns `uint256` with 4 decimals):
+**`getScore`** — Gitcoin Passport score (returns `uint256` with 4 decimals):
 
 ```json
 {"inputs":[{"internalType":"address","name":"user","type":"address"}],"name":"getScore","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"}
