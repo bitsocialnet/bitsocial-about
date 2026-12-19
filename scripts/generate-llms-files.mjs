@@ -442,8 +442,8 @@ function convertReadmeHtml(value) {
       .replace(/<\/?(?:strong|b)>/giu, "**")
       .replace(/<\/?(?:em|i)>/giu, "*")
       .replace(/<br\s*\/?>/giu, " ")
-      // A block that closes in the middle of a line still ends its paragraph.
-      .replace(/<\/(?:p|div|center|details|summary)>(?=[ \t]*\S)/giu, "\n\n")
+      // A closing block tag ends its paragraph, whether or not the line ends there too.
+      .replace(/<\/(?:p|div|center|details|summary)>[ \t]*\n?/giu, "\n\n")
       .replace(/[ \t]*<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>[ \t]*/giu, (_match, level, text) => {
         const heading = text.replace(/\s+/gu, " ").trim();
         return heading ? `\n\n${"#".repeat(Number(level))} ${heading}\n\n` : "";
