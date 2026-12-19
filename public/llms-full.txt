@@ -4012,6 +4012,29 @@ The second question is about who keeps a copy, and that is the only part that is
 - **Archivers.** Anyone can crawl communities and keep everything they see. Archives are ordinary
   services built on top of the network, not a special role in the protocol.
 
+## When a community's node goes offline
+
+A community whose node goes offline is not deleted, and it is not banned. It becomes **read-only and
+revivable**:
+
+- **Read-only.** Peers that seed the community keep serving its latest state, so people can still
+  read it. Nobody can publish to it, because only the community's node accepts posts.
+- **Revivable.** The owner can start the node again at any time with the same key and data, and the
+  community carries on from where it stopped. Nobody else can do that, and nobody can stop the owner
+  from doing it.
+
+Today the read-only state has a time limit. A community's address leads to its latest state through
+a signed record, and that record is valid for 48 hours after the node last published it. Peers can
+pass the record on but cannot renew it. Once it expires, the community no longer loads by its
+address until the owner's node is back, although posts that are still seeded can be fetched by their
+CID. The 48 hours are a software default, not a limit of the protocol, and
+[a longer default is under discussion](https://github.com/pkcprotocol/pkc-js/discussions/742).
+
+A possible later addition is succession. A community with a `.bso` name is identified by that name,
+and the name's owner can point it at a new node's key. If a multisig holds the name, its co-owners
+could move the community to a new node when the original one is gone. This is not a tested workflow
+yet.
+
 ## Communities choose their own retention
 
 How long a community keeps old posts is its owner's decision, not a protocol rule. Some communities
