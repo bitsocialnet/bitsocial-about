@@ -413,6 +413,13 @@ function convertReadmeHtml(value) {
     value
       .replace(CODE_FENCE_PATTERN, protect)
       .replace(INLINE_CODE_PATTERN, protect)
+      // Lines inside a wrapper that is about to be stripped lose its indentation, and a line break
+      // that ends a line becomes a paragraph break (elsewhere, as in a table cell, a space).
+      .replace(/<(p|div)\b[^>]*>([\s\S]*?)<\/\1>/giu, (match, _tag, inner) =>
+        match.replace(inner, () =>
+          inner.replace(/^[ \t]+/gmu, "").replace(/[ \t]*<br\s*\/?>[ \t]*\n/giu, "\n\n"),
+        ),
+      )
       .replace(/<!--[\s\S]*?-->/gu, "")
       .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
       .replace(/<(?:img|source)\b[^>]*>/giu, "")
@@ -442,6 +449,11 @@ function convertReadmeHtml(value) {
       .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)])
   );
 }
+
+// READMEs that open with setup steps: the description is the line that starts with this text.
+const readmeSummaryStarts = new Map([
+  ["Rinse12/mirror-subreddit-on-pkc", "Mirrors subreddits onto Bitsocial communities."],
+]);
 
 // The description of a README is its first line of prose: link rows and short taglines are
 // passed over while a longer line follows.
@@ -534,7 +546,13 @@ async function readRepoReadme(repo, name) {
   const content = sanitizeReadme(raw, repo);
   return {
     content,
-    description: extractReadmeSummary(content),
+    description: extractReadmeSummary(
+      content
+        .split("\n")
+        .find(
+          (line) => readmeSummaryStarts.has(repo) && line.startsWith(readmeSummaryStarts.get(repo)),
+        ) ?? content,
+    ),
     repo,
     title: extractFirstHeading(blankCodeFences(content)) || name || repo,
     url: `https://github.com/${repo}#readme`,

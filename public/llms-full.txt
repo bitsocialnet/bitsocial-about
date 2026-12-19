@@ -13071,7 +13071,7 @@ Copyright (C) 2026 Rinse
 
 Repository: Rinse12/mirror-subreddit-on-pkc
 Source: https://github.com/Rinse12/mirror-subreddit-on-pkc#readme
-Description: A mirror with backfillSince set also mirrors the subreddit's history from Arctic Shift, inside the same daemon (see Backfill).
+Description: Mirrors subreddits onto Bitsocial communities. One daemon, one config file, any number of subreddit → community pairs. It copies posts and their comment trees, keeps them up to date, and notices when Reddit removes something. The Bitsocial copy stays up and records who removed it and roughly when.
 
 # pkc_community_mirroring_subreddit
 
@@ -16612,7 +16612,8 @@ Description: A place to discuss the projects behind Bitsocial.
 
 # Bitsocial Forum
 
-  A place to discuss the projects behind Bitsocial.
+A place to discuss the projects behind Bitsocial.
+
 [Run locally](#development) · [Browse sections](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/docs/sections.md) · [Roadmap](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/docs/roadmap.md)
 
 Bitsocial Forum is the official forum for Bitsocial projects. It reads the same peer-to-peer communities as [Seedit](https://github.com/bitsocialnet/seedit) and [5chan](https://github.com/bitsocialnet/5chan), with a forum view for browsing topics and following discussions.
