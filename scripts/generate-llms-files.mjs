@@ -510,19 +510,31 @@ function extractReadmeSummary(content) {
   const candidates = [];
 
   // Hard-wrapped lines are joined into their paragraph first, so that a sentence is not cut at a
-  // line break. Headings, list items, quotes and table rows each stay a block of their own.
+  // line break. That holds for a wrapped quote too, where a line that opens with a bold label
+  // ("**Date:** ...") starts a new entry. Headings, list items and table rows each
+  // stay a block of their own.
   const blocks = [];
-  let open = false;
+  let open = null;
   for (const rawLine of blankCodeFences(content).split("\n")) {
     const line = rawLine.trim();
-    const standalone = /^(?:#|[-*+] |\d+[.)] |>|\|)/u.test(line);
+    const standalone = /^(?:#|[-*+] |\d+[.)] |\|)/u.test(line);
     if (!line) {
-      open = false;
+      open = null;
+    } else if (line.startsWith(">")) {
+      const quoted = line.replace(/^>+[ \t]*/u, "");
+      if (!quoted) {
+        open = null;
+      } else if (open === "quote" && !/^\*\*[^*]+:\*\*/u.test(quoted)) {
+        blocks[blocks.length - 1] += ` ${quoted}`;
+      } else {
+        blocks.push(`> ${quoted}`);
+        open = "quote";
+      }
     } else if (open && !standalone) {
       blocks[blocks.length - 1] += ` ${line}`;
     } else {
       blocks.push(line);
-      open = !standalone;
+      open = standalone ? null : "prose";
     }
   }
 

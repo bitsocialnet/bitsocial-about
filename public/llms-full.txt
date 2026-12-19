@@ -17042,7 +17042,7 @@ Claims above were verified against source, not READMEs alone:
 
 Repository: bitsocialnet/bitsocial-algorithms
 Source: https://github.com/bitsocialnet/bitsocial-algorithms#readme
-Description: Status: thesis and first experiment. A deterministic reference provider and a Seedit client
+Description: Status: thesis and first experiment. A deterministic reference provider and a Seedit client for it are in development and not yet released.
 
 # Bitsocial Algorithms
 
