@@ -233,10 +233,16 @@ function sanitizeMdxContent(raw, relativePath) {
 }
 
 function markdownToSingleLine(value) {
+  // Code that mentions a tag keeps its backticks, so a description never shows a raw tag. It is
+  // set aside while the rest of the markup is removed.
+  const tagCode = [];
+
   return (
     collapseBlankLines(value)
       .replace(/```[\s\S]*?```/g, " ")
-      .replace(/`([^`]+)`/g, "$1")
+      .replace(/`([^`]+)`/g, (span, code) =>
+        /[<>]/u.test(code) ? `\uE000${tagCode.push(span) - 1}\uE000` : code,
+      )
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
       // Only markup is removed: a hyphen or underscore inside a word ("pkc-js", "peer-to-peer",
@@ -246,6 +252,7 @@ function markdownToSingleLine(value) {
       .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, "")
       .replace(/\s+/g, " ")
       .trim()
+      .replace(/\uE000(\d+)\uE000/gu, (_match, index) => tagCode[Number(index)])
   );
 }
 
@@ -504,18 +511,15 @@ function extractReadmeSummary(content) {
       .trim()
       .replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
     if (!prose) continue;
-    // Code that mentions a tag keeps its backticks, so the description never shows a raw tag.
-    const codeSpans = [];
-    const flatten = (value) =>
-      markdownToSingleLine(
-        value.replace(INLINE_CODE_PATTERN, (span) =>
-          /[<>]/u.test(span) ? `\uE000${codeSpans.push(span) - 1}\uE000` : span,
-        ),
-      ).replace(/\uE000(\d+)\uE000/gu, (_match, index) => codeSpans[Number(index)]);
     // A row of links has no words of its own. A sentence that carries links is still prose.
-    if (!flatten(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(/[^\p{L}\p{N}]/gu, ""))
+    if (
+      !markdownToSingleLine(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(
+        /[^\p{L}\p{N}]/gu,
+        "",
+      )
+    )
       continue;
-    const full = flatten(prose);
+    const full = markdownToSingleLine(prose);
     if (full.length >= 40) return full;
     candidates.push(full);
     if (candidates.length >= 3) break;
