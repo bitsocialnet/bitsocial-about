@@ -460,9 +460,24 @@ const readmeSummaryStarts = new Map([
 function extractReadmeSummary(content) {
   const candidates = [];
 
-  for (const rawLine of collapseBlankLines(blankCodeFences(content)).split("\n")) {
+  // Hard-wrapped lines are joined into their paragraph first, so that a sentence is not cut at a
+  // line break. Headings, list items, quotes and table rows each stay a block of their own.
+  const blocks = [];
+  let open = false;
+  for (const rawLine of blankCodeFences(content).split("\n")) {
     const line = rawLine.trim();
-    if (!line) continue;
+    const standalone = /^(?:#|[-*+] |\d+[.)] |>|\|)/u.test(line);
+    if (!line) {
+      open = false;
+    } else if (open && !standalone) {
+      blocks[blocks.length - 1] += ` ${line}`;
+    } else {
+      blocks.push(line);
+      open = !standalone;
+    }
+  }
+
+  for (const line of blocks) {
     if (line.startsWith("#")) {
       // A short tagline is the description: the next section does not get to replace it.
       if (candidates.length > 0) break;

@@ -8160,7 +8160,7 @@ Future releases publish automatically when `package.json` version changes on `ma
 
 Repository: bitsocialnet/bso-names
 Source: https://github.com/bitsocialnet/bso-names#readme
-Description: The .bso name registry specified in BSIP 13. BSIP 13 is the
+Description: The .bso name registry specified in BSIP 13. BSIP 13 is the source of truth; where this repository and the BSIP differ, the BSIP wins.
 
 # Bitsocial Names (`.bso`)
 
@@ -10709,7 +10709,7 @@ GPL-3.0-or-later. See [LICENSE](https://github.com/bitsocialnet/pubsub-provider/
 
 Repository: bitsocialnet/bitsocial-indexer
 Source: https://github.com/bitsocialnet/bitsocial-indexer#readme
-Description: A neutral, self hostable crawler + search/index API + web UI for the
+Description: A neutral, self hostable crawler + search/index API + web UI for the Bitsocial network.
 
 # bitsocial-indexer
 
@@ -11566,7 +11566,7 @@ The runtime engine remains independently maintained at
 
 Repository: bitsocialnet/bitsocial-discovery
 Source: https://github.com/bitsocialnet/bitsocial-discovery#readme
-Description: Finds Bitsocial communities that no list has
+Description: Finds Bitsocial communities that no list has carried yet, checks which ones are alive, and serves what it found as a JSON API that clients, indexers and review tools can read.
 
 # bitsocial-discovery
 
@@ -11802,7 +11802,7 @@ GPL-3.0-or-later. See [LICENSE](https://github.com/bitsocialnet/bitsocial-discov
 
 Repository: bitsocialnet/bitsocial-previewer
 Source: https://github.com/bitsocialnet/bitsocial-previewer#readme
-Description: Link preview + redirect server for Bitsocial clients. When someone shares a
+Description: Link preview + redirect server for Bitsocial clients. When someone shares a post link on Twitter/Telegram/Discord/etc., this server renders the OpenGraph/Twitter card for that post, then redirects real browsers into the app.
 
 # bitsocial-previewer
 
@@ -11910,7 +11910,7 @@ then do the Cloudflare DNS change in [`deploy/cloudflare.md`](https://github.com
 
 Repository: bitsocialnet/bso-website-gateway
 Source: https://github.com/bitsocialnet/bso-website-gateway#readme
-Description: HTTPS gateway for .bso websites, implementing the gateway profile of
+Description: HTTPS gateway for .bso websites, implementing the gateway profile of BSIP 21. https://5chan.bso.limo/ serves the IPFS site that 5chan.bso's contenthash record points to in the BSIP 13 registry on Ethereum mainnet.
 
 # bso-website-gateway
 
