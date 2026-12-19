@@ -447,8 +447,10 @@ function extractReadmeSummary(content) {
   for (const rawLine of collapseBlankLines(blankCodeFences(content)).split("\n")) {
     const line = rawLine.trim();
     if (!line || line.startsWith("#")) continue;
-    const text = markdownToSingleLine(line.replace(/\[([^\]]*)\]\([^)]*\)/gu, ""));
-    const full = markdownToSingleLine(line);
+    // A dictionary-style tagline opens with an italic part of speech ("*noun* ..."): drop the label.
+    const prose = line.replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
+    const text = markdownToSingleLine(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, ""));
+    const full = markdownToSingleLine(prose);
     if (text.replace(/[^\p{L}\p{N}]/gu, "").length < full.replace(/[^\p{L}\p{N}]/gu, "").length / 2)
       continue;
     if (full.length >= 40) return full;
@@ -521,7 +523,6 @@ async function readRepoReadme(repo, name) {
     ? await readFile(path.join(repoRoot, "..", path.basename(repo), "README.md"), "utf8")
     : runGh(["api", `repos/${repo}/readme`, "-H", "Accept: application/vnd.github.raw+json"]);
   const content = sanitizeReadme(raw, repo);
-
   return {
     content,
     description: extractReadmeSummary(content),
