@@ -496,10 +496,10 @@ Details:
 
 - [Bug Investigation Workflow](https://docs.bitsocial.net/agent-playbooks/bug-investigation/): Use this when a bug is reported in a specific file/line/code block.
 - [Commit and Issue Format](https://docs.bitsocial.net/agent-playbooks/commit-issue-format/): Use this when the user requests commit/issue wording or an authorized commit/issue is being created. Do not append suggestions to unrelated answers.
-- [Agent hooks](https://docs.bitsocial.net/agent-playbooks/hooks-setup/): The committed lifecycle hooks only format successfully edited JavaScript/TypeScript files through installed oxfmt. Shared logic lives in scripts/agent hooks/format.mjs; each native wrapper delegates to it.
-- [Known Surprises](https://docs.bitsocial.net/agent-playbooks/known-surprises/): This file tracks repository specific confusion points that caused agent mistakes.
-- [Long-running agent work](https://docs.bitsocial.net/agent-playbooks/long-running-agent-workflow/): Use durable task state when work needs resumption or a handoff, or when a single run is long enough that context compaction could lose track of the remaining work. Small tasks do not need a board or progress file. For shared work, keep a concise feature list.json and progress.md in a task specific docs/agent runs/<slug /, using existing templates where helpful.
-- [Skills and Tools](https://docs.bitsocial.net/agent-playbooks/skills-and-tools/): Shared skills live in .agents/skills/. Edit these sources, then run yarn ai workflow:sync to generate .claude/skills/ for Claude Code. Codex reads skills directly from .agents/skills/.
+- [Agent hooks](https://docs.bitsocial.net/agent-playbooks/hooks-setup/): The committed lifecycle hooks only format successfully edited JavaScript/TypeScript files through installed oxfmt. Shared logic lives in scripts/agent-hooks/format.mjs; each native wrapper delegates to it.
+- [Known Surprises](https://docs.bitsocial.net/agent-playbooks/known-surprises/): This file tracks repository-specific confusion points that caused agent mistakes.
+- [Long-running agent work](https://docs.bitsocial.net/agent-playbooks/long-running-agent-workflow/): Use durable task state when work needs resumption or a handoff, or when a single run is long enough that context compaction could lose track of the remaining work. Small tasks do not need a board or progress file. For shared work, keep a concise feature-list.json and progress.md in a task-specific docs/agent-runs/<slug>/, using existing templates where helpful.
+- [Skills and Tools](https://docs.bitsocial.net/agent-playbooks/skills-and-tools/): Shared skills live in .agents/skills/. Edit these sources, then run yarn ai-workflow:sync to generate .claude/skills/ for Claude Code. Codex reads skills directly from .agents/skills/.
 - [Feature List Template](https://docs.bitsocial.net/agent-playbooks/templates/feature-list-template/): Machine-readable template used for long-running multi-session task tracking.
 - [Progress Log](https://docs.bitsocial.net/agent-playbooks/templates/progress.template/): Append one entry per session.
 - [Translations](https://docs.bitsocial.net/agent-playbooks/translations/): The about site uses i18next JSON at about/public/translations/{lang}/default.json. Docusaurus source translations live separately in docs/i18n/.
@@ -2313,7 +2313,7 @@ Example:
 
 Source: https://docs.bitsocial.net/agent-playbooks/hooks-setup/
 Path: docs/agent-playbooks/hooks-setup.md
-Description: The committed lifecycle hooks only format successfully edited JavaScript/TypeScript files through installed oxfmt. Shared logic lives in scripts/agent hooks/format.mjs; each native wrapper delegates to it.
+Description: The committed lifecycle hooks only format successfully edited JavaScript/TypeScript files through installed oxfmt. Shared logic lives in scripts/agent-hooks/format.mjs; each native wrapper delegates to it.
 
 # Agent hooks
 
@@ -2336,7 +2336,7 @@ The Impeccable design skill and its executable helpers remain available on deman
 
 Source: https://docs.bitsocial.net/agent-playbooks/known-surprises/
 Path: docs/agent-playbooks/known-surprises.md
-Description: This file tracks repository specific confusion points that caused agent mistakes.
+Description: This file tracks repository-specific confusion points that caused agent mistakes.
 
 # Known Surprises
 
@@ -2558,7 +2558,7 @@ If uncertain, ask the developer before adding an entry.
 
 Source: https://docs.bitsocial.net/agent-playbooks/long-running-agent-workflow/
 Path: docs/agent-playbooks/long-running-agent-workflow.md
-Description: Use durable task state when work needs resumption or a handoff, or when a single run is long enough that context compaction could lose track of the remaining work. Small tasks do not need a board or progress file. For shared work, keep a concise feature list.json and progress.md in a task specific docs/agent runs/<slug /, using existing templates where helpful.
+Description: Use durable task state when work needs resumption or a handoff, or when a single run is long enough that context compaction could lose track of the remaining work. Small tasks do not need a board or progress file. For shared work, keep a concise feature-list.json and progress.md in a task-specific docs/agent-runs/<slug>/, using existing templates where helpful.
 
 # Long-running agent work
 
@@ -2574,7 +2574,7 @@ Keep related delegated work scoped and non-overlapping. One agent owns heavy che
 
 Source: https://docs.bitsocial.net/agent-playbooks/skills-and-tools/
 Path: docs/agent-playbooks/skills-and-tools.md
-Description: Shared skills live in .agents/skills/. Edit these sources, then run yarn ai workflow:sync to generate .claude/skills/ for Claude Code. Codex reads skills directly from .agents/skills/.
+Description: Shared skills live in .agents/skills/. Edit these sources, then run yarn ai-workflow:sync to generate .claude/skills/ for Claude Code. Codex reads skills directly from .agents/skills/.
 
 # Skills and Tools
 
@@ -4625,7 +4625,7 @@ Each new repository keeps the commit history of its part of this one. Open issue
 
 Repository: bitsocialnet/5chan
 Source: https://github.com/bitsocialnet/5chan#readme
-Description: 5chan is an open source, peer to peer imageboard built on Bitsocial. Anyone can run a board, set its rules and choose its moderators. Several boards can compete for the same spot on the front page.
+Description: 5chan is an open-source, peer-to-peer imageboard built on Bitsocial. Anyone can run a board, set its rules and choose its moderators. Several boards can compete for the same spot on the front page.
 
 [ [Home](https://5chan.app/) / [Catalog](https://5chan.app/#/an/catalog) / [Downloads](#downloads) / [New board](#creating-a-board) ]
 
@@ -4783,7 +4783,7 @@ The Linux/Windows/macOS/Android build scripts are in [.github/workflows/release.
 
 Repository: bitsocialnet/seedit
 Source: https://github.com/bitsocialnet/seedit#readme
-Description: Seedit is an open source Reddit alternative built on the Bitsocial protocol. Anyone can start a community, host it on their own node and set the rules. Join a few and their posts become your front page.
+Description: Seedit is an open-source Reddit alternative built on the Bitsocial protocol. Anyone can start a community, host it on their own node and set the rules. Join a few and their posts become your front page.
 
 **Your communities, one front page.**
 
@@ -5039,7 +5039,7 @@ GPL-3.0-or-later — see [LICENSE](https://github.com/bitsocialnet/bitbones/blob
 
 Repository: bitsocialnet/modelswarm
 Source: https://github.com/bitsocialnet/modelswarm#readme
-Description: Open weight AI models, distributed by a swarm of peers as in a BitTorrent swarm.
+Description: Open-weight AI models, distributed by a swarm of peers as in a BitTorrent swarm.
 
 *noun*   Open-weight AI models, distributed by a swarm of peers as in a BitTorrent swarm.
 
@@ -5196,7 +5196,7 @@ No. Releases and discussion are signed [Bitsocial](https://bitsocial.net) posts,
 
 Repository: bitsocialnet/ai-moderation-challenge
 Source: https://github.com/bitsocialnet/ai-moderation-challenge#readme
-Description: Automatic PKC challenge that evaluates Bitsocial comment content against community.rules with an OpenAI compatible model endpoint and optional TypeSafe Jev triage. The package runs on the community node and does not require a hosted Bitsocial moderation server.
+Description: Automatic PKC challenge that evaluates Bitsocial comment content against community.rules with an OpenAI-compatible model endpoint and optional TypeSafe Jev triage. The package runs on the community node and does not require a hosted Bitsocial moderation server.
 
 # @bitsocial/ai-moderation-challenge
 
@@ -5484,7 +5484,7 @@ Future releases publish automatically when `package.json` version changes on `ma
 
 Repository: bitsocialnet/image-classifier-bitsocial-moderator-bot
 Source: https://github.com/bitsocialnet/image-classifier-bitsocial-moderator-bot#readme
-Description: A moderator bot for PKC (Bitsocial) communities that only want one kind of picture: only cats, only dogs, only food. New posts go to the community's mod queue, and the bot approves or rejects each one by classifying its linked image with a CLIP/SigLIP model on a server you host yourself. Posters never wait for the check, and no image goes to a third party AI service.
+Description: A moderator bot for PKC (Bitsocial) communities that only want one kind of picture: only cats, only dogs, only food. New posts go to the community's mod queue, and the bot approves or rejects each one by classifying its linked image with a CLIP/SigLIP model on a server you host yourself. Posters never wait for the check, and no image goes to a third-party AI service.
 
 # image-classifier-bitsocial-moderator-bot
 
@@ -6382,7 +6382,7 @@ The repository root is marked `UNLICENSED` so the workspace metadata does not im
 
 Repository: bitsocialnet/r9k-challenge
 Source: https://github.com/bitsocialnet/r9k-challenge#readme
-Description: Robot9000 style originality challenge for Bitsocial communities.
+Description: Robot9000-style originality challenge for Bitsocial communities.
 
 # @bitsocial/r9k-challenge
 
@@ -6502,7 +6502,7 @@ Future releases publish automatically when `package.json` version changes on `ma
 
 Repository: bitsocialnet/wordfilter-challenge
 Source: https://github.com/bitsocialnet/wordfilter-challenge#readme
-Description: A pkc js challenge that makes community wordfilters a real rule instead of a cosmetic display filter. It implements the wordfilter/v1 contract, which is what publishing clients actually code against.
+Description: A pkc-js challenge that makes community wordfilters a real rule instead of a cosmetic display filter. It implements the wordfilter/v1 contract, which is what publishing clients actually code against.
 
 # @bitsocial/wordfilter-challenge
 
@@ -6979,7 +6979,7 @@ GPL-3.0-or-later, the same as pkc-js.
 
 Repository: bitsocialnet/base64-challenge
 Source: https://github.com/bitsocialnet/base64-challenge#readme
-Description: A pkc js challenge that rejects publications embedding base64 data, such as data: URI images, in any text field.
+Description: A pkc-js challenge that rejects publications embedding base64 data, such as data: URI images, in any text field.
 
 # @bitsocial/base64-challenge
 
@@ -7119,7 +7119,7 @@ GPL-3.0-or-later
 
 Repository: bitsocialnet/captcha-canvas-challenge
 Source: https://github.com/bitsocialnet/captcha-canvas-challenge#readme
-Description: Standalone captcha canvas challenge extracted from pkc js, packaged with independent dependencies.
+Description: Standalone captcha canvas challenge extracted from pkc-js, packaged with independent dependencies.
 
 # @bitsocial/captcha-canvas-challenge
 
@@ -7278,7 +7278,7 @@ For development with pkc-js 0.0.194, use Node 22.23.5+ on 22.x or 24.22.3+ on 24
 
 Repository: bitsocialnet/voucher-challenge
 Source: https://github.com/bitsocialnet/voucher-challenge#readme
-Description: Standalone voucher challenge extracted from plebbit js, packaged with independent dependencies.
+Description: Standalone voucher challenge extracted from plebbit-js, packaged with independent dependencies.
 
 # @bitsocial/voucher-challenge
 
@@ -7402,7 +7402,7 @@ For development with pkc-js 0.0.194, use Node 22.23.5+ on 22.x or 24.22.3+ on 24
 
 Repository: bitsocialnet/evm-contract-challenge
 Source: https://github.com/bitsocialnet/evm-contract-challenge#readme
-Description: An automatic challenge for @pkcprotocol/pkc js communities that verifies an author's EVM wallet address meets a condition from a smart contract call.
+Description: An automatic challenge for @pkcprotocol/pkc-js communities that verifies an author's EVM wallet address meets a condition from a smart contract call.
 
 # @bitsocial/evm-contract-challenge
 
@@ -7682,7 +7682,7 @@ npm test
 
 Repository: bitsocialnet/mintpass
 Source: https://github.com/bitsocialnet/mintpass#readme
-Description: A paid, non transferable, expiring pass on Ethereum mainnet.
+Description: A paid, non-transferable, expiring pass on Ethereum mainnet.
 
 # MintPass
 
@@ -8160,7 +8160,7 @@ Future releases publish automatically when `package.json` version changes on `ma
 
 Repository: bitsocialnet/bso-names
 Source: https://github.com/bitsocialnet/bso-names#readme
-Description: The .bso name registry specified in BSIP 13. BSIP 13 is the source of truth; where this repository and the BSIP differ, the BSIP wins.
+Description: The .bso name registry specified in BSIP-13. BSIP-13 is the source of truth; where this repository and the BSIP differ, the BSIP wins.
 
 # Bitsocial Names (`.bso`)
 
@@ -8323,7 +8323,7 @@ MIT, as upstream. See [LICENSE](https://github.com/bitsocialnet/bso-names/blob/H
 
 Repository: bitsocialnet/bitsocial-cli
 Source: https://github.com/bitsocialnet/bitsocial-cli#readme
-Description: bitsocial cli is an interface to the backend of PKC protocol using pkc js. Users can run and manage their communities using it. It is written in Typescript and designed to receive commands via CLI and WebSocket.
+Description: bitsocial-cli is an interface to the backend of PKC protocol using pkc-js. Users can run and manage their communities using it. It is written in Typescript and designed to receive commands via CLI and WebSocket.
 
 # bitsocial-cli: A Bitsocial Node with WebSocket and Command Line Interface
 
@@ -9893,7 +9893,7 @@ We would love your feedback on our community channels
 
 Repository: bitsocialnet/bitsocial-seeder
 Source: https://github.com/bitsocialnet/bitsocial-seeder#readme
-Description: Seeds Bitsocial community first pages, post update CIDs, pubsub topic routing CIDs, and pubsub topics through a bitsocial daemon.
+Description: Seeds Bitsocial community first pages, post-update CIDs, pubsub topic routing CIDs, and pubsub topics through a bitsocial daemon.
 
 # bitsocial-seeder
 
@@ -10709,7 +10709,7 @@ GPL-3.0-or-later. See [LICENSE](https://github.com/bitsocialnet/pubsub-provider/
 
 Repository: bitsocialnet/bitsocial-indexer
 Source: https://github.com/bitsocialnet/bitsocial-indexer#readme
-Description: A neutral, self hostable crawler + search/index API + web UI for the Bitsocial network.
+Description: A neutral, self-hostable crawler + search/index API + web UI for the Bitsocial network.
 
 # bitsocial-indexer
 
@@ -11368,7 +11368,7 @@ The separately built indexer engine is also GPL-3.0-or-later at
 
 Repository: bitsocialforge/seeditarchive
 Source: https://github.com/bitsocialforge/seeditarchive#readme
-Description: Full text search across public Seedit communities.
+Description: Full-text search across public Seedit communities.
 
 Full-text search across public [Seedit](https://seedit.app) communities.
 
@@ -11802,7 +11802,7 @@ GPL-3.0-or-later. See [LICENSE](https://github.com/bitsocialnet/bitsocial-discov
 
 Repository: bitsocialnet/bitsocial-previewer
 Source: https://github.com/bitsocialnet/bitsocial-previewer#readme
-Description: Link preview + redirect server for Bitsocial clients. When someone shares a post link on Twitter/Telegram/Discord/etc., this server renders the OpenGraph/Twitter card for that post, then redirects real browsers into the app.
+Description: Link-preview + redirect server for Bitsocial clients. When someone shares a post link on Twitter/Telegram/Discord/etc., this server renders the OpenGraph/Twitter card for that post, then redirects real browsers into the app.
 
 # bitsocial-previewer
 
@@ -11910,7 +11910,7 @@ then do the Cloudflare DNS change in [`deploy/cloudflare.md`](https://github.com
 
 Repository: bitsocialnet/bso-website-gateway
 Source: https://github.com/bitsocialnet/bso-website-gateway#readme
-Description: HTTPS gateway for .bso websites, implementing the gateway profile of BSIP 21. https://5chan.bso.limo/ serves the IPFS site that 5chan.bso's contenthash record points to in the BSIP 13 registry on Ethereum mainnet.
+Description: HTTPS gateway for .bso websites, implementing the gateway profile of BSIP-21. https://5chan.bso.limo/ serves the IPFS site that 5chan.bso's contenthash record points to in the BSIP-13 registry on Ethereum mainnet.
 
 # bso-website-gateway
 
@@ -12768,7 +12768,7 @@ GPL-3.0-or-later
 
 Repository: bitsocialnet/bitsocial-github-alerts
 Source: https://github.com/bitsocialnet/bitsocial-github-alerts#readme
-Description: A Telegram bot that keeps a chat, group, or forum topic up to date with GitHub activity: it posts releases and outside contributions as they happen, and sums up everything else in a daily digest. Run by the Bitsocial team for its repositories, but anyone can self host it.
+Description: A Telegram bot that keeps a chat, group, or forum topic up to date with GitHub activity: it posts releases and outside contributions as they happen, and sums up everything else in a daily digest. Run by the Bitsocial team for its repositories, but anyone can self-host it.
 
 # bitsocial-github-alerts
 
@@ -13328,7 +13328,7 @@ With `backfillSince` set, the daemon also mirrors the subreddit's history from A
 
 Repository: pkcprotocol/flair-page-sort
 Source: https://github.com/pkcprotocol/flair-page-sort#readme
-Description: A flair filter for pkc js communities: a page that holds only the posts or replies carrying a configured flair, or with one somewhere under them, as a configurable page sort (pkc js docs/protocol/page sorts.md). The community decides the page, not the client, so every client sees the same filtered page under the same key.
+Description: A flair filter for pkc-js communities: a page that holds only the posts or replies carrying a configured flair, or with one somewhere under them, as a configurable page sort (pkc-js docs/protocol/page-sorts.md). The community decides the page, not the client, so every client sees the same filtered page under the same key.
 
 # @pkcprotocol/flair-page-sort
 
@@ -13529,7 +13529,7 @@ GPL-3.0-or-later.
 
 Repository: pkcprotocol/active-page-sort
 Source: https://github.com/pkcprotocol/active-page-sort#readme
-Description: Bump order for pkc js communities where a reply that says sage (or any keyword the board picks) does not bump its thread. It is the built in active sort with one extra rule, packaged as a configurable page sort (pkc js 73) so an imageboard such as 5chan can run the real thing instead of faking it in the UI.
+Description: Bump order for pkc-js communities where a reply that says sage (or any keyword the board picks) does not bump its thread. It is the built-in active sort with one extra rule, packaged as a configurable page sort (pkc-js#73) so an imageboard such as 5chan can run the real thing instead of faking it in the UI.
 
 # @pkcprotocol/active-page-sort
 
@@ -13880,7 +13880,7 @@ GPL-3.0-or-later, the same as pkc-js.
 
 Repository: bitsocialnet/tipping-challenge
 Source: https://github.com/bitsocialnet/tipping-challenge#readme
-Description: A pkc js challenge that lets a community show verified tips. It implements the tipping/v1 contract, which BSIP 24 specifies and which publishing clients code against.
+Description: A pkc-js challenge that lets a community show verified tips. It implements the tipping/v1 contract, which BSIP-24 specifies and which publishing clients code against.
 
 # @bitsocial/tipping-challenge
 
@@ -14841,7 +14841,7 @@ GPL-3.0-or-later
 
 Repository: bitsocialnet/5chan-board-manager
 Source: https://github.com/bitsocialnet/5chan-board-manager#readme
-Description: A CLI tool that implements 4chan style thread auto archiving and purging for 5chan boards.
+Description: A CLI tool that implements 4chan-style thread auto-archiving and purging for 5chan boards.
 
 # 5chan Board Manager
 
@@ -16010,7 +16010,7 @@ Reference: `pkc-js/src/community/community-client-manager.ts`, `pkc-js/src/runti
 
 Repository: bitsocialnet/wetube
 Source: https://github.com/bitsocialnet/wetube#readme
-Description: Peer to peer video on Bitsocial. Creators hold the keys to their channels.
+Description: Peer-to-peer video on Bitsocial. Creators hold the keys to their channels.
 
 *Peer-to-peer video on Bitsocial. Creators hold the keys to their channels.*
 
@@ -16688,7 +16688,7 @@ GPL-3.0-or-later. See [LICENSE](https://github.com/bitsocialnet/bitsocial-forum/
 
 Repository: bitsocialnet/bitsocial-chat
 Source: https://github.com/bitsocialnet/bitsocial-chat#readme
-Description: Bitsocial Chat is a plan for chat on Bitsocial: live chat in communities and private messages between users , using the identities and nodes Bitsocial already has. Any Bitsocial app could use it, so a user keeps one identity and one inbox whichever app they open.
+Description: Bitsocial Chat is a plan for chat on Bitsocial: live chat in communities and private messages between users, using the identities and nodes Bitsocial already has. Any Bitsocial app could use it, so a user keeps one identity and one inbox whichever app they open.
 
 # Bitsocial Chat
 
@@ -17442,7 +17442,7 @@ Bitsocial Algorithms is licensed under the [GNU General Public License v3.0 or l
 
 Repository: bitsocialnet/bitsocial-mesh
 Source: https://github.com/bitsocialnet/bitsocial-mesh#readme
-Description: Bitsocial Mesh is a plan to keep Bitsocial communities working when the internet is gone , whether a government switched it off or a disaster took it down. People in the same place keep reading, posting, replying and moderating in apps such as 5chan and Seedit. When any link to the outside returns, what they wrote reaches the rest of the network.
+Description: Bitsocial Mesh is a plan to keep Bitsocial communities working when the internet is gone, whether a government switched it off or a disaster took it down. People in the same place keep reading, posting, replying and moderating in apps such as 5chan and Seedit. When any link to the outside returns, what they wrote reaches the rest of the network.
 
 # Bitsocial Mesh
 
@@ -17530,7 +17530,7 @@ Sites such as [bitchatexplorer.com](https://bitchatexplorer.com/) and [bitmap.la
 
 Repository: bitsocialnet/prediction-markets
 Source: https://github.com/bitsocialnet/prediction-markets#readme
-Description: Open research into prediction markets with native, peer to peer communities, discussion, and discovery.
+Description: Open research into prediction markets with native, peer-to-peer communities, discussion, and discovery.
 
 # Prediction Markets on Bitsocial
 
@@ -17642,7 +17642,7 @@ Linked third-party material retains its own license.
 
 Repository: bitsocialnet/bitsocial-chain
 Source: https://github.com/bitsocialnet/bitsocial-chain#readme
-Description: Proof of concept for Bitsocial Chain , the proposed Ethereum L2 economic layer for Bitsocial apps (Phase 3 of the master plan).
+Description: Proof of concept for Bitsocial Chain, the proposed Ethereum L2 economic layer for Bitsocial apps (Phase 3 of the master plan).
 
 # Bitsocial Chain
 

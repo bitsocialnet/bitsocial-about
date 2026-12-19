@@ -231,14 +231,20 @@ function sanitizeMdxContent(raw, relativePath) {
 }
 
 function markdownToSingleLine(value) {
-  return collapseBlankLines(value)
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
-    .replace(/[*_>#-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    collapseBlankLines(value)
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+      // Only markup is removed: a hyphen or underscore inside a word ("pkc-js", "peer-to-peer",
+      // "snake_case") is part of the text.
+      .replace(/^[ \t]*(?:[-*+][ \t]+|>+[ \t]?|#+[ \t]+)/gm, "")
+      .replace(/\*/g, "")
+      .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 function translationToSingleLine(value) {
