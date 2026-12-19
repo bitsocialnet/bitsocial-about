@@ -409,34 +409,38 @@ function convertReadmeHtml(value) {
   const protectedCode = [];
   const protect = (code) => `\uE000${protectedCode.push(code) - 1}\uE000`;
 
-  return value
-    .replace(CODE_FENCE_PATTERN, protect)
-    .replace(INLINE_CODE_PATTERN, protect)
-    .replace(/<!--[\s\S]*?-->/gu, "")
-    .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
-    .replace(/<(?:img|source)\b[^>]*>/giu, "")
-    .replace(/<a\b[^>]*?\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/giu, (_match, href, text) => {
-      // A link around nothing but a removed image has no text left to show.
-      const label = text.replace(/\s+/gu, " ").trim();
-      return label ? `[${label}](${href})` : "";
-    })
-    .replace(/<\/?(?:strong|b)>/giu, "**")
-    .replace(/<\/?(?:em|i)>/giu, "*")
-    .replace(/<br\s*\/?>/giu, " ")
-    .replace(/[ \t]*<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>[ \t]*/giu, (_match, level, text) => {
-      const heading = text.replace(/\s+/gu, " ").trim();
-      return heading ? `\n\n${"#".repeat(Number(level))} ${heading}\n\n` : "";
-    })
-    .replace(
-      /^[ \t]*<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>[ \t]*/gimu,
-      "",
-    )
-    .replace(/<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>/giu, "")
-    .replaceAll("&nbsp;", " ")
-    .replaceAll("&amp;", "&")
-    .replace(/^[ \t]+(?=\*\*\[|\[)/gmu, "")
-    .replace(/[ \t]+$/gmu, "")
-    .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)]);
+  return (
+    value
+      .replace(CODE_FENCE_PATTERN, protect)
+      .replace(INLINE_CODE_PATTERN, protect)
+      .replace(/<!--[\s\S]*?-->/gu, "")
+      .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
+      .replace(/<(?:img|source)\b[^>]*>/giu, "")
+      .replace(/<a\b[^>]*?\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/giu, (_match, href, text) => {
+        // A link around nothing but a removed image has no text left to show.
+        const label = text.replace(/\s+/gu, " ").trim();
+        return label ? `[${label}](${href})` : "";
+      })
+      .replace(/<\/?(?:strong|b)>/giu, "**")
+      .replace(/<\/?(?:em|i)>/giu, "*")
+      .replace(/<br\s*\/?>/giu, " ")
+      .replace(/[ \t]*<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>[ \t]*/giu, (_match, level, text) => {
+        const heading = text.replace(/\s+/gu, " ").trim();
+        return heading ? `\n\n${"#".repeat(Number(level))} ${heading}\n\n` : "";
+      })
+      .replace(
+        /^[ \t]*<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>[ \t]*/gimu,
+        "",
+      )
+      .replace(/<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>/giu, "")
+      .replaceAll("&nbsp;", " ")
+      .replaceAll("&amp;", "&")
+      // Link rows inside a stripped wrapper keep its indentation. Four or more spaces is an
+      // indented code block or list content, and is left alone.
+      .replace(/^ {1,3}(?=\*\*\[|\[)/gmu, "")
+      .replace(/[ \t]+$/gmu, "")
+      .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)])
+  );
 }
 
 // The description of a README is its first line of prose: link rows and short taglines are
@@ -446,7 +450,12 @@ function extractReadmeSummary(content) {
 
   for (const rawLine of collapseBlankLines(blankCodeFences(content)).split("\n")) {
     const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
+    if (!line) continue;
+    if (line.startsWith("#")) {
+      // A short tagline is the description: the next section does not get to replace it.
+      if (candidates.length > 0) break;
+      continue;
+    }
     // A dictionary-style tagline opens with an italic part of speech ("*noun* ..."): drop the label.
     const prose = line.replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
     const text = markdownToSingleLine(prose.replace(/\[([^\]]*)\]\([^)]*\)/gu, ""));

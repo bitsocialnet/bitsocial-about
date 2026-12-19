@@ -113,8 +113,14 @@ for (const outputPath of outputPaths) {
     `${outputPath} contains relative markdown links: ${relativeLinks.join(", ")}`,
   );
 
+  // HTML shown as an example inside code is correct output, so code is blanked for those rules.
+  const withoutCode = contents
+    .replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n(?:[\s\S]*?\n)??[ \t]*\1[`~]*[ \t]*$/gm, "")
+    .replace(/(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g, "");
+
   for (const [label, pattern] of stalePatterns) {
-    assert(!pattern.test(contents), `${outputPath} contains ${label}`);
+    const subject = label === "raw README header markup" ? withoutCode : contents;
+    assert(!pattern.test(subject), `${outputPath} contains ${label}`);
   }
 }
 
