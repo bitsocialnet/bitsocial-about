@@ -52,6 +52,14 @@ const stalePatterns = [
   ],
   ["unredacted RPC auth segment", /:9138\/[A-Za-z0-9_-]{16,}/u],
   ["raw Docusaurus directive", /^:::/mu],
+  [
+    "raw HTML in a description line",
+    /^Description: .*<\/?(?:a|b|i|p|em|strong|picture|source|img|div|span|sub|sup|code|kbd|h[1-6])\b/mu,
+  ],
+  [
+    "raw README header markup",
+    /^\s*<\/?(?:p|picture|source|div|h[1-6])\b|<\/(?:h[1-6]|code|kbd)>|<\/?a(?:\s[^>]*)?>/mu,
+  ],
   ["stale whitepaper URL", /github\.com\/pkc\/whitepaper\/discussions\/2/u],
   ["stale generated oclif source URL", /github\.com\/oclif\/plugin-help\/blob/u],
   ["non-resolving libp2p.direct apex link", /\]\(https:\/\/libp2p\.direct\)/u],
@@ -108,8 +116,18 @@ for (const outputPath of outputPaths) {
     `${outputPath} contains relative markdown links: ${relativeLinks.join(", ")}`,
   );
 
+  // HTML shown as an example inside code is correct output, so code is blanked for those rules.
+  const withoutCode = contents
+    .replace(
+      /^[ \t]*((`|~)\2{2,})(?!(?<=`)[^\n]*`)[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm,
+      "",
+    )
+    .replace(/(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g, "");
+  const htmlRules = new Set(["raw README header markup", "raw HTML in a description line"]);
+
   for (const [label, pattern] of stalePatterns) {
-    assert(!pattern.test(contents), `${outputPath} contains ${label}`);
+    const subject = htmlRules.has(label) ? withoutCode : contents;
+    assert(!pattern.test(subject), `${outputPath} contains ${label}`);
   }
 }
 

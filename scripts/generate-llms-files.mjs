@@ -159,12 +159,22 @@ function isAbsoluteOrLocalAnchor(value) {
 }
 
 function rewriteMarkdownLinks(value, resolveTarget) {
-  return value.replace(/(!?\[[^\]]*\]\()([^)]+)(\))/gu, (match, prefix, rawTarget, suffix) => {
+  const rewrite = (match, prefix, rawTarget, suffix) => {
     const targetMatch = rawTarget.match(/^(\S+)([\s\S]*)$/u);
     if (!targetMatch) return match;
     const [, target, title] = targetMatch;
     return `${prefix}${resolveTarget(target)}${title}${suffix}`;
-  });
+  };
+
+  // The second pass reaches a link whose label holds brackets of its own, as in
+  // "[`cmd [ARG]`](#cmd-arg)" or a linked image. Targets resolved by the first pass are already
+  // absolute, and stay as they are.
+  return value
+    .replace(/(!?\[[^\]]*\]\()([^)]+)(\))/gu, rewrite)
+    .replace(
+      /(\[(?:[^[\]]|\[[^\]]*\])*\[[^\]]*\](?:[^[\]]|\[[^\]]*\])*\]\()([^)]+)(\))/gu,
+      rewrite,
+    );
 }
 
 function resolveDocsLink(target, relativePath) {
@@ -185,6 +195,8 @@ function resolveDocsLink(target, relativePath) {
 }
 
 function resolveRepoLink(target, repo) {
+  // The corpus holds many READMEs, so a bare fragment such as "#development" is ambiguous in it.
+  if (target.startsWith("#")) return `https://github.com/${repo}${target}`;
   if (isAbsoluteOrLocalAnchor(target)) return target;
 
   const match = target.match(/^([^?#]*)([?#].*)?$/u);
@@ -231,14 +243,27 @@ function sanitizeMdxContent(raw, relativePath) {
 }
 
 function markdownToSingleLine(value) {
-  return collapseBlankLines(value)
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
-    .replace(/[*_>#-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  // Code that mentions a tag keeps its backticks, so a description never shows a raw tag. It is
+  // set aside while the rest of the markup is removed.
+  const tagCode = [];
+
+  return (
+    collapseBlankLines(value)
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/`([^`]+)`/g, (span, code) =>
+        /[<>]/u.test(code) ? `\uE000${tagCode.push(span) - 1}\uE000` : code,
+      )
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+      // Only markup is removed: a hyphen or underscore inside a word ("pkc-js", "peer-to-peer",
+      // "snake_case") is part of the text.
+      .replace(/^[ \t]*(?:[-*+][ \t]+|>+[ \t]?|#+[ \t]+)/gm, "")
+      .replace(/\*/g, "")
+      .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/\uE000(\d+)\uE000/gu, (_match, index) => tagCode[Number(index)])
+  );
 }
 
 function translationToSingleLine(value) {
@@ -395,9 +420,165 @@ function parseAppsFromAppsData(source, translations) {
   return apps;
 }
 
+// A Markdown link, inline or reference-style. Its label may hold one level of brackets.
+const LINK_PATTERN = /\[(?:[^[\]]|\[[^\]]*\])*\](?:\([^)]*\)|\[[^\]]*\])/gu;
+
+// A fenced code block: backticks or tildes, indented or not (fences inside list items are
+// indented), closed by a fence of the same character that is at least as long. A fence that is
+// never closed runs to the end of the text. The info string of a backtick fence holds no backtick, so
+// "```literal```" on a line of its own is an inline span, not a fence.
+const CODE_FENCE_PATTERN =
+  /^[ \t]*((`|~)\2{2,})(?!(?<=`)[^\n]*`)[^\n]*$[\s\S]*?(?:^[ \t]*\1\2*[ \t]*$|(?![\s\S]))/gm;
+// An inline code span, delimited by backtick runs of equal length. It may wrap onto the next
+// line, but does not cross a blank line.
+const INLINE_CODE_PATTERN = /(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g;
+
+// READMEs may open with an HTML header (centered logo, tagline, link row). Outside code fences
+// and inline code spans, turn the inline HTML into Markdown and drop image-only markup, so that
+// none of it reaches the corpus or the description line as raw tags.
+function convertReadmeHtml(value) {
+  // Code is swapped for placeholders while the HTML is converted, then put back unchanged.
+  const protectedCode = [];
+  const protect = (code) => `\uE000${protectedCode.push(code) - 1}\uE000`;
+
+  return (
+    value
+      .replace(CODE_FENCE_PATTERN, protect)
+      .replace(INLINE_CODE_PATTERN, protect)
+      // Inline <code> and <kbd> become code spans, protected like any other.
+      .replace(/<(code|kbd)\b[^>]*>([^\n`]*?)<\/\1>/giu, (_match, _tag, code) =>
+        protect(
+          `\`${code.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&")}\``,
+        ),
+      )
+      // Lines inside a wrapper that is about to be stripped lose its indentation, and a line break
+      // that ends a line becomes a paragraph break (elsewhere, as in a table cell, a space).
+      .replace(/<(p|div)\b[^>]*>([\s\S]*?)<\/\1>/giu, (match, _tag, inner) =>
+        match.replace(inner, () =>
+          inner.replace(/^[ \t]+/gmu, "").replace(/[ \t]*<br\s*\/?>[ \t]*\n/giu, "\n\n"),
+        ),
+      )
+      .replace(/<!--[\s\S]*?-->/gu, "")
+      .replace(/<picture\b[\s\S]*?<\/picture>/giu, "")
+      .replace(/<(?:img|source)\b[^>]*>/giu, "")
+      // A link wrapped around a heading would leave the heading inside link syntax.
+      .replace(/<a\b[^>]*>\s*(<h([1-6])\b[^>]*>[\s\S]*?<\/h\2>)\s*<\/a>/giu, "$1")
+      .replace(
+        /<a(?:\s[^>]*?)?\shref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/giu,
+        (_match, doubleQuoted, singleQuoted, text) => {
+          // A link around nothing but a removed image has no text left to show.
+          const label = text.replace(/\s+/gu, " ").trim();
+          return label ? `[${label}](${doubleQuoted ?? singleQuoted})` : "";
+        },
+      )
+      // An anchor without a link target (a named anchor) has nothing to convert: its tags go.
+      .replace(/<\/?a\b[^>]*>/giu, "")
+      .replace(/<\/?(?:strong|b)>/giu, "**")
+      .replace(/<\/?(?:em|i)>/giu, "*")
+      .replace(/<br\s*\/?>/giu, " ")
+      // A closing block tag ends its paragraph, whether or not the line ends there too. Inside a
+      // table row it becomes a space, because a line break would split the row.
+      .replace(/<\/(?:p|div|center|details|summary)>[ \t]*\n?/giu, (match, offset, whole) => {
+        const lineStart = whole.lastIndexOf("\n", offset - 1) + 1;
+        if (!/^[ \t]*\|/u.test(whole.slice(lineStart, offset))) return "\n\n";
+        return match.endsWith("\n") ? "\n" : " ";
+      })
+      .replace(/[ \t]*<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>[ \t]*/giu, (_match, level, text) => {
+        // A linked title is still just a title: the heading keeps the link's text.
+        const heading = text
+          .replace(LINK_PATTERN, (link) =>
+            link.replace(/^\[([\s\S]*)\](?:\([^)]*\)|\[[^\]]*\])$/u, "$1"),
+          )
+          .replace(/\s+/gu, " ")
+          .trim();
+        return heading ? `\n\n${"#".repeat(Number(level))} ${heading}\n\n` : "";
+      })
+      .replace(
+        /^[ \t]*<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>[ \t]*/gimu,
+        "",
+      )
+      .replace(/<\/?(?:p|div|details|summary|sub|sup|span|center|h[1-6])\b[^>]*>/giu, "")
+      .replaceAll("&nbsp;", " ")
+      .replaceAll("&amp;", "&")
+      .replace(/[ \t]+$/gmu, "")
+      .replace(/\uE000(\d+)\uE000/gu, (_match, index) => protectedCode[Number(index)])
+  );
+}
+
+// READMEs that open with setup steps: the description is the line that starts with this text.
+const readmeSummaryStarts = new Map([
+  ["Rinse12/mirror-subreddit-on-pkc", "Mirrors subreddits onto Bitsocial communities."],
+]);
+
+// The description of a README is its first line of prose: link rows and short taglines are
+// passed over while a longer line follows.
+function extractReadmeSummary(content) {
+  const candidates = [];
+
+  // Hard-wrapped lines are joined into their paragraph first, so that a sentence is not cut at a
+  // line break. That holds for a wrapped quote too, where a line that opens with a bold label
+  // ("**Date:** ...") starts a new entry. Headings, list items and table rows each
+  // stay a block of their own.
+  const blocks = [];
+  let open = null;
+  for (const rawLine of blankCodeFences(content).split("\n")) {
+    const line = rawLine.trim();
+    const standalone = /^(?:#|[-*+] |\d+[.)] |\|)/u.test(line);
+    if (!line) {
+      open = null;
+    } else if (line.startsWith(">")) {
+      const quoted = line.replace(/^>+[ \t]*/u, "");
+      if (!quoted) {
+        open = null;
+      } else if (open === "quote" && !/^\*\*[^*]+:\*\*/u.test(quoted)) {
+        blocks[blocks.length - 1] += ` ${quoted}`;
+      } else {
+        blocks.push(`> ${quoted}`);
+        open = "quote";
+      }
+    } else if (open && !standalone) {
+      blocks[blocks.length - 1] += ` ${line}`;
+    } else {
+      blocks.push(line);
+      open = standalone ? null : "prose";
+    }
+  }
+
+  for (const line of blocks) {
+    if (line.startsWith("#")) {
+      // A short tagline is the description: the next section does not get to replace it.
+      if (candidates.length > 0) break;
+      continue;
+    }
+    // Badges and images are not prose: a row of them is not a description. A dictionary-style
+    // tagline opens with an italic part of speech ("*noun* ..."): the label is dropped too.
+    const prose = line
+      .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/gu, "")
+      .replace(/!\[[^\]]*\]\([^)]*\)/gu, "")
+      .trim()
+      .replace(/^([*_])\p{L}+\1\s+(?=\p{Lu})/u, "");
+    if (!prose) continue;
+    // A row of links has no words of its own. A sentence that carries links is still prose.
+    if (!markdownToSingleLine(prose.replace(LINK_PATTERN, "")).replace(/[^\p{L}\p{N}]/gu, ""))
+      continue;
+    const full = markdownToSingleLine(prose);
+    if (full.length >= 40) return full;
+    candidates.push(full);
+    if (candidates.length >= 3) break;
+  }
+
+  return candidates[0] ?? "";
+}
+
+// A "# comment" inside a code fence is not a heading. Blanking works per UTF-16 unit (no "u"
+// flag), so every offset in the result matches the original string.
+function blankCodeFences(value) {
+  return value.replace(CODE_FENCE_PATTERN, (fence) => fence.replace(/[^\n]/g, " "));
+}
+
 function sanitizeReadme(raw, repo) {
-  const normalized = normalizeLineEndings(raw);
-  const firstHeadingIndex = normalized.search(/^#\s+/m);
+  const normalized = convertReadmeHtml(normalizeLineEndings(raw)).replace(/^\s+/u, "");
+  const firstHeadingIndex = blankCodeFences(normalized).search(/^#\s+/m);
   const trimmed = firstHeadingIndex >= 0 ? normalized.slice(firstHeadingIndex) : normalized;
   const withoutProjectBoilerplate =
     repo === "bitsocialnet/bitsocial-web"
@@ -444,19 +625,24 @@ function runGh(args) {
   return result.stdout;
 }
 
-async function readRepoReadme(repo) {
+async function readRepoReadme(repo, name) {
   const local = localReadmes.has(repo);
   log(`${local ? "reading local" : "fetching"} README for ${repo}`);
   const raw = local
     ? await readFile(path.join(repoRoot, "..", path.basename(repo), "README.md"), "utf8")
     : runGh(["api", `repos/${repo}/readme`, "-H", "Accept: application/vnd.github.raw+json"]);
   const content = sanitizeReadme(raw, repo);
-
   return {
     content,
-    description: extractSummary(content),
+    description: extractReadmeSummary(
+      content
+        .split("\n")
+        .find(
+          (line) => readmeSummaryStarts.has(repo) && line.startsWith(readmeSummaryStarts.get(repo)),
+        ) ?? content,
+    ),
     repo,
-    title: extractFirstHeading(content) || repo,
+    title: extractFirstHeading(blankCodeFences(content)) || name || repo,
     url: `https://github.com/${repo}#readme`,
   };
 }
@@ -466,7 +652,8 @@ async function collectRepoReadmes(apps) {
   const readmes = [];
 
   for (const repo of repos) {
-    readmes.push(await readRepoReadme(repo));
+    // A README without a top-level heading takes its title from the app that links to it.
+    readmes.push(await readRepoReadme(repo, apps.find((app) => app.repo === repo)?.title));
   }
 
   return readmes;
