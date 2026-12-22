@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Terdesentralisasi",
     "headline": "Bukan sekadar istilah tren.",
-    "supporting": "Tak perlu menyewa server, membeli domain, atau menyinkronkan blockchain. Kelola komunitas dari rumah dan buat aturan sendiri.",
+    "supporting": "Banyak jaringan disebut terdesentralisasi, tetapi pihak di tengah masih bisa mematikan sebuah komunitas. Inilah siapa mereka, dan apa yang membuat biayanya naik.",
     "approaches": {
       "federated": {
         "label": "Server dan relay",
@@ -145,18 +145,6 @@
         "federated": "Server publik atau relay",
         "blockchain": "Node jaringan atau penyedia layanan",
         "bitsocial": "Mulai dengan komputer di rumah"
-      },
-      "whoKeepsOnline": {
-        "label": "Siapa yang menyalurkan postingan",
-        "federated": "Server dan relay",
-        "blockchain": "Node dan aplikasi",
-        "bitsocial": "Node Anda dan pembaca yang punya salinan"
-      },
-      "scalingModel": {
-        "label": "Lebih banyak pembaca",
-        "federated": "Lalu lintas server meningkat",
-        "blockchain": "Lebih banyak permintaan ke node dan aplikasi",
-        "bitsocial": "Pembaca bisa berbagi beban"
       },
       "customAntiSpam": {
         "label": "Perlindungan spam",
@@ -366,6 +354,37 @@
       "benefit": "Keunggulan",
       "limit": "Keterbatasan",
       "neutral": "Netral"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Komunitas yang terhubung langsung satu sama lain. Masing-masing punya saklar sendiri.",
+        "cost": "Komunitasnya sendiri, dan pembaca bisa berbagi beban",
+        "holder": "Hanya pemilik, untuk komunitasnya sendiri"
+      },
+      "bluesky": {
+        "alt": "Satu indeks di tengah dengan sebuah saklar. Semua komunitas terhubung ke sana.",
+        "cost": "Setiap postingan di jaringan",
+        "holder": "Pengelola indeks aplikasi, secara bawaan Bluesky"
+      },
+      "community": "Sebuah komunitas",
+      "cost": "Biaya naik seiring",
+      "farcaster": {
+        "alt": "Satu aplikasi di dalam lingkaran server yang disetujui, semuanya punya saklar. Setiap komunitas terhubung ke lingkaran itu.",
+        "cost": "Setiap postingan di jaringan",
+        "holder": "Aplikasi dan sekelompok kecil server yang disetujui"
+      },
+      "fediverse": {
+        "alt": "Tiga server yang saling terhubung. Masing-masing punya saklar untuk komunitasnya sendiri.",
+        "cost": "Ukuran tiap server",
+        "holder": "Admin tiap server Mastodon atau Lemmy"
+      },
+      "holder": "Pemegang saklar",
+      "legend": "Saklar biru menandai siapa yang bisa mematikan sebuah komunitas.",
+      "nostr": {
+        "alt": "Tiga relay terpisah, masing-masing dengan saklar. Setiap komunitas terhubung ke dua di antaranya.",
+        "cost": "Lalu lintas di tiap relay",
+        "holder": "Server penyimpan postingan, yang disebut relay"
+      }
     }
   },
   "masterPlan": {

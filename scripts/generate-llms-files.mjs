@@ -967,6 +967,17 @@ function buildLandingData(translations) {
           label: translationToSingleLine(row.label),
         }))
         .filter((row) => row.label),
+      networkLabels: {
+        cost: translationToSingleLine(sanctuary.networks?.cost),
+        holder: translationToSingleLine(sanctuary.networks?.holder),
+      },
+      networks: ["fediverse", "bluesky", "nostr", "farcaster", "bitsocial"]
+        .map((id) => ({
+          cost: translationToSingleLine(sanctuary.networks?.[id]?.cost),
+          holder: translationToSingleLine(sanctuary.networks?.[id]?.holder),
+          name: titleFromId(id),
+        }))
+        .filter((network) => network.holder),
       supporting: translationToSingleLine(sanctuary.supporting),
     },
     deepComparison: {
@@ -1042,7 +1053,7 @@ function renderLandingShortIndex(landing, heading = "Landing page highlights") {
 - [The problem](${siteOrigin}/#problem): ${landing.problem.supporting}
 - [Core features](${siteOrigin}/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
 - [Browser P2P](${siteOrigin}/#browser-peer): ${landing.browserPeer.supporting}
-- [Sanctuary comparison](${siteOrigin}/#decentralized): Compares ${landing.comparison.approaches.join("; ")} on hosting, content delivery, scaling, spam protection and posting costs.
+- [Sanctuary comparison](${siteOrigin}/#decentralized): Compares ${landing.comparison.approaches.join("; ")} on who can turn a community off, what makes costs grow, hosting, spam protection and posting costs.
 - [Deep comparison tables](${siteOrigin}/#nostr-comparison): Sourced tables compare Bitsocial with ${deepServices} on ${deepRows}. The server and relay comparisons also cover hosting. The blockchain comparisons cover posting costs.
 - [Arbitrary Challenges](${siteOrigin}/#arbitrary-challenges): ${landing.arbitraryChallenges.supporting} Example modules include ${challengeOptions}.
 - [Text-only Protocol](${siteOrigin}/#text-only-protocol): ${landing.textOnlyProtocol.supporting}
@@ -1064,12 +1075,24 @@ function renderLandingComparisonTable(landing) {
 
   if (!rows) return "";
 
+  const { networkLabels, networks } = landing.comparison;
+  const networkRows = networks
+    .map(
+      ({ cost, holder, name }) =>
+        `| ${tableCell(name)} | ${tableCell(holder)} | ${tableCell(cost)} |`,
+    )
+    .join("\n");
+
   return collapseBlankLines(`
 ### Sanctuary comparison
 
 Source: ${siteOrigin}/#decentralized
 
 ${landing.comparison.supporting}
+
+| Network | ${tableCell(networkLabels.holder)} | ${tableCell(networkLabels.cost)} |
+| --- | --- | --- |
+${networkRows}
 
 | Topic | ${tableCell(approachLabels.federated) || "Federated"} | ${tableCell(approachLabels.blockchain) || "Blockchain-based"} | ${tableCell(approachLabels.bitsocial) || "Bitsocial"} |
 | --- | --- | --- | --- |

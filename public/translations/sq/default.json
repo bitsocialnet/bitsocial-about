@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralizuar",
     "headline": "Nuk është thjesht një fjalë në modë.",
-    "supporting": "Pa marrë server me qira, pa blerë domen dhe pa sinkronizuar blockchain. Drejto komunitetin nga shtëpia dhe vendos vetë rregullat.",
+    "supporting": "Shumë rrjete quhen të decentralizuara, por dikush në mes mundet ende ta fikë një komunitet. Ja kush është dhe çfarë i rrit kostot e tij.",
     "approaches": {
       "federated": {
         "label": "Serverë dhe relay",
@@ -145,18 +145,6 @@
         "federated": "Server publik ose relay",
         "blockchain": "Nyjë rrjeti ose ofrues shërbimi",
         "bitsocial": "Fillo me kompjuterin e shtëpisë"
-      },
-      "whoKeepsOnline": {
-        "label": "Kush i shpërndan postimet",
-        "federated": "Serverët dhe relay-t",
-        "blockchain": "Nyjat dhe aplikacionet",
-        "bitsocial": "Nyja jote dhe lexuesit që kanë kopje"
-      },
-      "scalingModel": {
-        "label": "Më shumë lexues",
-        "federated": "Më shumë trafik në serverë",
-        "blockchain": "Më shumë kërkesa për nyjat dhe aplikacionet",
-        "bitsocial": "Lexuesit mund të ndajnë ngarkesën"
       },
       "customAntiSpam": {
         "label": "Mbrojtja nga spam-i",
@@ -366,6 +354,37 @@
       "benefit": "Përparësi",
       "limit": "Kufizim",
       "neutral": "Asnjanës"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Komunitete të lidhura drejtpërdrejt me njëri-tjetrin. Secili ka ndërprerësin e vet.",
+        "cost": "Komunitetin e vet, dhe lexuesit mund të ndajnë ngarkesën",
+        "holder": "Vetëm pronari, për komunitetin e vet"
+      },
+      "bluesky": {
+        "alt": "Një indeks në mes, me një ndërprerës. Të gjitha komunitetet lidhen me të.",
+        "cost": "Çdo postim në rrjet",
+        "holder": "Kush e drejton indeksin e aplikacionit, zakonisht Bluesky"
+      },
+      "community": "Një komunitet",
+      "cost": "Kostoja rritet me",
+      "farcaster": {
+        "alt": "Një aplikacion brenda një unaze serverësh të miratuar, të gjithë me ndërprerës. Çdo komunitet lidhet me unazën.",
+        "cost": "Çdo postim në rrjet",
+        "holder": "Aplikacioni dhe një grup i vogël serverësh të miratuar"
+      },
+      "fediverse": {
+        "alt": "Tre serverë të lidhur. Secili ka një ndërprerës për komunitetet e veta.",
+        "cost": "Madhësinë e çdo serveri",
+        "holder": "Administratori i çdo serveri Mastodon ose Lemmy"
+      },
+      "holder": "Kush e ka ndërprerësin",
+      "legend": "Ndërprerësi blu tregon kush mund ta fikë një komunitet.",
+      "nostr": {
+        "alt": "Tre relay të ndarë, secili me një ndërprerës. Çdo komunitet lidhet me dy prej tyre.",
+        "cost": "Trafikun e çdo relay-i",
+        "holder": "Serverët që ruajnë postimet, të quajtur relay"
+      }
     }
   },
   "masterPlan": {

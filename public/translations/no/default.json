@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Desentralisert",
     "headline": "Ikke bare et moteord.",
-    "supporting": "Ingen server å leie. Intet domene å kjøpe. Ingen blokkjede å synkronisere. Driv fellesskapet ditt hjemmefra med egne regler.",
+    "supporting": "Mange nettverk kalles desentraliserte, men noen i midten kan fortsatt slå av et fellesskap. Her ser du hvem, og hva som får kostnadene deres til å vokse.",
     "approaches": {
       "federated": {
         "label": "Servere og reléer",
@@ -145,18 +145,6 @@
         "federated": "Offentlig server eller relé",
         "blockchain": "Nettverksnode eller leverandør",
         "bitsocial": "Kom i gang på datamaskinen hjemme"
-      },
-      "whoKeepsOnline": {
-        "label": "Hvem leverer innleggene",
-        "federated": "Servere og reléer",
-        "blockchain": "Noder og apper",
-        "bitsocial": "Noden din og lesere med kopier"
-      },
-      "scalingModel": {
-        "label": "Flere lesere",
-        "federated": "Mer trafikk på serverne",
-        "blockchain": "Flere forespørsler til noder og apper",
-        "bitsocial": "Leserne kan dele på belastningen"
       },
       "customAntiSpam": {
         "label": "Spambeskyttelse",
@@ -366,6 +354,37 @@
       "benefit": "Fordel",
       "limit": "Begrensning",
       "neutral": "Nøytral"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Fellesskap som er koblet direkte til hverandre. Hvert har sin egen bryter.",
+        "cost": "Eierens eget fellesskap, og leserne kan dele på belastningen",
+        "holder": "Bare eieren, for sitt eget fellesskap"
+      },
+      "bluesky": {
+        "alt": "Én indeks i midten med en bryter. Alle fellesskap er koblet til den.",
+        "cost": "Hvert innlegg på nettverket",
+        "holder": "Den som driver appens indeks, som standard Bluesky"
+      },
+      "community": "Et fellesskap",
+      "cost": "Kostnaden vokser med",
+      "farcaster": {
+        "alt": "Én app inne i en ring av godkjente servere, alle med brytere. Hvert fellesskap er koblet til ringen.",
+        "cost": "Hvert innlegg på nettverket",
+        "holder": "Appen og en liten gruppe godkjente servere"
+      },
+      "fediverse": {
+        "alt": "Tre sammenkoblede servere. Hver har en bryter for sine egne fellesskap.",
+        "cost": "Størrelsen på hver server",
+        "holder": "Administratoren av hver Mastodon- eller Lemmy-server"
+      },
+      "holder": "Hvem har strømbryteren",
+      "legend": "Den blå strømbryteren viser hvem som kan slå av et fellesskap.",
+      "nostr": {
+        "alt": "Tre separate reléer, hvert med en bryter. Hvert fellesskap er koblet til to av dem.",
+        "cost": "Trafikken gjennom hvert relé",
+        "holder": "Serverne som lagrer innleggene, kalt reléer"
+      }
     }
   },
   "masterPlan": {

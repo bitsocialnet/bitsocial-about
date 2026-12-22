@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentraliserad",
     "headline": "Inte bara ett modeord.",
-    "supporting": "Ingen server att hyra. Ingen domän att köpa. Ingen blockkedja att synka. Driv din gemenskap hemifrån och bestäm reglerna själv.",
+    "supporting": "Många nätverk kallas decentraliserade, men någon i mitten kan fortfarande stänga av en gemenskap. Här ser du vem, och vad som får deras kostnader att växa.",
     "approaches": {
       "federated": {
         "label": "Servrar och reläer",
@@ -145,18 +145,6 @@
         "federated": "Publik server eller relä",
         "blockchain": "Nätverksnod eller leverantör",
         "bitsocial": "Börja på datorn hemma"
-      },
-      "whoKeepsOnline": {
-        "label": "Vem som levererar inlägg",
-        "federated": "Servrar och reläer",
-        "blockchain": "Noder och appar",
-        "bitsocial": "Din nod och läsare med kopior"
-      },
-      "scalingModel": {
-        "label": "Fler läsare",
-        "federated": "Mer trafik till servrarna",
-        "blockchain": "Fler förfrågningar till noder och appar",
-        "bitsocial": "Läsarna kan dela på belastningen"
       },
       "customAntiSpam": {
         "label": "Spamskydd",
@@ -366,6 +354,37 @@
       "benefit": "Fördel",
       "limit": "Begränsning",
       "neutral": "Neutralt"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Gemenskaper som är anslutna direkt till varandra. Var och en har sin egen strömbrytare.",
+        "cost": "Ägarens egen gemenskap, och läsarna kan dela på belastningen",
+        "holder": "Bara ägaren, för sin egen gemenskap"
+      },
+      "bluesky": {
+        "alt": "Ett index i mitten med en strömbrytare. Alla gemenskaper är anslutna till det.",
+        "cost": "Varje inlägg i nätverket",
+        "holder": "Den som driver appens index, som standard Bluesky"
+      },
+      "community": "En gemenskap",
+      "cost": "Kostnaden växer med",
+      "farcaster": {
+        "alt": "En app inuti en ring av godkända servrar, alla med strömbrytare. Varje gemenskap är ansluten till ringen.",
+        "cost": "Varje inlägg i nätverket",
+        "holder": "Appen och en liten grupp godkända servrar"
+      },
+      "fediverse": {
+        "alt": "Tre sammankopplade servrar. Var och en har en strömbrytare för sina egna gemenskaper.",
+        "cost": "Storleken på varje server",
+        "holder": "Administratören för varje Mastodon- eller Lemmy-server"
+      },
+      "holder": "Vem har strömbrytaren",
+      "legend": "Den blå strömbrytaren visar vem som kan stänga av en gemenskap.",
+      "nostr": {
+        "alt": "Tre separata reläer, vart och ett med en strömbrytare. Varje gemenskap är ansluten till två av dem.",
+        "cost": "Trafiken genom varje relä",
+        "holder": "Servrarna som lagrar inläggen, så kallade reläer"
+      }
     }
   },
   "masterPlan": {

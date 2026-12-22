@@ -74,6 +74,24 @@ export function People({ x, y, scale = 1 }: Point & { scale?: number }) {
   return <UsersRound x={x - size / 2} y={y - size / 2} size={size} strokeWidth={1.35} />;
 }
 
+export function Community({ x, y, r = 12 }: Point & { r?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={r} fill={face} stroke={frame} strokeWidth={1.5} />
+      <People x={0} y={0} scale={r / 28} />
+    </g>
+  );
+}
+
+export function PowerSwitch({ x, y, r }: Point & { r: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${r / 16})`}>
+      <circle r={16} fill={signal} stroke="none" />
+      <path d="M-5.5 -4.5a7.5 7.5 0 1 0 11 0M0 -8.5V0" stroke="white" strokeWidth={2.4} />
+    </g>
+  );
+}
+
 export function Seal({ x, y, crossed = false }: Point & { crossed?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`} stroke={crossed ? "currentColor" : signal}>

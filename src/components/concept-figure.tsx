@@ -23,6 +23,13 @@ import {
   TextOnlyFigure,
 } from "@/components/concept-figures/moderation-figures";
 import {
+  BitsocialFigure,
+  BlueskyFigure,
+  FarcasterFigure,
+  FediverseFigure,
+  NostrFigure,
+} from "@/components/concept-figures/network-figures";
+import {
   OneRulebookFigure,
   RentedIdentityFigure,
   SingleOwnerFigure,
@@ -49,40 +56,54 @@ const FIGURES = {
   "plan-chain": [PlanChainFigure, "0 0 400 220"],
   "plan-providers": [PlanProvidersFigure, "0 0 400 220"],
   "plan-all": [PlanAllFigure, "0 0 400 220"],
+  "network-fediverse": [FediverseFigure, "0 0 240 160"],
+  "network-bluesky": [BlueskyFigure, "0 0 240 160"],
+  "network-nostr": [NostrFigure, "0 0 240 160"],
+  "network-farcaster": [FarcasterFigure, "0 0 240 160"],
+  "network-bitsocial": [BitsocialFigure, "0 0 240 160"],
 } as const;
 
 export type ConceptFigureId = keyof typeof FIGURES;
-export type ConceptFigureVariant = "header" | "band" | "stage";
+export type ConceptFigureVariant = "header" | "band" | "stage" | "plain";
 
 const VARIANT_WRAPPER: Record<ConceptFigureVariant, string> = {
   header: "relative overflow-hidden border-b border-[var(--glass-border-subtle)] px-4 py-4",
   band: "relative overflow-hidden border-y border-[var(--glass-border-subtle)] px-4 py-4",
   stage: "relative w-full max-w-[26rem] select-none",
+  plain: "",
 };
 
 const VARIANT_SVG: Record<ConceptFigureVariant, string> = {
   header: "mx-auto block h-auto w-11/12 max-w-[18rem]",
   band: "mx-auto block h-auto w-11/12 max-w-[17rem]",
   stage: "mx-auto block h-auto w-5/6",
+  plain: "mx-auto block h-auto w-full",
 };
 
-/** Each drawing restates the adjacent localized copy without adding text or motion. */
+/**
+ * Most drawings restate the adjacent localized copy and stay hidden from assistive technology.
+ * Pass `label` when the drawing shows something the copy does not say.
+ */
 export default function ConceptFigure({
   className,
   id,
+  label,
   svgClassName,
   variant = "header",
 }: {
   className?: string;
   id: ConceptFigureId;
+  label?: string;
   svgClassName?: string;
   variant?: ConceptFigureVariant;
 }) {
   const [Drawing, viewBox] = FIGURES[id];
 
   return (
-    <div aria-hidden="true" className={cn(VARIANT_WRAPPER[variant], className)}>
+    <div aria-hidden={label ? undefined : true} className={cn(VARIANT_WRAPPER[variant], className)}>
       <svg
+        role={label ? "img" : undefined}
+        aria-label={label}
         viewBox={viewBox}
         className={cn("concept-figure", VARIANT_SVG[variant], svgClassName)}
         fill="none"

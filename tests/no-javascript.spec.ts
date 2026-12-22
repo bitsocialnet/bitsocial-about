@@ -36,6 +36,26 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("html")).toHaveClass("dark");
   });
 
+  test("shows who can turn a community off on every network without scrolling sideways", async ({
+    page,
+  }) => {
+    for (const { lang, width } of [
+      { lang: "en", width: 1440 },
+      { lang: "de", width: 320 },
+      { lang: "ar", width: 375 },
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/?lang=${lang}#decentralized`);
+      const networks = page.locator("[data-network]");
+      await expect(networks).toHaveCount(5);
+      for (const network of await networks.all()) {
+        await expect(network.getByRole("img")).toHaveAccessibleName(/\S/);
+        await expect(network.getByRole("definition")).toHaveCount(2);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  });
+
   test("scrolls to the last language in short desktop and mobile viewports", async ({ page }) => {
     await page.goto("/?lang=en&theme=dark");
     await page.locator(".nojs-language-menu summary").click();

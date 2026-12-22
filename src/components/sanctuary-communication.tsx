@@ -16,6 +16,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import EasterEggOverlay from "@/components/easter-egg-overlay";
+import NetworkComparison from "@/components/network-comparison";
 import { closeDeepComparisonHash, openDeepComparisonHash } from "@/lib/deep-comparison-history";
 import { DOCS_LINKS } from "@/lib/docs-links";
 import { useIsHydrated } from "@/lib/initial-render";
@@ -40,18 +41,11 @@ type Result = "benefit" | "limit" | "neutral";
 type ApproachId = "federated" | "blockchain" | "bitsocial";
 type Approach = { id: ApproachId; label: string; subtitle: string };
 
-const ROW_KEYS = [
-  "selfHostingCost",
-  "whoKeepsOnline",
-  "scalingModel",
-  "customAntiSpam",
-  "postingCost",
-] as const;
+// Who serves posts and what makes the cost grow are drawn in NetworkComparison.
+const ROW_KEYS = ["selfHostingCost", "customAntiSpam", "postingCost"] as const;
 type RowKey = (typeof ROW_KEYS)[number];
 const OVERVIEW_RESULTS: Record<RowKey, Record<ApproachId, Result>> = {
   selfHostingCost: { federated: "limit", blockchain: "neutral", bitsocial: "benefit" },
-  whoKeepsOnline: { federated: "neutral", blockchain: "neutral", bitsocial: "benefit" },
-  scalingModel: { federated: "limit", blockchain: "limit", bitsocial: "benefit" },
   customAntiSpam: { federated: "benefit", blockchain: "benefit", bitsocial: "benefit" },
   postingCost: { federated: "benefit", blockchain: "limit", bitsocial: "benefit" },
 };
@@ -1849,10 +1843,20 @@ export default function SanctuaryCommunication() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="home-section-lede mx-auto mb-16 text-center text-balance text-muted-foreground"
+          className="home-section-lede mx-auto mb-10 text-center text-balance text-muted-foreground"
         >
           {t("sanctuary.supporting")}
         </m.p>
+
+        <m.div
+          initial={hydrated ? { y: 20 } : false}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mb-10"
+        >
+          <NetworkComparison />
+        </m.div>
 
         {hydrated ? (
           <div className="md:hidden">

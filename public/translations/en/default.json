@@ -140,7 +140,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralized",
     "headline": "Not a buzzword.",
-    "supporting": "No server to rent. No domain to buy. No chain to sync. Run your community from home and set your own rules.",
+    "supporting": "Many networks are called decentralized, but someone in the middle can still turn a community off. Here is who, and what makes their costs grow.",
     "approaches": {
       "federated": {
         "label": "Servers & relays",
@@ -161,18 +161,6 @@
         "federated": "Public server or relay",
         "blockchain": "Network node or provider",
         "bitsocial": "Start on your home computer"
-      },
-      "whoKeepsOnline": {
-        "label": "Who serves posts",
-        "federated": "Servers and relays",
-        "blockchain": "Nodes and apps",
-        "bitsocial": "Your node and readers with copies"
-      },
-      "scalingModel": {
-        "label": "More readers",
-        "federated": "More traffic for servers",
-        "blockchain": "More queries for nodes and apps",
-        "bitsocial": "Readers can share the load"
       },
       "customAntiSpam": {
         "label": "Spam protection",
@@ -382,6 +370,37 @@
       "benefit": "Advantage",
       "limit": "Limitation",
       "neutral": "Neutral"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Communities connected directly to each other. Each has its own switch.",
+        "cost": "Their own community, and readers can share the load",
+        "holder": "Only the owner, for their own community"
+      },
+      "bluesky": {
+        "alt": "One index in the middle, with a switch. Every community connects to it.",
+        "cost": "Every post on the network",
+        "holder": "Whoever runs the app’s index, by default Bluesky"
+      },
+      "community": "A community",
+      "cost": "Cost grows with",
+      "farcaster": {
+        "alt": "One app inside a ring of approved servers, all with switches. Every community connects to the ring.",
+        "cost": "Every post on the network",
+        "holder": "The app, and a small group of approved servers"
+      },
+      "fediverse": {
+        "alt": "Three linked servers. Each has a switch for its own communities.",
+        "cost": "The size of each server",
+        "holder": "The admin of each Mastodon or Lemmy server"
+      },
+      "holder": "Who holds the switch",
+      "legend": "The blue switch marks whoever can turn a community off.",
+      "nostr": {
+        "alt": "Three separate relays, each with a switch. Every community connects to two of them.",
+        "cost": "The traffic each relay carries",
+        "holder": "The servers that store the posts, called relays"
+      }
     }
   },
   "arbitraryChallenges": {

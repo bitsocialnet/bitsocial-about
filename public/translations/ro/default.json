@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralizat",
     "headline": "Nu e doar un cuvânt la modă.",
-    "supporting": "Fără servere de închiriat, domenii de cumpărat sau blockchain de sincronizat. Gestionează-ți comunitatea de acasă și stabilește propriile reguli.",
+    "supporting": "Multe rețele sunt numite descentralizate, dar cineva de la mijloc poate în continuare opri o comunitate. Iată cine este și ce îi face costurile să crească.",
     "approaches": {
       "federated": {
         "label": "Servere și relee",
@@ -145,18 +145,6 @@
         "federated": "Server public sau releu",
         "blockchain": "Nod de rețea sau furnizor",
         "bitsocial": "Începe pe calculatorul de acasă"
-      },
-      "whoKeepsOnline": {
-        "label": "Cine distribuie postările",
-        "federated": "Servere și relee",
-        "blockchain": "Noduri și aplicații",
-        "bitsocial": "Nodul tău și cititorii care păstrează copii"
-      },
-      "scalingModel": {
-        "label": "Mai mulți cititori",
-        "federated": "Mai mult trafic pe servere",
-        "blockchain": "Mai multe cereri către noduri și aplicații",
-        "bitsocial": "Cititorii pot împărți sarcina"
       },
       "customAntiSpam": {
         "label": "Protecție antispam",
@@ -366,6 +354,37 @@
       "benefit": "Avantaj",
       "limit": "Limitare",
       "neutral": "Neutru"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Comunități conectate direct între ele. Fiecare are propriul întrerupător.",
+        "cost": "Propria comunitate, iar cititorii pot împărți sarcina",
+        "holder": "Doar proprietarul, pentru comunitatea lui"
+      },
+      "bluesky": {
+        "alt": "Un singur index la mijloc, cu un întrerupător. Toate comunitățile se conectează la el.",
+        "cost": "Fiecare postare din rețea",
+        "holder": "Cine administrează indexul aplicației, implicit Bluesky"
+      },
+      "community": "O comunitate",
+      "cost": "Costul crește odată cu",
+      "farcaster": {
+        "alt": "O aplicație în interiorul unui inel de servere aprobate, toate cu întrerupătoare. Fiecare comunitate se conectează la inel.",
+        "cost": "Fiecare postare din rețea",
+        "holder": "Aplicația și un grup mic de servere aprobate"
+      },
+      "fediverse": {
+        "alt": "Trei servere legate între ele. Fiecare are un întrerupător pentru propriile comunități.",
+        "cost": "Dimensiunea fiecărui server",
+        "holder": "Administratorul fiecărui server Mastodon sau Lemmy"
+      },
+      "holder": "Cine are întrerupătorul",
+      "legend": "Întrerupătorul albastru arată cine poate opri o comunitate.",
+      "nostr": {
+        "alt": "Trei relee separate, fiecare cu un întrerupător. Fiecare comunitate se conectează la două dintre ele.",
+        "cost": "Traficul fiecărui releu",
+        "holder": "Serverele care păstrează postările, numite relee"
+      }
     }
   },
   "masterPlan": {

@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Desentralisado",
     "headline": "Hindi lang salitang uso.",
-    "supporting": "Walang server na uupahan, domain na bibilhin o blockchain na isi-sync. Patakbuhin ang komunidad mo mula sa bahay at magtakda ng sarili mong mga patakaran.",
+    "supporting": "Maraming network ang tinatawag na desentralisado, pero may nasa gitna pa ring puwedeng mag-off ng isang komunidad. Narito kung sino iyon, at kung ano ang nagpapalaki sa gastos nila.",
     "approaches": {
       "federated": {
         "label": "Mga server at relay",
@@ -145,18 +145,6 @@
         "federated": "Pampublikong server o relay",
         "blockchain": "Node ng network o provider",
         "bitsocial": "Magsimula sa computer mo sa bahay"
-      },
-      "whoKeepsOnline": {
-        "label": "Sino ang naghahatid ng mga post",
-        "federated": "Mga server at relay",
-        "blockchain": "Mga node at app",
-        "bitsocial": "Ang node mo at mga mambabasang may kopya"
-      },
-      "scalingModel": {
-        "label": "Mas maraming mambabasa",
-        "federated": "Mas maraming trapiko sa mga server",
-        "blockchain": "Mas maraming query sa mga node at app",
-        "bitsocial": "Puwedeng maghati sa trabaho ang mga mambabasa"
       },
       "customAntiSpam": {
         "label": "Proteksyon laban sa spam",
@@ -366,6 +354,37 @@
       "benefit": "Bentahe",
       "limit": "Limitasyon",
       "neutral": "Neutral"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Mga komunidad na direktang magkakakonekta. May sariling switch ang bawat isa.",
+        "cost": "Ang sarili niyang komunidad, at puwedeng maghati sa trabaho ang mga mambabasa",
+        "holder": "Ang may-ari lang, para sa sarili niyang komunidad"
+      },
+      "bluesky": {
+        "alt": "Isang index sa gitna na may switch. Nakakonekta rito ang lahat ng komunidad.",
+        "cost": "Ang bawat post sa network",
+        "holder": "Ang nagpapatakbo ng index ng app, na karaniwan ay Bluesky"
+      },
+      "community": "Isang komunidad",
+      "cost": "Nagpapalaki sa gastos",
+      "farcaster": {
+        "alt": "Isang app sa loob ng bilog ng mga aprobadong server, lahat ay may switch. Nakakonekta ang bawat komunidad sa bilog.",
+        "cost": "Ang bawat post sa network",
+        "holder": "Ang app at isang maliit na grupo ng mga aprobadong server"
+      },
+      "fediverse": {
+        "alt": "Tatlong magkakaugnay na server. May switch ang bawat isa para sa sarili nitong mga komunidad.",
+        "cost": "Ang laki ng bawat server",
+        "holder": "Ang admin ng bawat Mastodon o Lemmy server"
+      },
+      "holder": "May hawak ng switch",
+      "legend": "Ang asul na switch ang palatandaan ng puwedeng mag-off ng isang komunidad.",
+      "nostr": {
+        "alt": "Tatlong magkakahiwalay na relay, bawat isa ay may switch. Nakakonekta ang bawat komunidad sa dalawa sa mga ito.",
+        "cost": "Ang traffic ng bawat relay",
+        "holder": "Ang mga server na nag-iimbak ng mga post, na tinatawag na relay"
+      }
     }
   },
   "masterPlan": {

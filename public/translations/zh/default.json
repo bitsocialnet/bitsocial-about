@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "去中心化",
     "headline": "不是流行词。",
-    "supporting": "不用租服务器，不用买域名，也不用同步区块链。在家就能运营社区，规则由你定。",
+    "supporting": "许多网络都被称为去中心化，但中间仍有人能关掉一个社区。下面就来看看是谁，以及什么会让他们的成本增长。",
     "approaches": {
       "federated": {
         "label": "服务器与中继",
@@ -145,18 +145,6 @@
         "federated": "公网服务器或中继",
         "blockchain": "网络节点或服务商",
         "bitsocial": "用家里的电脑就能开始"
-      },
-      "whoKeepsOnline": {
-        "label": "谁来分发帖子",
-        "federated": "服务器与中继",
-        "blockchain": "节点和应用",
-        "bitsocial": "你的节点和持有副本的读者"
-      },
-      "scalingModel": {
-        "label": "读者增多时",
-        "federated": "服务器流量增大",
-        "blockchain": "节点和应用收到更多查询",
-        "bitsocial": "读者可以分担负载"
       },
       "customAntiSpam": {
         "label": "防垃圾信息",
@@ -366,6 +354,37 @@
       "benefit": "优势",
       "limit": "限制",
       "neutral": "中性"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "社区之间直接相连，各有自己的开关。",
+        "cost": "仅自己的社区，读者还可以分担负载",
+        "holder": "只有所有者，且仅限自己的社区"
+      },
+      "bluesky": {
+        "alt": "中间是一个带开关的索引，所有社区都连接到它。",
+        "cost": "网络上的每一条帖子",
+        "holder": "应用索引的运营者，默认是 Bluesky"
+      },
+      "community": "一个社区",
+      "cost": "成本随什么增长",
+      "farcaster": {
+        "alt": "一个应用位于一圈获批服务器之中，全都有开关。每个社区都连接到这一圈服务器。",
+        "cost": "网络上的每一条帖子",
+        "holder": "应用本身，以及少数获批的服务器"
+      },
+      "fediverse": {
+        "alt": "三台互联的服务器，各有一个开关，控制自己的社区。",
+        "cost": "每台服务器的规模",
+        "holder": "每台 Mastodon 或 Lemmy 服务器的管理员"
+      },
+      "holder": "开关在谁手里",
+      "legend": "蓝色开关表示能关掉社区的一方。",
+      "nostr": {
+        "alt": "三个独立的中继，各有一个开关。每个社区连接其中两个。",
+        "cost": "每个中继的流量",
+        "holder": "存储帖子的服务器，称为中继"
+      }
     }
   },
   "masterPlan": {

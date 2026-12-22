@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Gedecentraliseerd",
     "headline": "Geen modewoord.",
-    "supporting": "Geen server huren. Geen domein kopen. Geen blockchain synchroniseren. Beheer je community vanuit huis en bepaal zelf de regels.",
+    "supporting": "Veel netwerken worden gedecentraliseerd genoemd, maar iemand in het midden kan een community nog steeds uitzetten. Hier zie je wie, en wat hun kosten laat groeien.",
     "approaches": {
       "federated": {
         "label": "Servers en relays",
@@ -145,18 +145,6 @@
         "federated": "Openbare server of relay",
         "blockchain": "Netwerkknooppunt of provider",
         "bitsocial": "Begin op je computer thuis"
-      },
-      "whoKeepsOnline": {
-        "label": "Wie berichten doorgeeft",
-        "federated": "Servers en relays",
-        "blockchain": "Knooppunten en apps",
-        "bitsocial": "Je knooppunt en lezers met kopieën"
-      },
-      "scalingModel": {
-        "label": "Meer lezers",
-        "federated": "Meer verkeer voor servers",
-        "blockchain": "Meer verzoeken aan knooppunten en apps",
-        "bitsocial": "Lezers kunnen de belasting verdelen"
       },
       "customAntiSpam": {
         "label": "Spambeveiliging",
@@ -366,6 +354,37 @@
       "benefit": "Voordeel",
       "limit": "Beperking",
       "neutral": "Neutraal"
+    },
+    "networks": {
+      "bitsocial": {
+        "alt": "Community’s die rechtstreeks met elkaar verbonden zijn. Elke community heeft een eigen schakelaar.",
+        "cost": "De eigen community, en lezers kunnen de belasting verdelen",
+        "holder": "Alleen de eigenaar, voor de eigen community"
+      },
+      "bluesky": {
+        "alt": "Eén index in het midden, met een schakelaar. Elke community is ermee verbonden.",
+        "cost": "Elk bericht op het netwerk",
+        "holder": "Wie de index van de app beheert, standaard Bluesky"
+      },
+      "community": "Een community",
+      "cost": "Kosten groeien met",
+      "farcaster": {
+        "alt": "Eén app in een ring van goedgekeurde servers, allemaal met een schakelaar. Elke community is met de ring verbonden.",
+        "cost": "Elk bericht op het netwerk",
+        "holder": "De app en een kleine groep goedgekeurde servers"
+      },
+      "fediverse": {
+        "alt": "Drie gekoppelde servers. Elke server heeft een schakelaar voor de eigen community’s.",
+        "cost": "De grootte van elke server",
+        "holder": "De beheerder van elke Mastodon- of Lemmy-server"
+      },
+      "holder": "Wie de schakelaar heeft",
+      "legend": "De blauwe schakelaar geeft aan wie een community kan uitzetten.",
+      "nostr": {
+        "alt": "Drie losse relays, elk met een schakelaar. Elke community is met twee ervan verbonden.",
+        "cost": "Het verkeer op elke relay",
+        "holder": "De servers die de berichten bewaren, relays genoemd"
+      }
     }
   },
   "masterPlan": {
