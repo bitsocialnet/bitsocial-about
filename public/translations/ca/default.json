@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Descentralitzat",
     "headline": "No és una paraula de moda.",
-    "supporting": "De moltes xarxes se’n diu descentralitzades, però algú al mig encara pot apagar una comunitat. Aquí veuràs qui és i què en fa créixer els costos.",
+    "supporting": "De moltes xarxes se’n diu descentralitzades, però algú al mig encara pot apagar una comunitat.",
     "approaches": {
       "federated": {
         "label": "Servidors i relays",
@@ -157,6 +157,18 @@
         "federated": "Publicar sol ser gratuït",
         "blockchain": "Comissions, crèdits o lloguer d’espai",
         "bitsocial": "Cap comissió de xarxa per publicació"
+      },
+      "whoHoldsSwitch": {
+        "label": "Qui té l’interruptor",
+        "federated": "Servidors i relays",
+        "blockchain": "Nodes i aplicacions",
+        "bitsocial": "Només el propietari, per a la seva comunitat"
+      },
+      "scalingModel": {
+        "label": "Més lectors",
+        "federated": "Els servidors paguen més trànsit",
+        "blockchain": "Els nodes i les aplicacions paguen més consultes",
+        "bitsocial": "Els lectors poden repartir-se la càrrega"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Comunitats connectades directament entre elles. Cadascuna té el seu interruptor.",
-        "cost": "La seva pròpia comunitat, i els lectors poden repartir-se la càrrega",
-        "holder": "Només el propietari, per a la seva comunitat"
+        "alt": "Comunitats connectades directament entre elles. Cadascuna té el seu interruptor."
       },
       "bluesky": {
-        "alt": "Un sol índex al mig, amb un interruptor. Totes les comunitats s’hi connecten.",
-        "cost": "Cada publicació de la xarxa",
-        "holder": "Qui gestiona l’índex de l’app, per defecte Bluesky"
+        "alt": "Un sol índex al mig, amb un interruptor. Totes les comunitats s’hi connecten."
       },
       "community": "Una comunitat",
-      "cost": "El cost creix amb",
       "farcaster": {
-        "alt": "Una app dins d’un anell de servidors autoritzats, tots amb interruptor. Cada comunitat es connecta a l’anell.",
-        "cost": "Cada publicació de la xarxa",
-        "holder": "L’app i un petit grup de servidors autoritzats"
+        "alt": "Una app dins d’un anell de servidors autoritzats, tots amb interruptor. Cada comunitat es connecta a l’anell."
       },
       "fediverse": {
-        "alt": "Tres servidors enllaçats. Cadascun té un interruptor per a les seves comunitats.",
-        "cost": "La mida de cada servidor",
-        "holder": "L’administrador de cada servidor de Mastodon o Lemmy"
+        "alt": "Tres servidors enllaçats. Cadascun té un interruptor per a les seves comunitats."
       },
-      "holder": "Qui té l’interruptor",
       "legend": "L’interruptor blau marca qui pot apagar una comunitat.",
       "nostr": {
-        "alt": "Tres relays separats, cadascun amb un interruptor. Cada comunitat es connecta a dos.",
-        "cost": "El trànsit de cada relay",
-        "holder": "Els servidors que guarden les publicacions, anomenats relays"
+        "alt": "Tres relays separats, cadascun amb un interruptor. Cada comunitat es connecta a dos."
       }
     }
   },

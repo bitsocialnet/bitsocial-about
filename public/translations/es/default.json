@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Descentralizado",
     "headline": "No es una palabra de moda.",
-    "supporting": "A muchas redes se las llama descentralizadas, pero alguien en el medio todavía puede apagar una comunidad. Aquí ves quién es y qué hace crecer sus costes.",
+    "supporting": "A muchas redes se las llama descentralizadas, pero alguien en el medio todavía puede apagar una comunidad.",
     "approaches": {
       "federated": {
         "label": "Servidores y relays",
@@ -157,6 +157,18 @@
         "federated": "Publicar suele ser gratis",
         "blockchain": "Comisiones, créditos o alquiler de espacio",
         "bitsocial": "Sin comisión de red por publicación"
+      },
+      "whoHoldsSwitch": {
+        "label": "Quién tiene el interruptor",
+        "federated": "Servidores y relays",
+        "blockchain": "Nodos y aplicaciones",
+        "bitsocial": "Solo el propietario, para su propia comunidad"
+      },
+      "scalingModel": {
+        "label": "Más lectores",
+        "federated": "Los servidores pagan más tráfico",
+        "blockchain": "Los nodos y las aplicaciones pagan más consultas",
+        "bitsocial": "Los lectores pueden repartir la carga"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Comunidades conectadas directamente entre sí. Cada una tiene su propio interruptor.",
-        "cost": "Su propia comunidad, y los lectores pueden repartirse la carga",
-        "holder": "Solo el propietario, para su propia comunidad"
+        "alt": "Comunidades conectadas directamente entre sí. Cada una tiene su propio interruptor."
       },
       "bluesky": {
-        "alt": "Un solo índice en el centro, con un interruptor. Todas las comunidades se conectan a él.",
-        "cost": "Cada publicación de la red",
-        "holder": "Quien gestiona el índice de la app, por defecto Bluesky"
+        "alt": "Un solo índice en el centro, con un interruptor. Todas las comunidades se conectan a él."
       },
       "community": "Una comunidad",
-      "cost": "El coste crece con",
       "farcaster": {
-        "alt": "Una app dentro de un anillo de servidores autorizados, todos con interruptor. Cada comunidad se conecta al anillo.",
-        "cost": "Cada publicación de la red",
-        "holder": "La app y un pequeño grupo de servidores autorizados"
+        "alt": "Una app dentro de un anillo de servidores autorizados, todos con interruptor. Cada comunidad se conecta al anillo."
       },
       "fediverse": {
-        "alt": "Tres servidores enlazados. Cada uno tiene un interruptor para sus propias comunidades.",
-        "cost": "El tamaño de cada servidor",
-        "holder": "El administrador de cada servidor de Mastodon o Lemmy"
+        "alt": "Tres servidores enlazados. Cada uno tiene un interruptor para sus propias comunidades."
       },
-      "holder": "Quién tiene el interruptor",
       "legend": "El interruptor azul marca quién puede apagar una comunidad.",
       "nostr": {
-        "alt": "Tres relays separados, cada uno con un interruptor. Cada comunidad se conecta a dos de ellos.",
-        "cost": "El tráfico de cada relay",
-        "holder": "Los servidores que guardan las publicaciones, llamados relays"
+        "alt": "Tres relays separados, cada uno con un interruptor. Cada comunidad se conecta a dos de ellos."
       }
     }
   },

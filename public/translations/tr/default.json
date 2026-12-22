@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Merkeziyetsiz",
     "headline": "Sadece moda bir sözcük değil.",
-    "supporting": "Birçok ağa merkeziyetsiz deniyor, ama ortadaki biri hâlâ bir topluluğu kapatabiliyor. İşte bunun kim olduğu ve maliyetini neyin büyüttüğü.",
+    "supporting": "Birçok ağa merkeziyetsiz deniyor, ama ortadaki biri hâlâ bir topluluğu kapatabiliyor.",
     "approaches": {
       "federated": {
         "label": "Sunucular ve aktarıcılar",
@@ -157,6 +157,18 @@
         "federated": "Paylaşım genellikle ücretsiz",
         "blockchain": "Ücret, kredi veya depolama kirası",
         "bitsocial": "Gönderi başına ağ ücreti yok"
+      },
+      "whoHoldsSwitch": {
+        "label": "Şalter kimde",
+        "federated": "Sunucularda ve aktarıcılarda",
+        "blockchain": "Düğümlerde ve uygulamalarda",
+        "bitsocial": "Yalnızca sahibinde, kendi topluluğu için"
+      },
+      "scalingModel": {
+        "label": "Okur sayısı arttıkça",
+        "federated": "Sunucular artan trafiğin bedelini öder",
+        "blockchain": "Düğümler ve uygulamalar artan sorguların bedelini öder",
+        "bitsocial": "Okurlar yükü paylaşabilir"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Birbirine doğrudan bağlı topluluklar. Her birinin kendi şalteri var.",
-        "cost": "Yalnızca kendi topluluğu; okurlar yükü paylaşabilir",
-        "holder": "Yalnızca sahibinde, kendi topluluğu için"
+        "alt": "Birbirine doğrudan bağlı topluluklar. Her birinin kendi şalteri var."
       },
       "bluesky": {
-        "alt": "Ortada şalteri olan tek bir dizin. Bütün topluluklar ona bağlanıyor.",
-        "cost": "Ağdaki her gönderi",
-        "holder": "Uygulamanın dizinini işletende, varsayılan olarak Bluesky’da"
+        "alt": "Ortada şalteri olan tek bir dizin. Bütün topluluklar ona bağlanıyor."
       },
       "community": "Bir topluluk",
-      "cost": "Maliyeti büyüten",
       "farcaster": {
-        "alt": "Onaylı sunuculardan oluşan bir halkanın içinde tek bir uygulama, hepsinin şalteri var. Her topluluk halkaya bağlanıyor.",
-        "cost": "Ağdaki her gönderi",
-        "holder": "Uygulamada ve onaylı küçük bir sunucu grubunda"
+        "alt": "Onaylı sunuculardan oluşan bir halkanın içinde tek bir uygulama, hepsinin şalteri var. Her topluluk halkaya bağlanıyor."
       },
       "fediverse": {
-        "alt": "Birbirine bağlı üç sunucu. Her birinin kendi toplulukları için bir şalteri var.",
-        "cost": "Her sunucunun büyüklüğü",
-        "holder": "Her Mastodon veya Lemmy sunucusunun yöneticisinde"
+        "alt": "Birbirine bağlı üç sunucu. Her birinin kendi toplulukları için bir şalteri var."
       },
-      "holder": "Şalter kimde",
       "legend": "Mavi şalter, bir topluluğu kapatabilecek olanları gösterir.",
       "nostr": {
-        "alt": "Her birinin şalteri olan üç ayrı relay. Her topluluk bunlardan ikisine bağlanıyor.",
-        "cost": "Her relay’in trafiği",
-        "holder": "Gönderileri saklayan sunucularda, yani relay’lerde"
+        "alt": "Her birinin şalteri olan üç ayrı relay. Her topluluk bunlardan ikisine bağlanıyor."
       }
     }
   },

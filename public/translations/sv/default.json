@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentraliserad",
     "headline": "Inte bara ett modeord.",
-    "supporting": "Många nätverk kallas decentraliserade, men någon i mitten kan fortfarande stänga av en gemenskap. Här ser du vem, och vad som får deras kostnader att växa.",
+    "supporting": "Många nätverk kallas decentraliserade, men någon i mitten kan fortfarande stänga av en gemenskap.",
     "approaches": {
       "federated": {
         "label": "Servrar och reläer",
@@ -157,6 +157,18 @@
         "federated": "Oftast gratis att publicera",
         "blockchain": "Avgifter, krediter eller hyra för lagring",
         "bitsocial": "Ingen nätverksavgift per inlägg"
+      },
+      "whoHoldsSwitch": {
+        "label": "Vem har strömbrytaren",
+        "federated": "Servrar och reläer",
+        "blockchain": "Noder och appar",
+        "bitsocial": "Bara ägaren, för sin egen gemenskap"
+      },
+      "scalingModel": {
+        "label": "Fler läsare",
+        "federated": "Servrarna betalar för mer trafik",
+        "blockchain": "Noder och appar betalar för fler förfrågningar",
+        "bitsocial": "Läsarna kan dela på belastningen"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Gemenskaper som är anslutna direkt till varandra. Var och en har sin egen strömbrytare.",
-        "cost": "Ägarens egen gemenskap, och läsarna kan dela på belastningen",
-        "holder": "Bara ägaren, för sin egen gemenskap"
+        "alt": "Gemenskaper som är anslutna direkt till varandra. Var och en har sin egen strömbrytare."
       },
       "bluesky": {
-        "alt": "Ett index i mitten med en strömbrytare. Alla gemenskaper är anslutna till det.",
-        "cost": "Varje inlägg i nätverket",
-        "holder": "Den som driver appens index, som standard Bluesky"
+        "alt": "Ett index i mitten med en strömbrytare. Alla gemenskaper är anslutna till det."
       },
       "community": "En gemenskap",
-      "cost": "Kostnaden växer med",
       "farcaster": {
-        "alt": "En app inuti en ring av godkända servrar, alla med strömbrytare. Varje gemenskap är ansluten till ringen.",
-        "cost": "Varje inlägg i nätverket",
-        "holder": "Appen och en liten grupp godkända servrar"
+        "alt": "En app inuti en ring av godkända servrar, alla med strömbrytare. Varje gemenskap är ansluten till ringen."
       },
       "fediverse": {
-        "alt": "Tre sammankopplade servrar. Var och en har en strömbrytare för sina egna gemenskaper.",
-        "cost": "Storleken på varje server",
-        "holder": "Administratören för varje Mastodon- eller Lemmy-server"
+        "alt": "Tre sammankopplade servrar. Var och en har en strömbrytare för sina egna gemenskaper."
       },
-      "holder": "Vem har strömbrytaren",
       "legend": "Den blå strömbrytaren visar vem som kan stänga av en gemenskap.",
       "nostr": {
-        "alt": "Tre separata reläer, vart och ett med en strömbrytare. Varje gemenskap är ansluten till två av dem.",
-        "cost": "Trafiken genom varje relä",
-        "holder": "Servrarna som lagrar inläggen, så kallade reläer"
+        "alt": "Tre separata reläer, vart och ett med en strömbrytare. Varje gemenskap är ansluten till två av dem."
       }
     }
   },

@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Terdesentralisasi",
     "headline": "Bukan sekadar istilah tren.",
-    "supporting": "Banyak jaringan disebut terdesentralisasi, tetapi pihak di tengah masih bisa mematikan sebuah komunitas. Inilah siapa mereka, dan apa yang membuat biayanya naik.",
+    "supporting": "Banyak jaringan disebut terdesentralisasi, tetapi pihak di tengah masih bisa mematikan sebuah komunitas.",
     "approaches": {
       "federated": {
         "label": "Server dan relay",
@@ -157,6 +157,18 @@
         "federated": "Biasanya gratis untuk memposting",
         "blockchain": "Biaya, kredit, atau sewa penyimpanan",
         "bitsocial": "Tanpa biaya jaringan per postingan"
+      },
+      "whoHoldsSwitch": {
+        "label": "Pemegang saklar",
+        "federated": "Server dan relay",
+        "blockchain": "Node dan aplikasi",
+        "bitsocial": "Hanya pemilik, untuk komunitasnya sendiri"
+      },
+      "scalingModel": {
+        "label": "Lebih banyak pembaca",
+        "federated": "Server menanggung biaya lalu lintas tambahan",
+        "blockchain": "Node dan aplikasi menanggung biaya permintaan tambahan",
+        "bitsocial": "Pembaca bisa berbagi beban"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Komunitas yang terhubung langsung satu sama lain. Masing-masing punya saklar sendiri.",
-        "cost": "Komunitasnya sendiri, dan pembaca bisa berbagi beban",
-        "holder": "Hanya pemilik, untuk komunitasnya sendiri"
+        "alt": "Komunitas yang terhubung langsung satu sama lain. Masing-masing punya saklar sendiri."
       },
       "bluesky": {
-        "alt": "Satu indeks di tengah dengan sebuah saklar. Semua komunitas terhubung ke sana.",
-        "cost": "Setiap postingan di jaringan",
-        "holder": "Pengelola indeks aplikasi, secara bawaan Bluesky"
+        "alt": "Satu indeks di tengah dengan sebuah saklar. Semua komunitas terhubung ke sana."
       },
       "community": "Sebuah komunitas",
-      "cost": "Biaya naik seiring",
       "farcaster": {
-        "alt": "Satu aplikasi di dalam lingkaran server yang disetujui, semuanya punya saklar. Setiap komunitas terhubung ke lingkaran itu.",
-        "cost": "Setiap postingan di jaringan",
-        "holder": "Aplikasi dan sekelompok kecil server yang disetujui"
+        "alt": "Satu aplikasi di dalam lingkaran server yang disetujui, semuanya punya saklar. Setiap komunitas terhubung ke lingkaran itu."
       },
       "fediverse": {
-        "alt": "Tiga server yang saling terhubung. Masing-masing punya saklar untuk komunitasnya sendiri.",
-        "cost": "Ukuran tiap server",
-        "holder": "Admin tiap server Mastodon atau Lemmy"
+        "alt": "Tiga server yang saling terhubung. Masing-masing punya saklar untuk komunitasnya sendiri."
       },
-      "holder": "Pemegang saklar",
       "legend": "Saklar biru menandai siapa yang bisa mematikan sebuah komunitas.",
       "nostr": {
-        "alt": "Tiga relay terpisah, masing-masing dengan saklar. Setiap komunitas terhubung ke dua di antaranya.",
-        "cost": "Lalu lintas di tiap relay",
-        "holder": "Server penyimpan postingan, yang disebut relay"
+        "alt": "Tiga relay terpisah, masing-masing dengan saklar. Setiap komunitas terhubung ke dua di antaranya."
       }
     }
   },

@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralizált",
     "headline": "Nem csak divatos szó.",
-    "supporting": "Sok hálózatot neveznek decentralizáltnak, de középen valaki még mindig le tud kapcsolni egy közösséget. Itt látod, ki az, és mi növeli a költségeit.",
+    "supporting": "Sok hálózatot neveznek decentralizáltnak, de középen valaki még mindig le tud kapcsolni egy közösséget.",
     "approaches": {
       "federated": {
         "label": "Szerverek és relayek",
@@ -157,6 +157,18 @@
         "federated": "A közzététel általában ingyenes",
         "blockchain": "Díjak, kreditek vagy tárhelybérlet",
         "bitsocial": "Nincs bejegyzésenkénti hálózati díj"
+      },
+      "whoHoldsSwitch": {
+        "label": "Kinél van a kapcsoló",
+        "federated": "A szervereknél és relayeknél",
+        "blockchain": "A csomópontoknál és alkalmazásoknál",
+        "bitsocial": "Csak a tulajdonosnál, a saját közösségéhez"
+      },
+      "scalingModel": {
+        "label": "Több olvasó",
+        "federated": "A szerverek fizetik a nagyobb forgalmat",
+        "blockchain": "A csomópontok és alkalmazások fizetik a több lekérdezést",
+        "bitsocial": "Az olvasók megoszthatják a terhelést"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Egymáshoz közvetlenül kapcsolódó közösségek. Mindegyiknek saját kapcsolója van.",
-        "cost": "Csak a saját közössége, és az olvasók megoszthatják a terhelést",
-        "holder": "Csak a tulajdonosnál, a saját közösségéhez"
+        "alt": "Egymáshoz közvetlenül kapcsolódó közösségek. Mindegyiknek saját kapcsolója van."
       },
       "bluesky": {
-        "alt": "Egyetlen index középen, kapcsolóval. Minden közösség ehhez csatlakozik.",
-        "cost": "A hálózat minden bejegyzése",
-        "holder": "Az alkalmazás indexének üzemeltetőjénél, alapesetben a Blueskynál"
+        "alt": "Egyetlen index középen, kapcsolóval. Minden közösség ehhez csatlakozik."
       },
       "community": "Egy közösség",
-      "cost": "Mi növeli a költséget",
       "farcaster": {
-        "alt": "Egy alkalmazás jóváhagyott szerverek gyűrűjében, mindegyiknek van kapcsolója. Minden közösség a gyűrűhöz csatlakozik.",
-        "cost": "A hálózat minden bejegyzése",
-        "holder": "Az alkalmazásnál és jóváhagyott szerverek kis csoportjánál"
+        "alt": "Egy alkalmazás jóváhagyott szerverek gyűrűjében, mindegyiknek van kapcsolója. Minden közösség a gyűrűhöz csatlakozik."
       },
       "fediverse": {
-        "alt": "Három összekapcsolt szerver. Mindegyiknek van kapcsolója a saját közösségeihez.",
-        "cost": "Az adott szerver mérete",
-        "holder": "Az adott Mastodon- vagy Lemmy-szerver adminjánál"
+        "alt": "Három összekapcsolt szerver. Mindegyiknek van kapcsolója a saját közösségeihez."
       },
-      "holder": "Kinél van a kapcsoló",
       "legend": "A kék kapcsoló azt jelöli, aki lekapcsolhat egy közösséget.",
       "nostr": {
-        "alt": "Három különálló relay, mindegyik kapcsolóval. Minden közösség kettőhöz csatlakozik közülük.",
-        "cost": "Az adott relay forgalma",
-        "holder": "A bejegyzéseket tároló szervereknél, az úgynevezett relayeknél"
+        "alt": "Három különálló relay, mindegyik kapcsolóval. Minden közösség kettőhöz csatlakozik közülük."
       }
     }
   },

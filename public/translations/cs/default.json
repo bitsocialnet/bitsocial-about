@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralizované",
     "headline": "Není to jen módní slovo.",
-    "supporting": "Mnoho sítí se označuje za decentralizované, ale někdo uprostřed může komunitu stále vypnout. Podívejte se, kdo to je a co zvyšuje jeho náklady.",
+    "supporting": "Mnoho sítí se označuje za decentralizované, ale někdo uprostřed může komunitu stále vypnout.",
     "approaches": {
       "federated": {
         "label": "Servery a relay servery",
@@ -157,6 +157,18 @@
         "federated": "Zveřejnění je obvykle zdarma",
         "blockchain": "Poplatky, kredity nebo pronájem úložiště",
         "bitsocial": "Žádný síťový poplatek za příspěvek"
+      },
+      "whoHoldsSwitch": {
+        "label": "Kdo má vypínač",
+        "federated": "Servery a relay servery",
+        "blockchain": "Uzly a aplikace",
+        "bitsocial": "Jen vlastník, a to u své komunity"
+      },
+      "scalingModel": {
+        "label": "Více čtenářů",
+        "federated": "Servery platí za větší provoz",
+        "blockchain": "Uzly a aplikace platí za více dotazů",
+        "bitsocial": "Čtenáři si mohou rozdělit zátěž"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Komunity propojené přímo mezi sebou. Každá má vlastní vypínač.",
-        "cost": "Jen vlastní komunita, a čtenáři si mohou rozdělit zátěž",
-        "holder": "Jen vlastník, a to u své komunity"
+        "alt": "Komunity propojené přímo mezi sebou. Každá má vlastní vypínač."
       },
       "bluesky": {
-        "alt": "Jeden index uprostřed s vypínačem. Připojují se k němu všechny komunity.",
-        "cost": "Každý příspěvek v síti",
-        "holder": "Provozovatel indexu aplikace, standardně Bluesky"
+        "alt": "Jeden index uprostřed s vypínačem. Připojují se k němu všechny komunity."
       },
       "community": "Komunita",
-      "cost": "Co zvyšuje náklady",
       "farcaster": {
-        "alt": "Jedna aplikace uvnitř kruhu schválených serverů, všechny s vypínači. Každá komunita se připojuje ke kruhu.",
-        "cost": "Každý příspěvek v síti",
-        "holder": "Aplikace a malá skupina schválených serverů"
+        "alt": "Jedna aplikace uvnitř kruhu schválených serverů, všechny s vypínači. Každá komunita se připojuje ke kruhu."
       },
       "fediverse": {
-        "alt": "Tři propojené servery. Každý má vypínač pro své komunity.",
-        "cost": "Velikost každého serveru",
-        "holder": "Správce každého serveru Mastodon nebo Lemmy"
+        "alt": "Tři propojené servery. Každý má vypínač pro své komunity."
       },
-      "holder": "Kdo má vypínač",
       "legend": "Modrý vypínač označuje toho, kdo může komunitu vypnout.",
       "nostr": {
-        "alt": "Tři samostatné relay servery, každý s vypínačem. Každá komunita se připojuje ke dvěma z nich.",
-        "cost": "Provoz přes každý relay server",
-        "holder": "Servery, které ukládají příspěvky, takzvané relay servery"
+        "alt": "Tři samostatné relay servery, každý s vypínačem. Každá komunita se připojuje ke dvěma z nich."
       }
     }
   },

@@ -85,9 +85,13 @@ export function Community({ x, y, r = 12 }: Point & { r?: number }) {
 
 export function PowerSwitch({ x, y, r }: Point & { r: number }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${r / 16})`}>
-      <circle r={16} fill={signal} stroke="none" />
-      <path d="M-5.5 -4.5a7.5 7.5 0 1 0 11 0M0 -8.5V0" stroke="white" strokeWidth={2.4} />
+    <g transform={`translate(${x} ${y})`} stroke={signal}>
+      <circle r={r} fill={tint} strokeWidth={1.5} />
+      <path
+        d="M-5.5 -4.5a7.5 7.5 0 1 0 11 0M0 -8.5V0"
+        transform={`scale(${r / 16})`}
+        strokeWidth={28 / r}
+      />
     </g>
   );
 }

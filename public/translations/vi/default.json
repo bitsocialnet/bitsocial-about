@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Phi tập trung",
     "headline": "Không phải từ thời thượng.",
-    "supporting": "Nhiều mạng được gọi là phi tập trung, nhưng ai đó ở giữa vẫn có thể tắt một cộng đồng. Đây là bên đó, và điều khiến chi phí của họ tăng lên.",
+    "supporting": "Nhiều mạng được gọi là phi tập trung, nhưng ai đó ở giữa vẫn có thể tắt một cộng đồng.",
     "approaches": {
       "federated": {
         "label": "Máy chủ và relay",
@@ -157,6 +157,18 @@
         "federated": "Thường được đăng miễn phí",
         "blockchain": "Phí, tín dụng hoặc tiền thuê dung lượng",
         "bitsocial": "Không tính phí mạng theo bài đăng"
+      },
+      "whoHoldsSwitch": {
+        "label": "Ai nắm công tắc",
+        "federated": "Máy chủ và relay",
+        "blockchain": "Các nút và ứng dụng",
+        "bitsocial": "Chỉ chủ sở hữu, với cộng đồng của mình"
+      },
+      "scalingModel": {
+        "label": "Khi có thêm độc giả",
+        "federated": "Máy chủ trả chi phí cho lưu lượng tăng thêm",
+        "blockchain": "Nút và ứng dụng trả chi phí cho truy vấn tăng thêm",
+        "bitsocial": "Độc giả có thể chia sẻ tải"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Các cộng đồng kết nối trực tiếp với nhau. Mỗi cộng đồng có công tắc riêng.",
-        "cost": "Chỉ cộng đồng của mình, và độc giả có thể chia sẻ tải",
-        "holder": "Chỉ chủ sở hữu, với cộng đồng của mình"
+        "alt": "Các cộng đồng kết nối trực tiếp với nhau. Mỗi cộng đồng có công tắc riêng."
       },
       "bluesky": {
-        "alt": "Một chỉ mục ở giữa, có công tắc. Mọi cộng đồng đều kết nối với nó.",
-        "cost": "Mọi bài viết trên mạng",
-        "holder": "Bên vận hành chỉ mục của ứng dụng, mặc định là Bluesky"
+        "alt": "Một chỉ mục ở giữa, có công tắc. Mọi cộng đồng đều kết nối với nó."
       },
       "community": "Một cộng đồng",
-      "cost": "Chi phí tăng theo",
       "farcaster": {
-        "alt": "Một ứng dụng nằm trong vòng các máy chủ được phê duyệt, tất cả đều có công tắc. Mỗi cộng đồng kết nối với vòng này.",
-        "cost": "Mọi bài viết trên mạng",
-        "holder": "Ứng dụng và một nhóm nhỏ máy chủ được phê duyệt"
+        "alt": "Một ứng dụng nằm trong vòng các máy chủ được phê duyệt, tất cả đều có công tắc. Mỗi cộng đồng kết nối với vòng này."
       },
       "fediverse": {
-        "alt": "Ba máy chủ liên kết với nhau. Mỗi máy chủ có một công tắc cho các cộng đồng của mình.",
-        "cost": "Quy mô của mỗi máy chủ",
-        "holder": "Quản trị viên của mỗi máy chủ Mastodon hoặc Lemmy"
+        "alt": "Ba máy chủ liên kết với nhau. Mỗi máy chủ có một công tắc cho các cộng đồng của mình."
       },
-      "holder": "Ai nắm công tắc",
       "legend": "Công tắc màu xanh dương đánh dấu bên có thể tắt một cộng đồng.",
       "nostr": {
-        "alt": "Ba relay riêng biệt, mỗi relay có một công tắc. Mỗi cộng đồng kết nối với hai relay trong số đó.",
-        "cost": "Lưu lượng của mỗi relay",
-        "holder": "Các máy chủ lưu bài viết, gọi là relay"
+        "alt": "Ba relay riêng biệt, mỗi relay có một công tắc. Mỗi cộng đồng kết nối với hai relay trong số đó."
       }
     }
   },

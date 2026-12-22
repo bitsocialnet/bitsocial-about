@@ -140,7 +140,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralized",
     "headline": "Not a buzzword.",
-    "supporting": "Many networks are called decentralized, but someone in the middle can still turn a community off. Here is who, and what makes their costs grow.",
+    "supporting": "Many networks are called decentralized, but someone in the middle can still turn a community off.",
     "approaches": {
       "federated": {
         "label": "Servers & relays",
@@ -173,6 +173,18 @@
         "federated": "Usually free to post",
         "blockchain": "Fees, credits or storage rent",
         "bitsocial": "No network fee per post"
+      },
+      "whoHoldsSwitch": {
+        "label": "Who holds the switch",
+        "federated": "Servers and relays",
+        "blockchain": "Nodes and apps",
+        "bitsocial": "Only the owner, for their own community"
+      },
+      "scalingModel": {
+        "label": "More readers",
+        "federated": "Servers pay for more traffic",
+        "blockchain": "Nodes and apps pay for more queries",
+        "bitsocial": "Readers can share the load"
       }
     },
     "deepComparison": {
@@ -373,33 +385,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Communities connected directly to each other. Each has its own switch.",
-        "cost": "Their own community, and readers can share the load",
-        "holder": "Only the owner, for their own community"
+        "alt": "Communities connected directly to each other. Each has its own switch."
       },
       "bluesky": {
-        "alt": "One index in the middle, with a switch. Every community connects to it.",
-        "cost": "Every post on the network",
-        "holder": "Whoever runs the app’s index, by default Bluesky"
+        "alt": "One index in the middle, with a switch. Every community connects to it."
       },
       "community": "A community",
-      "cost": "Cost grows with",
       "farcaster": {
-        "alt": "One app inside a ring of approved servers, all with switches. Every community connects to the ring.",
-        "cost": "Every post on the network",
-        "holder": "The app, and a small group of approved servers"
+        "alt": "One app inside a ring of approved servers, all with switches. Every community connects to the ring."
       },
       "fediverse": {
-        "alt": "Three linked servers. Each has a switch for its own communities.",
-        "cost": "The size of each server",
-        "holder": "The admin of each Mastodon or Lemmy server"
+        "alt": "Three linked servers. Each has a switch for its own communities."
       },
-      "holder": "Who holds the switch",
       "legend": "The blue switch marks whoever can turn a community off.",
       "nostr": {
-        "alt": "Three separate relays, each with a switch. Every community connects to two of them.",
-        "cost": "The traffic each relay carries",
-        "holder": "The servers that store the posts, called relays"
+        "alt": "Three separate relays, each with a switch. Every community connects to two of them."
       }
     }
   },

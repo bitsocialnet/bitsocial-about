@@ -41,12 +41,20 @@ type Result = "benefit" | "limit" | "neutral";
 type ApproachId = "federated" | "blockchain" | "bitsocial";
 type Approach = { id: ApproachId; label: string; subtitle: string };
 
-// Who serves posts and what makes the cost grow are drawn in NetworkComparison.
-const ROW_KEYS = ["selfHostingCost", "customAntiSpam", "postingCost"] as const;
+const ROW_KEYS = [
+  "whoHoldsSwitch",
+  "selfHostingCost",
+  "scalingModel",
+  "customAntiSpam",
+  "postingCost",
+] as const;
 type RowKey = (typeof ROW_KEYS)[number];
 const OVERVIEW_RESULTS: Record<RowKey, Record<ApproachId, Result>> = {
+  whoHoldsSwitch: { federated: "limit", blockchain: "limit", bitsocial: "benefit" },
   selfHostingCost: { federated: "limit", blockchain: "neutral", bitsocial: "benefit" },
-  customAntiSpam: { federated: "benefit", blockchain: "benefit", bitsocial: "benefit" },
+  scalingModel: { federated: "limit", blockchain: "limit", bitsocial: "benefit" },
+  // Elsewhere this is mostly set for a whole server or chain, not chosen by each community.
+  customAntiSpam: { federated: "neutral", blockchain: "neutral", bitsocial: "benefit" },
   postingCost: { federated: "benefit", blockchain: "limit", bitsocial: "benefit" },
 };
 type ComparisonRow = {

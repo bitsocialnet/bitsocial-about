@@ -50,7 +50,6 @@ test.describe("without JavaScript", () => {
       await expect(networks).toHaveCount(5);
       for (const network of await networks.all()) {
         await expect(network.getByRole("img")).toHaveAccessibleName(/\S/);
-        await expect(network.getByRole("definition")).toHaveCount(2);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     }

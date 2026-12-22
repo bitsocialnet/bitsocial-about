@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Dezentral",
     "headline": "Kein Modewort.",
-    "supporting": "Viele Netzwerke gelten als dezentral, doch jemand in der Mitte kann eine Community trotzdem abschalten. Hier siehst du, wer das ist und was seine Kosten treibt.",
+    "supporting": "Viele Netzwerke gelten als dezentral, doch jemand in der Mitte kann eine Community trotzdem abschalten.",
     "approaches": {
       "federated": {
         "label": "Server & Relays",
@@ -157,6 +157,18 @@
         "federated": "Posten ist meist kostenlos",
         "blockchain": "Gebühren, Guthaben oder Speichermiete",
         "bitsocial": "Keine Netzwerkgebühr pro Beitrag"
+      },
+      "whoHoldsSwitch": {
+        "label": "Wer den Schalter hat",
+        "federated": "Server und Relays",
+        "blockchain": "Knoten und Apps",
+        "bitsocial": "Nur der Eigentümer, für seine eigene Community"
+      },
+      "scalingModel": {
+        "label": "Mehr Leser",
+        "federated": "Server zahlen für mehr Datenverkehr",
+        "blockchain": "Knoten und Apps zahlen für mehr Anfragen",
+        "bitsocial": "Leser können die Last verteilen"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Direkt miteinander verbundene Communitys. Jede hat ihren eigenen Schalter.",
-        "cost": "Nur die eigene Community, und Leser können die Last mittragen",
-        "holder": "Nur der Eigentümer, für seine eigene Community"
+        "alt": "Direkt miteinander verbundene Communitys. Jede hat ihren eigenen Schalter."
       },
       "bluesky": {
-        "alt": "Ein Index in der Mitte mit einem Schalter. Alle Communitys sind mit ihm verbunden.",
-        "cost": "Jeder Beitrag im Netzwerk",
-        "holder": "Wer den Index der App betreibt, standardmäßig Bluesky"
+        "alt": "Ein Index in der Mitte mit einem Schalter. Alle Communitys sind mit ihm verbunden."
       },
       "community": "Eine Community",
-      "cost": "Was die Kosten treibt",
       "farcaster": {
-        "alt": "Eine App in einem Ring zugelassener Server, alle mit Schaltern. Jede Community ist mit dem Ring verbunden.",
-        "cost": "Jeder Beitrag im Netzwerk",
-        "holder": "Die App und eine kleine Gruppe zugelassener Server"
+        "alt": "Eine App in einem Ring zugelassener Server, alle mit Schaltern. Jede Community ist mit dem Ring verbunden."
       },
       "fediverse": {
-        "alt": "Drei verbundene Server. Jeder hat einen Schalter für seine eigenen Communitys.",
-        "cost": "Die Größe des jeweiligen Servers",
-        "holder": "Der Admin des jeweiligen Mastodon- oder Lemmy-Servers"
+        "alt": "Drei verbundene Server. Jeder hat einen Schalter für seine eigenen Communitys."
       },
-      "holder": "Wer den Schalter hat",
       "legend": "Der blaue Schalter markiert, wer eine Community abschalten kann.",
       "nostr": {
-        "alt": "Drei getrennte Relays, jedes mit einem Schalter. Jede Community ist mit zweien davon verbunden.",
-        "cost": "Der Datenverkehr des jeweiligen Relays",
-        "holder": "Die Server, die die Beiträge speichern, Relays genannt"
+        "alt": "Drei getrennte Relays, jedes mit einem Schalter. Jede Community ist mit zweien davon verbunden."
       }
     }
   },

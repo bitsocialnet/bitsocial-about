@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Zdecentralizowany",
     "headline": "To nie tylko modne słowo.",
-    "supporting": "Wiele sieci nazywa się zdecentralizowanymi, ale ktoś pośrodku nadal może wyłączyć społeczność. Zobacz, kto to jest i co zwiększa jego koszty.",
+    "supporting": "Wiele sieci nazywa się zdecentralizowanymi, ale ktoś pośrodku nadal może wyłączyć społeczność.",
     "approaches": {
       "federated": {
         "label": "Serwery i przekaźniki",
@@ -157,6 +157,18 @@
         "federated": "Publikowanie jest zwykle bezpłatne",
         "blockchain": "Opłaty, kredyty lub wynajem przestrzeni",
         "bitsocial": "Bez opłaty sieciowej za wpis"
+      },
+      "whoHoldsSwitch": {
+        "label": "Kto ma wyłącznik",
+        "federated": "Serwery i przekaźniki",
+        "blockchain": "Węzły i aplikacje",
+        "bitsocial": "Tylko właściciel, w swojej społeczności"
+      },
+      "scalingModel": {
+        "label": "Więcej czytelników",
+        "federated": "Serwery płacą za większy ruch",
+        "blockchain": "Węzły i aplikacje płacą za więcej zapytań",
+        "bitsocial": "Czytelnicy mogą rozłożyć obciążenie"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Społeczności połączone bezpośrednio ze sobą. Każda ma własny wyłącznik.",
-        "cost": "Tylko własna społeczność, a czytelnicy mogą rozłożyć obciążenie",
-        "holder": "Tylko właściciel, w swojej społeczności"
+        "alt": "Społeczności połączone bezpośrednio ze sobą. Każda ma własny wyłącznik."
       },
       "bluesky": {
-        "alt": "Jeden indeks pośrodku, z wyłącznikiem. Łączą się z nim wszystkie społeczności.",
-        "cost": "Każdy wpis w sieci",
-        "holder": "Ten, kto prowadzi indeks aplikacji, domyślnie Bluesky"
+        "alt": "Jeden indeks pośrodku, z wyłącznikiem. Łączą się z nim wszystkie społeczności."
       },
       "community": "Społeczność",
-      "cost": "Co zwiększa koszty",
       "farcaster": {
-        "alt": "Jedna aplikacja w pierścieniu zatwierdzonych serwerów, wszystkie z wyłącznikami. Każda społeczność łączy się z pierścieniem.",
-        "cost": "Każdy wpis w sieci",
-        "holder": "Aplikacja i niewielka grupa zatwierdzonych serwerów"
+        "alt": "Jedna aplikacja w pierścieniu zatwierdzonych serwerów, wszystkie z wyłącznikami. Każda społeczność łączy się z pierścieniem."
       },
       "fediverse": {
-        "alt": "Trzy połączone serwery. Każdy ma wyłącznik dla własnych społeczności.",
-        "cost": "Rozmiar każdego serwera",
-        "holder": "Administrator każdego serwera Mastodon lub Lemmy"
+        "alt": "Trzy połączone serwery. Każdy ma wyłącznik dla własnych społeczności."
       },
-      "holder": "Kto ma wyłącznik",
       "legend": "Niebieski wyłącznik wskazuje, kto może wyłączyć społeczność.",
       "nostr": {
-        "alt": "Trzy osobne przekaźniki, każdy z wyłącznikiem. Każda społeczność łączy się z dwoma z nich.",
-        "cost": "Ruch na każdym przekaźniku",
-        "holder": "Serwery przechowujące wpisy, zwane przekaźnikami"
+        "alt": "Trzy osobne przekaźniki, każdy z wyłącznikiem. Każda społeczność łączy się z dwoma z nich."
       }
     }
   },

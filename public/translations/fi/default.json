@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Hajautettu",
     "headline": "Ei pelkkää muotisanaa.",
-    "supporting": "Monia verkkoja kutsutaan hajautetuiksi, mutta joku keskellä voi silti kytkeä yhteisön pois päältä. Tästä näet, kuka se on ja mikä kasvattaa hänen kulujaan.",
+    "supporting": "Monia verkkoja kutsutaan hajautetuiksi, mutta joku keskellä voi silti kytkeä yhteisön pois päältä.",
     "approaches": {
       "federated": {
         "label": "Palvelimet ja välityspalvelimet",
@@ -157,6 +157,18 @@
         "federated": "Julkaiseminen on yleensä ilmaista",
         "blockchain": "Maksut, krediitit tai tallennustilan vuokra",
         "bitsocial": "Ei julkaisukohtaista verkkomaksua"
+      },
+      "whoHoldsSwitch": {
+        "label": "Katkaisimen haltija",
+        "federated": "Palvelimet ja välityspalvelimet",
+        "blockchain": "Solmut ja sovellukset",
+        "bitsocial": "Vain omistaja, omassa yhteisössään"
+      },
+      "scalingModel": {
+        "label": "Enemmän lukijoita",
+        "federated": "Palvelimet maksavat kasvavasta liikenteestä",
+        "blockchain": "Solmut ja sovellukset maksavat lisääntyvistä kyselyistä",
+        "bitsocial": "Lukijat voivat jakaa kuormaa"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Suoraan toisiinsa yhdistettyjä yhteisöjä. Jokaisella on oma katkaisimensa.",
-        "cost": "Vain oma yhteisö, ja lukijat voivat jakaa kuormaa",
-        "holder": "Vain omistaja, omassa yhteisössään"
+        "alt": "Suoraan toisiinsa yhdistettyjä yhteisöjä. Jokaisella on oma katkaisimensa."
       },
       "bluesky": {
-        "alt": "Yksi hakemisto keskellä, ja siinä katkaisin. Kaikki yhteisöt ovat yhteydessä siihen.",
-        "cost": "Jokainen verkon julkaisu",
-        "holder": "Sovelluksen hakemiston ylläpitäjä, oletuksena Bluesky"
+        "alt": "Yksi hakemisto keskellä, ja siinä katkaisin. Kaikki yhteisöt ovat yhteydessä siihen."
       },
       "community": "Yhteisö",
-      "cost": "Mikä kasvattaa kuluja",
       "farcaster": {
-        "alt": "Yksi sovellus hyväksyttyjen palvelinten renkaan keskellä, ja kaikilla on katkaisin. Jokainen yhteisö on yhteydessä renkaaseen.",
-        "cost": "Jokainen verkon julkaisu",
-        "holder": "Sovellus ja pieni joukko hyväksyttyjä palvelimia"
+        "alt": "Yksi sovellus hyväksyttyjen palvelinten renkaan keskellä, ja kaikilla on katkaisin. Jokainen yhteisö on yhteydessä renkaaseen."
       },
       "fediverse": {
-        "alt": "Kolme toisiinsa liitettyä palvelinta. Jokaisella on katkaisin omille yhteisöilleen.",
-        "cost": "Kunkin palvelimen koko",
-        "holder": "Kunkin Mastodon- tai Lemmy-palvelimen ylläpitäjä"
+        "alt": "Kolme toisiinsa liitettyä palvelinta. Jokaisella on katkaisin omille yhteisöilleen."
       },
-      "holder": "Katkaisimen haltija",
       "legend": "Sininen katkaisin osoittaa, kuka voi kytkeä yhteisön pois päältä.",
       "nostr": {
-        "alt": "Kolme erillistä relettä, joista jokaisessa on katkaisin. Jokainen yhteisö on yhteydessä kahteen niistä.",
-        "cost": "Kunkin releen liikenne",
-        "holder": "Julkaisuja säilyttävät palvelimet eli releet"
+        "alt": "Kolme erillistä relettä, joista jokaisessa on katkaisin. Jokainen yhteisö on yhteydessä kahteen niistä."
       }
     }
   },

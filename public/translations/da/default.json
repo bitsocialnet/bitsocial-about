@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentraliseret",
     "headline": "Ikke bare et modeord.",
-    "supporting": "Mange netværk kaldes decentraliserede, men nogen i midten kan stadig slukke for et fællesskab. Her kan du se hvem, og hvad der får deres udgifter til at vokse.",
+    "supporting": "Mange netværk kaldes decentraliserede, men nogen i midten kan stadig slukke for et fællesskab.",
     "approaches": {
       "federated": {
         "label": "Servere og relays",
@@ -157,6 +157,18 @@
         "federated": "Det er typisk gratis at lave opslag",
         "blockchain": "Gebyrer, kreditter eller lagerleje",
         "bitsocial": "Intet netværksgebyr pr. opslag"
+      },
+      "whoHoldsSwitch": {
+        "label": "Hvem har afbryderen",
+        "federated": "Servere og relays",
+        "blockchain": "Noder og apps",
+        "bitsocial": "Kun ejeren, for sit eget fællesskab"
+      },
+      "scalingModel": {
+        "label": "Flere læsere",
+        "federated": "Serverne betaler for mere trafik",
+        "blockchain": "Noder og apps betaler for flere forespørgsler",
+        "bitsocial": "Læserne kan dele belastningen"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Fællesskaber, der er forbundet direkte med hinanden. Hvert har sin egen afbryder.",
-        "cost": "Ejerens eget fællesskab, og læserne kan dele belastningen",
-        "holder": "Kun ejeren, for sit eget fællesskab"
+        "alt": "Fællesskaber, der er forbundet direkte med hinanden. Hvert har sin egen afbryder."
       },
       "bluesky": {
-        "alt": "Ét indeks i midten med en afbryder. Alle fællesskaber er forbundet til det.",
-        "cost": "Hvert opslag på netværket",
-        "holder": "Den, der driver appens indeks, som standard Bluesky"
+        "alt": "Ét indeks i midten med en afbryder. Alle fællesskaber er forbundet til det."
       },
       "community": "Et fællesskab",
-      "cost": "Prisen vokser med",
       "farcaster": {
-        "alt": "Én app inde i en ring af godkendte servere, alle med afbrydere. Hvert fællesskab er forbundet til ringen.",
-        "cost": "Hvert opslag på netværket",
-        "holder": "Appen og en lille gruppe godkendte servere"
+        "alt": "Én app inde i en ring af godkendte servere, alle med afbrydere. Hvert fællesskab er forbundet til ringen."
       },
       "fediverse": {
-        "alt": "Tre forbundne servere. Hver har en afbryder til sine egne fællesskaber.",
-        "cost": "Størrelsen på hver server",
-        "holder": "Administratoren af hver Mastodon- eller Lemmy-server"
+        "alt": "Tre forbundne servere. Hver har en afbryder til sine egne fællesskaber."
       },
-      "holder": "Hvem har afbryderen",
       "legend": "Den blå afbryder viser, hvem der kan slukke for et fællesskab.",
       "nostr": {
-        "alt": "Tre separate relæer, hver med en afbryder. Hvert fællesskab er forbundet til to af dem.",
-        "cost": "Trafikken gennem hvert relæ",
-        "holder": "Serverne, der gemmer opslagene, kaldet relæer"
+        "alt": "Tre separate relæer, hver med en afbryder. Hvert fællesskab er forbundet til to af dem."
       }
     }
   },

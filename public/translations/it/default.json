@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralizzato",
     "headline": "Non è una parola alla moda.",
-    "supporting": "Molte reti vengono chiamate decentralizzate, ma qualcuno nel mezzo può ancora spegnere una community. Ecco chi è e che cosa fa crescere i suoi costi.",
+    "supporting": "Molte reti vengono chiamate decentralizzate, ma qualcuno nel mezzo può ancora spegnere una community.",
     "approaches": {
       "federated": {
         "label": "Server e relay",
@@ -157,6 +157,18 @@
         "federated": "Di solito pubblicare è gratis",
         "blockchain": "Commissioni, crediti o affitto dello spazio",
         "bitsocial": "Nessuna commissione di rete per post"
+      },
+      "whoHoldsSwitch": {
+        "label": "Chi ha l’interruttore",
+        "federated": "Server e relay",
+        "blockchain": "Nodi e app",
+        "bitsocial": "Solo il proprietario, per la propria community"
+      },
+      "scalingModel": {
+        "label": "Più lettori",
+        "federated": "I server pagano più traffico",
+        "blockchain": "Nodi e app pagano più richieste",
+        "bitsocial": "I lettori possono dividersi il carico"
       }
     },
     "deepComparison": {
@@ -357,33 +369,21 @@
     },
     "networks": {
       "bitsocial": {
-        "alt": "Community collegate direttamente tra loro. Ognuna ha il proprio interruttore.",
-        "cost": "La propria community, e i lettori possono dividersi il carico",
-        "holder": "Solo il proprietario, per la propria community"
+        "alt": "Community collegate direttamente tra loro. Ognuna ha il proprio interruttore."
       },
       "bluesky": {
-        "alt": "Un solo indice al centro, con un interruttore. Tutte le community si collegano a esso.",
-        "cost": "Ogni post della rete",
-        "holder": "Chi gestisce l’indice dell’app, di norma Bluesky"
+        "alt": "Un solo indice al centro, con un interruttore. Tutte le community si collegano a esso."
       },
       "community": "Una community",
-      "cost": "Il costo cresce con",
       "farcaster": {
-        "alt": "Un’app dentro un anello di server autorizzati, tutti con un interruttore. Ogni community si collega all’anello.",
-        "cost": "Ogni post della rete",
-        "holder": "L’app e un piccolo gruppo di server autorizzati"
+        "alt": "Un’app dentro un anello di server autorizzati, tutti con un interruttore. Ogni community si collega all’anello."
       },
       "fediverse": {
-        "alt": "Tre server collegati. Ognuno ha un interruttore per le proprie community.",
-        "cost": "Le dimensioni di ogni server",
-        "holder": "L’admin di ogni server Mastodon o Lemmy"
+        "alt": "Tre server collegati. Ognuno ha un interruttore per le proprie community."
       },
-      "holder": "Chi ha l’interruttore",
       "legend": "L’interruttore blu indica chi può spegnere una community.",
       "nostr": {
-        "alt": "Tre relay separati, ognuno con un interruttore. Ogni community si collega a due di essi.",
-        "cost": "Il traffico di ogni relay",
-        "holder": "I server che conservano i post, chiamati relay"
+        "alt": "Tre relay separati, ognuno con un interruttore. Ogni community si collega a due di essi."
       }
     }
   },
