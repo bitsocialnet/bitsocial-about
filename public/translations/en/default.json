@@ -140,7 +140,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralized",
     "headline": "Not a buzzword.",
-    "supporting": "Many networks are called decentralized, but someone in the middle can still turn a community off.",
+    "supporting": "Many networks are called decentralized, but someone in the middle can still turn a community off. That is not censorship resistance.",
     "approaches": {
       "federated": {
         "label": "Servers & relays",

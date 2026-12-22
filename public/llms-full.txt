@@ -137,7 +137,7 @@ Open a Bitsocial web app in a normal tab and it joins the network itself, fetchi
 
 Source: https://bitsocial.net/#decentralized
 
-Many networks are called decentralized, but someone in the middle can still turn a community off.
+Many networks are called decentralized, but someone in the middle can still turn a community off. That is not censorship resistance.
 
 | Topic | Servers & relays | Blockchain-based | Bitsocial |
 | --- | --- | --- | --- |

@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Merkeziyetsiz",
     "headline": "Sadece moda bir sözcük değil.",
-    "supporting": "Birçok ağa merkeziyetsiz deniyor, ama ortadaki biri hâlâ bir topluluğu kapatabiliyor.",
+    "supporting": "Birçok ağa merkeziyetsiz deniyor, ama ortadaki biri hâlâ bir topluluğu kapatabiliyor. Bu, sansüre dayanıklılık değildir.",
     "approaches": {
       "federated": {
         "label": "Sunucular ve aktarıcılar",

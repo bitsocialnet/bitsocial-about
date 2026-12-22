@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralizované",
     "headline": "Není to jen módní slovo.",
-    "supporting": "Mnoho sítí se označuje za decentralizované, ale někdo uprostřed může komunitu stále vypnout.",
+    "supporting": "Mnoho sítí se označuje za decentralizované, ale někdo uprostřed může komunitu stále vypnout. To není odolnost vůči cenzuře.",
     "approaches": {
       "federated": {
         "label": "Servery a relay servery",

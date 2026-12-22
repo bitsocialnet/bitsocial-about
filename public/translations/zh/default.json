@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "去中心化",
     "headline": "不是流行词。",
-    "supporting": "许多网络都被称为去中心化，但中间仍有人能关掉一个社区。",
+    "supporting": "许多网络都被称为去中心化，但中间仍有人能关掉一个社区。这算不上抗审查。",
     "approaches": {
       "federated": {
         "label": "服务器与中继",

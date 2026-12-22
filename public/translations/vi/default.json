@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Phi tập trung",
     "headline": "Không phải từ thời thượng.",
-    "supporting": "Nhiều mạng được gọi là phi tập trung, nhưng ai đó ở giữa vẫn có thể tắt một cộng đồng.",
+    "supporting": "Nhiều mạng được gọi là phi tập trung, nhưng ai đó ở giữa vẫn có thể tắt một cộng đồng. Đó không phải là khả năng chống kiểm duyệt.",
     "approaches": {
       "federated": {
         "label": "Máy chủ và relay",

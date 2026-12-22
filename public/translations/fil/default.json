@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Desentralisado",
     "headline": "Hindi lang salitang uso.",
-    "supporting": "Maraming network ang tinatawag na desentralisado, pero may nasa gitna pa ring puwedeng mag-off ng isang komunidad.",
+    "supporting": "Maraming network ang tinatawag na desentralisado, pero may nasa gitna pa ring puwedeng mag-off ng isang komunidad. Hindi iyan matatawag na censorship-resistant.",
     "approaches": {
       "federated": {
         "label": "Mga server at relay",

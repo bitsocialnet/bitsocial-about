@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Hajautettu",
     "headline": "Ei pelkkää muotisanaa.",
-    "supporting": "Monia verkkoja kutsutaan hajautetuiksi, mutta joku keskellä voi silti kytkeä yhteisön pois päältä.",
+    "supporting": "Monia verkkoja kutsutaan hajautetuiksi, mutta joku keskellä voi silti kytkeä yhteisön pois päältä. Se ei ole sensuurinkestävyyttä.",
     "approaches": {
       "federated": {
         "label": "Palvelimet ja välityspalvelimet",

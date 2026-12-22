@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentraliseret",
     "headline": "Ikke bare et modeord.",
-    "supporting": "Mange netværk kaldes decentraliserede, men nogen i midten kan stadig slukke for et fællesskab.",
+    "supporting": "Mange netværk kaldes decentraliserede, men nogen i midten kan stadig slukke for et fællesskab. Det er ikke censurresistens.",
     "approaches": {
       "federated": {
         "label": "Servere og relays",

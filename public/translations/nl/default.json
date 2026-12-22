@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Gedecentraliseerd",
     "headline": "Geen modewoord.",
-    "supporting": "Veel netwerken worden gedecentraliseerd genoemd, maar iemand in het midden kan een community nog steeds uitzetten.",
+    "supporting": "Veel netwerken worden gedecentraliseerd genoemd, maar iemand in het midden kan een community nog steeds uitzetten. Dat is geen censuurbestendigheid.",
     "approaches": {
       "federated": {
         "label": "Servers en relays",

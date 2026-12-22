@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Terdesentralisasi",
     "headline": "Bukan sekadar istilah tren.",
-    "supporting": "Banyak jaringan disebut terdesentralisasi, tetapi pihak di tengah masih bisa mematikan sebuah komunitas.",
+    "supporting": "Banyak jaringan disebut terdesentralisasi, tetapi pihak di tengah masih bisa mematikan sebuah komunitas. Itu bukan ketahanan terhadap sensor.",
     "approaches": {
       "federated": {
         "label": "Server dan relay",

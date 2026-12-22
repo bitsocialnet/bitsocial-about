@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Decentralizuar",
     "headline": "Nuk është thjesht një fjalë në modë.",
-    "supporting": "Shumë rrjete quhen të decentralizuara, por dikush në mes mundet ende ta fikë një komunitet.",
+    "supporting": "Shumë rrjete quhen të decentralizuara, por dikush në mes mundet ende ta fikë një komunitet. Kjo nuk është rezistencë ndaj censurës.",
     "approaches": {
       "federated": {
         "label": "Serverë dhe relay",

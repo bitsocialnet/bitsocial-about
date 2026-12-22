@@ -124,7 +124,7 @@
   "sanctuary": {
     "sectionLabel": "Zdecentralizowany",
     "headline": "To nie tylko modne słowo.",
-    "supporting": "Wiele sieci nazywa się zdecentralizowanymi, ale ktoś pośrodku nadal może wyłączyć społeczność.",
+    "supporting": "Wiele sieci nazywa się zdecentralizowanymi, ale ktoś pośrodku nadal może wyłączyć społeczność. To nie jest odporność na cenzurę.",
     "approaches": {
       "federated": {
         "label": "Serwery i przekaźniki",
