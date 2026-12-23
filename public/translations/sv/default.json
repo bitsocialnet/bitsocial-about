@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Servrar och reläer",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tre sammankopplade servrar. Var och en har en strömbrytare för sina egna gemenskaper."
       },
       "blockchain": {
         "label": "Blockkedjebaserad",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Fyra sammankopplade noder, var och en med en strömbrytare. Gemenskaper är bara anslutna genom noderna."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P-gemenskaper"
+        "subtitle": "P2P-gemenskaper",
+        "drawing": "Gemenskaper som är anslutna direkt till varandra."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Avgifter, krediter eller hyra för lagring",
         "bitsocial": "Ingen nätverksavgift per inlägg"
       },
-      "whoHoldsSwitch": {
-        "label": "Vem har strömbrytaren",
-        "federated": "Servrar och reläer",
-        "blockchain": "Noder och appar",
-        "bitsocial": "Bara ägaren, för sin egen gemenskap"
-      },
       "scalingModel": {
         "label": "Fler läsare",
         "federated": "Servrarna betalar för mer trafik",
         "blockchain": "Noder och appar betalar för fler förfrågningar",
         "bitsocial": "Läsarna kan dela på belastningen"
+      },
+      "whoCanTurnOff": {
+        "label": "Vem kan stänga av en gemenskap",
+        "federated": "Servrar och reläer",
+        "blockchain": "Noder och appar",
+        "bitsocial": "Bara dess ägare"
       }
     },
     "result": {
       "benefit": "Fördel",
       "limit": "Begränsning",
       "neutral": "Neutralt"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Gemenskaper som är anslutna direkt till varandra. Var och en har sin egen strömbrytare."
-      },
-      "bluesky": {
-        "alt": "Ett index i mitten med en strömbrytare. Alla gemenskaper är anslutna till det."
-      },
-      "community": "En gemenskap",
-      "farcaster": {
-        "alt": "En app inuti en ring av godkända servrar, alla med strömbrytare. Varje gemenskap är ansluten till ringen."
-      },
-      "fediverse": {
-        "alt": "Tre sammankopplade servrar. Var och en har en strömbrytare för sina egna gemenskaper."
-      },
-      "legend": "Den blå strömbrytaren visar vem som kan stänga av en gemenskap.",
-      "nostr": {
-        "alt": "Tre separata reläer, vart och ett med en strömbrytare. Varje gemenskap är ansluten till två av dem."
-      }
     },
     "docsLinksLabel": "Fullständiga jämförelser i dokumentationen:"
   },

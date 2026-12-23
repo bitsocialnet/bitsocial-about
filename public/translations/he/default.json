@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "שרתים ושרתי ממסר",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "שלושה שרתים מקושרים. לכל אחד יש שאלטר לקהילות שלו."
       },
       "blockchain": {
         "label": "מבוסס על בלוקצ'ין",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "ארבעה צמתים מקושרים, לכל אחד יש שאלטר. הקהילות מתחברות רק דרך הצמתים."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "קהילות עמית לעמית"
+        "subtitle": "קהילות עמית לעמית",
+        "drawing": "קהילות שמחוברות ישירות זו לזו."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "עמלות, נקודות זכות או שכירת שטח אחסון",
         "bitsocial": "אין עמלת רשת לכל פוסט"
       },
-      "whoHoldsSwitch": {
-        "label": "השאלטר אצל",
-        "federated": "שרתים ושרתי ממסר",
-        "blockchain": "צמתים ואפליקציות",
-        "bitsocial": "רק הבעלים, לקהילה שלו"
-      },
       "scalingModel": {
         "label": "יותר קוראים",
         "federated": "השרתים משלמים על יותר תעבורה",
         "blockchain": "הצמתים והאפליקציות משלמים על יותר שאילתות",
         "bitsocial": "הקוראים יכולים לחלוק בעומס"
+      },
+      "whoCanTurnOff": {
+        "label": "מי יכול לכבות קהילה",
+        "federated": "שרתים ושרתי ממסר",
+        "blockchain": "צמתים ואפליקציות",
+        "bitsocial": "רק הבעלים שלה"
       }
     },
     "result": {
       "benefit": "יתרון",
       "limit": "מגבלה",
       "neutral": "ניטרלי"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "קהילות שמחוברות ישירות זו לזו. לכל אחת יש שאלטר משלה."
-      },
-      "bluesky": {
-        "alt": "אינדקס אחד באמצע, עם שאלטר. כל הקהילות מתחברות אליו."
-      },
-      "community": "קהילה",
-      "farcaster": {
-        "alt": "אפליקציה אחת בתוך טבעת של שרתים מאושרים, לכולם יש שאלטר. כל קהילה מתחברת לטבעת."
-      },
-      "fediverse": {
-        "alt": "שלושה שרתים מקושרים. לכל אחד יש שאלטר לקהילות שלו."
-      },
-      "legend": "השאלטר הכחול מסמן את מי שיכול לכבות קהילה.",
-      "nostr": {
-        "alt": "שלושה שרתי ממסר נפרדים, לכל אחד שאלטר. כל קהילה מתחברת לשניים מהם."
-      }
     },
     "docsLinksLabel": "ההשוואות המלאות בתיעוד:"
   },

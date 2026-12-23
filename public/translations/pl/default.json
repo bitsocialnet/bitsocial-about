@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Serwery i przekaźniki",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Trzy połączone serwery. Każdy ma wyłącznik dla własnych społeczności."
       },
       "blockchain": {
         "label": "Oparte na blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Cztery połączone węzły, każdy z wyłącznikiem. Społeczności łączą się tylko przez te węzły."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Społeczności P2P"
+        "subtitle": "Społeczności P2P",
+        "drawing": "Społeczności połączone bezpośrednio ze sobą."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Opłaty, kredyty lub wynajem przestrzeni",
         "bitsocial": "Bez opłaty sieciowej za wpis"
       },
-      "whoHoldsSwitch": {
-        "label": "Kto ma wyłącznik",
-        "federated": "Serwery i przekaźniki",
-        "blockchain": "Węzły i aplikacje",
-        "bitsocial": "Tylko właściciel, w swojej społeczności"
-      },
       "scalingModel": {
         "label": "Więcej czytelników",
         "federated": "Serwery płacą za większy ruch",
         "blockchain": "Węzły i aplikacje płacą za więcej zapytań",
         "bitsocial": "Czytelnicy mogą rozłożyć obciążenie"
+      },
+      "whoCanTurnOff": {
+        "label": "Kto może wyłączyć społeczność",
+        "federated": "Serwery i przekaźniki",
+        "blockchain": "Węzły i aplikacje",
+        "bitsocial": "Tylko jej właściciel"
       }
     },
     "result": {
       "benefit": "Zaleta",
       "limit": "Ograniczenie",
       "neutral": "Neutralne"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Społeczności połączone bezpośrednio ze sobą. Każda ma własny wyłącznik."
-      },
-      "bluesky": {
-        "alt": "Jeden indeks pośrodku, z wyłącznikiem. Łączą się z nim wszystkie społeczności."
-      },
-      "community": "Społeczność",
-      "farcaster": {
-        "alt": "Jedna aplikacja w pierścieniu zatwierdzonych serwerów, wszystkie z wyłącznikami. Każda społeczność łączy się z pierścieniem."
-      },
-      "fediverse": {
-        "alt": "Trzy połączone serwery. Każdy ma wyłącznik dla własnych społeczności."
-      },
-      "legend": "Niebieski wyłącznik wskazuje, kto może wyłączyć społeczność.",
-      "nostr": {
-        "alt": "Trzy osobne przekaźniki, każdy z wyłącznikiem. Każda społeczność łączy się z dwoma z nich."
-      }
     },
     "docsLinksLabel": "Pełne porównania w dokumentacji:"
   },

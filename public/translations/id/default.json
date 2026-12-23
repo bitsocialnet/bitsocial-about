@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Server dan relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tiga server yang saling terhubung. Masing-masing punya saklar untuk komunitasnya sendiri."
       },
       "blockchain": {
         "label": "Berbasis blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Empat node yang saling terhubung, masing-masing punya saklar. Komunitas hanya terhubung melalui node-node itu."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Komunitas P2P"
+        "subtitle": "Komunitas P2P",
+        "drawing": "Komunitas yang terhubung langsung satu sama lain."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Biaya, kredit, atau sewa penyimpanan",
         "bitsocial": "Tanpa biaya jaringan per postingan"
       },
-      "whoHoldsSwitch": {
-        "label": "Pemegang saklar",
-        "federated": "Server dan relay",
-        "blockchain": "Node dan aplikasi",
-        "bitsocial": "Hanya pemilik, untuk komunitasnya sendiri"
-      },
       "scalingModel": {
         "label": "Lebih banyak pembaca",
         "federated": "Server menanggung biaya lalu lintas tambahan",
         "blockchain": "Node dan aplikasi menanggung biaya permintaan tambahan",
         "bitsocial": "Pembaca bisa berbagi beban"
+      },
+      "whoCanTurnOff": {
+        "label": "Siapa yang bisa mematikan komunitas",
+        "federated": "Server dan relay",
+        "blockchain": "Node dan aplikasi",
+        "bitsocial": "Hanya pemiliknya"
       }
     },
     "result": {
       "benefit": "Keunggulan",
       "limit": "Keterbatasan",
       "neutral": "Netral"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Komunitas yang terhubung langsung satu sama lain. Masing-masing punya saklar sendiri."
-      },
-      "bluesky": {
-        "alt": "Satu indeks di tengah dengan sebuah saklar. Semua komunitas terhubung ke sana."
-      },
-      "community": "Sebuah komunitas",
-      "farcaster": {
-        "alt": "Satu aplikasi di dalam lingkaran server yang disetujui, semuanya punya saklar. Setiap komunitas terhubung ke lingkaran itu."
-      },
-      "fediverse": {
-        "alt": "Tiga server yang saling terhubung. Masing-masing punya saklar untuk komunitasnya sendiri."
-      },
-      "legend": "Saklar biru menandai siapa yang bisa mematikan sebuah komunitas.",
-      "nostr": {
-        "alt": "Tiga relay terpisah, masing-masing dengan saklar. Setiap komunitas terhubung ke dua di antaranya."
-      }
     },
     "docsLinksLabel": "Perbandingan lengkap di dokumentasi:"
   },

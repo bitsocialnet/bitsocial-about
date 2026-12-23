@@ -69,29 +69,28 @@ export function Avatar({ x, y, r = 16, accent = false }: Point & { r?: number; a
   );
 }
 
-export function People({ x, y, scale = 1 }: Point & { scale?: number }) {
+export function People({ x, y, scale = 1, color }: Point & { scale?: number; color?: string }) {
   const size = 39 * scale;
-  return <UsersRound x={x - size / 2} y={y - size / 2} size={size} strokeWidth={1.35} />;
-}
-
-export function Community({ x, y, r = 12 }: Point & { r?: number }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle r={r} fill={face} stroke={frame} strokeWidth={1.5} />
-      <People x={0} y={0} scale={r / 28} />
-    </g>
+    <UsersRound x={x - size / 2} y={y - size / 2} size={size} color={color} strokeWidth={1.35} />
   );
 }
 
-export function PowerSwitch({ x, y, r }: Point & { r: number }) {
+export function Community({
+  x,
+  y,
+  r = 12,
+  accent = false,
+}: Point & { r?: number; accent?: boolean }) {
   return (
-    <g transform={`translate(${x} ${y})`} stroke={signal}>
-      <circle r={r} fill={tint} strokeWidth={1.5} />
-      <path
-        d="M-5.5 -4.5a7.5 7.5 0 1 0 11 0M0 -8.5V0"
-        transform={`scale(${r / 16})`}
-        strokeWidth={28 / r}
+    <g transform={`translate(${x} ${y})`}>
+      <circle
+        r={r}
+        fill={accent ? tint : face}
+        stroke={accent ? signal : frame}
+        strokeWidth={1.5}
       />
+      <People x={0} y={0} scale={r / 28} color={accent ? signal : undefined} />
     </g>
   );
 }

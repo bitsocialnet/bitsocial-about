@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Servere și relee",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Trei servere legate între ele. Fiecare are un întrerupător pentru propriile comunități."
       },
       "blockchain": {
         "label": "Bazat pe blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Patru noduri legate între ele, fiecare cu un întrerupător. Comunitățile se conectează doar prin noduri."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Comunități P2P"
+        "subtitle": "Comunități P2P",
+        "drawing": "Comunități conectate direct între ele."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Taxe, credite sau chirie pentru stocare",
         "bitsocial": "Fără taxă de rețea per postare"
       },
-      "whoHoldsSwitch": {
-        "label": "Cine are întrerupătorul",
-        "federated": "Servere și relee",
-        "blockchain": "Noduri și aplicații",
-        "bitsocial": "Doar proprietarul, pentru comunitatea lui"
-      },
       "scalingModel": {
         "label": "Mai mulți cititori",
         "federated": "Serverele plătesc pentru mai mult trafic",
         "blockchain": "Nodurile și aplicațiile plătesc pentru mai multe cereri",
         "bitsocial": "Cititorii pot împărți sarcina"
+      },
+      "whoCanTurnOff": {
+        "label": "Cine poate opri o comunitate",
+        "federated": "Servere și relee",
+        "blockchain": "Noduri și aplicații",
+        "bitsocial": "Doar proprietarul ei"
       }
     },
     "result": {
       "benefit": "Avantaj",
       "limit": "Limitare",
       "neutral": "Neutru"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Comunități conectate direct între ele. Fiecare are propriul întrerupător."
-      },
-      "bluesky": {
-        "alt": "Un singur index la mijloc, cu un întrerupător. Toate comunitățile se conectează la el."
-      },
-      "community": "O comunitate",
-      "farcaster": {
-        "alt": "O aplicație în interiorul unui inel de servere aprobate, toate cu întrerupătoare. Fiecare comunitate se conectează la inel."
-      },
-      "fediverse": {
-        "alt": "Trei servere legate între ele. Fiecare are un întrerupător pentru propriile comunități."
-      },
-      "legend": "Întrerupătorul albastru arată cine poate opri o comunitate.",
-      "nostr": {
-        "alt": "Trei relee separate, fiecare cu un întrerupător. Fiecare comunitate se conectează la două dintre ele."
-      }
     },
     "docsLinksLabel": "Comparații complete în documentație:"
   },

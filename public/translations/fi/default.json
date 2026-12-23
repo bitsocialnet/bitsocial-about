@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Palvelimet ja välityspalvelimet",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Kolme toisiinsa liitettyä palvelinta. Jokaisella on katkaisin omille yhteisöilleen."
       },
       "blockchain": {
         "label": "Blockchain-pohjainen",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Neljä toisiinsa liitettyä solmua, joilla kaikilla on katkaisin. Yhteisöt ovat yhteydessä vain solmujen kautta."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P-yhteisöt"
+        "subtitle": "P2P-yhteisöt",
+        "drawing": "Suoraan toisiinsa yhdistettyjä yhteisöjä."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Maksut, krediitit tai tallennustilan vuokra",
         "bitsocial": "Ei julkaisukohtaista verkkomaksua"
       },
-      "whoHoldsSwitch": {
-        "label": "Katkaisimen haltija",
-        "federated": "Palvelimet ja välityspalvelimet",
-        "blockchain": "Solmut ja sovellukset",
-        "bitsocial": "Vain omistaja, omassa yhteisössään"
-      },
       "scalingModel": {
         "label": "Enemmän lukijoita",
         "federated": "Palvelimet maksavat kasvavasta liikenteestä",
         "blockchain": "Solmut ja sovellukset maksavat lisääntyvistä kyselyistä",
         "bitsocial": "Lukijat voivat jakaa kuormaa"
+      },
+      "whoCanTurnOff": {
+        "label": "Kuka voi kytkeä yhteisön pois päältä",
+        "federated": "Palvelimet ja välityspalvelimet",
+        "blockchain": "Solmut ja sovellukset",
+        "bitsocial": "Vain sen omistaja"
       }
     },
     "result": {
       "benefit": "Etu",
       "limit": "Rajoitus",
       "neutral": "Neutraali"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Suoraan toisiinsa yhdistettyjä yhteisöjä. Jokaisella on oma katkaisimensa."
-      },
-      "bluesky": {
-        "alt": "Yksi hakemisto keskellä, ja siinä katkaisin. Kaikki yhteisöt ovat yhteydessä siihen."
-      },
-      "community": "Yhteisö",
-      "farcaster": {
-        "alt": "Yksi sovellus hyväksyttyjen palvelinten renkaan keskellä, ja kaikilla on katkaisin. Jokainen yhteisö on yhteydessä renkaaseen."
-      },
-      "fediverse": {
-        "alt": "Kolme toisiinsa liitettyä palvelinta. Jokaisella on katkaisin omille yhteisöilleen."
-      },
-      "legend": "Sininen katkaisin osoittaa, kuka voi kytkeä yhteisön pois päältä.",
-      "nostr": {
-        "alt": "Kolme erillistä relettä, joista jokaisessa on katkaisin. Jokainen yhteisö on yhteydessä kahteen niistä."
-      }
     },
     "docsLinksLabel": "Täydet vertailut dokumentaatiossa:"
   },

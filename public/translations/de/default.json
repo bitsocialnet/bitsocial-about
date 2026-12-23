@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Server & Relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Drei verbundene Server. Jeder hat einen Schalter für seine eigenen Communitys."
       },
       "blockchain": {
         "label": "Blockchain-basiert",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Vier verbundene Knoten, jeder mit einem Schalter. Communitys sind nur über die Knoten verbunden."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P-Communitys"
+        "subtitle": "P2P-Communitys",
+        "drawing": "Direkt miteinander verbundene Communitys."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Gebühren, Guthaben oder Speichermiete",
         "bitsocial": "Keine Netzwerkgebühr pro Beitrag"
       },
-      "whoHoldsSwitch": {
-        "label": "Wer den Schalter hat",
-        "federated": "Server und Relays",
-        "blockchain": "Knoten und Apps",
-        "bitsocial": "Nur der Eigentümer, für seine eigene Community"
-      },
       "scalingModel": {
         "label": "Mehr Leser",
         "federated": "Server zahlen für mehr Datenverkehr",
         "blockchain": "Knoten und Apps zahlen für mehr Anfragen",
         "bitsocial": "Leser können die Last verteilen"
+      },
+      "whoCanTurnOff": {
+        "label": "Wer eine Community abschalten kann",
+        "federated": "Server und Relays",
+        "blockchain": "Knoten und Apps",
+        "bitsocial": "Nur ihr Eigentümer"
       }
     },
     "result": {
       "benefit": "Vorteil",
       "limit": "Einschränkung",
       "neutral": "Neutral"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Direkt miteinander verbundene Communitys. Jede hat ihren eigenen Schalter."
-      },
-      "bluesky": {
-        "alt": "Ein Index in der Mitte mit einem Schalter. Alle Communitys sind mit ihm verbunden."
-      },
-      "community": "Eine Community",
-      "farcaster": {
-        "alt": "Eine App in einem Ring zugelassener Server, alle mit Schaltern. Jede Community ist mit dem Ring verbunden."
-      },
-      "fediverse": {
-        "alt": "Drei verbundene Server. Jeder hat einen Schalter für seine eigenen Communitys."
-      },
-      "legend": "Der blaue Schalter markiert, wer eine Community abschalten kann.",
-      "nostr": {
-        "alt": "Drei getrennte Relays, jedes mit einem Schalter. Jede Community ist mit zweien davon verbunden."
-      }
     },
     "docsLinksLabel": "Vollständige Vergleiche in der Dokumentation:"
   },

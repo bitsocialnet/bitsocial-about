@@ -19,7 +19,7 @@ test.describe("without JavaScript", () => {
     }
   });
 
-  test("shows who can turn a community off on every network without scrolling sideways", async ({
+  test("draws how each approach connects communities without scrolling sideways", async ({
     page,
   }) => {
     for (const { lang, width } of [
@@ -29,10 +29,16 @@ test.describe("without JavaScript", () => {
     ]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/?lang=${lang}#decentralized`);
-      const networks = page.locator("[data-network]");
-      await expect(networks).toHaveCount(5);
-      for (const network of await networks.all()) {
-        await expect(network.getByRole("img")).toHaveAccessibleName(/\S/);
+      const section = page.locator("section", { has: page.locator("#decentralized") });
+      for (const card of await section.locator("details").all()) {
+        if ((await card.isVisible()) && (await card.getAttribute("open")) === null) {
+          await card.locator("summary").click();
+        }
+      }
+      const drawings = section.getByRole("img");
+      await expect(drawings).toHaveCount(3);
+      for (const drawing of await drawings.all()) {
+        await expect(drawing).toHaveAccessibleName(/\S/);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     }

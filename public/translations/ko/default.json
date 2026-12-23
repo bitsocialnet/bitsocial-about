@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "서버와 릴레이",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "서로 연결된 서버 세 대. 저마다 자기 커뮤니티를 끄는 스위치가 있습니다."
       },
       "blockchain": {
         "label": "블록체인 기반",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "서로 연결된 노드 네 개. 저마다 스위치가 있습니다. 커뮤니티는 이 노드들을 통해서만 연결됩니다."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P 커뮤니티"
+        "subtitle": "P2P 커뮤니티",
+        "drawing": "서로 직접 연결된 커뮤니티들."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "수수료, 크레딧 또는 저장 공간 대여료",
         "bitsocial": "게시물당 네트워크 수수료 없음"
       },
-      "whoHoldsSwitch": {
-        "label": "스위치를 쥔 쪽",
-        "federated": "서버와 릴레이",
-        "blockchain": "노드와 앱",
-        "bitsocial": "소유자만, 자기 커뮤니티에 한해"
-      },
       "scalingModel": {
         "label": "독자가 늘어나면",
         "federated": "늘어난 트래픽 비용을 서버가 부담",
         "blockchain": "늘어난 요청 비용을 노드와 앱이 부담",
         "bitsocial": "독자가 부하를 나눌 수 있음"
+      },
+      "whoCanTurnOff": {
+        "label": "커뮤니티를 끌 수 있는 쪽",
+        "federated": "서버와 릴레이",
+        "blockchain": "노드와 앱",
+        "bitsocial": "해당 커뮤니티 소유자만"
       }
     },
     "result": {
       "benefit": "장점",
       "limit": "제약",
       "neutral": "중립"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "서로 직접 연결된 커뮤니티들. 저마다 자기 스위치가 있습니다."
-      },
-      "bluesky": {
-        "alt": "가운데에 스위치가 달린 색인 하나. 모든 커뮤니티가 여기에 연결됩니다."
-      },
-      "community": "커뮤니티",
-      "farcaster": {
-        "alt": "승인된 서버들이 이룬 고리 안에 앱 하나가 있고, 모두 스위치가 있습니다. 각 커뮤니티는 고리에 연결됩니다."
-      },
-      "fediverse": {
-        "alt": "서로 연결된 서버 세 대. 저마다 자기 커뮤니티를 끄는 스위치가 있습니다."
-      },
-      "legend": "파란 스위치는 커뮤니티를 끌 수 있는 쪽을 나타냅니다.",
-      "nostr": {
-        "alt": "서로 떨어진 릴레이 세 개에 각각 스위치가 있습니다. 각 커뮤니티는 그중 두 곳에 연결됩니다."
-      }
     },
     "docsLinksLabel": "문서의 전체 비교:"
   },

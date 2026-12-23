@@ -1,4 +1,9 @@
 import {
+  BlockchainFigure,
+  FederatedFigure,
+  PeerToPeerCommunitiesFigure,
+} from "@/components/concept-figures/approach-figures";
+import {
   BrowserNodeFigure,
   BrowserUnstoppableFigure,
 } from "@/components/concept-figures/browser-figures";
@@ -22,13 +27,6 @@ import {
   CommunityRulesFigure,
   TextOnlyFigure,
 } from "@/components/concept-figures/moderation-figures";
-import {
-  BitsocialFigure,
-  BlueskyFigure,
-  FarcasterFigure,
-  FediverseFigure,
-  NostrFigure,
-} from "@/components/concept-figures/network-figures";
 import {
   OneRulebookFigure,
   RentedIdentityFigure,
@@ -56,11 +54,9 @@ const FIGURES = {
   "plan-chain": [PlanChainFigure, "0 0 400 220"],
   "plan-providers": [PlanProvidersFigure, "0 0 400 220"],
   "plan-all": [PlanAllFigure, "0 0 400 220"],
-  "network-fediverse": [FediverseFigure, "0 0 240 160"],
-  "network-bluesky": [BlueskyFigure, "0 0 240 160"],
-  "network-nostr": [NostrFigure, "0 0 240 160"],
-  "network-farcaster": [FarcasterFigure, "0 0 240 160"],
-  "network-bitsocial": [BitsocialFigure, "0 0 240 160"],
+  "approach-federated": [FederatedFigure, "0 0 320 144"],
+  "approach-blockchain": [BlockchainFigure, "0 0 320 144"],
+  "approach-bitsocial": [PeerToPeerCommunitiesFigure, "0 0 320 144"],
 } as const;
 
 export type ConceptFigureId = keyof typeof FIGURES;

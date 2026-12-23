@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Sunucular ve aktarıcılar",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Birbirine bağlı üç sunucu. Her birinin kendi toplulukları için bir şalteri var."
       },
       "blockchain": {
         "label": "Blockchain tabanlı",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Birbirine bağlı dört düğüm, her birinin şalteri var. Topluluklar yalnızca düğümler üzerinden bağlanıyor."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Eşler arası topluluklar"
+        "subtitle": "Eşler arası topluluklar",
+        "drawing": "Birbirine doğrudan bağlı topluluklar."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Ücret, kredi veya depolama kirası",
         "bitsocial": "Gönderi başına ağ ücreti yok"
       },
-      "whoHoldsSwitch": {
-        "label": "Şalter kimde",
-        "federated": "Sunucularda ve aktarıcılarda",
-        "blockchain": "Düğümlerde ve uygulamalarda",
-        "bitsocial": "Yalnızca sahibinde, kendi topluluğu için"
-      },
       "scalingModel": {
         "label": "Okur sayısı arttıkça",
         "federated": "Sunucular artan trafiğin bedelini öder",
         "blockchain": "Düğümler ve uygulamalar artan sorguların bedelini öder",
         "bitsocial": "Okurlar yükü paylaşabilir"
+      },
+      "whoCanTurnOff": {
+        "label": "Bir topluluğu kim kapatabilir",
+        "federated": "Sunucular ve aktarıcılar",
+        "blockchain": "Düğümler ve uygulamalar",
+        "bitsocial": "Yalnızca sahibi"
       }
     },
     "result": {
       "benefit": "Avantaj",
       "limit": "Kısıtlama",
       "neutral": "Nötr"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Birbirine doğrudan bağlı topluluklar. Her birinin kendi şalteri var."
-      },
-      "bluesky": {
-        "alt": "Ortada şalteri olan tek bir dizin. Bütün topluluklar ona bağlanıyor."
-      },
-      "community": "Bir topluluk",
-      "farcaster": {
-        "alt": "Onaylı sunuculardan oluşan bir halkanın içinde tek bir uygulama, hepsinin şalteri var. Her topluluk halkaya bağlanıyor."
-      },
-      "fediverse": {
-        "alt": "Birbirine bağlı üç sunucu. Her birinin kendi toplulukları için bir şalteri var."
-      },
-      "legend": "Mavi şalter, bir topluluğu kapatabilecek olanları gösterir.",
-      "nostr": {
-        "alt": "Her birinin şalteri olan üç ayrı relay. Her topluluk bunlardan ikisine bağlanıyor."
-      }
     },
     "docsLinksLabel": "Belgelerdeki tam karşılaştırmalar:"
   },

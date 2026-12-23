@@ -13,7 +13,7 @@ import {
 } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import NetworkComparison from "@/components/network-comparison";
+import ConceptFigure from "@/components/concept-figure";
 import { COMPARISON_DOCS } from "@/lib/docs-links";
 import { useIsHydrated } from "@/lib/initial-render";
 import { loadGsap, type TweenLike } from "@/lib/motion-runtime";
@@ -21,10 +21,10 @@ import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 type Result = "benefit" | "limit" | "neutral";
 type ApproachId = "federated" | "blockchain" | "bitsocial";
-type Approach = { id: ApproachId; label: string; subtitle: string };
+type Approach = { id: ApproachId; label: string; subtitle: string; drawing: string };
 
 const ROW_KEYS = [
-  "whoHoldsSwitch",
+  "whoCanTurnOff",
   "selfHostingCost",
   "scalingModel",
   "customAntiSpam",
@@ -32,7 +32,7 @@ const ROW_KEYS = [
 ] as const;
 type RowKey = (typeof ROW_KEYS)[number];
 const OVERVIEW_RESULTS: Record<RowKey, Record<ApproachId, Result>> = {
-  whoHoldsSwitch: { federated: "limit", blockchain: "limit", bitsocial: "benefit" },
+  whoCanTurnOff: { federated: "limit", blockchain: "limit", bitsocial: "benefit" },
   selfHostingCost: { federated: "limit", blockchain: "neutral", bitsocial: "benefit" },
   scalingModel: { federated: "limit", blockchain: "limit", bitsocial: "benefit" },
   // Elsewhere this is mostly set for a whole server or chain, not chosen by each community.
@@ -52,16 +52,19 @@ function useSanctuaryComparisonData(t: TFunction) {
         id: "federated",
         label: t("sanctuary.approaches.federated.label"),
         subtitle: t("sanctuary.approaches.federated.subtitle"),
+        drawing: t("sanctuary.approaches.federated.drawing"),
       },
       {
         id: "blockchain",
         label: t("sanctuary.approaches.blockchain.label"),
         subtitle: t("sanctuary.approaches.blockchain.subtitle"),
+        drawing: t("sanctuary.approaches.blockchain.drawing"),
       },
       {
         id: "bitsocial",
         label: t("sanctuary.approaches.bitsocial.label"),
         subtitle: t("sanctuary.approaches.bitsocial.subtitle"),
+        drawing: t("sanctuary.approaches.bitsocial.drawing"),
       },
     ];
 
@@ -132,15 +135,16 @@ const ComparisonCard = memo(function ComparisonCard({
 }) {
   return (
     <div
-      className={`glass-card p-5 md:p-7 h-full [overflow-wrap:anywhere] ${
+      className={`glass-card h-full overflow-hidden [overflow-wrap:anywhere] ${
         isBitsocial ? "border !border-blue-glow shadow-[0_0_28px_rgba(37,99,235,0.28)]" : ""
       }`}
     >
-      <div className="mb-4 pb-3 border-b border-[var(--glass-border-subtle)]">
+      <ConceptFigure id={`approach-${approach.id}`} label={approach.drawing} />
+      <div className="p-5 md:p-7 md:pt-5">
         <h3 className="text-base md:text-lg font-display font-semibold">{approach.label}</h3>
-        <p className="text-xs text-muted-foreground">{approach.subtitle}</p>
+        <p className="mb-4 text-xs text-muted-foreground">{approach.subtitle}</p>
+        <ComparisonValues approach={approach} rows={rows} />
       </div>
-      <ComparisonValues approach={approach} rows={rows} />
     </div>
   );
 });
@@ -175,7 +179,12 @@ const NoJsMobileComparisonList = memo(function NoJsMobileComparisonList({
               <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/60" />
             </summary>
 
-            <div className="border-t border-[var(--glass-border-subtle)] px-5 pb-5 pt-4">
+            <ConceptFigure
+              id={`approach-${approach.id}`}
+              label={approach.drawing}
+              className="border-t"
+            />
+            <div className="px-5 pb-5 pt-4">
               <ComparisonValues approach={approach} rows={rows} />
             </div>
           </details>
@@ -669,16 +678,6 @@ export default function SanctuaryCommunication() {
         >
           {t("sanctuary.supporting")}
         </m.p>
-
-        <m.div
-          initial={hydrated ? { y: 20 } : false}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mb-10"
-        >
-          <NetworkComparison />
-        </m.div>
 
         {hydrated ? (
           <div className="md:hidden">

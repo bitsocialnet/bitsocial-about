@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Servere og reléer",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tre sammenkoblede servere. Hver har en bryter for sine egne fellesskap."
       },
       "blockchain": {
         "label": "Blockchain-basert",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Fire sammenkoblede noder, hver med en bryter. Fellesskap er bare koblet sammen gjennom nodene."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P-fellesskap"
+        "subtitle": "P2P-fellesskap",
+        "drawing": "Fellesskap som er koblet direkte til hverandre."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Gebyrer, kreditter eller leie av lagringsplass",
         "bitsocial": "Ingen nettverksavgift per innlegg"
       },
-      "whoHoldsSwitch": {
-        "label": "Hvem har strømbryteren",
-        "federated": "Servere og reléer",
-        "blockchain": "Noder og apper",
-        "bitsocial": "Bare eieren, for sitt eget fellesskap"
-      },
       "scalingModel": {
         "label": "Flere lesere",
         "federated": "Serverne betaler for mer trafikk",
         "blockchain": "Noder og apper betaler for flere forespørsler",
         "bitsocial": "Leserne kan dele på belastningen"
+      },
+      "whoCanTurnOff": {
+        "label": "Hvem kan slå av et fellesskap",
+        "federated": "Servere og reléer",
+        "blockchain": "Noder og apper",
+        "bitsocial": "Bare eieren"
       }
     },
     "result": {
       "benefit": "Fordel",
       "limit": "Begrensning",
       "neutral": "Nøytral"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Fellesskap som er koblet direkte til hverandre. Hvert har sin egen bryter."
-      },
-      "bluesky": {
-        "alt": "Én indeks i midten med en bryter. Alle fellesskap er koblet til den."
-      },
-      "community": "Et fellesskap",
-      "farcaster": {
-        "alt": "Én app inne i en ring av godkjente servere, alle med brytere. Hvert fellesskap er koblet til ringen."
-      },
-      "fediverse": {
-        "alt": "Tre sammenkoblede servere. Hver har en bryter for sine egne fellesskap."
-      },
-      "legend": "Den blå strømbryteren viser hvem som kan slå av et fellesskap.",
-      "nostr": {
-        "alt": "Tre separate reléer, hvert med en bryter. Hvert fellesskap er koblet til to av dem."
-      }
     },
     "docsLinksLabel": "Fullstendige sammenligninger i dokumentasjonen:"
   },

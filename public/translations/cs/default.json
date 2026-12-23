@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Servery a relay servery",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tři propojené servery. Každý má vypínač pro své komunity."
       },
       "blockchain": {
         "label": "Založeno na blockchainu",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Čtyři propojené uzly, každý s vypínačem. Komunity se spojují jen přes tyto uzly."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P komunity"
+        "subtitle": "P2P komunity",
+        "drawing": "Komunity propojené přímo mezi sebou."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Poplatky, kredity nebo pronájem úložiště",
         "bitsocial": "Žádný síťový poplatek za příspěvek"
       },
-      "whoHoldsSwitch": {
-        "label": "Kdo má vypínač",
-        "federated": "Servery a relay servery",
-        "blockchain": "Uzly a aplikace",
-        "bitsocial": "Jen vlastník, a to u své komunity"
-      },
       "scalingModel": {
         "label": "Více čtenářů",
         "federated": "Servery platí za větší provoz",
         "blockchain": "Uzly a aplikace platí za více dotazů",
         "bitsocial": "Čtenáři si mohou rozdělit zátěž"
+      },
+      "whoCanTurnOff": {
+        "label": "Kdo může komunitu vypnout",
+        "federated": "Servery a relay servery",
+        "blockchain": "Uzly a aplikace",
+        "bitsocial": "Jen její vlastník"
       }
     },
     "result": {
       "benefit": "Výhoda",
       "limit": "Omezení",
       "neutral": "Neutrální"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Komunity propojené přímo mezi sebou. Každá má vlastní vypínač."
-      },
-      "bluesky": {
-        "alt": "Jeden index uprostřed s vypínačem. Připojují se k němu všechny komunity."
-      },
-      "community": "Komunita",
-      "farcaster": {
-        "alt": "Jedna aplikace uvnitř kruhu schválených serverů, všechny s vypínači. Každá komunita se připojuje ke kruhu."
-      },
-      "fediverse": {
-        "alt": "Tři propojené servery. Každý má vypínač pro své komunity."
-      },
-      "legend": "Modrý vypínač označuje toho, kdo může komunitu vypnout.",
-      "nostr": {
-        "alt": "Tři samostatné relay servery, každý s vypínačem. Každá komunita se připojuje ke dvěma z nich."
-      }
     },
     "docsLinksLabel": "Úplná srovnání v dokumentaci:"
   },

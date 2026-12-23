@@ -144,15 +144,18 @@
     "approaches": {
       "federated": {
         "label": "Servers & relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Three linked servers. Each has a switch for its own communities."
       },
       "blockchain": {
         "label": "Blockchain-based",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Four linked nodes, each with a switch. Communities connect only through the nodes."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Peer-to-peer communities"
+        "subtitle": "Peer-to-peer communities",
+        "drawing": "Communities connected directly to each other."
       }
     },
     "rows": {
@@ -174,42 +177,23 @@
         "blockchain": "Fees, credits or storage rent",
         "bitsocial": "No network fee per post"
       },
-      "whoHoldsSwitch": {
-        "label": "Who holds the switch",
-        "federated": "Servers and relays",
-        "blockchain": "Nodes and apps",
-        "bitsocial": "Only the owner, for their own community"
-      },
       "scalingModel": {
         "label": "More readers",
         "federated": "Servers pay for more traffic",
         "blockchain": "Nodes and apps pay for more queries",
         "bitsocial": "Readers can share the load"
+      },
+      "whoCanTurnOff": {
+        "label": "Who can turn a community off",
+        "federated": "Servers and relays",
+        "blockchain": "Nodes and apps",
+        "bitsocial": "Only its owner"
       }
     },
     "result": {
       "benefit": "Advantage",
       "limit": "Limitation",
       "neutral": "Neutral"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Communities connected directly to each other. Each has its own switch."
-      },
-      "bluesky": {
-        "alt": "One index in the middle, with a switch. Every community connects to it."
-      },
-      "community": "A community",
-      "farcaster": {
-        "alt": "One app inside a ring of approved servers, all with switches. Every community connects to the ring."
-      },
-      "fediverse": {
-        "alt": "Three linked servers. Each has a switch for its own communities."
-      },
-      "legend": "The blue switch marks whoever can turn a community off.",
-      "nostr": {
-        "alt": "Three separate relays, each with a switch. Every community connects to two of them."
-      }
     },
     "docsLinksLabel": "Full comparisons in the docs:"
   },

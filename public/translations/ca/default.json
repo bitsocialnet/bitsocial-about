@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Servidors i relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tres servidors enllaçats. Cadascun té un interruptor per a les seves comunitats."
       },
       "blockchain": {
         "label": "Basat en blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Quatre nodes enllaçats, cadascun amb un interruptor. Les comunitats només es connecten a través dels nodes."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Comunitats P2P"
+        "subtitle": "Comunitats P2P",
+        "drawing": "Comunitats connectades directament entre elles."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Comissions, crèdits o lloguer d’espai",
         "bitsocial": "Cap comissió de xarxa per publicació"
       },
-      "whoHoldsSwitch": {
-        "label": "Qui té l’interruptor",
-        "federated": "Servidors i relays",
-        "blockchain": "Nodes i aplicacions",
-        "bitsocial": "Només el propietari, per a la seva comunitat"
-      },
       "scalingModel": {
         "label": "Més lectors",
         "federated": "Els servidors paguen més trànsit",
         "blockchain": "Els nodes i les aplicacions paguen més consultes",
         "bitsocial": "Els lectors poden repartir-se la càrrega"
+      },
+      "whoCanTurnOff": {
+        "label": "Qui pot apagar una comunitat",
+        "federated": "Servidors i relays",
+        "blockchain": "Nodes i aplicacions",
+        "bitsocial": "Només el seu propietari"
       }
     },
     "result": {
       "benefit": "Avantatge",
       "limit": "Limitació",
       "neutral": "Neutre"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Comunitats connectades directament entre elles. Cadascuna té el seu interruptor."
-      },
-      "bluesky": {
-        "alt": "Un sol índex al mig, amb un interruptor. Totes les comunitats s’hi connecten."
-      },
-      "community": "Una comunitat",
-      "farcaster": {
-        "alt": "Una app dins d’un anell de servidors autoritzats, tots amb interruptor. Cada comunitat es connecta a l’anell."
-      },
-      "fediverse": {
-        "alt": "Tres servidors enllaçats. Cadascun té un interruptor per a les seves comunitats."
-      },
-      "legend": "L’interruptor blau marca qui pot apagar una comunitat.",
-      "nostr": {
-        "alt": "Tres relays separats, cadascun amb un interruptor. Cada comunitat es connecta a dos."
-      }
     },
     "docsLinksLabel": "Comparacions completes a la documentació:"
   },

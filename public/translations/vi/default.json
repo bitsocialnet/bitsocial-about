@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Máy chủ và relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Ba máy chủ liên kết với nhau. Mỗi máy chủ có một công tắc cho các cộng đồng của mình."
       },
       "blockchain": {
         "label": "Dựa trên blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Bốn nút liên kết với nhau, mỗi nút có một công tắc. Các cộng đồng chỉ kết nối qua các nút này."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Cộng đồng ngang hàng"
+        "subtitle": "Cộng đồng ngang hàng",
+        "drawing": "Các cộng đồng kết nối trực tiếp với nhau."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Phí, tín dụng hoặc tiền thuê dung lượng",
         "bitsocial": "Không tính phí mạng theo bài đăng"
       },
-      "whoHoldsSwitch": {
-        "label": "Ai nắm công tắc",
-        "federated": "Máy chủ và relay",
-        "blockchain": "Các nút và ứng dụng",
-        "bitsocial": "Chỉ chủ sở hữu, với cộng đồng của mình"
-      },
       "scalingModel": {
         "label": "Khi có thêm độc giả",
         "federated": "Máy chủ trả chi phí cho lưu lượng tăng thêm",
         "blockchain": "Nút và ứng dụng trả chi phí cho truy vấn tăng thêm",
         "bitsocial": "Độc giả có thể chia sẻ tải"
+      },
+      "whoCanTurnOff": {
+        "label": "Ai có thể tắt một cộng đồng",
+        "federated": "Máy chủ và relay",
+        "blockchain": "Các nút và ứng dụng",
+        "bitsocial": "Chỉ chủ của cộng đồng đó"
       }
     },
     "result": {
       "benefit": "Ưu điểm",
       "limit": "Hạn chế",
       "neutral": "Trung lập"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Các cộng đồng kết nối trực tiếp với nhau. Mỗi cộng đồng có công tắc riêng."
-      },
-      "bluesky": {
-        "alt": "Một chỉ mục ở giữa, có công tắc. Mọi cộng đồng đều kết nối với nó."
-      },
-      "community": "Một cộng đồng",
-      "farcaster": {
-        "alt": "Một ứng dụng nằm trong vòng các máy chủ được phê duyệt, tất cả đều có công tắc. Mỗi cộng đồng kết nối với vòng này."
-      },
-      "fediverse": {
-        "alt": "Ba máy chủ liên kết với nhau. Mỗi máy chủ có một công tắc cho các cộng đồng của mình."
-      },
-      "legend": "Công tắc màu xanh dương đánh dấu bên có thể tắt một cộng đồng.",
-      "nostr": {
-        "alt": "Ba relay riêng biệt, mỗi relay có một công tắc. Mỗi cộng đồng kết nối với hai relay trong số đó."
-      }
     },
     "docsLinksLabel": "So sánh đầy đủ trong tài liệu:"
   },

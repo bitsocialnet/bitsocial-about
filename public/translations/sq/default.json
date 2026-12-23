@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Serverë dhe relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tre serverë të lidhur. Secili ka një ndërprerës për komunitetet e veta."
       },
       "blockchain": {
         "label": "I bazuar në blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Katër nyja të lidhura, secila me një ndërprerës. Komunitetet lidhen vetëm përmes nyjave."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Komunitete P2P"
+        "subtitle": "Komunitete P2P",
+        "drawing": "Komunitete të lidhura drejtpërdrejt me njëri-tjetrin."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Tarifa, kredite ose qira për hapësirën",
         "bitsocial": "Pa tarifë rrjeti për postim"
       },
-      "whoHoldsSwitch": {
-        "label": "Kush e ka ndërprerësin",
-        "federated": "Serverët dhe relay-t",
-        "blockchain": "Nyjat dhe aplikacionet",
-        "bitsocial": "Vetëm pronari, për komunitetin e vet"
-      },
       "scalingModel": {
         "label": "Më shumë lexues",
         "federated": "Serverët paguajnë për më shumë trafik",
         "blockchain": "Nyjat dhe aplikacionet paguajnë për më shumë kërkesa",
         "bitsocial": "Lexuesit mund të ndajnë ngarkesën"
+      },
+      "whoCanTurnOff": {
+        "label": "Kush mund ta fikë një komunitet",
+        "federated": "Serverët dhe relay-t",
+        "blockchain": "Nyjat dhe aplikacionet",
+        "bitsocial": "Vetëm pronari i tij"
       }
     },
     "result": {
       "benefit": "Përparësi",
       "limit": "Kufizim",
       "neutral": "Asnjanës"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Komunitete të lidhura drejtpërdrejt me njëri-tjetrin. Secili ka ndërprerësin e vet."
-      },
-      "bluesky": {
-        "alt": "Një indeks në mes, me një ndërprerës. Të gjitha komunitetet lidhen me të."
-      },
-      "community": "Një komunitet",
-      "farcaster": {
-        "alt": "Një aplikacion brenda një unaze serverësh të miratuar, të gjithë me ndërprerës. Çdo komunitet lidhet me unazën."
-      },
-      "fediverse": {
-        "alt": "Tre serverë të lidhur. Secili ka një ndërprerës për komunitetet e veta."
-      },
-      "legend": "Ndërprerësi blu tregon kush mund ta fikë një komunitet.",
-      "nostr": {
-        "alt": "Tre relay të ndarë, secili me një ndërprerës. Çdo komunitet lidhet me dy prej tyre."
-      }
     },
     "docsLinksLabel": "Krahasime të plota në dokumentacion:"
   },

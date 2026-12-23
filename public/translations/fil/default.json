@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Mga server at relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tatlong magkakaugnay na server. May switch ang bawat isa para sa sarili nitong mga komunidad."
       },
       "blockchain": {
         "label": "Batay sa blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Apat na magkakaugnay na node, may switch ang bawat isa. Sa mga node lang dumadaan ang koneksiyon ng mga komunidad."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Mga komunidad na P2P"
+        "subtitle": "Mga komunidad na P2P",
+        "drawing": "Mga komunidad na direktang magkakakonekta."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Bayarin, credit o upa sa storage",
         "bitsocial": "Walang bayad sa network kada post"
       },
-      "whoHoldsSwitch": {
-        "label": "May hawak ng switch",
-        "federated": "Mga server at relay",
-        "blockchain": "Mga node at app",
-        "bitsocial": "Ang may-ari lang, para sa sarili niyang komunidad"
-      },
       "scalingModel": {
         "label": "Mas maraming mambabasa",
         "federated": "Mga server ang nagbabayad sa dagdag na trapiko",
         "blockchain": "Mga node at app ang nagbabayad sa dagdag na query",
         "bitsocial": "Puwedeng maghati sa trabaho ang mga mambabasa"
+      },
+      "whoCanTurnOff": {
+        "label": "Sino ang puwedeng mag-off ng komunidad",
+        "federated": "Mga server at relay",
+        "blockchain": "Mga node at app",
+        "bitsocial": "Ang may-ari lang nito"
       }
     },
     "result": {
       "benefit": "Bentahe",
       "limit": "Limitasyon",
       "neutral": "Neutral"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Mga komunidad na direktang magkakakonekta. May sariling switch ang bawat isa."
-      },
-      "bluesky": {
-        "alt": "Isang index sa gitna na may switch. Nakakonekta rito ang lahat ng komunidad."
-      },
-      "community": "Isang komunidad",
-      "farcaster": {
-        "alt": "Isang app sa loob ng bilog ng mga aprobadong server, lahat ay may switch. Nakakonekta ang bawat komunidad sa bilog."
-      },
-      "fediverse": {
-        "alt": "Tatlong magkakaugnay na server. May switch ang bawat isa para sa sarili nitong mga komunidad."
-      },
-      "legend": "Ang asul na switch ang palatandaan ng puwedeng mag-off ng isang komunidad.",
-      "nostr": {
-        "alt": "Tatlong magkakahiwalay na relay, bawat isa ay may switch. Nakakonekta ang bawat komunidad sa dalawa sa mga ito."
-      }
     },
     "docsLinksLabel": "Mga buong paghahambing sa docs:"
   },

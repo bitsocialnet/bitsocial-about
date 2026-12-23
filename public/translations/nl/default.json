@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Servers en relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Drie gekoppelde servers. Elke server heeft een schakelaar voor de eigen community’s."
       },
       "blockchain": {
         "label": "Op blockchain gebaseerd",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Vier gekoppelde knooppunten, elk met een schakelaar. Community’s zijn alleen via de knooppunten verbonden."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P-community’s"
+        "subtitle": "P2P-community’s",
+        "drawing": "Community’s die rechtstreeks met elkaar verbonden zijn."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Kosten, credits of huur van opslagruimte",
         "bitsocial": "Geen netwerkkosten per bericht"
       },
-      "whoHoldsSwitch": {
-        "label": "Wie de schakelaar heeft",
-        "federated": "Servers en relays",
-        "blockchain": "Knooppunten en apps",
-        "bitsocial": "Alleen de eigenaar, voor de eigen community"
-      },
       "scalingModel": {
         "label": "Meer lezers",
         "federated": "Servers betalen voor meer verkeer",
         "blockchain": "Knooppunten en apps betalen voor meer verzoeken",
         "bitsocial": "Lezers kunnen de belasting verdelen"
+      },
+      "whoCanTurnOff": {
+        "label": "Wie een community kan uitzetten",
+        "federated": "Servers en relays",
+        "blockchain": "Knooppunten en apps",
+        "bitsocial": "Alleen de eigenaar"
       }
     },
     "result": {
       "benefit": "Voordeel",
       "limit": "Beperking",
       "neutral": "Neutraal"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Community’s die rechtstreeks met elkaar verbonden zijn. Elke community heeft een eigen schakelaar."
-      },
-      "bluesky": {
-        "alt": "Eén index in het midden, met een schakelaar. Elke community is ermee verbonden."
-      },
-      "community": "Een community",
-      "farcaster": {
-        "alt": "Eén app in een ring van goedgekeurde servers, allemaal met een schakelaar. Elke community is met de ring verbonden."
-      },
-      "fediverse": {
-        "alt": "Drie gekoppelde servers. Elke server heeft een schakelaar voor de eigen community’s."
-      },
-      "legend": "De blauwe schakelaar geeft aan wie een community kan uitzetten.",
-      "nostr": {
-        "alt": "Drie losse relays, elk met een schakelaar. Elke community is met twee ervan verbonden."
-      }
     },
     "docsLinksLabel": "Volledige vergelijkingen in de documentatie:"
   },

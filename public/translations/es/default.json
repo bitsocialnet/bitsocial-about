@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "Servidores y relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tres servidores enlazados. Cada uno tiene un interruptor para sus propias comunidades."
       },
       "blockchain": {
         "label": "Basado en blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Cuatro nodos enlazados, cada uno con un interruptor. Las comunidades solo se conectan a través de los nodos."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Comunidades P2P"
+        "subtitle": "Comunidades P2P",
+        "drawing": "Comunidades conectadas directamente entre sí."
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "Comisiones, créditos o alquiler de espacio",
         "bitsocial": "Sin comisión de red por publicación"
       },
-      "whoHoldsSwitch": {
-        "label": "Quién tiene el interruptor",
-        "federated": "Servidores y relays",
-        "blockchain": "Nodos y aplicaciones",
-        "bitsocial": "Solo el propietario, para su propia comunidad"
-      },
       "scalingModel": {
         "label": "Más lectores",
         "federated": "Los servidores pagan más tráfico",
         "blockchain": "Los nodos y las aplicaciones pagan más consultas",
         "bitsocial": "Los lectores pueden repartir la carga"
+      },
+      "whoCanTurnOff": {
+        "label": "Quién puede apagar una comunidad",
+        "federated": "Servidores y relays",
+        "blockchain": "Nodos y aplicaciones",
+        "bitsocial": "Solo su propietario"
       }
     },
     "result": {
       "benefit": "Ventaja",
       "limit": "Limitación",
       "neutral": "Neutral"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "Comunidades conectadas directamente entre sí. Cada una tiene su propio interruptor."
-      },
-      "bluesky": {
-        "alt": "Un solo índice en el centro, con un interruptor. Todas las comunidades se conectan a él."
-      },
-      "community": "Una comunidad",
-      "farcaster": {
-        "alt": "Una app dentro de un anillo de servidores autorizados, todos con interruptor. Cada comunidad se conecta al anillo."
-      },
-      "fediverse": {
-        "alt": "Tres servidores enlazados. Cada uno tiene un interruptor para sus propias comunidades."
-      },
-      "legend": "El interruptor azul marca quién puede apagar una comunidad.",
-      "nostr": {
-        "alt": "Tres relays separados, cada uno con un interruptor. Cada comunidad se conecta a dos de ellos."
-      }
     },
     "docsLinksLabel": "Comparaciones completas en la documentación:"
   },

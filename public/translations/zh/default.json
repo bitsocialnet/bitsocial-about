@@ -128,15 +128,18 @@
     "approaches": {
       "federated": {
         "label": "服务器与中继",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "三台互联的服务器，各有一个开关，控制自己的社区。"
       },
       "blockchain": {
         "label": "基于区块链",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "四个相连的节点，各有一个开关。社区只能通过这些节点相互连接。"
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "点对点社区"
+        "subtitle": "点对点社区",
+        "drawing": "社区之间直接相连。"
       }
     },
     "rows": {
@@ -158,42 +161,23 @@
         "blockchain": "费用、积分或存储租金",
         "bitsocial": "没有按帖收取的网络费"
       },
-      "whoHoldsSwitch": {
-        "label": "开关在谁手里",
-        "federated": "服务器与中继",
-        "blockchain": "节点和应用",
-        "bitsocial": "只有所有者，且仅限自己的社区"
-      },
       "scalingModel": {
         "label": "读者增多时",
         "federated": "服务器为增加的流量付费",
         "blockchain": "节点和应用为增加的查询付费",
         "bitsocial": "读者可以分担负载"
+      },
+      "whoCanTurnOff": {
+        "label": "谁能关掉社区",
+        "federated": "服务器与中继",
+        "blockchain": "节点和应用",
+        "bitsocial": "只有社区所有者"
       }
     },
     "result": {
       "benefit": "优势",
       "limit": "限制",
       "neutral": "中性"
-    },
-    "networks": {
-      "bitsocial": {
-        "alt": "社区之间直接相连，各有自己的开关。"
-      },
-      "bluesky": {
-        "alt": "中间是一个带开关的索引，所有社区都连接到它。"
-      },
-      "community": "一个社区",
-      "farcaster": {
-        "alt": "一个应用位于一圈获批服务器之中，全都有开关。每个社区都连接到这一圈服务器。"
-      },
-      "fediverse": {
-        "alt": "三台互联的服务器，各有一个开关，控制自己的社区。"
-      },
-      "legend": "蓝色开关表示能关掉社区的一方。",
-      "nostr": {
-        "alt": "三个独立的中继，各有一个开关。每个社区连接其中两个。"
-      }
     },
     "docsLinksLabel": "文档中的完整对比："
   },
