@@ -155,7 +155,9 @@ function rewriteMarkdownLinks(value, resolveTarget) {
     );
 }
 
-function resolveDocsLink(target, relativePath) {
+function resolveDocsLink(rawTarget, relativePath) {
+  // Docusaurus writes links to static files as "pathname:///img/a.png"; only the docs site opens them.
+  const target = rawTarget.replace(/^pathname:\/\/(?=\/)/u, "");
   if (isAbsoluteOrLocalAnchor(target)) return target;
 
   const match = target.match(/^([^?#]*)([?#].*)?$/u);

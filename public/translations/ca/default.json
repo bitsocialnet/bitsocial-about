@@ -171,7 +171,7 @@
         "label": "Qui pot apagar una comunitat",
         "federated": "Servidors i relays",
         "blockchain": "Nodes i aplicacions",
-        "bitsocial": "Només el seu propietari"
+        "bitsocial": "Només el seu propietari, o l’allotjament que triï"
       }
     },
     "result": {

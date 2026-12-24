@@ -171,7 +171,7 @@
         "label": "Ai có thể tắt một cộng đồng",
         "federated": "Máy chủ và relay",
         "blockchain": "Các nút và ứng dụng",
-        "bitsocial": "Chỉ chủ của cộng đồng đó"
+        "bitsocial": "Chỉ chủ của cộng đồng đó, hoặc máy chủ lưu trữ mà họ chọn"
       }
     },
     "result": {

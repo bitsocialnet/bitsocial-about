@@ -171,7 +171,7 @@
         "label": "Wie een community kan uitzetten",
         "federated": "Servers en relays",
         "blockchain": "Knooppunten en apps",
-        "bitsocial": "Alleen de eigenaar"
+        "bitsocial": "Alleen de eigenaar, of een host die de eigenaar kiest"
       }
     },
     "result": {

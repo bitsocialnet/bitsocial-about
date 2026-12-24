@@ -171,7 +171,7 @@
         "label": "Qui peut éteindre une communauté",
         "federated": "Serveurs et relais",
         "blockchain": "Nœuds et applications",
-        "bitsocial": "Seulement son propriétaire"
+        "bitsocial": "Seulement son propriétaire, ou l’hébergeur qu’il choisit"
       }
     },
     "result": {

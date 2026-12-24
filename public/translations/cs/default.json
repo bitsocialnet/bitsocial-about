@@ -171,7 +171,7 @@
         "label": "Kdo může komunitu vypnout",
         "federated": "Servery a relay servery",
         "blockchain": "Uzly a aplikace",
-        "bitsocial": "Jen její vlastník"
+        "bitsocial": "Jen její vlastník nebo hostitel, kterého si zvolí"
       }
     },
     "result": {

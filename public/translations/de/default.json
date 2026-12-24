@@ -171,7 +171,7 @@
         "label": "Wer eine Community abschalten kann",
         "federated": "Server und Relays",
         "blockchain": "Knoten und Apps",
-        "bitsocial": "Nur ihr Eigentümer"
+        "bitsocial": "Nur ihr Eigentümer oder ein von ihm gewählter Hoster"
       }
     },
     "result": {

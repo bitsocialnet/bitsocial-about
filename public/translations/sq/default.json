@@ -171,7 +171,7 @@
         "label": "Kush mund ta fikë një komunitet",
         "federated": "Serverët dhe relay-t",
         "blockchain": "Nyjat dhe aplikacionet",
-        "bitsocial": "Vetëm pronari i tij"
+        "bitsocial": "Vetëm pronari i tij, ose një host që ai zgjedh"
       }
     },
     "result": {

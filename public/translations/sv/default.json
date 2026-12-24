@@ -171,7 +171,7 @@
         "label": "Vem kan stänga av en gemenskap",
         "federated": "Servrar och reläer",
         "blockchain": "Noder och appar",
-        "bitsocial": "Bara dess ägare"
+        "bitsocial": "Bara dess ägare, eller en värd som ägaren väljer"
       }
     },
     "result": {
