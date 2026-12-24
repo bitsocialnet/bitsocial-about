@@ -126,13 +126,18 @@ test.describe("before JavaScript has loaded", () => {
 });
 
 test.describe("when scripts cannot run", () => {
-  for (const reason of ["are blocked", "fail to load"]) {
+  for (const reason of ["are blocked", "fail to load", "fail to load after the first one"]) {
     test(`keeps the controls that work without JavaScript if scripts ${reason}`, async ({
       page,
     }) => {
       await page.route("**/*", async (route) => {
         const type = route.request().resourceType();
-        if (reason === "fail to load" && type === "script") return route.abort();
+        const isLaterScript = /\/bootstrap[^/]*$/.test(route.request().url());
+        if (
+          type === "script" &&
+          (reason === "fail to load" || (reason !== "are blocked" && isLaterScript))
+        )
+          return route.abort();
         if (reason === "are blocked" && type === "document") {
           const response = await route.fetch();
           const headers = { ...response.headers(), "content-security-policy": "script-src 'none'" };

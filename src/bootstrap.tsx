@@ -57,4 +57,4 @@ async function bootstrap() {
   createRoot(root).render(profiledApp);
 }
 
-void bootstrap();
+export const started = bootstrap();
