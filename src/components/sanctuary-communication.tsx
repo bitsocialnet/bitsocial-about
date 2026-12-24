@@ -98,6 +98,12 @@ const MOBILE_CARD_FOCUS_TRANSITION = {
   damping: 30,
   mass: 0.9,
 };
+// Centres the default card in the server markup, as the layout effect does once React starts.
+const centreDefaultPanelScript = `(() => {
+  const carousel = document.currentScript.previousElementSibling;
+  const panel = carousel.querySelector('[role="tabpanel"][aria-hidden="false"]');
+  carousel.scrollLeft = panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2;
+})()`;
 const MOBILE_SCROLL_SETTLE_DELAY_MS = 96;
 const MOBILE_TAB_SCROLL_BASE_DURATION_S = 0.2;
 const MOBILE_TAB_SCROLL_MAX_DURATION_S = 0.44;
@@ -211,6 +217,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
   const [activeIndex, setActiveIndex] = useState(defaultApproachIndex);
   const [highlightedIndex, setHighlightedIndex] = useState(defaultApproachIndex);
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
+  const hydrated = useIsHydrated();
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const scrollSettleTimeoutRef = useRef<number | null>(null);
   const scrollTweenRef = useRef<TweenLike | null>(null);
@@ -511,7 +518,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
 
   return (
     <m.div
-      initial={{ y: 30 }}
+      initial={hydrated ? { y: 30 } : false}
       whileInView={{ y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.3 }}
@@ -561,6 +568,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
                   role="tabpanel"
                   aria-hidden={!isActive}
                   aria-labelledby={`tab-${approach.id}`}
+                  initial={false}
                   animate={{ scale: isActive ? 1 : 0.985 }}
                   transition={prefersReducedMotion ? { duration: 0 } : MOBILE_CARD_FOCUS_TRANSITION}
                   className="w-[calc(100vw-4.5rem)] shrink-0 snap-center px-2 transform-gpu"
@@ -576,6 +584,9 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
             <div aria-hidden className={`${MOBILE_CARD_SIDE_PEEK_CLASS} shrink-0`} />
           </div>
         </div>
+        {!hydrated ? (
+          <script dangerouslySetInnerHTML={{ __html: centreDefaultPanelScript }} />
+        ) : null}
       </div>
 
       <div className="flex justify-center gap-1.5 mt-4" aria-hidden>
@@ -679,17 +690,18 @@ export default function SanctuaryCommunication() {
           {t("sanctuary.supporting")}
         </m.p>
 
-        {hydrated ? (
-          <div className="md:hidden">
-            <MobileComparisonCarousel
-              approaches={approaches}
-              rows={rows}
-              defaultApproachIndex={defaultApproachIndex}
-            />
+        <div className="with-js md:hidden">
+          <MobileComparisonCarousel
+            approaches={approaches}
+            rows={rows}
+            defaultApproachIndex={defaultApproachIndex}
+          />
+        </div>
+        {!hydrated ? (
+          <div className="without-js">
+            <NoJsMobileComparisonList approaches={noJsMobileApproaches} rows={rows} />
           </div>
-        ) : (
-          <NoJsMobileComparisonList approaches={noJsMobileApproaches} rows={rows} />
-        )}
+        ) : null}
 
         {/* ---- Desktop: three-column grid ---- */}
         <div className="hidden md:grid md:grid-cols-3 gap-5">

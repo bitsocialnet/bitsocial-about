@@ -5,7 +5,7 @@
       "src": "^/(?!docs(?:/|$)|stats(?:/|$)).*$",
       "headers": {
         "Access-Control-Allow-Origin": "https://bitsocial.net",
-        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; connect-src 'self' https://newsletter.bitsocial.net; font-src 'self' https://fonts.gstatic.com; form-action 'self' https://newsletter.bitsocial.net; frame-ancestors 'none'; frame-src https://challenges.cloudflare.com; img-src 'self' data: https:; object-src 'none'; script-src 'self' 'sha256-cd+HpnSsLaEz1lKWBNn+k+xOe1m2p5ZgfjoyNvHy9eU=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; upgrade-insecure-requests",
+        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; connect-src 'self' https://newsletter.bitsocial.net; font-src 'self' https://fonts.gstatic.com; form-action 'self' https://newsletter.bitsocial.net; frame-ancestors 'none'; frame-src https://challenges.cloudflare.com; img-src 'self' data: https:; object-src 'none'; script-src 'self' 'sha256-cd+HpnSsLaEz1lKWBNn+k+xOe1m2p5ZgfjoyNvHy9eU=' 'sha256-7cH7Ugbn40s3VgDY+p164WdIjtlXzbrHJLH3azxr9Fc=' 'sha256-4UlR9dirgC3yuHO6I6aRCBSF5NALQGKuSZiGzwrar7A=' 'sha256-4e0KTEN2+rHKLs8vVqP5W6tmeN0oCK1j/wSvQ/LnbiM=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; upgrade-insecure-requests",
         "Cross-Origin-Opener-Policy": "same-origin",
         "Permissions-Policy": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
         "Referrer-Policy": "strict-origin-when-cross-origin",

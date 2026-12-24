@@ -8,7 +8,12 @@ async function start() {
     const { installCollector } = await import("../scripts/react-perf/collector.mjs");
     installCollector({ buildType: import.meta.env.DEV ? "development" : "profiling" });
   }
-  await import("./bootstrap");
+  const { started } = await import("./bootstrap");
+  await started;
 }
 
-void start();
+start().catch((error: unknown) => {
+  // The app did not start, so bring back the controls that work without it.
+  delete document.documentElement.dataset.js;
+  throw error;
+});

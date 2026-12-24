@@ -25,6 +25,8 @@ test.describe("with touch input", () => {
     page,
   }) => {
     await page.goto("/?lang=ar#decentralized");
+    // The tabs are in the server markup; they respond once React has started this section.
+    await expect(page.locator("section:has(#decentralized) details")).toHaveCount(0);
     await page.locator("#tab-blockchain").tap();
     const panel = page.locator("#panel-blockchain");
     await expect(panel).toHaveAttribute("aria-hidden", "false");

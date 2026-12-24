@@ -380,6 +380,13 @@
     left: max(var(--space-page-inline), env(safe-area-inset-left));
   }
 
+  /* Until React starts, the markup holds both versions of some controls. index.html marks the
+     page with data-js when scripts run, so blocked scripts also count as no JavaScript. */
+  html:not([data-js]) .with-js,
+  html[data-js] .without-js {
+    display: none !important;
+  }
+
   .topbar-nojs {
     overflow: visible;
   }
@@ -392,6 +399,9 @@
 
   .topbar-nojs .nojs-mobile-menu {
     display: none;
+    position: relative;
+    flex: none;
+    margin-inline-start: auto;
   }
 
   .topbar-nojs .nojs-language-panel,
@@ -417,25 +427,31 @@
     color: hsl(var(--foreground));
   }
 
+  .topbar-nojs .nojs-mobile-panel {
+    inset-block-start: calc(100% + 0.5rem);
+    inline-size: min(24rem, calc(100vw - 2.5rem));
+    border: 1px solid hsl(var(--border) / 0.34);
+    border-radius: 2rem;
+    box-shadow: 0 16px 40px rgb(15 23 42 / 0.22);
+  }
+
+  /* With JavaScript, a script in the topbar measures it and sets data-compact-nav instead. */
   @media (max-width: 1200px) {
-    .topbar-nojs div:not([aria-hidden="true"]) > .topbar-desktop-nav {
+    html:not([data-js]) .topbar-nojs div:not([aria-hidden="true"]) > .topbar-desktop-nav {
       display: none;
     }
 
-    .topbar-nojs .nojs-mobile-menu {
+    html:not([data-js]) .topbar-nojs .nojs-mobile-menu {
       display: block;
-      position: relative;
-      flex: none;
-      margin-inline-start: auto;
     }
+  }
 
-    .topbar-nojs .nojs-mobile-panel {
-      inset-block-start: calc(100% + 0.5rem);
-      inline-size: min(24rem, calc(100vw - 2.5rem));
-      border: 1px solid hsl(var(--border) / 0.34);
-      border-radius: 2rem;
-      box-shadow: 0 16px 40px rgb(15 23 42 / 0.22);
-    }
+  html[data-compact-nav] .topbar-nojs div:not([aria-hidden="true"]) > .topbar-desktop-nav {
+    display: none;
+  }
+
+  html[data-compact-nav] .topbar-nojs .nojs-mobile-menu {
+    display: block;
   }
 
   .home-section {

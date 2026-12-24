@@ -2,6 +2,20 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
+    <!-- Runs before anything is drawn, so the page shows its JavaScript controls from the start.
+         If the app fails to load or run, the controls that work without it come back. -->
+    <script>
+      document.documentElement.dataset.js = "";
+      addEventListener(
+        "error",
+        ({ target }) => {
+          const { dataset } = document.documentElement;
+          const isScriptError = target === window || target.type === "module";
+          if (dataset.js !== "started" && isScriptError) delete dataset.js;
+        },
+        true,
+      );
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="icon" type="image/png" sizes="576x576" href="/favicon-576.png" />

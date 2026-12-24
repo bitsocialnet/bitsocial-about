@@ -46,6 +46,9 @@ async function bootstrap() {
     app
   );
 
+  // Later errors must not bring back the controls for browsers without JavaScript (index.html).
+  document.documentElement.dataset.js = "started";
+
   if (bootstrapPayload) {
     hydrateRoot(root, profiledApp);
     return;
@@ -54,4 +57,4 @@ async function bootstrap() {
   createRoot(root).render(profiledApp);
 }
 
-void bootstrap();
+export const started = bootstrap();

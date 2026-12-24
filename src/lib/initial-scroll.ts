@@ -5,13 +5,35 @@ function scrollToTopInstant() {
   window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 }
 
+/**
+ * The home page always opens at the top. Without this, a refresh further down shows the old
+ * position until the scripts run. Firefox saves the position as the page is left, so turning
+ * restoration off on the next load would be too late.
+ */
+export function forgetHomeScrollOnLeave() {
+  const handlePageHide = () => {
+    if (window.location.pathname === "/" && !window.location.hash) {
+      window.history.scrollRestoration = "manual";
+    }
+  };
+  // The back-forward cache brings back a page that is already running.
+  const handlePageShow = (event: PageTransitionEvent) => {
+    if (event.persisted) window.history.scrollRestoration = "auto";
+  };
+
+  window.addEventListener("pagehide", handlePageHide);
+  window.addEventListener("pageshow", handlePageShow);
+  return () => {
+    window.removeEventListener("pagehide", handlePageHide);
+    window.removeEventListener("pageshow", handlePageShow);
+  };
+}
+
 export function normalizeInitialHomeScrollPosition() {
   const html = document.documentElement;
   const body = document.body;
   const previousHtmlOverflowAnchor = html.style.overflowAnchor;
   const previousBodyOverflowAnchor = body.style.overflowAnchor;
-  const previousScrollRestoration =
-    "scrollRestoration" in window.history ? window.history.scrollRestoration : null;
 
   const frameIds: number[] = [];
   const timeoutIds: number[] = [];
@@ -23,9 +45,7 @@ export function normalizeInitialHomeScrollPosition() {
     didRestoreBrowserDefaults = true;
     html.style.overflowAnchor = previousHtmlOverflowAnchor;
     body.style.overflowAnchor = previousBodyOverflowAnchor;
-    if (previousScrollRestoration !== null) {
-      window.history.scrollRestoration = previousScrollRestoration;
-    }
+    window.history.scrollRestoration = "auto";
   };
 
   const forceTop = () => {
@@ -46,9 +66,7 @@ export function normalizeInitialHomeScrollPosition() {
   };
 
   // Android Chrome can slightly restore or anchor scroll during first paint and font swap.
-  if (previousScrollRestoration !== null) {
-    window.history.scrollRestoration = "manual";
-  }
+  window.history.scrollRestoration = "manual";
   html.style.overflowAnchor = "none";
   body.style.overflowAnchor = "none";
 
