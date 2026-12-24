@@ -20,6 +20,14 @@ const navLinkClassName =
   "text-muted-foreground hover:text-foreground transition-colors relative group flex min-h-11 items-center px-2 text-lg md:text-base font-display leading-none";
 const desktopNavLinkClassName = "h-11 min-w-11 justify-center";
 const compactNavigationTriggerBufferPx = 160;
+// Until React measures the bar, this applies the same rule to the server markup, so the bar does
+// not switch between the links and the menu button once React starts.
+const compactNavigationScript = `(() => {
+  const [links, bar] = document.currentScript.parentElement.children;
+  const width = (element) => element.getBoundingClientRect().width;
+  if (width(bar.firstElementChild) + width(links) + ${compactNavigationTriggerBufferPx} > width(bar))
+    document.documentElement.dataset.compactNav = "";
+})()`;
 const MOBILE_MENU_INTERACTION_GUARD_ATTRIBUTE = "data-mobile-menu-interaction-guard";
 const APPS_DIRECTORY_HREF = "/projects?category=apps";
 
@@ -188,17 +196,16 @@ function DesktopNavigation({
       />
       {routeLinks.length > 0 ? <div className="h-4 w-px bg-border mx-4" /> : null}
       <div className="topbar-controls flex items-center gap-2">
+        <div className="with-js flex items-center gap-2">
+          <LanguageSelector />
+          <ThemeToggle />
+        </div>
         {includeNoJsControls ? (
-          <div className="topbar-nojs-controls flex items-center gap-2">
+          <div className="without-js topbar-nojs-controls flex items-center gap-2">
             <NoJsLanguageSelector />
             <NoJsThemeToggle />
           </div>
-        ) : (
-          <>
-            <LanguageSelector />
-            <ThemeToggle />
-          </>
-        )}
+        ) : null}
       </div>
     </div>
   );
@@ -210,9 +217,9 @@ function NoJsMobileMenu({ routeLinks, faqLabel }: { routeLinks: NavItem[]; faqLa
       <summary className="nojs-mobile-summary flex h-11 w-11 list-none cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
         <span className="sr-only">Menu</span>
         <span className="relative h-5 w-5">
-          <span className="absolute left-0 top-0.5 h-0.5 w-5 rounded-full bg-current" />
+          <span className="absolute left-0 top-[3px] h-0.5 w-5 rounded-full bg-current" />
           <span className="absolute left-0 top-[9px] h-0.5 w-5 rounded-full bg-current" />
-          <span className="absolute left-0 top-[17px] h-0.5 w-5 rounded-full bg-current" />
+          <span className="absolute left-0 top-[15px] h-0.5 w-5 rounded-full bg-current" />
         </span>
       </summary>
 
@@ -481,6 +488,9 @@ export default function Topbar() {
 
               {!hydrated ? <NoJsMobileMenu routeLinks={routeLinks} faqLabel={faqLabel} /> : null}
             </div>
+            {!hydrated ? (
+              <script dangerouslySetInnerHTML={{ __html: compactNavigationScript }} />
+            ) : null}
           </div>
           <MobileMenu
             isOpen={usesCompactNavigation && isMobileMenuOpen}

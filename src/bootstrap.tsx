@@ -46,6 +46,9 @@ async function bootstrap() {
     app
   );
 
+  // index.html already set this, unless something blocked inline scripts only.
+  document.documentElement.dataset.js = "";
+
   if (bootstrapPayload) {
     hydrateRoot(root, profiledApp);
     return;

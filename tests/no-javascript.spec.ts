@@ -70,3 +70,81 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", language!);
   });
 });
+
+// The server markup also holds the controls for browsers without JavaScript. Everyone else must
+// never see them, not even for the moment before React starts.
+test.describe("before JavaScript has loaded", () => {
+  for (const { lang, width } of [
+    { lang: "en", width: 1440 },
+    { lang: "en", width: 1150 },
+    { lang: "de", width: 1150 },
+    { lang: "ar", width: 1440 },
+    { lang: "en", width: 390 },
+  ]) {
+    test(`shows the final topbar and comparison in ${lang} at ${width}px`, async ({ page }) => {
+      let allowScripts!: () => void;
+      const scriptsReady = new Promise<void>((resolve) => {
+        allowScripts = resolve;
+      });
+      await page.route("**/*", async (route) => {
+        if (route.request().resourceType() === "script") await scriptsReady;
+        await route.continue();
+      });
+      const layout = () =>
+        page.evaluate(() => {
+          const comparison = document.querySelector("#decentralized")!.closest("section")!;
+          const boxes = [
+            ...document.querySelectorAll("nav a, nav button, nav summary"),
+            ...comparison.querySelectorAll("[role=tab], [role=tabpanel], details"),
+          ];
+          return boxes
+            .filter((element) => element.checkVisibility({ visibilityProperty: true }))
+            .map((element) => {
+              const { left, width: boxWidth } = element.getBoundingClientRect();
+              return [Math.round(left), Math.round(boxWidth)];
+            });
+        });
+
+      await page.setViewportSize({ width, height: 900 });
+      let before: number[][];
+      try {
+        await page.goto(`/?lang=${lang}`, { waitUntil: "commit" });
+        await expect(page.locator("footer")).toBeAttached();
+        // Firefox holds document.fonts.ready until the scripts have loaded.
+        await expect.poll(() => page.evaluate(() => document.fonts.check("16px Exo"))).toBe(true);
+        await expect(page.locator(".topbar-nojs")).toBeAttached();
+        before = await layout();
+      } finally {
+        allowScripts();
+      }
+      await expect(page.locator(".topbar-nojs")).toHaveCount(0);
+      // Sections start separately. This one is done when its version without JavaScript is gone.
+      await expect(page.locator("section:has(#decentralized) details")).toHaveCount(0);
+      await expect.poll(layout).toEqual(before);
+    });
+  }
+});
+
+test.describe("when scripts cannot run", () => {
+  for (const reason of ["are blocked", "fail to load"]) {
+    test(`keeps the controls that work without JavaScript if scripts ${reason}`, async ({
+      page,
+    }) => {
+      await page.route("**/*", async (route) => {
+        const type = route.request().resourceType();
+        if (reason === "fail to load" && type === "script") return route.abort();
+        if (reason === "are blocked" && type === "document") {
+          const response = await route.fetch();
+          const headers = { ...response.headers(), "content-security-policy": "script-src 'none'" };
+          return route.fulfill({ response, headers });
+        }
+        return route.continue();
+      });
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto("/");
+      await expect(page.locator(".topbar-nojs .with-js:visible")).toHaveCount(0);
+      await page.locator(".topbar-nojs-controls summary:visible").first().click();
+      await expect(page.locator('.topbar-nojs-controls a[href*="lang=it"]')).toBeVisible();
+    });
+  }
+});

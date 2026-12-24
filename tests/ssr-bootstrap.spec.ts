@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 type HydrationTestWindow = Window & {
@@ -240,4 +242,18 @@ test.describe("SSR bootstrap (constrained device user agent)", () => {
     await expect(page.locator('main section img[src*="/hero-fallback"]:visible')).toHaveCount(1);
     expect(hydrationErrors()).toEqual([]);
   });
+});
+
+test("the security policy allows every inline script the server sends", async ({ request }) => {
+  const { routes } = JSON.parse(readFileSync("vercel.json", "utf8"));
+  const policy: string = routes[0].headers["Content-Security-Policy"];
+  const html = await (await request.get("/")).text();
+  const scripts = [...html.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)];
+  expect(scripts.length).toBeGreaterThan(0);
+  for (const [, script] of scripts) {
+    const hash = createHash("sha256").update(script).digest("base64");
+    expect(policy, `script-src in vercel.json needs a hash for: ${script}`).toContain(
+      `'sha256-${hash}'`,
+    );
+  }
 });
