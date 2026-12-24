@@ -148,3 +148,35 @@ test.describe("when scripts cannot run", () => {
     });
   }
 });
+
+test("a refresh further down the home page never shows the old position first", async ({
+  page,
+}) => {
+  const scrollTop = () => page.evaluate(() => Math.round(window.scrollY));
+  await page.goto("/");
+  await expect(page.locator(".topbar-nojs")).toHaveCount(0);
+  // The guard that keeps a fresh page at the top hands scrolling back to the visitor.
+  await expect.poll(() => page.evaluate(() => history.scrollRestoration)).toBe("auto");
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
+  await expect.poll(scrollTop).toBe(1500);
+
+  let allowScripts!: () => void;
+  const scriptsReady = new Promise<void>((resolve) => {
+    allowScripts = resolve;
+  });
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await scriptsReady;
+    await route.continue();
+  });
+  try {
+    await page.reload({ waitUntil: "commit" });
+    await expect(page.locator("footer")).toBeAttached();
+    // Long enough for the browser to restore the old position, which it does within a few frames.
+    await page.waitForTimeout(500);
+    expect(await scrollTop()).toBe(0);
+  } finally {
+    allowScripts();
+  }
+  await expect(page.locator(".topbar-nojs")).toHaveCount(0);
+  expect(await scrollTop()).toBe(0);
+});

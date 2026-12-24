@@ -11,7 +11,7 @@ import PolygonMeshBackground from "@/components/polygon-mesh-background";
 import SeoHead from "@/components/seo-head";
 import { preloadDeferredComponents } from "@/lib/deferred-component";
 import { markInitialRenderCommitted } from "@/lib/initial-render";
-import { normalizeInitialHomeScrollPosition } from "@/lib/initial-scroll";
+import { forgetHomeScrollOnLeave, normalizeInitialHomeScrollPosition } from "@/lib/initial-scroll";
 
 function InitialHomeScrollGuard() {
   const location = useLocation();
@@ -28,6 +28,8 @@ function InitialHomeScrollGuard() {
     if (location.pathname !== "/" || location.hash) return;
     return normalizeInitialHomeScrollPosition();
   }, [location.pathname, location.hash, location.search, navigate]);
+
+  useEffect(() => forgetHomeScrollOnLeave(), []);
 
   return null;
 }
