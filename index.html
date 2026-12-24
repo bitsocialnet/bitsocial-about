@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Runs before anything is drawn, so the page shows its JavaScript controls from the start.
-         If the app itself fails to load, the controls that work without it come back. -->
+         If the app fails to load or run, the controls that work without it come back. -->
     <script>
       document.documentElement.dataset.js = "";
       addEventListener(
         "error",
         ({ target }) => {
-          if (target.type === "module") delete document.documentElement.dataset.js;
+          const { dataset } = document.documentElement;
+          const isScriptError = target === window || target.type === "module";
+          if (dataset.js !== "started" && isScriptError) delete dataset.js;
         },
         true,
       );

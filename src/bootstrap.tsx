@@ -46,8 +46,8 @@ async function bootstrap() {
     app
   );
 
-  // index.html already set this, unless something blocked inline scripts only.
-  document.documentElement.dataset.js = "";
+  // Later errors must not bring back the controls for browsers without JavaScript (index.html).
+  document.documentElement.dataset.js = "started";
 
   if (bootstrapPayload) {
     hydrateRoot(root, profiledApp);

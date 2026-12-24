@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Route } from "@playwright/test";
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 460 } });
@@ -126,25 +126,28 @@ test.describe("before JavaScript has loaded", () => {
 });
 
 test.describe("when scripts cannot run", () => {
-  for (const reason of ["are blocked", "fail to load", "fail to load after the first one"]) {
+  const isScript = (route: Route) => route.request().resourceType() === "script";
+  const cases: Record<string, (route: Route) => Promise<void> | undefined> = {
+    "are blocked": async (route) => {
+      if (route.request().resourceType() !== "document") return route.continue();
+      const response = await route.fetch();
+      const headers = { ...response.headers(), "content-security-policy": "script-src 'none'" };
+      return route.fulfill({ response, headers });
+    },
+    "fail to load": (route) => (isScript(route) ? route.abort() : route.continue()),
+    "fail to load after the first one": (route) =>
+      /\/bootstrap[^/]*$/.test(route.request().url()) ? route.abort() : route.continue(),
+    "are too new for the browser": (route) =>
+      isScript(route)
+        ? route.fulfill({ body: "unsupported syntax", contentType: "text/javascript" })
+        : route.continue(),
+  };
+
+  for (const [reason, handle] of Object.entries(cases)) {
     test(`keeps the controls that work without JavaScript if scripts ${reason}`, async ({
       page,
     }) => {
-      await page.route("**/*", async (route) => {
-        const type = route.request().resourceType();
-        const isLaterScript = /\/bootstrap[^/]*$/.test(route.request().url());
-        if (
-          type === "script" &&
-          (reason === "fail to load" || (reason !== "are blocked" && isLaterScript))
-        )
-          return route.abort();
-        if (reason === "are blocked" && type === "document") {
-          const response = await route.fetch();
-          const headers = { ...response.headers(), "content-security-policy": "script-src 'none'" };
-          return route.fulfill({ response, headers });
-        }
-        return route.continue();
-      });
+      await page.route("**/*", handle);
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto("/");
       await expect(page.locator(".topbar-nojs .with-js:visible")).toHaveCount(0);

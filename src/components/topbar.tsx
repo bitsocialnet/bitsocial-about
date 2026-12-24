@@ -25,8 +25,14 @@ const compactNavigationTriggerBufferPx = 160;
 const compactNavigationScript = `(() => {
   const [links, bar] = document.currentScript.parentElement.children;
   const width = (element) => element.getBoundingClientRect().width;
-  if (width(bar.firstElementChild) + width(links) + ${compactNavigationTriggerBufferPx} > width(bar))
-    document.documentElement.dataset.compactNav = "";
+  const update = () =>
+    document.documentElement.toggleAttribute(
+      "data-compact-nav",
+      width(bar.firstElementChild) + width(links) + ${compactNavigationTriggerBufferPx} > width(bar),
+    );
+  update();
+  // On a first visit the links are measured in a fallback font until the site font arrives.
+  document.fonts.load("1em Exo").then(update, () => {});
 })()`;
 const MOBILE_MENU_INTERACTION_GUARD_ATTRIBUTE = "data-mobile-menu-interaction-guard";
 const APPS_DIRECTORY_HREF = "/projects?category=apps";
