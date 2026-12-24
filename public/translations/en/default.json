@@ -187,7 +187,7 @@
         "label": "Who can turn a community off",
         "federated": "Servers and relays",
         "blockchain": "Nodes and apps",
-        "bitsocial": "Only its owner"
+        "bitsocial": "Only its owner, or a host they choose"
       }
     },
     "result": {

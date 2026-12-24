@@ -171,7 +171,7 @@
         "label": "Chi può spegnere una community",
         "federated": "Server e relay",
         "blockchain": "Nodi e app",
-        "bitsocial": "Solo il suo proprietario"
+        "bitsocial": "Solo il suo proprietario, o l’host che sceglie"
       }
     },
     "result": {

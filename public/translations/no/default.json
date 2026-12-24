@@ -171,7 +171,7 @@
         "label": "Hvem kan slå av et fellesskap",
         "federated": "Servere og reléer",
         "blockchain": "Noder og apper",
-        "bitsocial": "Bare eieren"
+        "bitsocial": "Bare eieren, eller en vert eieren velger"
       }
     },
     "result": {

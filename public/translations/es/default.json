@@ -171,7 +171,7 @@
         "label": "Quién puede apagar una comunidad",
         "federated": "Servidores y relays",
         "blockchain": "Nodos y aplicaciones",
-        "bitsocial": "Solo su propietario"
+        "bitsocial": "Solo su propietario, o el alojamiento que elija"
       }
     },
     "result": {

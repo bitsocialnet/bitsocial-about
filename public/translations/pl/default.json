@@ -171,7 +171,7 @@
         "label": "Kto może wyłączyć społeczność",
         "federated": "Serwery i przekaźniki",
         "blockchain": "Węzły i aplikacje",
-        "bitsocial": "Tylko jej właściciel"
+        "bitsocial": "Tylko jej właściciel lub wybrany przez niego hosting"
       }
     },
     "result": {

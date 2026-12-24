@@ -171,7 +171,7 @@
         "label": "Ki kapcsolhat le egy közösséget",
         "federated": "A szerverek és relayek",
         "blockchain": "A csomópontok és alkalmazások",
-        "bitsocial": "Csak a tulajdonosa"
+        "bitsocial": "Csak a tulajdonosa vagy az általa választott tárhelyszolgáltató"
       }
     },
     "result": {

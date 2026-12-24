@@ -171,7 +171,7 @@
         "label": "커뮤니티를 끌 수 있는 쪽",
         "federated": "서버와 릴레이",
         "blockchain": "노드와 앱",
-        "bitsocial": "해당 커뮤니티 소유자만"
+        "bitsocial": "해당 커뮤니티 소유자 또는 소유자가 선택한 호스트만"
       }
     },
     "result": {

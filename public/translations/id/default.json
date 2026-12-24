@@ -171,7 +171,7 @@
         "label": "Siapa yang bisa mematikan komunitas",
         "federated": "Server dan relay",
         "blockchain": "Node dan aplikasi",
-        "bitsocial": "Hanya pemiliknya"
+        "bitsocial": "Hanya pemiliknya, atau host yang dipilihnya"
       }
     },
     "result": {

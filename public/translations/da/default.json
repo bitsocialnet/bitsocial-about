@@ -171,7 +171,7 @@
         "label": "Hvem kan slukke for et fællesskab",
         "federated": "Servere og relays",
         "blockchain": "Noder og apps",
-        "bitsocial": "Kun dets ejer"
+        "bitsocial": "Kun dets ejer eller en vært, ejeren vælger"
       }
     },
     "result": {

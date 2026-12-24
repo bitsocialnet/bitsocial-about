@@ -171,7 +171,7 @@
         "label": "Cine poate opri o comunitate",
         "federated": "Servere și relee",
         "blockchain": "Noduri și aplicații",
-        "bitsocial": "Doar proprietarul ei"
+        "bitsocial": "Doar proprietarul ei sau gazda aleasă de acesta"
       }
     },
     "result": {

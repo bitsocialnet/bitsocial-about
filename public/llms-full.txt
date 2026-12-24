@@ -145,7 +145,7 @@ Many networks are called decentralized, but someone in the middle can still turn
 | Spam protection | Server and relay filters | Fees, limits or contract rules | Set your own posting challenges |
 | Posting costs | Usually free to post | Fees, credits or storage rent | No network fee per post |
 | More readers | Servers pay for more traffic | Nodes and apps pay for more queries | Readers can share the load |
-| Who can turn a community off | Servers and relays | Nodes and apps | Only its owner |
+| Who can turn a community off | Servers and relays | Nodes and apps | Only its owner, or a host they choose |
 
 ### Arbitrary Challenges
 
@@ -1460,11 +1460,11 @@ Description: A serverless, decentralized imageboard built on the Bitsocial proto
 
 **Catalog.** Browse the Animals & Nature board by thumbnail. Each image opens a thread.
 
-[![5chan’s Animals and Nature catalog with a grid of thread thumbnails.](https://docs.bitsocial.net/img/apps/5chan-catalog.png)](pathname:///img/apps/5chan-catalog.png)
+[![5chan’s Animals and Nature catalog with a grid of thread thumbnails.](https://docs.bitsocial.net/img/apps/5chan-catalog.png)](https://docs.bitsocial.net/img/apps/5chan-catalog.png)
 
 **Thread.** Follow the original post and its replies in a photography discussion.
 
-[![The 5chan photography thread Random Slices of Night with photos and replies.](https://docs.bitsocial.net/img/apps/5chan-thread.png)](pathname:///img/apps/5chan-thread.png)
+[![The 5chan photography thread Random Slices of Night with photos and replies.](https://docs.bitsocial.net/img/apps/5chan-thread.png)](https://docs.bitsocial.net/img/apps/5chan-thread.png)
 
 ## How boards work
 
@@ -1506,7 +1506,7 @@ Description: Inspect a post alongside its raw data and see which communities sup
 
 Select a post in the middle column. The inspector on the right shows its fields, raw JSON and the clients loading it.
 
-[![A feed between the community list and the post inspector.](https://docs.bitsocial.net/img/apps/bitbones.png)](pathname:///img/apps/bitbones.png)
+[![A feed between the community list and the post inspector.](https://docs.bitsocial.net/img/apps/bitbones.png)](https://docs.bitsocial.net/img/apps/bitbones.png)
 
 The left column lists each community and the time of its last update. If a feed looks stale, check which community is still loading.
 
@@ -1528,7 +1528,7 @@ Publishers sign releases with Bitsocial keys. Peers and mirrors distribute the f
 
 Choose **Download & run** or use a local GGUF file. The browser checks the file and runs the model on your CPU.
 
-[![Qwen answering a question locally in Chrome.](https://docs.bitsocial.net/img/apps/modelswarm-qwen.png)](pathname:///img/apps/modelswarm-qwen.png)
+[![Qwen answering a question locally in Chrome.](https://docs.bitsocial.net/img/apps/modelswarm-qwen.png)](https://docs.bitsocial.net/img/apps/modelswarm-qwen.png)
 
 ## Compare run reports
 
@@ -1559,11 +1559,11 @@ Seedit is a serverless, adminless, and fully decentralized alternative to old-st
 
 **Modern.** The compact feed puts community shortcuts in the sidebar.
 
-[![Seedit’s Modern home feed with compact rows and a community sidebar.](https://docs.bitsocial.net/img/apps/seedit-modern.webp)](pathname:///img/apps/seedit-modern.webp)
+[![Seedit’s Modern home feed with compact rows and a community sidebar.](https://docs.bitsocial.net/img/apps/seedit-modern.webp)](https://docs.bitsocial.net/img/apps/seedit-modern.webp)
 
 **Old.** The same feed uses smaller rows, voting arrows and sort tabs.
 
-[![The same posts in Seedit’s Old layout with voting arrows and sort tabs.](https://docs.bitsocial.net/img/apps/seedit-old.webp)](pathname:///img/apps/seedit-old.webp)
+[![The same posts in Seedit’s Old layout with voting arrows and sort tabs.](https://docs.bitsocial.net/img/apps/seedit-old.webp)](https://docs.bitsocial.net/img/apps/seedit-old.webp)
 
 ## How communities work
 
@@ -1608,11 +1608,11 @@ You can watch, subscribe and save videos for later. Uploads, posting, view count
 
 In the Open Movies demo, the first link for Sintel is deliberately broken. WeTube switches to PeerTube and keeps the same watch page and discussion.
 
-[![Sintel playing from PeerTube after the YouTube link failed.](https://docs.bitsocial.net/img/apps/wetube-sintel.webp)](pathname:///img/apps/wetube-sintel.webp)
+[![Sintel playing from PeerTube after the YouTube link failed.](https://docs.bitsocial.net/img/apps/wetube-sintel.webp)](https://docs.bitsocial.net/img/apps/wetube-sintel.webp)
 
 Open the source list beside the title to check the other mirrors or switch manually.
 
-[![WeTube lists four sources for Sintel, with PeerTube selected.](https://docs.bitsocial.net/img/apps/wetube-sources.webp)](pathname:///img/apps/wetube-sources.webp)
+[![WeTube lists four sources for Sintel, with PeerTube selected.](https://docs.bitsocial.net/img/apps/wetube-sources.webp)](https://docs.bitsocial.net/img/apps/wetube-sources.webp)
 
 _Film artwork by Blender Foundation and Blender Studio._
 
@@ -1947,7 +1947,7 @@ Search archived 5chan threads and replies by board or keyword. Remember a phrase
 
 [Search for “session” on the feedback board](https://5archive.org/search?q=session&board=q)
 
-[![A search result on 5archive shows reply 44 below the original post.](https://docs.bitsocial.net/img/archives/5archive-search.png)](pathname:///img/archives/5archive-search.png)
+[![A search result on 5archive shows reply 44 below the original post.](https://docs.bitsocial.net/img/archives/5archive-search.png)](https://docs.bitsocial.net/img/archives/5archive-search.png)
 
 The match is in reply 44. Open the thread to read the original post and the surrounding replies.
 
@@ -2159,7 +2159,7 @@ Search public Seedit posts and comments, including discussions that have left th
 
 [Search for “pancakes”](https://seeditarchive.org/search?q=pancakes)
 
-[![Seedit Archive shows a question about pancakes and waffles with a matching reply.](https://docs.bitsocial.net/img/archives/seedit-archive-search.png)](pathname:///img/archives/seedit-archive-search.png)
+[![Seedit Archive shows a question about pancakes and waffles with a matching reply.](https://docs.bitsocial.net/img/archives/seedit-archive-search.png)](https://docs.bitsocial.net/img/archives/seedit-archive-search.png)
 
 The results include the original question and a matching comment. Open either result to read the conversation.
 

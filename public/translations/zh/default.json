@@ -171,7 +171,7 @@
         "label": "谁能关掉社区",
         "federated": "服务器与中继",
         "blockchain": "节点和应用",
-        "bitsocial": "只有社区所有者"
+        "bitsocial": "只有社区所有者或其选择的托管方"
       }
     },
     "result": {

@@ -171,7 +171,7 @@
         "label": "Kuka voi kytkeä yhteisön pois päältä",
         "federated": "Palvelimet ja välityspalvelimet",
         "blockchain": "Solmut ja sovellukset",
-        "bitsocial": "Vain sen omistaja"
+        "bitsocial": "Vain sen omistaja tai omistajan valitsema ylläpitopalvelu"
       }
     },
     "result": {
