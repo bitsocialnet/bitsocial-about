@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Hajautettu",
     "headline": "Ei pelkkää muotisanaa.",
-    "supporting": "Ei palvelimen vuokrausta, verkkotunnuksen ostoa tai lohkoketjun synkronointia. Ylläpidä yhteisöäsi kotoa omilla säännöilläsi.",
+    "supporting": "Monia verkkoja kutsutaan hajautetuiksi, mutta joku keskellä voi silti kytkeä yhteisön pois päältä. Se ei ole sensuurinkestävyyttä.",
     "approaches": {
       "federated": {
         "label": "Palvelimet ja välityspalvelimet",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Kolme toisiinsa liitettyä palvelinta. Jokaisella on katkaisin omille yhteisöilleen."
       },
       "blockchain": {
         "label": "Blockchain-pohjainen",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Neljä toisiinsa liitettyä solmua, joilla kaikilla on katkaisin. Yhteisöt ovat yhteydessä vain solmujen kautta."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P-yhteisöt"
+        "subtitle": "P2P-yhteisöt",
+        "drawing": "Suoraan toisiinsa yhdistettyjä yhteisöjä."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Julkinen palvelin tai välityspalvelin",
         "blockchain": "Verkkosolmu tai palveluntarjoaja",
         "bitsocial": "Aloita kotikoneellasi"
-      },
-      "whoKeepsOnline": {
-        "label": "Kuka välittää julkaisut",
-        "federated": "Palvelimet ja välityspalvelimet",
-        "blockchain": "Solmut ja sovellukset",
-        "bitsocial": "Oma solmusi ja kopioita säilyttävät lukijat"
-      },
-      "scalingModel": {
-        "label": "Enemmän lukijoita",
-        "federated": "Enemmän liikennettä palvelimille",
-        "blockchain": "Lisää kyselyjä solmuille ja sovelluksille",
-        "bitsocial": "Lukijat voivat jakaa kuormaa"
       },
       "customAntiSpam": {
         "label": "Roskapostisuoja",
@@ -169,204 +160,26 @@
         "federated": "Julkaiseminen on yleensä ilmaista",
         "blockchain": "Maksut, krediitit tai tallennustilan vuokra",
         "bitsocial": "Ei julkaisukohtaista verkkomaksua"
+      },
+      "scalingModel": {
+        "label": "Enemmän lukijoita",
+        "federated": "Palvelimet maksavat kasvavasta liikenteestä",
+        "blockchain": "Solmut ja sovellukset maksavat lisääntyvistä kyselyistä",
+        "bitsocial": "Lukijat voivat jakaa kuormaa"
+      },
+      "whoCanTurnOff": {
+        "label": "Kuka voi kytkeä yhteisön pois päältä",
+        "federated": "Palvelimet ja välityspalvelimet",
+        "blockchain": "Solmut ja sovellukset",
+        "bitsocial": "Vain sen omistaja"
       }
-    },
-    "deepComparison": {
-      "prompt": "Katso syvävertailu kohteesta:",
-      "go": "Avaa",
-      "modalEyebrow": "Syvävertailu",
-      "modalTitle": "{{service}} vs Bitsocial",
-      "close": "Sulje syvävertailu",
-      "tableCaption": "Tiivis lähteistetty vertailutaulukko palvelulle {{service}} vs Bitsocial",
-      "table": {
-        "topic": "Aihe",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Tilin omistus",
-          "nostr": "Yksityinen avain on sinulla",
-          "bluesky": "Tilin voi siirtää toiselle palveluntarjoajalle",
-          "bitsocial": "Yksityinen avain on sinulla",
-          "detail": "Valinnaiset .bso-nimet rekisteröidään Ethereumiin.",
-          "detailBluesky": "Tunnisteesi voi siirtyä mukanasi. Palvelimesi säilyttää yleensä allekirjoitusavainta.",
-          "mastodon": "Osoitteessasi on palvelimen verkkotunnus",
-          "detailMastodon": "Tilisi osoite sisältää palvelimesi verkkotunnuksen.",
-          "farcaster": "Lompakkosi hallitsee tunnistettasi",
-          "detailFarcaster": "Lompakko hallitsee tunnistettasi. Voit käyttää ENS-nimeä.",
-          "lens": "Lompakkosi voi hallita tiliäsi",
-          "detailLens": "Lompakkosi voi hallita Lens-tiliä ja sen käyttäjänimeä.",
-          "deso": "Hallitset profiilisi avainta",
-          "detailDeso": "Avaimesi hallitsee profiiliasi ja käyttäjänimeäsi.",
-          "steemit": "Eri avaimet julkaisuille ja omistajuudelle",
-          "detailSteemit": "Julkaisemista ja tilin omistusta hallitaan eri avaimilla.",
-          "lemmy": "Tilisi on yhdellä instanssilla",
-          "detailNostr": "Säilytät avaintasi itse. Verkkotunnus voi vahvistaa nimesi.",
-          "detailLemmy": "Tilisi kuuluu palvelimelle, jolle rekisteröidyit."
-        },
-        "dataLayer": {
-          "label": "Jakaminen lukijoiden kesken",
-          "nostr": "Releet välittävät julkaisut",
-          "bluesky": "Sovellukset näyttävät indeksoidut julkaisut",
-          "bitsocial": "Lukijat voivat välittää julkaisuja suoraan toisilleen",
-          "detail": "Selaimesi voi hakea julkaisut suoraan vertaisilta ja tarkistaa ne. Lukijat, joilla on kopio, voivat auttaa välittämään julkaisun seuraavalle lukijalle.",
-          "detailBluesky": "Tilipalvelimet tallentavat julkaisut. Sovellukset indeksoivat ne lukijoita varten.",
-          "mastodon": "Palvelimet vaihtavat kopioita",
-          "detailMastodon": "Palvelimesi lähettää julkaisuista kopiot seuraajiesi palvelimille.",
-          "farcaster": "Sovellukset lukevat tietoja Snapchain-solmuilta",
-          "detailFarcaster": "Snapchain-solmut tallentavat viestit ja välittävät ne sovelluksille.",
-          "lens": "Sovellukset hakevat julkaisut ulkoisesta tallennustilasta",
-          "detailLens": "Sovellukset indeksoivat lohkoketjun julkaisut ja hakevat tekstin ulkoisesta tallennustilasta.",
-          "deso": "Solmut välittävät ketjuun tallennetut julkaisut",
-          "detailDeso": "Solmut tarjoavat lohkoketjuun tallennetun tekstin. Mediatiedostot ovat muualla.",
-          "steemit": "Steem-solmut välittävät julkaisut",
-          "detailSteemit": "Steem-solmut tallentavat julkaisut ja kommentit.",
-          "lemmy": "Instanssit vaihtavat kopioita",
-          "detailNostr": "Välityspalvelimet pitävät julkaisut saatavilla verkossa ja välittävät ne lukijoille.",
-          "detailLemmy": "Kotipalvelin välittää julkaisut muille palvelimille."
-        },
-        "communityModel": {
-          "label": "Yhteisön säännöt",
-          "nostr": "Ryhmää isännöivä rele valvoo sääntöjä",
-          "bluesky": "Syötteen luoja valitsee näytettävän sisällön",
-          "bitsocial": "Valitset itse säännöt ja moderaattorit",
-          "detail": "Jokaisella yhteisöllä on oma avain. Omistaja ja moderaattorit päättävät säännöistä.",
-          "detailBluesky": "Käyttäjät kokoavat syötteitä. AT Protocol tukee myös ryhmiä erillisessä beetaversiossa.",
-          "mastodon": "Palvelimen ylläpitäjät asettavat säännöt",
-          "detailMastodon": "Jokaisella palvelimella on omat ylläpitäjät ja moderaattorit.",
-          "farcaster": "Kanavan ylläpitäjät moderoivat sovelluksessa",
-          "detailFarcaster": "Kanavien ylläpitäjät moderoivat sovelluksessa.",
-          "lens": "Ylläpitäjät määrittävät säännöt älysopimuksissa",
-          "detailLens": "Ryhmien ylläpitäjät määrittävät älysopimusten säännöt.",
-          "deso": "Sovellukset hallinnoivat jäsenyyksiä",
-          "detailDeso": "Sovellukset hallinnoivat jäsenyyksiä ja valitsevat syötteiden sisällön.",
-          "steemit": "Yhteisön moderaattorit asettavat säännöt",
-          "detailSteemit": "Moderaattorit hallinnoivat yhteisöjä Steemissä.",
-          "lemmy": "Instanssin ylläpitäjät voivat kumota moderaattorien päätökset",
-          "detailNostr": "Ylläpitäjät hallinnoivat releellä toimivaa ryhmää (NIP-29).",
-          "detailLemmy": "Yhteisön moderaattorit jakavat päätösvallan instanssin ylläpitäjän kanssa."
-        },
-        "contentDiscovery": {
-          "label": "Sisällön löytäminen",
-          "nostr": "Asiakasohjelmat hakevat tietoa releiltä ja seuraavat jaettuja linkkejä",
-          "bluesky": "Haku, mukautetut syötteet ja suositukset",
-          "bitsocial": "Sovellusten luettelot, haku ja jaetut linkit",
-          "detail": "Bitsocialissa sovellus voi näyttää luettelon yhteisöistä. Jos sinulla on jo osoite, voit etsiä sen avulla suoraan vertaisverkon muita solmuja.",
-          "mastodon": "Paikalliset aikajanat, aihetunnisteet ja haku",
-          "farcaster": "Kanavat, seuraamasi tilit ja sovellusten suositukset",
-          "lens": "Sovellukset suosittelevat ryhmiä ja syötteitä",
-          "deso": "Kukin solmu voi koota omat syötteensä",
-          "steemit": "Tunnisteet, sijoitukset ja yhteisöluettelot",
-          "lemmy": "Selaa palvelimesi tuntemia yhteisöjä"
-        },
-        "replies": {
-          "label": "Roskapostin torjunta",
-          "nostr": "Releet voivat rajoittaa ryhmässä julkaisemista",
-          "bluesky": "Kirjoittajat voivat rajoittaa vastauksia",
-          "bitsocial": "Vaadi testi ennen julkaisua",
-          "detail": "Voit pyytää uusia käyttäjiä ratkaisemaan CAPTCHA-tehtävän ennen kuin heidän ensimmäinen julkaisunsa tulee näkyviin.",
-          "detailBluesky": "Kirjoittajat voivat rajoittaa vastauksia. Spaces-toiminnolla voi rajoittaa jäseneksi pääsyä.",
-          "mastodon": "Palvelimet voivat estää väärinkäytöksiin syyllistyvät tilit",
-          "detailMastodon": "Palvelimen säännöt ja julkaisun näkyvyys rajoittavat vastaamista.",
-          "farcaster": "Kanavan ylläpitäjät voivat estää kirjoittajia",
-          "detailFarcaster": "Ylläpitäjät voivat estää kanavallaan julkaisevia käyttäjiä.",
-          "lens": "Älysopimukset voivat rajoittaa vastauksia",
-          "detailLens": "Sopimuksilla julkaisuoikeuden voi rajata jäsenille ja vastausoikeuden seuraajille.",
-          "deso": "Sovellukset voivat piilottaa roskapostin",
-          "detailDeso": "Kommentit ovat tapahtumia. Sovellukset päättävät, mitä näyttävät.",
-          "steemit": "Moderaattorit voivat mykistää roskapostittajat",
-          "detailSteemit": "Steem veloittaa resurssikrediittejä. Moderaattorit voivat mykistää käyttäjiä.",
-          "lemmy": "Moderaattorit voivat estää käyttäjiä tai lukita ketjuja",
-          "detailNostr": "Ryhmän rele valvoo jäsenyys- ja julkaisusääntöjen noudattamista.",
-          "detailLemmy": "Moderaattorit voivat lukita viestiketjuja ja estää käyttäjiä."
-        },
-        "hosting": {
-          "label": "Ylläpito",
-          "bitsocial": "Ylläpidä kotona ilman verkkotunnusta",
-          "nostr": "Ryhmät tarvitsevat tavoitettavan välityspalvelimen",
-          "bluesky": "Julkinen palvelin ja verkkotunnus",
-          "mastodon": "Julkinen palvelin ja verkkotunnus",
-          "lemmy": "Julkinen palvelin ja verkkotunnus",
-          "farcaster": "Julkaisujen tallennustilan vuokra",
-          "lens": "Kaasumaksu peritään, vaikka sovellus maksaisi sen",
-          "deso": "Siirtomaksu jokaisesta julkaisusta",
-          "steemit": "Julkaiseminen kuluttaa resurssikrediittejä",
-          "costLabel": "Julkaisukulut",
-          "noFee": "Ei julkaisukohtaista verkkomaksua",
-          "detailNostr": "NIP-29-ryhmä tarvitsee välityspalvelimen, joka hyväksyy ja tallentaa julkaisut. Voit käyttää olemassa olevaa välityspalvelinta tai ylläpitää omaa.",
-          "detailBluesky": "Jos ylläpidät Bluesky-tiliäsi itse, tarvitset julkisesti tavoitettavan palvelimen ja verkkotunnuksen. Palveluntarjoaja voi hoitaa molemmat puolestasi.",
-          "detailMastodon": "Voit liittyä olemassa olevalle palvelimelle. Oman palvelimen ylläpitoon tarvitset verkkotunnuksen ja julkisesti tavoitettavan palvelimen.",
-          "detailFarcaster": "Farcaster jakaa julkaisut sovellusten kesken. Bitsocialissa jokainen foorumi voi ottaa vastaan julkaisuja maksamatta verkon tallennustilasta vuokraa.",
-          "detailLens": "Sovellus voi maksaa gas-maksun puolestasi. Bitsocialissa julkaiseminen ei vaadi lohkoketjutapahtumaa.",
-          "detailDeso": "DeSo tarjoaa sovelluksille yhteisen julkisen historian. Bitsocialissa voit ylläpitää vain omaa yhteisöäsi ja julkaista ilman verkkomaksuja.",
-          "detailSteemit": "Steem rajoittaa julkaisemista resurssikrediiteillä. Bitsocial-yhteisöt voivat hyväksyä julkaisuja tarkistamatta, kuinka paljon tokeneita olet lukinnut steikkaukseen.",
-          "detailLemmy": "Yhdellä palvelimella voi olla useita foorumeita. Kunkin foorumin osoite sisältää kyseisen palvelimen verkkotunnuksen.",
-          "detail": "Kotitietokoneella voi ylläpitää pientä yhteisöä. Yhteisön solmun on oltava verkossa, jotta se voi hyväksyä julkaisuja."
-        },
-        "portability": {
-          "label": "Yhteisön siirtäminen",
-          "bitsocial": "Vaihda palveluntarjoajaa, säilytä osoitteesi",
-          "nostr": "Sama ryhmätunnus, jos uusi rele hyväksyy ryhmän",
-          "bluesky": "Siirrettävät ryhmätunnukset beetavaiheessa",
-          "mastodon": "Säilytä verkkotunnus palvelinta vaihtaessasi",
-          "lemmy": "Osoite on sidottu kotipalvelimeen",
-          "farcaster": "Kanavan asetukset jäävät sovellukseen",
-          "lens": "Sama ryhmä eri Lens-sovelluksissa",
-          "deso": "Sovellukset voivat käyttää jäsentietoja uudelleen",
-          "steemit": "Yhteensopivat sovellukset jakavat yhteisön tiedot",
-          "detailNostr": "Toinen rele voi ylläpitää ryhmää tai sen haaraa samalla tunnuksella.",
-          "detailBluesky": "Tilejä voi siirtää palveluntarjoajalta toiselle. Beetaversion ryhmillä on omat siirrettävät tunnisteet.",
-          "detailMastodon": "Ylläpitäjä voi siirtää palvelimen ja säilyttää sen verkkotunnuksen. Jos vaihdat tiliä, voit ottaa seuraajat mukaasi. Vanhat julkaisut jäävät entiselle tilille.",
-          "detailFarcaster": "Kanavan asetukset ovat asiakasohjelmassa. Tilisi toimii eri sovelluksissa.",
-          "detailLens": "Sovellukset voivat jakaa ryhmän Lens Chainissa.",
-          "detailDeso": "Sovellukset voivat hyödyntää lohkoketjun tietueita ja jäsenyyksiä uudelleen.",
-          "detailSteemit": "Yhteensopivat sovellukset voivat lukea samoja yhteisötietoja.",
-          "detailLemmy": "Yhteisön osoite on sidottu sen kotipalvelimeen.",
-          "detail": "Palauta avaimen sisältävä varmuuskopio, niin osoite säilyy. Voit vaihtaa ylläpitäjää ostamatta verkkotunnusta."
-        },
-        "tradeoff": {
-          "label": "Hyödyt ja rajoitukset",
-          "bitsocial": "Solmusi on oltava verkossa uusia julkaisuja varten",
-          "nostr": "Useat releet voivat säilyttää kopioita",
-          "bluesky": "Haku koko verkosta",
-          "mastodon": "Palvelimesi hoitaa tilin palautuksen",
-          "lemmy": "Yksi tili monelle foorumille",
-          "farcaster": "Jaettu historia tallennustilan rajoissa",
-          "lens": "Sovellukset voivat maksaa verkkomaksut",
-          "deso": "Jaettu julkinen historia",
-          "steemit": "Sisäänrakennetut token-palkkiot",
-          "detailNostr": "Julkaisemalla usealla releellä voit pitää useampia kopioita verkossa.",
-          "detailBluesky": "Yhteiset indeksit helpottavat hakua koko verkosta.",
-          "detailMastodon": "Palvelimesi huolehtii ylläpidosta ja tilin palautuksesta.",
-          "detailFarcaster": "Sovellukset käyttävät yhteistä rekisteriä vuokratun tallennustilan rajoissa.",
-          "detailLens": "Sopimuksilla sovellukset voivat jakaa säännöt. Sovellukset voivat kattaa maksut.",
-          "detailDeso": "Yhteisestä historiasta peritään tapahtumamaksu jokaiselta julkaisulta.",
-          "detailSteemit": "Sisäänrakennettu palkitsemisjärjestelmä antaa enemmän vaikutusvaltaa niille, jotka steikkaavat enemmän tokeneita.",
-          "detailLemmy": "Yksi instanssi voi ylläpitää jäsenilleen useita foorumeita.",
-          "detail": "Vanhat julkaisut ovat saatavilla niin kauan kuin joku jakaa kopiota."
-        }
-      },
-      "expand": "Lisätietoja",
-      "collapse": "Piilota selitys",
-      "sourcesLabel": "Lähteet:",
-      "docsLink": "Lue koko vertailu dokumentaatiosta",
-      "docsLinksLabel": "Täydet vertailut dokumentaatiossa:"
     },
     "result": {
       "benefit": "Etu",
       "limit": "Rajoitus",
       "neutral": "Neutraali"
-    }
+    },
+    "docsLinksLabel": "Täydet vertailut dokumentaatiossa:"
   },
   "masterPlan": {
     "title": "Kutsu rakentajille.",

@@ -1,34 +1,20 @@
 import { AnimatePresence, m } from "framer-motion";
-import { useEffect, type ReactNode } from "react";
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 
 type EasterEggOverlayProps = {
-  alt?: string;
-  ariaLabel?: string;
-  children?: ReactNode;
-  contentClassName?: string;
-  contentInitialScale?: number;
-  imageSrc?: string;
+  alt: string;
+  imageSrc: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
 
 export default function EasterEggOverlay({
   alt,
-  ariaLabel,
-  children,
-  contentClassName,
-  contentInitialScale = 0.8,
   imageSrc,
   open,
   onOpenChange,
 }: EasterEggOverlayProps) {
-  const label = ariaLabel ?? alt;
-  const resolvedContentClassName =
-    contentClassName ??
-    (imageSrc
-      ? "max-w-[90vw] max-h-[90vh] cursor-pointer"
-      : "max-h-[90vh] w-[min(1120px,calc(100vw-2rem))] overflow-y-auto");
   useEffect(() => {
     if (!open) {
       return;
@@ -63,30 +49,22 @@ export default function EasterEggOverlay({
           <m.div
             role="dialog"
             aria-modal="true"
-            aria-label={label}
-            className={resolvedContentClassName}
+            aria-label={alt}
+            className="max-h-[90vh] max-w-[90vw] cursor-pointer"
             onMouseDown={(e) => {
               e.stopPropagation();
-              if (imageSrc) {
-                e.preventDefault();
-              }
+              e.preventDefault();
             }}
             onClick={(e) => {
               e.stopPropagation();
-              if (imageSrc) {
-                e.preventDefault();
-                onOpenChange(false);
-              }
+              e.preventDefault();
+              onOpenChange(false);
             }}
-            initial={{ scale: contentInitialScale }}
+            initial={{ scale: 0.8 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.3 }}
           >
-            {imageSrc ? (
-              <img src={imageSrc} alt={alt ?? ""} className="max-h-[90vh] max-w-[90vw]" />
-            ) : (
-              children
-            )}
+            <img src={imageSrc} alt={alt} className="max-h-[90vh] max-w-[90vw]" />
           </m.div>
         </m.div>
       )}

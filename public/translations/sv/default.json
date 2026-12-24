@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Decentraliserad",
     "headline": "Inte bara ett modeord.",
-    "supporting": "Ingen server att hyra. Ingen domän att köpa. Ingen blockkedja att synka. Driv din gemenskap hemifrån och bestäm reglerna själv.",
+    "supporting": "Många nätverk kallas decentraliserade, men någon i mitten kan fortfarande stänga av en gemenskap. Det är inte censurresistens.",
     "approaches": {
       "federated": {
         "label": "Servrar och reläer",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tre sammankopplade servrar. Var och en har en strömbrytare för sina egna gemenskaper."
       },
       "blockchain": {
         "label": "Blockkedjebaserad",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Fyra sammankopplade noder, var och en med en strömbrytare. Gemenskaper är bara anslutna genom noderna."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "P2P-gemenskaper"
+        "subtitle": "P2P-gemenskaper",
+        "drawing": "Gemenskaper som är anslutna direkt till varandra."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Publik server eller relä",
         "blockchain": "Nätverksnod eller leverantör",
         "bitsocial": "Börja på datorn hemma"
-      },
-      "whoKeepsOnline": {
-        "label": "Vem som levererar inlägg",
-        "federated": "Servrar och reläer",
-        "blockchain": "Noder och appar",
-        "bitsocial": "Din nod och läsare med kopior"
-      },
-      "scalingModel": {
-        "label": "Fler läsare",
-        "federated": "Mer trafik till servrarna",
-        "blockchain": "Fler förfrågningar till noder och appar",
-        "bitsocial": "Läsarna kan dela på belastningen"
       },
       "customAntiSpam": {
         "label": "Spamskydd",
@@ -169,204 +160,26 @@
         "federated": "Oftast gratis att publicera",
         "blockchain": "Avgifter, krediter eller hyra för lagring",
         "bitsocial": "Ingen nätverksavgift per inlägg"
+      },
+      "scalingModel": {
+        "label": "Fler läsare",
+        "federated": "Servrarna betalar för mer trafik",
+        "blockchain": "Noder och appar betalar för fler förfrågningar",
+        "bitsocial": "Läsarna kan dela på belastningen"
+      },
+      "whoCanTurnOff": {
+        "label": "Vem kan stänga av en gemenskap",
+        "federated": "Servrar och reläer",
+        "blockchain": "Noder och appar",
+        "bitsocial": "Bara dess ägare"
       }
-    },
-    "deepComparison": {
-      "prompt": "Se djupjämförelse med:",
-      "go": "Gå",
-      "modalEyebrow": "Djupjämförelse",
-      "modalTitle": "{{service}} jämfört med Bitsocial",
-      "close": "Stäng djupjämförelse",
-      "tableCaption": "Kort jämförelsetabell med källor för {{service}} och Bitsocial",
-      "table": {
-        "topic": "Ämne",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Kontoägande",
-          "nostr": "Du har själv din privata nyckel",
-          "bluesky": "Ditt konto kan flyttas mellan värdar",
-          "bitsocial": "Du har själv din privata nyckel",
-          "detail": "Valfria .bso-namn registreras på Ethereum.",
-          "detailBluesky": "Ditt id kan flytta med. Din server förvarar normalt signeringsnyckeln.",
-          "mastodon": "Din adress innehåller serverns domän",
-          "detailMastodon": "Din kontoadress innehåller serverns domän.",
-          "farcaster": "Din plånbok styr ditt ID",
-          "detailFarcaster": "En plånbok styr ditt ID. Du kan använda ett ENS-namn.",
-          "lens": "Din plånbok kan styra ditt konto",
-          "detailLens": "Din plånbok kan styra ett Lens-konto och dess användarnamn.",
-          "deso": "Du styr din profilnyckel",
-          "detailDeso": "Din nyckel styr din profil och ditt användarnamn.",
-          "steemit": "Separata nycklar för publicering och ägande",
-          "detailSteemit": "Separata nycklar styr publicering och ägande av kontot.",
-          "lemmy": "Ditt konto finns på en enda instans",
-          "detailNostr": "Du har själv hand om din nyckel. En domän kan bekräfta ditt namn.",
-          "detailLemmy": "Ditt konto hör till servern där du registrerade dig."
-        },
-        "dataLayer": {
-          "label": "Delning mellan läsare",
-          "nostr": "Reläer levererar inlägg",
-          "bluesky": "Appar visar indexerade inlägg",
-          "bitsocial": "Läsare kan leverera inlägg direkt till varandra",
-          "detail": "Din webbläsare kan hämta inlägg direkt från andra noder och verifiera dem. Läsare med en kopia kan hjälpa till att leverera den till nästa läsare.",
-          "detailBluesky": "Kontoservrar lagrar inlägg. Appar indexerar dem åt läsarna.",
-          "mastodon": "Servrar utbyter kopior",
-          "detailMastodon": "Din server skickar kopior av inlägg till dina följares servrar.",
-          "farcaster": "Appar läser från Snapchain-noder",
-          "detailFarcaster": "Snapchain-noder lagrar meddelanden och levererar dem till appar.",
-          "lens": "Appar hämtar inlägg från extern lagring",
-          "detailLens": "Apparna indexerar inlägg på blockkedjan och hämtar texten från extern lagring.",
-          "deso": "Noder levererar inlägg från blockkedjan",
-          "detailDeso": "Noder levererar text från blockkedjan. Mediefiler lagras på annat håll.",
-          "steemit": "Steem-noder levererar inlägg",
-          "detailSteemit": "Steem-noder lagrar inlägg och kommentarer.",
-          "lemmy": "Instanser utbyter kopior",
-          "detailNostr": "Reläer håller inlägg tillgängliga på nätet och levererar dem till läsarna.",
-          "detailLemmy": "Hemservern skickar inlägg vidare till andra servrar."
-        },
-        "communityModel": {
-          "label": "Gemenskapens regler",
-          "nostr": "Värdreläet upprätthåller gruppens regler",
-          "bluesky": "Flödesskapare väljer vad som visas",
-          "bitsocial": "Du väljer regler och moderatorer",
-          "detail": "Varje gemenskap har en egen nyckel. Ägaren och moderatorerna bestämmer reglerna.",
-          "detailBluesky": "Användarna sätter ihop flöden. AT Protocol har även stöd för grupper i en separat betaversion.",
-          "mastodon": "Serveradministratörer bestämmer reglerna",
-          "detailMastodon": "Varje server har egna administratörer och moderatorer.",
-          "farcaster": "Kanalvärdar modererar i appen",
-          "detailFarcaster": "Kanalvärdarna modererar i appen.",
-          "lens": "Administratörer anger regler i smarta kontrakt",
-          "detailLens": "Gruppadministratörer ställer in reglerna i smarta kontrakt.",
-          "deso": "Appar hanterar medlemskap",
-          "detailDeso": "Apparna hanterar medlemskap och väljer innehåll till flöden.",
-          "steemit": "Gemenskapens moderatorer bestämmer reglerna",
-          "detailSteemit": "Moderatorer hanterar communityer på Steem.",
-          "lemmy": "Instansens administratörer kan upphäva moderatorernas beslut",
-          "detailNostr": "Administratörerna hanterar gruppen som ligger på en relay-server (NIP-29).",
-          "detailLemmy": "Gemenskapens moderatorer delar befogenheter med instansens administratör."
-        },
-        "contentDiscovery": {
-          "label": "Hitta innehåll",
-          "nostr": "Klienter söker på relay-servrar och följer delade länkar",
-          "bluesky": "Sökning, anpassade flöden och rekommendationer",
-          "bitsocial": "Listor i appar, sökning och delade länkar",
-          "detail": "På Bitsocial kan en app lista gemenskaper. Har du redan en adress kan du använda den för att hitta andra noder direkt.",
-          "mastodon": "Lokala tidslinjer, hashtaggar och sökning",
-          "farcaster": "Kanaler, konton du följer och rekommendationer från appar",
-          "lens": "Apparna rekommenderar grupper och flöden",
-          "deso": "Varje nod kan välja innehåll till sina egna flöden",
-          "steemit": "Taggar, rankningar och listor över communityer",
-          "lemmy": "Utforska de gemenskaper som din server känner till"
-        },
-        "replies": {
-          "label": "Spamskydd",
-          "nostr": "Reläer kan begränsa inlägg i grupper",
-          "bluesky": "Författare kan begränsa svar",
-          "bitsocial": "Kräv en kontroll före publicering",
-          "detail": "Du kan be nya användare att lösa en CAPTCHA innan deras första inlägg visas.",
-          "detailBluesky": "Författare kan begränsa svar. I Spaces går det att begränsa vem som får bli medlem.",
-          "mastodon": "Servrar kan blockera konton vid missbruk",
-          "detailMastodon": "Serverns regler och inläggets synlighet begränsar vem som kan svara.",
-          "farcaster": "Kanalvärdar kan blockera dem som skriver i kanalen",
-          "detailFarcaster": "Värdarna kan blockera personer som skriver i deras kanal.",
-          "lens": "Smarta kontrakt kan begränsa svar",
-          "detailLens": "Kontrakten kan begränsa inlägg till medlemmar och svar till följare.",
-          "deso": "Appar kan dölja spam",
-          "detailDeso": "Kommentarer är transaktioner. Apparna väljer vad de visar.",
-          "steemit": "Moderatorer kan tysta spammare",
-          "detailSteemit": "Steem drar resurskrediter. Moderatorer kan tysta användare.",
-          "lemmy": "Moderatorer kan stänga av användare eller låsa trådar",
-          "detailNostr": "Gruppens relay-server ser till att reglerna för medlemskap och inlägg följs.",
-          "detailLemmy": "Moderatorer kan låsa trådar och stänga av användare."
-        },
-        "hosting": {
-          "label": "Drift",
-          "bitsocial": "Drift hemifrån utan domän",
-          "nostr": "Grupper behöver ett nåbart relä",
-          "bluesky": "En publik server och en domän",
-          "mastodon": "En publik server och en domän",
-          "lemmy": "En publik server och en domän",
-          "farcaster": "Hyra för lagring av inlägg",
-          "lens": "Gasavgift även när appen betalar",
-          "deso": "En transaktionsavgift per inlägg",
-          "steemit": "Inlägg förbrukar resurskrediter",
-          "costLabel": "Publiceringskostnader",
-          "noFee": "Ingen nätverksavgift per inlägg",
-          "detailNostr": "En NIP-29-grupp behöver ett relä som tar emot och lagrar inlägg. Du kan använda ett befintligt relä eller driva ett eget.",
-          "detailBluesky": "För att själv stå för driften av ditt Bluesky-konto behöver du en publikt åtkomlig server och en domän. En leverantör kan sköta båda åt dig.",
-          "detailMastodon": "Du kan gå med på en befintlig server. För att driva en egen behöver du en domän och en server som är tillgänglig från internet.",
-          "detailFarcaster": "Farcaster delar inlägg mellan appar. På Bitsocial kan varje forum ta emot inlägg utan att hyra lagringsutrymme i nätverket.",
-          "detailLens": "En app kan betala gasavgiften åt dig. Ett inlägg på Bitsocial kräver ingen transaktion på en blockkedja.",
-          "detailDeso": "DeSo ger appar en gemensam offentlig historik. Med Bitsocial kan du välja att bara drifta din egen community och publicera utan nätverksavgifter.",
-          "detailSteemit": "Steem använder resurskrediter för att begränsa hur mycket du kan publicera. På Bitsocial kan gemenskaper ta emot inlägg utan att kontrollera hur många token du har låst.",
-          "detailLemmy": "En server kan vara värd för många forum. Adressen till varje forum innehåller serverns domän.",
-          "detail": "En hemdator kan vara värd för en liten gemenskap. Gemenskapens nod måste vara online för att ta emot inlägg."
-        },
-        "portability": {
-          "label": "Flytta din gemenskap",
-          "bitsocial": "Byt värd, behåll adressen",
-          "nostr": "Samma grupp-ID om det nya reläet godkänner gruppen",
-          "bluesky": "Flyttbara grupp-ID:n i beta",
-          "mastodon": "Byt server och behåll domänen",
-          "lemmy": "Adressen är knuten till hemservern",
-          "farcaster": "Kanalinställningarna blir kvar i appen",
-          "lens": "Samma grupp i flera Lens-appar",
-          "deso": "Appar kan återanvända medlemsuppgifter",
-          "steemit": "Kompatibla appar delar gemenskapens data",
-          "detailNostr": "En annan relay-server kan vara värd för gruppen eller en förgrening med samma id.",
-          "detailBluesky": "Konton kan flyttas mellan värdar. Grupper i betaversionen har egna id:n som kan flyttas med.",
-          "detailMastodon": "En administratör kan flytta servern och behålla dess domän. Om du byter konto kan du ta med dig dina följare. Gamla inlägg blir kvar på det tidigare kontot.",
-          "detailFarcaster": "Kanalinställningarna finns i klienten. Ditt konto fungerar i flera appar.",
-          "detailLens": "Appar kan dela en grupp på Lens Chain.",
-          "detailDeso": "Appar kan återanvända poster och medlemskap på blockkedjan.",
-          "detailSteemit": "Kompatibla appar kan läsa samma communitydata.",
-          "detailLemmy": "Gemenskapens adress är knuten till hemservern.",
-          "detail": "Återställ en säkerhetskopia med nyckeln för att behålla adressen. Du kan byta värd utan att köpa en domän."
-        },
-        "tradeoff": {
-          "label": "Fördelar och nackdelar",
-          "bitsocial": "Din nod måste vara online för nya inlägg",
-          "nostr": "Flera reläer kan spara kopior",
-          "bluesky": "Sökning i hela nätverket",
-          "mastodon": "Din server hanterar kontoåterställningen",
-          "lemmy": "Ett konto för många forum",
-          "farcaster": "Delad historik inom lagringsgränsen",
-          "lens": "Appar kan betala nätverksavgifter",
-          "deso": "Delad offentlig historik",
-          "steemit": "Inbyggda belöningar i token",
-          "detailNostr": "Om du publicerar på flera relay-servrar kan fler kopior finnas kvar online.",
-          "detailBluesky": "Gemensamma index gör det enklare att söka i hela nätverket.",
-          "detailMastodon": "Din server sköter driften och återställningen av kontot.",
-          "detailFarcaster": "Apparna delar ett register inom ramen för det hyrda lagringsutrymmet.",
-          "detailLens": "Med kontrakt kan appar dela regler. Apparna kan stå för avgifterna.",
-          "detailDeso": "Den gemensamma historiken medför en transaktionsavgift per inlägg.",
-          "detailSteemit": "Det inbyggda belöningssystemet ger större inflytande åt dem som har fler token i staking.",
-          "detailLemmy": "En enda instans kan vara värd för många forum åt sina medlemmar.",
-          "detail": "Gamla inlägg är tillgängliga så länge någon delar en kopia."
-        }
-      },
-      "expand": "Läs mer",
-      "collapse": "Dölj förklaring",
-      "sourcesLabel": "Källor:",
-      "docsLink": "Läs hela jämförelsen i dokumentationen",
-      "docsLinksLabel": "Fullständiga jämförelser i dokumentationen:"
     },
     "result": {
       "benefit": "Fördel",
       "limit": "Begränsning",
       "neutral": "Neutralt"
-    }
+    },
+    "docsLinksLabel": "Fullständiga jämförelser i dokumentationen:"
   },
   "masterPlan": {
     "title": "En uppmaning till byggarna.",

@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Terdesentralisasi",
     "headline": "Bukan sekadar istilah tren.",
-    "supporting": "Tak perlu menyewa server, membeli domain, atau menyinkronkan blockchain. Kelola komunitas dari rumah dan buat aturan sendiri.",
+    "supporting": "Banyak jaringan disebut terdesentralisasi, tetapi pihak di tengah masih bisa mematikan sebuah komunitas. Itu bukan ketahanan terhadap sensor.",
     "approaches": {
       "federated": {
         "label": "Server dan relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tiga server yang saling terhubung. Masing-masing punya saklar untuk komunitasnya sendiri."
       },
       "blockchain": {
         "label": "Berbasis blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Empat node yang saling terhubung, masing-masing punya saklar. Komunitas hanya terhubung melalui node-node itu."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Komunitas P2P"
+        "subtitle": "Komunitas P2P",
+        "drawing": "Komunitas yang terhubung langsung satu sama lain."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Server publik atau relay",
         "blockchain": "Node jaringan atau penyedia layanan",
         "bitsocial": "Mulai dengan komputer di rumah"
-      },
-      "whoKeepsOnline": {
-        "label": "Siapa yang menyalurkan postingan",
-        "federated": "Server dan relay",
-        "blockchain": "Node dan aplikasi",
-        "bitsocial": "Node Anda dan pembaca yang punya salinan"
-      },
-      "scalingModel": {
-        "label": "Lebih banyak pembaca",
-        "federated": "Lalu lintas server meningkat",
-        "blockchain": "Lebih banyak permintaan ke node dan aplikasi",
-        "bitsocial": "Pembaca bisa berbagi beban"
       },
       "customAntiSpam": {
         "label": "Perlindungan spam",
@@ -169,204 +160,26 @@
         "federated": "Biasanya gratis untuk memposting",
         "blockchain": "Biaya, kredit, atau sewa penyimpanan",
         "bitsocial": "Tanpa biaya jaringan per postingan"
+      },
+      "scalingModel": {
+        "label": "Lebih banyak pembaca",
+        "federated": "Server menanggung biaya lalu lintas tambahan",
+        "blockchain": "Node dan aplikasi menanggung biaya permintaan tambahan",
+        "bitsocial": "Pembaca bisa berbagi beban"
+      },
+      "whoCanTurnOff": {
+        "label": "Siapa yang bisa mematikan komunitas",
+        "federated": "Server dan relay",
+        "blockchain": "Node dan aplikasi",
+        "bitsocial": "Hanya pemiliknya"
       }
-    },
-    "deepComparison": {
-      "prompt": "Lihat perbandingan mendalam dengan:",
-      "go": "Buka",
-      "modalEyebrow": "Perbandingan mendalam",
-      "modalTitle": "{{service}} vs Bitsocial",
-      "close": "Tutup perbandingan",
-      "tableCaption": "Tabel perbandingan ringkas dan bersumber untuk {{service}} vs Bitsocial",
-      "table": {
-        "topic": "Topik",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Kepemilikan akun",
-          "nostr": "Anda memegang kunci privat sendiri",
-          "bluesky": "Akun bisa dipindah ke host lain",
-          "bitsocial": "Anda memegang kunci privat sendiri",
-          "detail": "Nama .bso bersifat opsional dan didaftarkan di Ethereum.",
-          "detailBluesky": "ID Anda bisa ikut pindah. Server Anda biasanya menyimpan kunci penandatanganan.",
-          "mastodon": "Alamat Anda memuat domain server",
-          "detailMastodon": "Alamat akun Anda memuat domain server Anda.",
-          "farcaster": "Dompet Anda mengendalikan ID Anda",
-          "detailFarcaster": "Dompet mengendalikan ID Anda. Anda dapat memakai nama ENS.",
-          "lens": "Dompet Anda bisa mengendalikan akun Anda",
-          "detailLens": "Dompet Anda dapat mengendalikan akun Lens dan nama penggunanya.",
-          "deso": "Anda mengendalikan kunci profil sendiri",
-          "detailDeso": "Kunci Anda mengendalikan profil dan nama pengguna Anda.",
-          "steemit": "Kunci terpisah untuk posting dan kepemilikan",
-          "detailSteemit": "Kunci terpisah mengendalikan hak memposting dan kepemilikan akun.",
-          "lemmy": "Akun Anda berada di satu instans",
-          "detailNostr": "Anda sendiri yang menyimpan kunci. Domain dapat memverifikasi nama Anda.",
-          "detailLemmy": "Akun Anda terikat pada server tempat Anda mendaftar."
-        },
-        "dataLayer": {
-          "label": "Berbagi antarpembaca",
-          "nostr": "Relay mendistribusikan postingan",
-          "bluesky": "Aplikasi menampilkan postingan terindeks",
-          "bitsocial": "Pembaca bisa saling menyajikan postingan secara langsung",
-          "detail": "Peramban Anda bisa mengambil postingan langsung dari sesama pengguna jaringan dan memverifikasinya. Pembaca yang memiliki salinan bisa membantu meneruskan postingan itu ke pembaca berikutnya.",
-          "detailBluesky": "Server akun menyimpan postingan. Aplikasi mengindeksnya untuk pembaca.",
-          "mastodon": "Server saling bertukar salinan",
-          "detailMastodon": "Server Anda mengirim salinan postingan ke server para pengikut Anda.",
-          "farcaster": "Aplikasi membaca data dari node Snapchain",
-          "detailFarcaster": "Node Snapchain menyimpan pesan dan menyediakannya bagi aplikasi.",
-          "lens": "Aplikasi mengambil postingan dari penyimpanan eksternal",
-          "detailLens": "Aplikasi mengindeks postingan di blockchain dan mengambil teksnya dari penyimpanan eksternal.",
-          "deso": "Node menyajikan postingan yang tersimpan di blockchain",
-          "detailDeso": "Node menyajikan teks dari blockchain. Media disimpan di tempat lain.",
-          "steemit": "Node Steem menyajikan postingan",
-          "detailSteemit": "Node Steem menyimpan postingan dan komentar.",
-          "lemmy": "Instans saling bertukar salinan",
-          "detailNostr": "Relay menjaga agar postingan tetap tersedia secara online dan mengirimkannya kepada pembaca.",
-          "detailLemmy": "Server asal meneruskan postingan ke server lain."
-        },
-        "communityModel": {
-          "label": "Aturan komunitas",
-          "nostr": "Relay host menegakkan aturan grup",
-          "bluesky": "Pembuat feed memilih apa yang tampil",
-          "bitsocial": "Anda memilih aturan dan moderator",
-          "detail": "Setiap komunitas punya kunci sendiri. Pemilik dan moderator menetapkan aturan.",
-          "detailBluesky": "Pengguna memilih isi umpan. AT Protocol juga mendukung grup dalam versi beta terpisah.",
-          "mastodon": "Admin server menetapkan aturan",
-          "detailMastodon": "Setiap server memiliki admin dan moderator sendiri.",
-          "farcaster": "Pengelola kanal memoderasi di aplikasi",
-          "detailFarcaster": "Pengelola kanal memoderasi konten di dalam aplikasi.",
-          "lens": "Admin menetapkan aturan dalam kontrak pintar",
-          "detailLens": "Admin grup mengatur aturan kontrak pintar.",
-          "deso": "Aplikasi mengelola keanggotaan",
-          "detailDeso": "Aplikasi mengelola keanggotaan dan memilih isi umpan.",
-          "steemit": "Moderator komunitas menetapkan aturan",
-          "detailSteemit": "Moderator mengelola komunitas di Steem.",
-          "lemmy": "Admin instans bisa membatalkan keputusan moderator",
-          "detailNostr": "Admin mengelola grup yang dihosting oleh sebuah relay (NIP-29).",
-          "detailLemmy": "Moderator komunitas berbagi wewenang dengan admin instans."
-        },
-        "contentDiscovery": {
-          "label": "Menemukan konten",
-          "nostr": "Klien mencari di berbagai relay dan mengikuti tautan yang dibagikan",
-          "bluesky": "Pencarian, umpan khusus, dan rekomendasi",
-          "bitsocial": "Direktori di aplikasi, pencarian, dan tautan yang dibagikan",
-          "detail": "Di Bitsocial, aplikasi bisa menampilkan daftar komunitas. Jika sudah punya alamat, Anda bisa menggunakannya untuk menemukan rekan jaringan secara langsung.",
-          "mastodon": "Linimasa lokal, tagar, dan pencarian",
-          "farcaster": "Kanal, akun yang Anda ikuti, dan rekomendasi aplikasi",
-          "lens": "Aplikasi merekomendasikan grup dan umpan",
-          "deso": "Setiap node dapat memilih isi umpannya sendiri",
-          "steemit": "Tag, peringkat, dan daftar komunitas",
-          "lemmy": "Jelajahi komunitas yang dikenal oleh server Anda"
-        },
-        "replies": {
-          "label": "Perlindungan spam",
-          "nostr": "Relay bisa membatasi postingan grup",
-          "bluesky": "Penulis bisa membatasi balasan",
-          "bitsocial": "Minta penulis lolos uji sebelum memposting",
-          "detail": "Anda bisa meminta anggota baru menyelesaikan CAPTCHA sebelum postingan pertama mereka tampil.",
-          "detailBluesky": "Penulis dapat membatasi balasan. Di Spaces, keanggotaan bisa dibatasi.",
-          "mastodon": "Server bisa memblokir akun yang melanggar aturan",
-          "detailMastodon": "Kebijakan server dan visibilitas postingan membatasi balasan.",
-          "farcaster": "Pengelola bisa memblokir penulis di kanal",
-          "detailFarcaster": "Pengelola bisa memblokir orang yang memposting di kanal mereka.",
-          "lens": "Kontrak bisa membatasi balasan",
-          "detailLens": "Kontrak dapat membatasi hak memposting hanya untuk anggota dan hak membalas hanya untuk pengikut.",
-          "deso": "Aplikasi bisa menyembunyikan spam",
-          "detailDeso": "Komentar adalah transaksi. Aplikasi menentukan apa yang ditampilkan.",
-          "steemit": "Moderator bisa membisukan pengirim spam",
-          "detailSteemit": "Steem memotong kredit sumber daya. Moderator dapat membisukan pengguna.",
-          "lemmy": "Moderator bisa memblokir pengguna atau mengunci utas",
-          "detailNostr": "Relay grup menerapkan aturan keanggotaan dan penerbitan postingan.",
-          "detailLemmy": "Moderator dapat mengunci utas dan memblokir pengguna."
-        },
-        "hosting": {
-          "label": "Hosting",
-          "bitsocial": "Hosting dari rumah tanpa domain",
-          "nostr": "Grup memerlukan relay yang bisa diakses",
-          "bluesky": "Server publik dan domain",
-          "mastodon": "Server publik dan domain",
-          "lemmy": "Server publik dan domain",
-          "farcaster": "Sewa penyimpanan postingan",
-          "lens": "Biaya gas tetap ada meski aplikasi yang membayar",
-          "deso": "Biaya transaksi per postingan",
-          "steemit": "Postingan memakai kredit sumber daya",
-          "costLabel": "Biaya posting",
-          "noFee": "Tanpa biaya jaringan per postingan",
-          "detailNostr": "Grup NIP-29 memerlukan relay untuk menerima dan menyimpan postingan. Anda bisa memakai relay yang sudah ada atau menjalankan relay sendiri.",
-          "detailBluesky": "Untuk menghosting akun Bluesky sendiri, Anda perlu server yang bisa diakses publik dan nama domain. Penyedia layanan bisa mengurus keduanya untuk Anda.",
-          "detailMastodon": "Anda bisa bergabung dengan server yang sudah ada. Untuk menjalankan server sendiri, Anda perlu nama domain dan server yang bisa diakses publik.",
-          "detailFarcaster": "Farcaster membagikan postingan antar-aplikasi. Di Bitsocial, setiap forum dapat menerima postingan tanpa membayar sewa ruang penyimpanan di jaringan.",
-          "detailLens": "Aplikasi bisa membayar biaya gas untuk Anda. Memposting di Bitsocial tidak memerlukan transaksi blockchain.",
-          "detailDeso": "DeSo menyediakan riwayat publik bersama untuk berbagai aplikasi. Dengan Bitsocial, Anda bisa mengelola hosting hanya untuk komunitas sendiri dan memposting tanpa biaya jaringan.",
-          "detailSteemit": "Steem menggunakan kredit sumber daya untuk membatasi postingan. Komunitas Bitsocial bisa menerima postingan tanpa memeriksa jumlah token yang Anda kunci untuk staking.",
-          "detailLemmy": "Satu server bisa menampung banyak forum. Alamat setiap forum memuat nama domain server tersebut.",
-          "detail": "Komputer di rumah bisa menampung komunitas kecil. Node komunitas harus online untuk menerima postingan."
-        },
-        "portability": {
-          "label": "Memindahkan komunitas",
-          "bitsocial": "Ganti host, alamat tetap sama",
-          "nostr": "ID grup tetap sama jika relay baru setuju",
-          "bluesky": "ID grup bisa dipindahkan dalam versi beta",
-          "mastodon": "Pindah server dengan domain yang sama",
-          "lemmy": "Alamat terikat ke server asal",
-          "farcaster": "Pengaturan kanal tetap di aplikasi",
-          "lens": "Satu grup di berbagai aplikasi Lens",
-          "deso": "Aplikasi bisa memakai kembali data keanggotaan",
-          "steemit": "Aplikasi yang kompatibel berbagi data komunitas",
-          "detailNostr": "Relay lain bisa menghosting grup atau cabangnya dengan ID yang sama.",
-          "detailBluesky": "Akun dapat berpindah penyedia hosting. Grup dalam versi beta punya ID sendiri yang bisa ikut dipindahkan.",
-          "detailMastodon": "Admin bisa memindahkan server tanpa mengganti domainnya. Jika berganti akun, Anda bisa membawa pengikut Anda. Postingan lama tetap di akun sebelumnya.",
-          "detailFarcaster": "Pengaturan kanal disimpan di klien. Akun Anda bisa digunakan di berbagai aplikasi.",
-          "detailLens": "Aplikasi dapat berbagi grup di Lens Chain.",
-          "detailDeso": "Aplikasi dapat menggunakan kembali catatan dan keanggotaan di blockchain.",
-          "detailSteemit": "Aplikasi yang kompatibel dapat membaca catatan komunitas yang sama.",
-          "detailLemmy": "Alamat komunitas terikat pada server asalnya.",
-          "detail": "Pulihkan cadangan yang memuat kunci untuk mempertahankan alamat. Anda bisa berganti host tanpa membeli domain."
-        },
-        "tradeoff": {
-          "label": "Manfaat dan batasan",
-          "bitsocial": "Node Anda harus online untuk menerima postingan baru",
-          "nostr": "Beberapa relay bisa menyimpan salinan",
-          "bluesky": "Pencarian di seluruh jaringan",
-          "mastodon": "Server Anda menangani pemulihan akun",
-          "lemmy": "Satu akun untuk banyak forum",
-          "farcaster": "Riwayat bersama sesuai batas penyimpanan",
-          "lens": "Aplikasi bisa menanggung biaya jaringan",
-          "deso": "Riwayat publik bersama",
-          "steemit": "Imbalan token bawaan",
-          "detailNostr": "Menerbitkan postingan di beberapa relay dapat menjaga lebih banyak salinan tetap tersedia secara daring.",
-          "detailBluesky": "Indeks bersama memudahkan pencarian di seluruh jaringan.",
-          "detailMastodon": "Server Anda menangani hosting dan pemulihan akun.",
-          "detailFarcaster": "Aplikasi berbagi catatan dalam batas kapasitas penyimpanan yang disewa.",
-          "detailLens": "Kontrak memungkinkan aplikasi berbagi aturan. Aplikasi dapat menanggung biaya.",
-          "detailDeso": "Riwayat bersama dikenai biaya transaksi untuk setiap postingan.",
-          "detailSteemit": "Sistem imbalan bawaan memberi pengaruh lebih besar kepada mereka yang melakukan staking dengan lebih banyak token.",
-          "detailLemmy": "Satu instans bisa menampung banyak forum untuk para anggotanya.",
-          "detail": "Postingan lama tetap tersedia selama seseorang membagikan salinannya."
-        }
-      },
-      "expand": "Pelajari lebih lanjut",
-      "collapse": "Sembunyikan penjelasan",
-      "sourcesLabel": "Sumber:",
-      "docsLink": "Baca perbandingan lengkapnya di dokumentasi",
-      "docsLinksLabel": "Perbandingan lengkap di dokumentasi:"
     },
     "result": {
       "benefit": "Keunggulan",
       "limit": "Keterbatasan",
       "neutral": "Netral"
-    }
+    },
+    "docsLinksLabel": "Perbandingan lengkap di dokumentasi:"
   },
   "masterPlan": {
     "title": "Panggilan untuk para pembangun.",

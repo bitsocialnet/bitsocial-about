@@ -69,9 +69,30 @@ export function Avatar({ x, y, r = 16, accent = false }: Point & { r?: number; a
   );
 }
 
-export function People({ x, y, scale = 1 }: Point & { scale?: number }) {
+export function People({ x, y, scale = 1, color }: Point & { scale?: number; color?: string }) {
   const size = 39 * scale;
-  return <UsersRound x={x - size / 2} y={y - size / 2} size={size} strokeWidth={1.35} />;
+  return (
+    <UsersRound x={x - size / 2} y={y - size / 2} size={size} color={color} strokeWidth={1.35} />
+  );
+}
+
+export function Community({
+  x,
+  y,
+  r = 12,
+  accent = false,
+}: Point & { r?: number; accent?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle
+        r={r}
+        fill={accent ? tint : face}
+        stroke={accent ? signal : frame}
+        strokeWidth={1.5}
+      />
+      <People x={0} y={0} scale={r / 28} color={accent ? signal : undefined} />
+    </g>
+  );
 }
 
 export function Seal({ x, y, crossed = false }: Point & { crossed?: boolean }) {

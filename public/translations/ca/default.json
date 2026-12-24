@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Descentralitzat",
     "headline": "No és una paraula de moda.",
-    "supporting": "Sense llogar servidors, comprar dominis ni sincronitzar cap cadena de blocs. Gestiona la comunitat des de casa amb les teves pròpies normes.",
+    "supporting": "De moltes xarxes se’n diu descentralitzades, però algú al mig encara pot apagar una comunitat. Això no és resistència a la censura.",
     "approaches": {
       "federated": {
         "label": "Servidors i relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tres servidors enllaçats. Cadascun té un interruptor per a les seves comunitats."
       },
       "blockchain": {
         "label": "Basat en blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Quatre nodes enllaçats, cadascun amb un interruptor. Les comunitats només es connecten a través dels nodes."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Comunitats P2P"
+        "subtitle": "Comunitats P2P",
+        "drawing": "Comunitats connectades directament entre elles."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Servidor públic o relay",
         "blockchain": "Node de xarxa o proveïdor",
         "bitsocial": "Comença amb l’ordinador de casa"
-      },
-      "whoKeepsOnline": {
-        "label": "Qui distribueix les publicacions",
-        "federated": "Servidors i relays",
-        "blockchain": "Nodes i aplicacions",
-        "bitsocial": "El teu node i els lectors amb còpies"
-      },
-      "scalingModel": {
-        "label": "Més lectors",
-        "federated": "Més trànsit als servidors",
-        "blockchain": "Més consultes als nodes i les aplicacions",
-        "bitsocial": "Els lectors poden repartir-se la càrrega"
       },
       "customAntiSpam": {
         "label": "Protecció contra l’spam",
@@ -169,204 +160,26 @@
         "federated": "Publicar sol ser gratuït",
         "blockchain": "Comissions, crèdits o lloguer d’espai",
         "bitsocial": "Cap comissió de xarxa per publicació"
+      },
+      "scalingModel": {
+        "label": "Més lectors",
+        "federated": "Els servidors paguen més trànsit",
+        "blockchain": "Els nodes i les aplicacions paguen més consultes",
+        "bitsocial": "Els lectors poden repartir-se la càrrega"
+      },
+      "whoCanTurnOff": {
+        "label": "Qui pot apagar una comunitat",
+        "federated": "Servidors i relays",
+        "blockchain": "Nodes i aplicacions",
+        "bitsocial": "Només el seu propietari"
       }
-    },
-    "deepComparison": {
-      "prompt": "Consulta la comparativa detallada amb:",
-      "go": "Ves",
-      "modalEyebrow": "Comparativa detallada",
-      "modalTitle": "{{service}} vs Bitsocial",
-      "close": "Tanca la comparativa detallada",
-      "tableCaption": "Taula comparativa concisa i amb fonts per a {{service}} vs Bitsocial",
-      "table": {
-        "topic": "Tema",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Propietat del compte",
-          "nostr": "Tu tens la clau privada",
-          "bluesky": "Pots canviar de proveïdor d’allotjament",
-          "bitsocial": "Tu tens la clau privada",
-          "detail": "Els noms .bso són opcionals i es registren a Ethereum.",
-          "detailBluesky": "Pots traslladar el teu identificador. Normalment el servidor guarda la clau de signatura.",
-          "mastodon": "L’adreça inclou el domini del servidor",
-          "detailMastodon": "L’adreça del teu compte inclou el domini del servidor.",
-          "farcaster": "La cartera controla el teu identificador",
-          "detailFarcaster": "Una cartera controla el teu identificador. Pots fer servir un nom ENS.",
-          "lens": "La cartera pot controlar el teu compte",
-          "detailLens": "La teva cartera pot controlar un compte de Lens i el seu nom d’usuari.",
-          "deso": "Controles la clau del perfil",
-          "detailDeso": "La teva clau controla el perfil i el nom d’usuari.",
-          "steemit": "Claus diferents per publicar i acreditar la propietat",
-          "detailSteemit": "Claus diferents controlen la publicació i la propietat del compte.",
-          "lemmy": "El compte resideix en una sola instància",
-          "detailNostr": "Tu custodies la clau. Un domini pot verificar el teu nom.",
-          "detailLemmy": "El teu compte pertany al servidor on et vas registrar."
-        },
-        "dataLayer": {
-          "label": "Intercanvi entre lectors",
-          "nostr": "Els relays distribueixen les publicacions",
-          "bluesky": "Les apps mostren publicacions indexades",
-          "bitsocial": "Els lectors poden intercanviar publicacions directament",
-          "detail": "El navegador pot obtenir les publicacions directament dels parells i verificar-les. Els lectors que en tenen una còpia poden ajudar a fer-la arribar al lector següent.",
-          "detailBluesky": "Els servidors dels comptes desen les publicacions. Les aplicacions les indexen per als lectors.",
-          "mastodon": "Els servidors intercanvien còpies",
-          "detailMastodon": "El teu servidor envia còpies de les publicacions als servidors dels teus seguidors.",
-          "farcaster": "Les apps llegeixen dades de nodes de Snapchain",
-          "detailFarcaster": "Els nodes de Snapchain desen els missatges i els proporcionen a les aplicacions.",
-          "lens": "Les apps obtenen publicacions d’un emmagatzematge extern",
-          "detailLens": "Les aplicacions indexen les publicacions de la cadena de blocs i en recuperen el text de l’emmagatzematge extern.",
-          "deso": "Els nodes serveixen les publicacions de la cadena",
-          "detailDeso": "Els nodes serveixen el text de la cadena de blocs. Els fitxers multimèdia es desen en un altre lloc.",
-          "steemit": "Els nodes de Steem serveixen publicacions",
-          "detailSteemit": "Els nodes de Steem emmagatzemen publicacions i comentaris.",
-          "lemmy": "Les instàncies intercanvien còpies",
-          "detailNostr": "Els relays mantenen les publicacions disponibles en línia i les fan arribar als lectors.",
-          "detailLemmy": "El servidor d’origen reenvia les publicacions a altres servidors."
-        },
-        "communityModel": {
-          "label": "Normes de la comunitat",
-          "nostr": "El relay amfitrió fa complir les normes del grup",
-          "bluesky": "Qui crea el canal de continguts tria què s’hi mostra",
-          "bitsocial": "Tu tries les normes i els moderadors",
-          "detail": "Cada comunitat té la seva pròpia clau. El propietari i els moderadors fixen les normes.",
-          "detailBluesky": "Els usuaris trien el contingut dels canals. AT Protocol també admet grups en una beta a part.",
-          "mastodon": "Els administradors del servidor fixen les normes",
-          "detailMastodon": "Cada servidor té els seus administradors i moderadors.",
-          "farcaster": "Els responsables del canal moderen des de l’app",
-          "detailFarcaster": "Els responsables dels canals moderen des de l’aplicació.",
-          "lens": "Els administradors fixen les normes en contractes intel·ligents",
-          "detailLens": "Els administradors dels grups configuren les regles dels contractes intel·ligents.",
-          "deso": "Les apps gestionen les afiliacions",
-          "detailDeso": "Les aplicacions gestionen els membres i trien el contingut dels canals.",
-          "steemit": "Els moderadors de la comunitat fixen les normes",
-          "detailSteemit": "Els moderadors gestionen les comunitats a Steem.",
-          "lemmy": "Els administradors de la instància poden revocar decisions dels moderadors",
-          "detailNostr": "Els administradors gestionen el grup allotjat en un relay (NIP-29).",
-          "detailLemmy": "Els moderadors de la comunitat comparteixen l’autoritat amb l’administrador de la instància."
-        },
-        "contentDiscovery": {
-          "label": "Trobar contingut",
-          "nostr": "Els clients cerquen als relays i segueixen els enllaços compartits",
-          "bluesky": "Cerca, canals personalitzats i recomanacions",
-          "bitsocial": "Directoris de les aplicacions, cerca i enllaços compartits",
-          "detail": "A Bitsocial, una aplicació pot mostrar una llista de comunitats. Si ja tens una adreça, pots fer-la servir per trobar parells directament.",
-          "mastodon": "Cronologies locals, etiquetes i cerca",
-          "farcaster": "Canals, comptes que segueixes i recomanacions de les aplicacions",
-          "lens": "Les aplicacions recomanen grups i canals de contingut",
-          "deso": "Cada node pot triar el contingut dels seus canals",
-          "steemit": "Etiquetes, classificacions i llistes de comunitats",
-          "lemmy": "Explora les comunitats que coneix el teu servidor"
-        },
-        "replies": {
-          "label": "Protecció contra el contingut brossa",
-          "nostr": "Els relays poden limitar qui publica al grup",
-          "bluesky": "Els autors poden limitar les respostes",
-          "bitsocial": "Demana una prova abans de publicar",
-          "detail": "Pots demanar als nouvinguts que resolguin un CAPTCHA abans que aparegui la seva primera publicació.",
-          "detailBluesky": "Els autors poden limitar les respostes. A Spaces es pot restringir l’admissió de membres.",
-          "mastodon": "Els servidors poden bloquejar comptes abusius",
-          "detailMastodon": "Les normes del servidor i la visibilitat de la publicació limiten les respostes.",
-          "farcaster": "Els responsables del canal poden bloquejar qui hi publica",
-          "detailFarcaster": "Els responsables poden blocar qui publica al seu canal.",
-          "lens": "Els contractes poden limitar les respostes",
-          "detailLens": "Els contractes poden reservar les publicacions als membres i les respostes als seguidors.",
-          "deso": "Les aplicacions poden amagar el contingut brossa",
-          "detailDeso": "Els comentaris són transaccions. Les aplicacions decideixen què mostren.",
-          "steemit": "Els moderadors poden silenciar qui envia brossa",
-          "detailSteemit": "Steem cobra crèdits de recursos. Els moderadors poden silenciar usuaris.",
-          "lemmy": "Els moderadors poden expulsar usuaris o tancar fils",
-          "detailNostr": "El relay del grup fa complir les normes d’admissió i publicació.",
-          "detailLemmy": "Els moderadors poden tancar fils i expulsar usuaris."
-        },
-        "hosting": {
-          "label": "Allotjament",
-          "bitsocial": "Allotja-la des de casa sense domini",
-          "nostr": "Els grups necessiten un relay accessible",
-          "bluesky": "Un servidor públic i un domini",
-          "mastodon": "Un servidor públic i un domini",
-          "lemmy": "Un servidor públic i un domini",
-          "farcaster": "Lloguer d’espai per a les publicacions",
-          "lens": "Cal pagar gas, encara que el cobreixi l’app",
-          "deso": "Una comissió de transacció per publicació",
-          "steemit": "Publicar consumeix crèdits de recursos",
-          "costLabel": "Cost de publicar",
-          "noFee": "Cap comissió de xarxa per publicació",
-          "detailNostr": "Un grup NIP-29 necessita un relay per acceptar i desar les publicacions. En pots fer servir un d’existent o posar en marxa el teu.",
-          "detailBluesky": "Per allotjar tu mateix un compte de Bluesky, et calen un servidor accessible des d’internet i un domini. Un proveïdor se’n pot encarregar per tu.",
-          "detailMastodon": "Et pots unir a un servidor existent. Per gestionar el teu propi servidor, et calen un domini i un servidor accessible des d’internet.",
-          "detailFarcaster": "Farcaster comparteix publicacions entre aplicacions. A Bitsocial, cada fòrum pot acceptar publicacions sense pagar pel lloguer d’espai d’emmagatzematge a la xarxa.",
-          "detailLens": "Una aplicació pot pagar la comissió de gas per tu. Publicar a Bitsocial no requereix cap transacció a la cadena de blocs.",
-          "detailDeso": "DeSo ofereix a les aplicacions un historial públic compartit. Amb Bitsocial pots allotjar només la teva comunitat i publicar sense comissions de xarxa.",
-          "detailSteemit": "Steem fa servir crèdits de recursos per limitar les publicacions. Les comunitats de Bitsocial poden acceptar publicacions sense comprovar quants tokens tens bloquejats en staking.",
-          "detailLemmy": "Un sol servidor pot allotjar molts fòrums. L’adreça de cada fòrum inclou el domini d’aquell servidor.",
-          "detail": "Un ordinador domèstic pot allotjar una comunitat petita. El node de la comunitat ha d’estar connectat per acceptar publicacions."
-        },
-        "portability": {
-          "label": "Traslladar la comunitat",
-          "bitsocial": "Canvia d’allotjament i conserva l’adreça",
-          "nostr": "Mateix ID de grup si el nou relay l’accepta",
-          "bluesky": "ID de grup portables en fase beta",
-          "mastodon": "Canvia de servidor conservant el domini",
-          "lemmy": "Adreça lligada al servidor d’origen",
-          "farcaster": "La configuració del canal es queda a l’app",
-          "lens": "Un sol grup a les apps de Lens",
-          "deso": "Les apps poden reutilitzar registres de membres",
-          "steemit": "Les apps compatibles comparteixen registres de la comunitat",
-          "detailNostr": "Un altre relay pot allotjar el grup o una bifurcació amb el mateix identificador.",
-          "detailBluesky": "Els comptes poden canviar d’allotjament. Els grups en beta tenen identificadors propis i transferibles.",
-          "detailMastodon": "Un administrador pot traslladar el servidor i conservar-ne el domini. Si canvies de compte, et pots endur els seguidors. Les publicacions antigues es queden al compte anterior.",
-          "detailFarcaster": "La configuració del canal es desa al client. El teu compte funciona en diverses aplicacions.",
-          "detailLens": "Les aplicacions poden compartir un grup a Lens Chain.",
-          "detailDeso": "Les aplicacions poden reutilitzar els registres i les afiliacions de la cadena de blocs.",
-          "detailSteemit": "Les aplicacions compatibles poden llegir els mateixos registres de la comunitat.",
-          "detailLemmy": "L’adreça de la comunitat està lligada al servidor d’origen.",
-          "detail": "Restaura una còpia de seguretat amb la clau per conservar l’adreça. Pots canviar d’allotjament sense comprar cap domini."
-        },
-        "tradeoff": {
-          "label": "Pros i contres",
-          "bitsocial": "El node ha d’estar connectat per rebre publicacions noves",
-          "nostr": "Diversos relays poden guardar còpies",
-          "bluesky": "Cerca a tota la xarxa",
-          "mastodon": "El servidor gestiona la recuperació del compte",
-          "lemmy": "Un compte per a molts fòrums",
-          "farcaster": "Historial compartit dins del límit d’espai",
-          "lens": "Les aplicacions poden pagar les comissions de xarxa",
-          "deso": "Historial públic compartit",
-          "steemit": "Recompenses integrades en tokens",
-          "detailNostr": "Publicar en diversos relays pot mantenir més còpies en línia.",
-          "detailBluesky": "Els índexs compartits faciliten la cerca a tota la xarxa.",
-          "detailMastodon": "El teu servidor s’encarrega de l’allotjament i de recuperar el compte.",
-          "detailFarcaster": "Les aplicacions comparteixen un registre dins dels límits de l’espai llogat.",
-          "detailLens": "Els contractes permeten compartir regles entre aplicacions. Les aplicacions poden cobrir les comissions.",
-          "detailDeso": "L’historial compartit comporta una comissió de transacció per publicació.",
-          "detailSteemit": "El sistema de recompenses dona més influència a qui té més tokens en staking.",
-          "detailLemmy": "Una sola instància pot allotjar molts fòrums per als seus membres.",
-          "detail": "Les publicacions antigues continuen disponibles mentre algú en comparteixi una còpia."
-        }
-      },
-      "expand": "Més informació",
-      "collapse": "Amaga l’explicació",
-      "sourcesLabel": "Fonts:",
-      "docsLink": "Llegeix la comparació completa a la documentació",
-      "docsLinksLabel": "Comparacions completes a la documentació:"
     },
     "result": {
       "benefit": "Avantatge",
       "limit": "Limitació",
       "neutral": "Neutre"
-    }
+    },
+    "docsLinksLabel": "Comparacions completes a la documentació:"
   },
   "masterPlan": {
     "title": "Una crida als creadors.",

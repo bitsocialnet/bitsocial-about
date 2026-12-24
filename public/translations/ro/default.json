@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Decentralizat",
     "headline": "Nu e doar un cuvânt la modă.",
-    "supporting": "Fără servere de închiriat, domenii de cumpărat sau blockchain de sincronizat. Gestionează-ți comunitatea de acasă și stabilește propriile reguli.",
+    "supporting": "Multe rețele sunt numite descentralizate, dar cineva de la mijloc poate în continuare opri o comunitate. Asta nu înseamnă rezistență la cenzură.",
     "approaches": {
       "federated": {
         "label": "Servere și relee",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Trei servere legate între ele. Fiecare are un întrerupător pentru propriile comunități."
       },
       "blockchain": {
         "label": "Bazat pe blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Patru noduri legate între ele, fiecare cu un întrerupător. Comunitățile se conectează doar prin noduri."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Comunități P2P"
+        "subtitle": "Comunități P2P",
+        "drawing": "Comunități conectate direct între ele."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Server public sau releu",
         "blockchain": "Nod de rețea sau furnizor",
         "bitsocial": "Începe pe calculatorul de acasă"
-      },
-      "whoKeepsOnline": {
-        "label": "Cine distribuie postările",
-        "federated": "Servere și relee",
-        "blockchain": "Noduri și aplicații",
-        "bitsocial": "Nodul tău și cititorii care păstrează copii"
-      },
-      "scalingModel": {
-        "label": "Mai mulți cititori",
-        "federated": "Mai mult trafic pe servere",
-        "blockchain": "Mai multe cereri către noduri și aplicații",
-        "bitsocial": "Cititorii pot împărți sarcina"
       },
       "customAntiSpam": {
         "label": "Protecție antispam",
@@ -169,204 +160,26 @@
         "federated": "Publicarea este de obicei gratuită",
         "blockchain": "Taxe, credite sau chirie pentru stocare",
         "bitsocial": "Fără taxă de rețea per postare"
+      },
+      "scalingModel": {
+        "label": "Mai mulți cititori",
+        "federated": "Serverele plătesc pentru mai mult trafic",
+        "blockchain": "Nodurile și aplicațiile plătesc pentru mai multe cereri",
+        "bitsocial": "Cititorii pot împărți sarcina"
+      },
+      "whoCanTurnOff": {
+        "label": "Cine poate opri o comunitate",
+        "federated": "Servere și relee",
+        "blockchain": "Noduri și aplicații",
+        "bitsocial": "Doar proprietarul ei"
       }
-    },
-    "deepComparison": {
-      "prompt": "Vezi comparația detaliată cu:",
-      "go": "Mergi",
-      "modalEyebrow": "Comparație detaliată",
-      "modalTitle": "{{service}} vs Bitsocial",
-      "close": "Închide comparația detaliată",
-      "tableCaption": "Tabel comparativ concis, bazat pe surse, pentru {{service}} vs Bitsocial",
-      "table": {
-        "topic": "Subiect",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Proprietatea contului",
-          "nostr": "Cheia privată rămâne la tine",
-          "bluesky": "Poți muta contul la alt furnizor",
-          "bitsocial": "Cheia privată rămâne la tine",
-          "detail": "Numele .bso sunt opționale și se înregistrează pe Ethereum.",
-          "detailBluesky": "Îți poți muta identificatorul. De regulă, serverul tău păstrează cheia de semnare.",
-          "mastodon": "Adresa ta include domeniul serverului",
-          "detailMastodon": "Adresa contului tău include domeniul serverului tău.",
-          "farcaster": "Portofelul tău controlează ID-ul",
-          "detailFarcaster": "Un portofel îți controlează ID-ul. Poți folosi un nume ENS.",
-          "lens": "Portofelul îți poate controla contul",
-          "detailLens": "Portofelul tău poate controla un cont Lens și numele de utilizator asociat.",
-          "deso": "Tu controlezi cheia profilului",
-          "detailDeso": "Cheia ta îți controlează profilul și numele de utilizator.",
-          "steemit": "Chei separate pentru publicare și proprietate",
-          "detailSteemit": "Chei separate controlează publicarea și dreptul de proprietate asupra contului.",
-          "lemmy": "Contul tău se află pe o singură instanță",
-          "detailNostr": "Tu îți păstrezi cheia. Un domeniu îți poate confirma numele.",
-          "detailLemmy": "Contul tău aparține serverului pe care te-ai înscris."
-        },
-        "dataLayer": {
-          "label": "Distribuire între cititori",
-          "nostr": "Releele livrează postările",
-          "bluesky": "Aplicațiile afișează postări indexate",
-          "bitsocial": "Cititorii își pot transmite direct postările",
-          "detail": "Browserul tău poate prelua postări direct de la alte noduri și le poate verifica. Cititorii care au o copie pot ajuta la transmiterea ei către următorul cititor.",
-          "detailBluesky": "Serverele de conturi stochează postările. Aplicațiile le indexează pentru cititori.",
-          "mastodon": "Serverele fac schimb de copii",
-          "detailMastodon": "Serverul tău trimite copii ale postărilor către serverele urmăritorilor tăi.",
-          "farcaster": "Aplicațiile citesc date de pe nodurile Snapchain",
-          "detailFarcaster": "Nodurile Snapchain stochează mesajele și le furnizează aplicațiilor.",
-          "lens": "Aplicațiile preiau postări din stocare externă",
-          "detailLens": "Aplicațiile indexează postările de pe blockchain și preiau textul dintr-un spațiu de stocare extern.",
-          "deso": "Nodurile furnizează postările stocate pe blockchain",
-          "detailDeso": "Nodurile furnizează textul de pe blockchain. Fișierele media sunt stocate în altă parte.",
-          "steemit": "Nodurile Steem furnizează postările",
-          "detailSteemit": "Nodurile Steem stochează postări și comentarii.",
-          "lemmy": "Instanțele fac schimb de copii",
-          "detailNostr": "Releele păstrează postările online și le transmit cititorilor.",
-          "detailLemmy": "Serverul de origine transmite postările altor servere."
-        },
-        "communityModel": {
-          "label": "Regulile comunității",
-          "nostr": "Releul gazdă aplică regulile grupului",
-          "bluesky": "Creatorii fluxurilor aleg ce se afișează",
-          "bitsocial": "Tu alegi regulile și moderatorii",
-          "detail": "Fiecare comunitate are propria cheie. Proprietarul și moderatorii stabilesc regulile.",
-          "detailBluesky": "Utilizatorii aleg conținutul fluxurilor. AT Protocol acceptă și grupuri într-o versiune beta separată.",
-          "mastodon": "Administratorii serverului stabilesc regulile",
-          "detailMastodon": "Fiecare server are propriii administratori și moderatori.",
-          "farcaster": "Gazdele canalelor moderează în aplicație",
-          "detailFarcaster": "Administratorii canalelor moderează în aplicație.",
-          "lens": "Administratorii stabilesc reguli în contracte inteligente",
-          "detailLens": "Administratorii grupurilor configurează regulile contractelor inteligente.",
-          "deso": "Aplicațiile gestionează înscrierile",
-          "detailDeso": "Aplicațiile gestionează înscrierile și selectează conținutul fluxurilor.",
-          "steemit": "Moderatorii comunității stabilesc regulile",
-          "detailSteemit": "Moderatorii gestionează comunitățile pe Steem.",
-          "lemmy": "Administratorii instanței pot anula deciziile moderatorilor",
-          "detailNostr": "Administratorii gestionează grupul găzduit de un relay (NIP-29).",
-          "detailLemmy": "Moderatorii comunității împart autoritatea cu administratorul instanței."
-        },
-        "contentDiscovery": {
-          "label": "Găsirea conținutului",
-          "nostr": "Clienții caută pe relay-uri și urmează linkurile distribuite",
-          "bluesky": "Căutare, fluxuri personalizate și recomandări",
-          "bitsocial": "Directoare din aplicații, căutări și linkuri distribuite",
-          "detail": "Pe Bitsocial, o aplicație poate afișa o listă de comunități. Dacă ai deja o adresă, o poți folosi pentru a găsi direct alte noduri.",
-          "mastodon": "Cronologii locale, hashtaguri și căutare",
-          "farcaster": "Canale, conturi urmărite și recomandări din aplicații",
-          "lens": "Aplicațiile recomandă grupuri și fluxuri",
-          "deso": "Fiecare nod poate selecta conținutul propriilor fluxuri",
-          "steemit": "Etichete, clasamente și liste de comunități",
-          "lemmy": "Explorează comunitățile cunoscute de serverul tău"
-        },
-        "replies": {
-          "label": "Protecție antispam",
-          "nostr": "Relay-urile pot limita publicarea în grup",
-          "bluesky": "Autorii pot limita răspunsurile",
-          "bitsocial": "Cere autorilor o verificare înainte de publicare",
-          "detail": "Le poți cere noilor membri să rezolve un CAPTCHA înainte să apară prima lor postare.",
-          "detailBluesky": "Autorii pot limita răspunsurile. În Spaces se poate restricționa aderarea.",
-          "mastodon": "Serverele pot bloca conturile abuzive",
-          "detailMastodon": "Regulile serverului și vizibilitatea postării limitează răspunsurile.",
-          "farcaster": "Gazdele pot bloca autorii din canal",
-          "detailFarcaster": "Administratorii pot bloca persoanele care postează pe canalul lor.",
-          "lens": "Contractele pot limita răspunsurile",
-          "detailLens": "Contractele pot permite doar membrilor să posteze și doar urmăritorilor să răspundă.",
-          "deso": "Aplicațiile pot ascunde spamul",
-          "detailDeso": "Comentariile sunt tranzacții. Aplicațiile decid ce afișează.",
-          "steemit": "Moderatorii pot reduce la tăcere expeditorii de spam",
-          "detailSteemit": "Steem consumă credite de resurse. Moderatorii pot dezactiva afișarea mesajelor unor utilizatori.",
-          "lemmy": "Moderatorii pot exclude utilizatori sau închide discuții",
-          "detailNostr": "Relay-ul grupului aplică regulile de aderare și publicare.",
-          "detailLemmy": "Moderatorii pot închide discuții și interzice accesul unor utilizatori."
-        },
-        "hosting": {
-          "label": "Găzduire",
-          "bitsocial": "Găzduire de acasă fără domeniu",
-          "nostr": "Grupurile au nevoie de un releu accesibil",
-          "bluesky": "Un server public și un domeniu",
-          "mastodon": "Un server public și un domeniu",
-          "lemmy": "Un server public și un domeniu",
-          "farcaster": "Chirie pentru stocarea postărilor",
-          "lens": "Se percep taxe de gaz chiar dacă plătește aplicația",
-          "deso": "O taxă de tranzacție per postare",
-          "steemit": "Postările consumă credite de resurse",
-          "costLabel": "Costuri de publicare",
-          "noFee": "Fără taxă de rețea per postare",
-          "detailNostr": "Un grup NIP-29 are nevoie de un releu care să accepte și să stocheze postările. Poți folosi un releu existent sau îl poți administra pe al tău.",
-          "detailBluesky": "Ca să îți găzduiești singur contul Bluesky, ai nevoie de un server accesibil public și de un domeniu. Un furnizor se poate ocupa de ambele.",
-          "detailMastodon": "Te poți alătura unui server existent. Ca să îți administrezi propriul server, ai nevoie de un domeniu și de un server accesibil public.",
-          "detailFarcaster": "Farcaster partajează postările între aplicații. Pe Bitsocial, fiecare forum poate accepta postări fără să închirieze spațiu de stocare în rețea.",
-          "detailLens": "O aplicație poate plăti taxa de gas în locul tău. O postare pe Bitsocial nu necesită o tranzacție pe blockchain.",
-          "detailDeso": "DeSo oferă aplicațiilor un istoric public comun. Cu Bitsocial poți găzdui doar comunitatea ta și poți posta fără comisioane de rețea.",
-          "detailSteemit": "Steem limitează publicarea prin credite de resurse. Comunitățile Bitsocial pot accepta postări fără să verifice câte tokenuri ai blocat pentru staking.",
-          "detailLemmy": "Un server poate găzdui mai multe forumuri. Adresa fiecărui forum include domeniul acelui server.",
-          "detail": "Un calculator de acasă poate găzdui o comunitate mică. Nodul comunității trebuie să fie online pentru a accepta postări."
-        },
-        "portability": {
-          "label": "Mutarea comunității",
-          "bitsocial": "Schimbi gazda, păstrezi adresa",
-          "nostr": "Același ID de grup dacă noul releu acceptă",
-          "bluesky": "ID-uri de grup portabile în versiunea beta",
-          "mastodon": "Schimbi serverul, păstrezi domeniul",
-          "lemmy": "Adresă legată de serverul de origine",
-          "farcaster": "Setările canalului rămân în aplicație",
-          "lens": "Un singur grup în mai multe aplicații Lens",
-          "deso": "Aplicațiile pot reutiliza registrele de membri",
-          "steemit": "Aplicațiile compatibile partajează datele comunității",
-          "detailNostr": "Un alt relay poate găzdui grupul sau o versiune derivată cu același ID.",
-          "detailBluesky": "Conturile se pot muta între gazde. Grupurile din beta au identificatori proprii, transferabili.",
-          "detailMastodon": "Un administrator poate muta serverul păstrându-i domeniul. Dacă schimbi contul, îți poți lua urmăritorii cu tine. Postările vechi rămân pe contul inițial.",
-          "detailFarcaster": "Setările canalului rămân în client. Contul tău funcționează în mai multe aplicații.",
-          "detailLens": "Aplicațiile pot partaja un grup pe Lens Chain.",
-          "detailDeso": "Aplicațiile pot reutiliza înregistrările și informațiile despre apartenență de pe blockchain.",
-          "detailSteemit": "Aplicațiile compatibile pot citi aceleași date ale comunității.",
-          "detailLemmy": "Adresa comunității este legată de serverul de origine.",
-          "detail": "Restaurează o copie de siguranță cu cheia pentru a păstra adresa. Poți schimba gazda fără să cumperi un domeniu."
-        },
-        "tradeoff": {
-          "label": "Avantaje și limite",
-          "bitsocial": "Nodul tău trebuie să fie online pentru postări noi",
-          "nostr": "Mai multe relay-uri pot păstra copii",
-          "bluesky": "Căutare în toată rețeaua",
-          "mastodon": "Serverul tău se ocupă de recuperarea contului",
-          "lemmy": "Un cont pentru mai multe forumuri",
-          "farcaster": "Istoric comun în limita spațiului disponibil",
-          "lens": "Aplicațiile pot achita taxele de rețea",
-          "deso": "Istoric public comun",
-          "steemit": "Recompense integrate în tokenuri",
-          "detailNostr": "Publicarea pe mai multe relay-uri poate păstra mai multe copii online.",
-          "detailBluesky": "Indexurile comune simplifică căutarea în întreaga rețea.",
-          "detailMastodon": "Serverul tău se ocupă de găzduire și de recuperarea contului.",
-          "detailFarcaster": "Aplicațiile folosesc un registru comun în limita spațiului închiriat.",
-          "detailLens": "Contractele permit aplicațiilor să folosească reguli comune. Aplicațiile pot acoperi comisioanele.",
-          "detailDeso": "Istoricul comun implică un comision de tranzacție pentru fiecare postare.",
-          "detailSteemit": "Sistemul de recompense integrat oferă mai multă influență celor care pun mai multe tokenuri în staking.",
-          "detailLemmy": "O singură instanță poate găzdui multe forumuri pentru membrii săi.",
-          "detail": "Postările vechi rămân disponibile cât timp cineva distribuie o copie."
-        }
-      },
-      "expand": "Află mai mult",
-      "collapse": "Ascunde explicația",
-      "sourcesLabel": "Surse:",
-      "docsLink": "Citește comparația completă în documentație",
-      "docsLinksLabel": "Comparații complete în documentație:"
     },
     "result": {
       "benefit": "Avantaj",
       "limit": "Limitare",
       "neutral": "Neutru"
-    }
+    },
+    "docsLinksLabel": "Comparații complete în documentație:"
   },
   "masterPlan": {
     "title": "Un apel către constructori.",

@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Décentralisé",
     "headline": "Pas un mot à la mode.",
-    "supporting": "Aucun serveur à louer. Aucun domaine à acheter. Aucune blockchain à synchroniser. Gérez votre communauté depuis chez vous et fixez vos propres règles.",
+    "supporting": "Beaucoup de réseaux sont dits décentralisés, mais quelqu’un au milieu peut toujours éteindre une communauté. Ce n’est pas de la résistance à la censure.",
     "approaches": {
       "federated": {
         "label": "Serveurs et relais",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Trois serveurs reliés. Chacun a un interrupteur pour ses propres communautés."
       },
       "blockchain": {
         "label": "Basé sur blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Quatre nœuds reliés, chacun avec un interrupteur. Les communautés ne sont reliées que par ces nœuds."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Communautés pair à pair"
+        "subtitle": "Communautés pair à pair",
+        "drawing": "Des communautés reliées directement entre elles."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Serveur public ou relais",
         "blockchain": "Nœud du réseau ou prestataire",
         "bitsocial": "Démarrez sur votre ordinateur personnel"
-      },
-      "whoKeepsOnline": {
-        "label": "Qui diffuse les publications",
-        "federated": "Serveurs et relais",
-        "blockchain": "Nœuds et applications",
-        "bitsocial": "Votre nœud et les lecteurs qui ont une copie"
-      },
-      "scalingModel": {
-        "label": "Plus de lecteurs",
-        "federated": "Plus de trafic pour les serveurs",
-        "blockchain": "Plus de requêtes pour les nœuds et les applications",
-        "bitsocial": "Les lecteurs peuvent se répartir la charge"
       },
       "customAntiSpam": {
         "label": "Protection antispam",
@@ -169,204 +160,26 @@
         "federated": "Publier est généralement gratuit",
         "blockchain": "Frais, crédits ou location d’espace",
         "bitsocial": "Pas de frais de réseau par publication"
+      },
+      "scalingModel": {
+        "label": "Plus de lecteurs",
+        "federated": "Les serveurs paient le trafic en plus",
+        "blockchain": "Les nœuds et les applications paient les requêtes en plus",
+        "bitsocial": "Les lecteurs peuvent se répartir la charge"
+      },
+      "whoCanTurnOff": {
+        "label": "Qui peut éteindre une communauté",
+        "federated": "Serveurs et relais",
+        "blockchain": "Nœuds et applications",
+        "bitsocial": "Seulement son propriétaire"
       }
-    },
-    "deepComparison": {
-      "prompt": "Voir la comparaison approfondie avec :",
-      "go": "Voir",
-      "modalEyebrow": "Comparaison approfondie",
-      "modalTitle": "{{service}} vs Bitsocial",
-      "close": "Fermer la comparaison",
-      "tableCaption": "Tableau comparatif concis et sourcé de {{service}} vs Bitsocial",
-      "table": {
-        "topic": "Sujet",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Propriété du compte",
-          "nostr": "Vous détenez votre clé privée",
-          "bluesky": "Votre compte peut changer d’hébergeur",
-          "bitsocial": "Vous détenez votre clé privée",
-          "detail": "Les noms .bso sont facultatifs et enregistrés sur Ethereum.",
-          "detailBluesky": "Votre identifiant peut vous suivre. Votre serveur détient généralement la clé de signature.",
-          "mastodon": "Votre adresse inclut le domaine du serveur",
-          "detailMastodon": "L’adresse de votre compte inclut le domaine de votre serveur.",
-          "farcaster": "Votre portefeuille contrôle votre identifiant",
-          "detailFarcaster": "Un portefeuille contrôle votre identifiant. Vous pouvez utiliser un nom ENS.",
-          "lens": "Votre portefeuille peut contrôler votre compte",
-          "detailLens": "Votre portefeuille peut contrôler un compte Lens et son nom d’utilisateur.",
-          "deso": "Vous contrôlez la clé de votre profil",
-          "detailDeso": "Votre clé contrôle votre profil et votre nom d’utilisateur.",
-          "steemit": "Clés distinctes pour la publication et la propriété",
-          "detailSteemit": "Des clés distinctes contrôlent la publication et la propriété du compte.",
-          "lemmy": "Votre compte réside sur une seule instance",
-          "detailNostr": "Vous détenez votre clé. Un domaine peut confirmer votre nom.",
-          "detailLemmy": "Votre compte est rattaché au serveur que vous avez rejoint."
-        },
-        "dataLayer": {
-          "label": "Partage entre lecteurs",
-          "nostr": "Les relais distribuent les publications",
-          "bluesky": "Les applis affichent les publications indexées",
-          "bitsocial": "Les lecteurs peuvent se transmettre directement les publications",
-          "detail": "Votre navigateur peut récupérer les publications directement auprès des pairs et les vérifier. Les lecteurs qui disposent d’une copie peuvent aider à la transmettre au lecteur suivant.",
-          "detailBluesky": "Les serveurs des comptes stockent les publications. Les applications les indexent pour les lecteurs.",
-          "mastodon": "Les serveurs échangent des copies",
-          "detailMastodon": "Votre serveur envoie des copies des publications aux serveurs de vos abonnés.",
-          "farcaster": "Les applis lisent les données des nœuds Snapchain",
-          "detailFarcaster": "Les nœuds de Snapchain stockent les messages et les transmettent aux applications.",
-          "lens": "Les applis récupèrent les publications depuis un stockage externe",
-          "detailLens": "Les applications indexent les publications inscrites sur la blockchain et récupèrent leur texte depuis un stockage externe.",
-          "deso": "Les nœuds diffusent les publications inscrites sur la chaîne",
-          "detailDeso": "Les nœuds fournissent le texte inscrit sur la blockchain. Les médias sont stockés ailleurs.",
-          "steemit": "Les nœuds Steem diffusent les publications",
-          "detailSteemit": "Les nœuds Steem stockent les publications et les commentaires.",
-          "lemmy": "Les instances échangent des copies",
-          "detailNostr": "Les relais maintiennent les publications en ligne et les transmettent aux lecteurs.",
-          "detailLemmy": "Le serveur d’origine transmet les publications à d’autres serveurs."
-        },
-        "communityModel": {
-          "label": "Règles de la communauté",
-          "nostr": "Le relais hôte applique les règles du groupe",
-          "bluesky": "Les créateurs de fils choisissent ce qui s’affiche",
-          "bitsocial": "Vous choisissez les règles et les modérateurs",
-          "detail": "Chaque communauté a sa propre clé. Le propriétaire et les modérateurs fixent les règles.",
-          "detailBluesky": "Les utilisateurs sélectionnent le contenu des fils. AT Protocol propose aussi des groupes dans une version bêta distincte.",
-          "mastodon": "Les administrateurs du serveur fixent les règles",
-          "detailMastodon": "Chaque serveur a ses propres administrateurs et modérateurs.",
-          "farcaster": "Les responsables du canal modèrent dans l’appli",
-          "detailFarcaster": "Les responsables des canaux assurent la modération dans l’application.",
-          "lens": "Les admins définissent les règles dans des contrats intelligents",
-          "detailLens": "Les administrateurs des groupes définissent les règles des contrats intelligents.",
-          "deso": "Les applis gèrent les adhésions",
-          "detailDeso": "Les applications gèrent les adhésions et sélectionnent le contenu des fils.",
-          "steemit": "Les modérateurs de la communauté fixent les règles",
-          "detailSteemit": "Les modérateurs gèrent les communautés sur Steem.",
-          "lemmy": "Les admins de l’instance peuvent annuler les décisions de modération",
-          "detailNostr": "Les administrateurs gèrent le groupe hébergé par un relais (NIP-29).",
-          "detailLemmy": "Les modérateurs de la communauté partagent leurs pouvoirs avec l’administrateur de l’instance."
-        },
-        "contentDiscovery": {
-          "label": "Découverte du contenu",
-          "nostr": "Les clients effectuent des recherches sur les relais et suivent les liens partagés",
-          "bluesky": "Recherche, fils personnalisés et recommandations",
-          "bitsocial": "Annuaires des applications, recherche et liens partagés",
-          "detail": "Sur Bitsocial, une application peut afficher une liste de communautés. Si vous avez déjà une adresse, vous pouvez l’utiliser pour trouver directement des pairs.",
-          "mastodon": "Fils locaux, hashtags et recherche",
-          "farcaster": "Canaux, comptes suivis et recommandations des applications",
-          "lens": "Les applications recommandent des groupes et des fils d’actualité",
-          "deso": "Chaque nœud peut sélectionner le contenu de ses propres fils",
-          "steemit": "Étiquettes, classements et listes de communautés",
-          "lemmy": "Parcourez les communautés connues de votre serveur"
-        },
-        "replies": {
-          "label": "Protection antispam",
-          "nostr": "Les relais peuvent limiter les publications du groupe",
-          "bluesky": "Les auteurs peuvent limiter les réponses",
-          "bitsocial": "Imposez un test avant publication",
-          "detail": "Vous pouvez demander aux nouveaux membres de résoudre un CAPTCHA avant que leur première publication ne s’affiche.",
-          "detailBluesky": "Les auteurs peuvent limiter les réponses. Spaces permet de restreindre les adhésions.",
-          "mastodon": "Les serveurs peuvent bloquer les comptes abusifs",
-          "detailMastodon": "Les règles du serveur et la visibilité de la publication limitent les réponses.",
-          "farcaster": "Les responsables du canal peuvent bloquer les auteurs",
-          "detailFarcaster": "Les responsables peuvent bloquer les personnes qui publient dans leur canal.",
-          "lens": "Les contrats peuvent limiter les réponses",
-          "detailLens": "Les contrats peuvent réserver la publication aux membres et les réponses aux abonnés.",
-          "deso": "Les applis peuvent masquer le spam",
-          "detailDeso": "Les commentaires sont des transactions. Les applications décident de ce qu’elles affichent.",
-          "steemit": "Les modos peuvent mettre les spammeurs en sourdine",
-          "detailSteemit": "Steem prélève des crédits de ressources. Les modérateurs peuvent mettre des utilisateurs en sourdine.",
-          "lemmy": "Les modos peuvent bannir des membres ou verrouiller des fils",
-          "detailNostr": "Le relais du groupe fait respecter les règles d’adhésion et de publication.",
-          "detailLemmy": "Les modérateurs peuvent verrouiller des discussions et bannir des utilisateurs."
-        },
-        "hosting": {
-          "label": "Hébergement",
-          "bitsocial": "Hébergez chez vous sans nom de domaine",
-          "nostr": "Les groupes ont besoin d’un relais accessible",
-          "bluesky": "Un serveur public et un nom de domaine",
-          "mastodon": "Un serveur public et un nom de domaine",
-          "lemmy": "Un serveur public et un nom de domaine",
-          "farcaster": "Location d’espace pour les publications",
-          "lens": "Frais de gas, même si l’appli les paie",
-          "deso": "Des frais de transaction par publication",
-          "steemit": "Publier consomme des crédits de ressources",
-          "costLabel": "Coût de publication",
-          "noFee": "Pas de frais de réseau par publication",
-          "detailNostr": "Un groupe NIP-29 a besoin d’un relais pour accepter et stocker les publications. Vous pouvez utiliser un relais existant ou gérer le vôtre.",
-          "detailBluesky": "Pour héberger vous-même votre compte Bluesky, il vous faut un serveur accessible depuis Internet et un nom de domaine. Un prestataire peut s’occuper des deux pour vous.",
-          "detailMastodon": "Vous pouvez rejoindre un serveur existant. Pour gérer le vôtre, vous avez besoin d’un nom de domaine et d’un serveur accessible depuis Internet.",
-          "detailFarcaster": "Farcaster partage les publications entre applications. Sur Bitsocial, chaque forum peut accepter des publications sans payer de loyer pour le stockage sur le réseau.",
-          "detailLens": "Une application peut payer les frais de gas à votre place. Publier sur Bitsocial ne nécessite aucune transaction sur une blockchain.",
-          "detailDeso": "DeSo offre aux applications un historique public partagé. Avec Bitsocial, vous pouvez héberger uniquement votre communauté et publier sans frais de réseau.",
-          "detailSteemit": "Steem utilise des crédits de ressources pour limiter les publications. Les communautés Bitsocial peuvent accepter des publications sans vérifier la quantité de jetons que vous avez immobilisés en staking.",
-          "detailLemmy": "Un seul serveur peut héberger de nombreux forums. L’adresse de chaque forum inclut le nom de domaine du serveur.",
-          "detail": "Un ordinateur personnel peut héberger une petite communauté. Le nœud de la communauté doit être en ligne pour accepter les publications."
-        },
-        "portability": {
-          "label": "Déplacer sa communauté",
-          "bitsocial": "Changez d’hébergeur, gardez votre adresse",
-          "nostr": "Même identifiant de groupe si le nouveau relais l’accepte",
-          "bluesky": "Identifiants de groupe transférables en bêta",
-          "mastodon": "Changez de serveur en gardant le même domaine",
-          "lemmy": "Adresse liée au serveur d’origine",
-          "farcaster": "Les réglages du canal restent dans l’appli",
-          "lens": "Un même groupe dans plusieurs applis Lens",
-          "deso": "Les applis peuvent réutiliser les registres d’adhésion",
-          "steemit": "Les applis compatibles partagent les données de la communauté",
-          "detailNostr": "Un autre relais peut héberger le groupe ou une version dérivée sous le même identifiant.",
-          "detailBluesky": "Les comptes peuvent changer d’hébergeur. Les groupes en bêta disposent de leurs propres identifiants transférables.",
-          "detailMastodon": "Un administrateur peut déplacer un serveur tout en conservant son nom de domaine. Si vous changez de compte, vous pouvez transférer vos abonnés. Les anciennes publications restent sur le compte précédent.",
-          "detailFarcaster": "Les paramètres du canal restent dans le client. Votre compte fonctionne dans plusieurs applications.",
-          "detailLens": "Les applications peuvent partager un groupe sur Lens Chain.",
-          "detailDeso": "Les applications peuvent réutiliser les données et les adhésions inscrites sur la blockchain.",
-          "detailSteemit": "Les applications compatibles peuvent lire les mêmes données communautaires.",
-          "detailLemmy": "L’adresse de la communauté est liée à son serveur d’origine.",
-          "detail": "Restaurez une sauvegarde contenant la clé pour garder la même adresse. Vous pouvez changer d’hébergeur sans acheter de domaine."
-        },
-        "tradeoff": {
-          "label": "Avantages et limites",
-          "bitsocial": "Votre nœud doit être en ligne pour les nouvelles publications",
-          "nostr": "Plusieurs relais peuvent conserver des copies",
-          "bluesky": "Recherche sur tout le réseau",
-          "mastodon": "Votre serveur gère la récupération du compte",
-          "lemmy": "Un compte pour plusieurs forums",
-          "farcaster": "Historique partagé dans la limite du stockage",
-          "lens": "Les applis peuvent prendre en charge les frais du réseau",
-          "deso": "Historique public partagé",
-          "steemit": "Récompenses en jetons intégrées",
-          "detailNostr": "Publier sur plusieurs relais peut maintenir davantage de copies en ligne.",
-          "detailBluesky": "Les index partagés facilitent la recherche sur l’ensemble du réseau.",
-          "detailMastodon": "Votre serveur gère l’hébergement et la récupération de votre compte.",
-          "detailFarcaster": "Les applications partagent un registre dans les limites de l’espace loué.",
-          "detailLens": "Les contrats permettent aux applications de partager des règles. Les applications peuvent prendre en charge les frais.",
-          "detailDeso": "L’historique partagé entraîne des frais de transaction pour chaque publication.",
-          "detailSteemit": "Le système de récompenses donne plus d’influence aux personnes qui mettent plus de jetons en jeu.",
-          "detailLemmy": "Une même instance peut héberger de nombreux forums pour ses membres.",
-          "detail": "Les anciennes publications restent accessibles tant qu’une copie est partagée."
-        }
-      },
-      "expand": "En savoir plus",
-      "collapse": "Masquer l'explication",
-      "sourcesLabel": "Sources :",
-      "docsLink": "Lire la comparaison complète dans la documentation",
-      "docsLinksLabel": "Comparaisons complètes dans la documentation :"
     },
     "result": {
       "benefit": "Avantage",
       "limit": "Limite",
       "neutral": "Neutre"
-    }
+    },
+    "docsLinksLabel": "Comparaisons complètes dans la documentation :"
   },
   "masterPlan": {
     "title": "Un appel aux bâtisseurs.",

@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Decentralizuar",
     "headline": "Nuk është thjesht një fjalë në modë.",
-    "supporting": "Pa marrë server me qira, pa blerë domen dhe pa sinkronizuar blockchain. Drejto komunitetin nga shtëpia dhe vendos vetë rregullat.",
+    "supporting": "Shumë rrjete quhen të decentralizuara, por dikush në mes mundet ende ta fikë një komunitet. Kjo nuk është rezistencë ndaj censurës.",
     "approaches": {
       "federated": {
         "label": "Serverë dhe relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tre serverë të lidhur. Secili ka një ndërprerës për komunitetet e veta."
       },
       "blockchain": {
         "label": "I bazuar në blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Katër nyja të lidhura, secila me një ndërprerës. Komunitetet lidhen vetëm përmes nyjave."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Komunitete P2P"
+        "subtitle": "Komunitete P2P",
+        "drawing": "Komunitete të lidhura drejtpërdrejt me njëri-tjetrin."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Server publik ose relay",
         "blockchain": "Nyjë rrjeti ose ofrues shërbimi",
         "bitsocial": "Fillo me kompjuterin e shtëpisë"
-      },
-      "whoKeepsOnline": {
-        "label": "Kush i shpërndan postimet",
-        "federated": "Serverët dhe relay-t",
-        "blockchain": "Nyjat dhe aplikacionet",
-        "bitsocial": "Nyja jote dhe lexuesit që kanë kopje"
-      },
-      "scalingModel": {
-        "label": "Më shumë lexues",
-        "federated": "Më shumë trafik në serverë",
-        "blockchain": "Më shumë kërkesa për nyjat dhe aplikacionet",
-        "bitsocial": "Lexuesit mund të ndajnë ngarkesën"
       },
       "customAntiSpam": {
         "label": "Mbrojtja nga spam-i",
@@ -169,204 +160,26 @@
         "federated": "Postimi zakonisht është falas",
         "blockchain": "Tarifa, kredite ose qira për hapësirën",
         "bitsocial": "Pa tarifë rrjeti për postim"
+      },
+      "scalingModel": {
+        "label": "Më shumë lexues",
+        "federated": "Serverët paguajnë për më shumë trafik",
+        "blockchain": "Nyjat dhe aplikacionet paguajnë për më shumë kërkesa",
+        "bitsocial": "Lexuesit mund të ndajnë ngarkesën"
+      },
+      "whoCanTurnOff": {
+        "label": "Kush mund ta fikë një komunitet",
+        "federated": "Serverët dhe relay-t",
+        "blockchain": "Nyjat dhe aplikacionet",
+        "bitsocial": "Vetëm pronari i tij"
       }
-    },
-    "deepComparison": {
-      "prompt": "Shiko krahasimin e thelluar me:",
-      "go": "Shko",
-      "modalEyebrow": "Krahasim i thelluar",
-      "modalTitle": "{{service}} kundrejt Bitsocial",
-      "close": "Mbyll krahasimin e thelluar",
-      "tableCaption": "Tabelë krahasimi e shkurtër, me burime, për {{service}} kundrejt Bitsocial",
-      "table": {
-        "topic": "Tema",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Pronësia e llogarisë",
-          "nostr": "Çelësin privat e mban ti",
-          "bluesky": "Llogarinë mund ta kalosh te një ofrues tjetër",
-          "bitsocial": "Çelësin privat e mban ti",
-          "detail": "Emrat .bso janë opsionalë dhe regjistrohen në Ethereum.",
-          "detailBluesky": "Mund ta transferosh identifikuesin tënd. Zakonisht serveri yt ruan çelësin e nënshkrimit.",
-          "mastodon": "Adresa jote përfshin domenin e serverit",
-          "detailMastodon": "Adresa e llogarisë sate përfshin domenin e serverit tënd.",
-          "farcaster": "Portofoli yt kontrollon ID-në tënde",
-          "detailFarcaster": "Një portofol kontrollon ID-në tënde. Mund të përdorësh një emër ENS.",
-          "lens": "Portofoli yt mund të kontrollojë llogarinë tënde",
-          "detailLens": "Portofoli yt mund të kontrollojë një llogari Lens dhe emrin e përdoruesit.",
-          "deso": "Ti kontrollon çelësin e profilit",
-          "detailDeso": "Çelësi yt kontrollon profilin dhe emrin tënd të përdoruesit.",
-          "steemit": "Çelësa të veçantë për postime dhe pronësi",
-          "detailSteemit": "Çelësa të veçantë kontrollojnë publikimin dhe pronësinë e llogarisë.",
-          "lemmy": "Llogaria jote ndodhet në një instancë të vetme",
-          "detailNostr": "Çelësin e mban vetë. Një domen mund të verifikojë emrin tënd.",
-          "detailLemmy": "Llogaria jote i përket serverit ku u regjistrove."
-        },
-        "dataLayer": {
-          "label": "Shkëmbim mes lexuesve",
-          "nostr": "Relay-t shpërndajnë postimet",
-          "bluesky": "Aplikacionet shfaqin postime të indeksuara",
-          "bitsocial": "Lexuesit mund t’ia përcjellin postimet njëri-tjetrit",
-          "detail": "Shfletuesi yt mund t’i marrë postimet drejtpërdrejt nga nyjat e tjera dhe t’i verifikojë. Lexuesit që kanë një kopje mund të ndihmojnë për t’ia përcjellë atë lexuesit të radhës.",
-          "detailBluesky": "Serverët e llogarive ruajnë postimet. Aplikacionet i indeksojnë për lexuesit.",
-          "mastodon": "Serverët shkëmbejnë kopje",
-          "detailMastodon": "Serveri yt u dërgon kopje të postimeve serverëve të ndjekësve të tu.",
-          "farcaster": "Aplikacionet lexojnë nga nyjet e Snapchain",
-          "detailFarcaster": "Nyjat Snapchain i ruajnë mesazhet dhe ua përcjellin aplikacioneve.",
-          "lens": "Aplikacionet i marrin postimet nga hapësira e jashtme e ruajtjes",
-          "detailLens": "Aplikacionet indeksojnë postimet në blockchain dhe e marrin tekstin nga një hapësirë e jashtme ruajtjeje.",
-          "deso": "Nyjet ofrojnë postimet e ruajtura në blockchain",
-          "detailDeso": "Nyjet ofrojnë tekstin që ruhet në blockchain. Skedarët multimedialë ruhen tjetërkund.",
-          "steemit": "Nyjet e Steem ofrojnë postimet",
-          "detailSteemit": "Nyjet e Steem ruajnë postimet dhe komentet.",
-          "lemmy": "Instancat shkëmbejnë kopje",
-          "detailNostr": "Relay-t i mbajnë postimet të disponueshme në rrjet dhe ua përcjellin lexuesve.",
-          "detailLemmy": "Serveri i origjinës ua përcjell postimet serverëve të tjerë."
-        },
-        "communityModel": {
-          "label": "Rregullat e komunitetit",
-          "nostr": "Relay që strehon grupin zbaton rregullat e tij",
-          "bluesky": "Krijuesit e burimeve zgjedhin çfarë shfaqet",
-          "bitsocial": "Ti zgjedh rregullat dhe moderatorët",
-          "detail": "Çdo komunitet ka çelësin e vet. Pronari dhe moderatorët caktojnë rregullat.",
-          "detailBluesky": "Përdoruesit zgjedhin përmbajtjen e flukseve. AT Protocol mbështet edhe grupe në një version beta të veçantë.",
-          "mastodon": "Administratorët e serverit caktojnë rregullat",
-          "detailMastodon": "Çdo server ka administratorët dhe moderatorët e vet.",
-          "farcaster": "Drejtuesit e kanalit moderojnë në aplikacion",
-          "detailFarcaster": "Drejtuesit e kanaleve moderojnë në aplikacion.",
-          "lens": "Administratorët caktojnë rregullat në kontrata inteligjente",
-          "detailLens": "Administratorët e grupeve caktojnë rregullat e kontratave inteligjente.",
-          "deso": "Aplikacionet menaxhojnë anëtarësimet",
-          "detailDeso": "Aplikacionet menaxhojnë anëtarësimet dhe përzgjedhin postimet që shfaqen.",
-          "steemit": "Moderatorët e komunitetit caktojnë rregullat",
-          "detailSteemit": "Moderatorët menaxhojnë komunitetet në Steem.",
-          "lemmy": "Administratorët e instancës mund të rrëzojnë vendimet e moderatorëve",
-          "detailNostr": "Administratorët menaxhojnë grupin e strehuar në një relay (NIP-29).",
-          "detailLemmy": "Moderatorët e komunitetit ndajnë kompetencat me administratorin e instancës."
-        },
-        "contentDiscovery": {
-          "label": "Gjetja e përmbajtjes",
-          "nostr": "Klientët kërkojnë në relay dhe ndjekin lidhjet e shpërndara",
-          "bluesky": "Kërkim, flukse të personalizuara dhe rekomandime",
-          "bitsocial": "Listat në aplikacione, kërkimi dhe lidhjet e shpërndara",
-          "detail": "Në Bitsocial, një aplikacion mund të shfaqë një listë komunitetesh. Nëse e ke tashmë adresën, mund ta përdorësh për të gjetur drejtpërdrejt nyjat e tjera.",
-          "mastodon": "Rrjedha lokale të postimeve, etiketa dhe kërkim",
-          "farcaster": "Kanalet, llogaritë që ndjek dhe rekomandimet e aplikacioneve",
-          "lens": "Aplikacionet rekomandojnë grupe dhe burime postimesh",
-          "deso": "Çdo nyjë mund të përzgjedhë përmbajtjen e burimeve të veta të postimeve",
-          "steemit": "Etiketa, renditje dhe lista komunitetesh",
-          "lemmy": "Shfleto komunitetet që njeh serveri yt"
-        },
-        "replies": {
-          "label": "Mbrojtja nga spam-i",
-          "nostr": "Relay-t mund të kufizojnë postimet në grup",
-          "bluesky": "Autorët mund të kufizojnë përgjigjet",
-          "bitsocial": "Kërko verifikim para publikimit",
-          "detail": "Mund t’u kërkosh të sapoardhurve të zgjidhin një CAPTCHA para se të shfaqet postimi i tyre i parë.",
-          "detailBluesky": "Autorët mund të kufizojnë përgjigjet. Në Spaces mund të kufizohet anëtarësimi.",
-          "mastodon": "Serverët mund të bllokojnë llogaritë abuzive",
-          "detailMastodon": "Rregullat e serverit dhe dukshmëria e postimit kufizojnë përgjigjet.",
-          "farcaster": "Drejtuesit mund të bllokojnë ata që postojnë në kanal",
-          "detailFarcaster": "Drejtuesit mund të bllokojnë ata që postojnë në kanalin e tyre.",
-          "lens": "Kontratat mund të kufizojnë përgjigjet",
-          "detailLens": "Kontratat mund të lejojnë vetëm anëtarët të postojnë dhe vetëm ndjekësit të përgjigjen.",
-          "deso": "Aplikacionet mund të fshehin spam-in",
-          "detailDeso": "Komentet janë transaksione. Aplikacionet vendosin çfarë të shfaqin.",
-          "steemit": "Moderatorët mund të heshtin dërguesit e spam-it",
-          "detailSteemit": "Steem zbret kredite për përdorimin e burimeve. Moderatorët mund t’i heshtin përdoruesit.",
-          "lemmy": "Moderatorët mund të përjashtojnë përdorues ose të mbyllin diskutime",
-          "detailNostr": "Relay i grupit zbaton rregullat e anëtarësimit dhe të publikimit.",
-          "detailLemmy": "Moderatorët mund të mbyllin temat dhe të përjashtojnë përdorues."
-        },
-        "hosting": {
-          "label": "Hostimi",
-          "bitsocial": "Priteni nga shtëpia pa domen",
-          "nostr": "Grupeve u duhet një relay i arritshëm",
-          "bluesky": "Një server publik dhe një domen",
-          "mastodon": "Një server publik dhe një domen",
-          "lemmy": "Një server publik dhe një domen",
-          "farcaster": "Qira për ruajtjen e postimeve",
-          "lens": "Ka tarifë gazi edhe kur paguan aplikacioni",
-          "deso": "Tarifë transaksioni për çdo postim",
-          "steemit": "Postimet konsumojnë kredite burimesh",
-          "costLabel": "Kostoja e postimit",
-          "noFee": "Pa tarifë rrjeti për postim",
-          "detailNostr": "Një grup NIP-29 ka nevojë për një relay që pranon dhe ruan postimet. Mund të përdorësh një relay ekzistues ose të vësh në punë tëndin.",
-          "detailBluesky": "Për ta strehuar vetë llogarinë tënde në Bluesky, të duhen një server i arritshëm publikisht dhe një domen. Një ofrues mund të kujdeset për të dyja.",
-          "detailMastodon": "Mund t’i bashkohesh një serveri ekzistues. Për të vënë në punë tëndin, të duhen një domen dhe një server i arritshëm publikisht.",
-          "detailFarcaster": "Farcaster i ndan postimet mes aplikacioneve. Në Bitsocial çdo forum mund të pranojë postime pa paguar qira për hapësirë ruajtjeje në rrjet.",
-          "detailLens": "Një aplikacion mund të paguajë për ty tarifën e gazit. Një postim në Bitsocial nuk kërkon transaksion në blockchain.",
-          "detailDeso": "DeSo u ofron aplikacioneve një historik publik të përbashkët. Me Bitsocial mund të strehosh vetëm komunitetin tënd dhe të postosh pa tarifa rrjeti.",
-          "detailSteemit": "Steem përdor kredite burimesh për të kufizuar postimet. Komunitetet në Bitsocial mund të pranojnë postime pa kontrolluar sa tokenë ke bllokuar në rrjet.",
-          "detailLemmy": "Një server mund të strehojë shumë forume. Adresa e çdo forumi përfshin domenin e atij serveri.",
-          "detail": "Një kompjuter shtëpie mund të strehojë një komunitet të vogël. Nyja e komunitetit duhet të jetë në linjë për të pranuar postime."
-        },
-        "portability": {
-          "label": "Zhvendosja e komunitetit",
-          "bitsocial": "Ndërro hostin, ruaj adresën",
-          "nostr": "E njëjta ID grupi nëse pranon relay i ri",
-          "bluesky": "ID të transferueshme të grupeve në beta",
-          "mastodon": "Ndërroni serverin, mbani të njëjtin domen",
-          "lemmy": "Adresa lidhet me serverin e origjinës",
-          "farcaster": "Cilësimet e kanalit mbeten në aplikacion",
-          "lens": "Një grup në disa aplikacione Lens",
-          "deso": "Aplikacionet mund t’i ripërdorin të dhënat e anëtarësisë",
-          "steemit": "Aplikacionet e përputhshme ndajnë të dhënat e komunitetit",
-          "detailNostr": "Një relay tjetër mund të strehojë grupin ose një degëzim të tij me të njëjtën ID.",
-          "detailBluesky": "Llogaritë mund të zhvendosen nga një pritës te tjetri. Grupet në beta kanë identifikuesit e tyre të transferueshëm.",
-          "detailMastodon": "Administratori mund ta zhvendosë serverin duke ruajtur domenin e tij. Nëse ndërron llogari, mund t’i marrësh ndjekësit me vete. Postimet e vjetra mbeten në llogarinë e mëparshme.",
-          "detailFarcaster": "Cilësimet e kanalit ruhen te klienti. Llogaria jote funksionon në disa aplikacione.",
-          "detailLens": "Aplikacionet mund të përdorin të njëjtin grup në Lens Chain.",
-          "detailDeso": "Aplikacionet mund të ripërdorin të dhënat dhe anëtarësimet e regjistruara në blockchain.",
-          "detailSteemit": "Aplikacionet e përputhshme mund të lexojnë të njëjtat të dhëna të komunitetit.",
-          "detailLemmy": "Adresa e komunitetit lidhet me serverin e origjinës.",
-          "detail": "Rikthe një kopje rezervë me çelësin për të ruajtur adresën. Mund të ndryshosh hostin pa blerë një domen."
-        },
-        "tradeoff": {
-          "label": "Përfitimet dhe kufizimet",
-          "bitsocial": "Nyja jote duhet të jetë në linjë për postime të reja",
-          "nostr": "Disa relay mund të ruajnë kopje",
-          "bluesky": "Kërkim në gjithë rrjetin",
-          "mastodon": "Serveri yt merret me rikuperimin e llogarisë",
-          "lemmy": "Një llogari për shumë forume",
-          "farcaster": "Historik i përbashkët brenda kufirit të ruajtjes",
-          "lens": "Aplikacionet mund të mbulojnë tarifat e rrjetit",
-          "deso": "Historik publik i përbashkët",
-          "steemit": "Shpërblime të integruara në tokenë",
-          "detailNostr": "Publikimi në disa relay mund të mbajë më shumë kopje në internet.",
-          "detailBluesky": "Indekset e përbashkëta lehtësojnë kërkimin në të gjithë rrjetin.",
-          "detailMastodon": "Serveri yt kujdeset për strehimin dhe rikuperimin e llogarisë.",
-          "detailFarcaster": "Aplikacionet përdorin një regjistër të përbashkët brenda kufijve të hapësirës së marrë me qira.",
-          "detailLens": "Kontratat u lejojnë aplikacioneve të përdorin rregulla të përbashkëta. Aplikacionet mund t’i mbulojnë tarifat.",
-          "detailDeso": "Historiku i përbashkët ka një tarifë transaksioni për çdo postim.",
-          "detailSteemit": "Sistemi i integruar i shpërblimeve u jep më shumë ndikim atyre që kanë më shumë tokenë në staking.",
-          "detailLemmy": "Një instancë e vetme mund të strehojë shumë forume për anëtarët e saj.",
-          "detail": "Postimet e vjetra mbeten të disponueshme për sa kohë dikush shpërndan një kopje."
-        }
-      },
-      "expand": "Mëso më shumë",
-      "collapse": "Fshih shpjegimin",
-      "sourcesLabel": "Burimet:",
-      "docsLink": "Lexo krahasimin e plotë në dokumentacion",
-      "docsLinksLabel": "Krahasime të plota në dokumentacion:"
     },
     "result": {
       "benefit": "Përparësi",
       "limit": "Kufizim",
       "neutral": "Asnjanës"
-    }
+    },
+    "docsLinksLabel": "Krahasime të plota në dokumentacion:"
   },
   "masterPlan": {
     "title": "Një thirrje për ndërtuesit.",

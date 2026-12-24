@@ -21,6 +21,41 @@ export const DOCS_LINKS = {
   blockchainSocialComparison: `${DOCS_SITE_URL}/comparisons/blockchain-social/`,
 } as const;
 
+/**
+ * Comparisons linked from the Decentralized section. Each anchor used to open a comparison table on
+ * the home page, so shared links to it keep landing on the page that replaced the table.
+ */
+export const COMPARISON_DOCS = [
+  { anchor: "nostr-comparison", name: "Nostr", href: DOCS_LINKS.nostrComparison },
+  { anchor: "bluesky-comparison", name: "Bluesky", href: DOCS_LINKS.blueskyComparison },
+  {
+    anchor: "mastodon-comparison",
+    name: "Mastodon",
+    href: `${DOCS_LINKS.activityPubComparison}#identity-belongs-to-a-domain`,
+  },
+  {
+    anchor: "lemmy-comparison",
+    name: "Lemmy",
+    href: `${DOCS_LINKS.activityPubComparison}#where-a-community-lives`,
+  },
+  { anchor: "farcaster-comparison", name: "Farcaster", href: DOCS_LINKS.farcasterComparison },
+  {
+    anchor: "lens-comparison",
+    name: "Lens",
+    href: `${DOCS_LINKS.blockchainSocialComparison}#lens`,
+  },
+  {
+    anchor: "deso-comparison",
+    name: "DeSo",
+    href: `${DOCS_LINKS.blockchainSocialComparison}#deso`,
+  },
+  {
+    anchor: "steemit-comparison",
+    name: "Steemit",
+    href: `${DOCS_LINKS.blockchainSocialComparison}#steem`,
+  },
+] as const;
+
 export const CHAIN_SITE_URL = "https://chain.bitsocial.net" as const;
 
 export const CHAIN_NAMES_URL = `${CHAIN_SITE_URL}/names/` as const;

@@ -81,28 +81,6 @@ const docsCategoryOrder = [
   "Other",
 ];
 
-const landingDeepComparisonServices = [
-  { id: "nostr", anchor: "nostr-comparison" },
-  { id: "bluesky", anchor: "bluesky-comparison" },
-  { id: "mastodon", anchor: "mastodon-comparison" },
-  { id: "lemmy", anchor: "lemmy-comparison" },
-  { id: "farcaster", anchor: "farcaster-comparison" },
-  { id: "lens", anchor: "lens-comparison" },
-  { id: "deso", anchor: "deso-comparison" },
-  { id: "steemit", anchor: "steemit-comparison" },
-];
-
-const landingDeepComparisonRows = [
-  "hosting",
-  "dataLayer",
-  "portability",
-  "communityModel",
-  "replies",
-  "identity",
-  "contentDiscovery",
-  "tradeoff",
-];
-
 function log(message) {
   console.log(`[llms] ${message}`);
 }
@@ -866,37 +844,18 @@ function titleFromId(id) {
     .join(" ");
 }
 
-function serviceDetailKey(serviceId) {
-  return `detail${serviceId.charAt(0).toUpperCase()}${serviceId.slice(1)}`;
-}
-
 function buildLandingData(translations) {
   const heroSegments = translations.hero?.taglineSegments ?? {};
   const problem = translations.problem ?? {};
   const features = translations.features?.items ?? {};
   const browserPeer = translations.browserPeer ?? {};
   const sanctuary = translations.sanctuary ?? {};
-  const deepComparison = sanctuary.deepComparison ?? {};
   const arbitraryChallenges = translations.arbitraryChallenges ?? {};
   const textOnlyProtocol = translations.textOnlyProtocol ?? {};
   const adoptionThesis = translations.adoptionThesis ?? {};
   const masterPlan = translations.masterPlan ?? {};
   const mailingList = translations.mailingList ?? {};
   const faq = translations.faq ?? {};
-
-  const deepServices = landingDeepComparisonServices
-    .map(({ id, anchor }) => ({
-      id,
-      anchor,
-      label: translationToSingleLine(deepComparison.services?.[id]) || titleFromId(id),
-    }))
-    .filter((service) => service.label);
-  const deepRows = landingDeepComparisonRows
-    .map((id) => ({
-      id,
-      label: translationToSingleLine(deepComparison.rows?.[id]?.label) || titleFromId(id),
-    }))
-    .filter((row) => row.label);
 
   return {
     problem: {
@@ -969,11 +928,6 @@ function buildLandingData(translations) {
         .filter((row) => row.label),
       supporting: translationToSingleLine(sanctuary.supporting),
     },
-    deepComparison: {
-      rows: deepRows,
-      services: deepServices,
-      rawRows: deepComparison.rows ?? {},
-    },
     features: Object.entries(features)
       .map(([id, feature]) => ({
         title: titleFromId(id),
@@ -1028,11 +982,6 @@ function buildLandingData(translations) {
 }
 
 function renderLandingShortIndex(landing, heading = "Landing page highlights") {
-  const deepServices = landing.deepComparison.services.map((service) => service.label).join(", ");
-  const deepRows = landing.deepComparison.rows
-    .filter((row) => row.id !== "hosting")
-    .map((row) => row.label.toLowerCase())
-    .join(", ");
   const challengeOptions = landing.arbitraryChallenges.options.join(", ");
 
   return collapseBlankLines(`
@@ -1042,8 +991,7 @@ function renderLandingShortIndex(landing, heading = "Landing page highlights") {
 - [The problem](${siteOrigin}/#problem): ${landing.problem.supporting}
 - [Core features](${siteOrigin}/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
 - [Browser P2P](${siteOrigin}/#browser-peer): ${landing.browserPeer.supporting}
-- [Sanctuary comparison](${siteOrigin}/#decentralized): Compares ${landing.comparison.approaches.join("; ")} on hosting, content delivery, scaling, spam protection and posting costs.
-- [Deep comparison tables](${siteOrigin}/#nostr-comparison): Sourced tables compare Bitsocial with ${deepServices} on ${deepRows}. The server and relay comparisons also cover hosting. The blockchain comparisons cover posting costs.
+- [Sanctuary comparison](${siteOrigin}/#decentralized): Compares ${landing.comparison.approaches.join("; ")} on who can turn a community off, hosting, who pays when readers grow, spam protection and posting costs.
 - [Arbitrary Challenges](${siteOrigin}/#arbitrary-challenges): ${landing.arbitraryChallenges.supporting} Example modules include ${challengeOptions}.
 - [Text-only Protocol](${siteOrigin}/#text-only-protocol): ${landing.textOnlyProtocol.supporting}
 - [Adoption thesis](${siteOrigin}/#adoption-thesis): ${landing.adoptionThesis.supporting}
@@ -1074,70 +1022,6 @@ ${landing.comparison.supporting}
 | Topic | ${tableCell(approachLabels.federated) || "Federated"} | ${tableCell(approachLabels.blockchain) || "Blockchain-based"} | ${tableCell(approachLabels.bitsocial) || "Bitsocial"} |
 | --- | --- | --- | --- |
 ${rows}
-`);
-}
-
-function renderLandingDeepComparisonCorpus(landing) {
-  const sections = landing.deepComparison.services
-    .map((service) => {
-      const first =
-        service.id === "nostr" ? "dataLayer" : service.id === "lemmy" ? "portability" : "hosting";
-      const rows = [first, ...landingDeepComparisonRows.filter((id) => id !== first)]
-        .map((rowId) => {
-          const row = landing.deepComparison.rawRows[rowId];
-          if (!row?.[service.id]) return null;
-
-          const cost =
-            rowId === "hosting" && ["farcaster", "lens", "deso", "steemit"].includes(service.id);
-          const serviceDetail = row[serviceDetailKey(service.id)];
-          return {
-            bitsocial: cost ? row.noFee : row.bitsocial,
-            detail:
-              !cost && serviceDetail && row.detail
-                ? `${service.label} – ${serviceDetail} Bitsocial – ${row.detail}`
-                : serviceDetail || row.detail,
-            label: cost ? row.costLabel : row.label,
-            service: row[service.id],
-          };
-        })
-        .filter(Boolean);
-
-      if (rows.length === 0) return "";
-
-      const tableRows = rows
-        .map(
-          (row) =>
-            `| ${tableCell(row.label)} | ${tableCell(row.service)} | ${tableCell(row.bitsocial)} |`,
-        )
-        .join("\n");
-      const detailRows = rows
-        .map(
-          (row) =>
-            `- ${translationToSingleLine(row.label)}: ${translationToSingleLine(row.detail)}`,
-        )
-        .join("\n");
-
-      return collapseBlankLines(`
-### ${service.label} vs Bitsocial
-
-Source: ${siteOrigin}/#${service.anchor}
-
-| Topic | ${tableCell(service.label)} | Bitsocial |
-| --- | --- | --- |
-${tableRows}
-
-Details:
-
-${detailRows}
-`);
-    })
-    .filter(Boolean)
-    .join("\n\n");
-
-  return collapseBlankLines(`
-## Landing page deep comparison tables
-
-${sections}
 `);
 }
 
@@ -1276,8 +1160,6 @@ ${landing.faq.title}
 ${landing.faq.supporting}
 
 ${faqRows}
-
-${renderLandingDeepComparisonCorpus(landing)}
 `);
 }
 

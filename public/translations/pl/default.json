@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Zdecentralizowany",
     "headline": "To nie tylko modne słowo.",
-    "supporting": "Bez wynajmowania serwera, kupowania domeny i synchronizacji łańcucha bloków. Prowadź społeczność z domu na własnych zasadach.",
+    "supporting": "Wiele sieci nazywa się zdecentralizowanymi, ale ktoś pośrodku nadal może wyłączyć społeczność. To nie jest odporność na cenzurę.",
     "approaches": {
       "federated": {
         "label": "Serwery i przekaźniki",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Trzy połączone serwery. Każdy ma wyłącznik dla własnych społeczności."
       },
       "blockchain": {
         "label": "Oparte na blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Cztery połączone węzły, każdy z wyłącznikiem. Społeczności łączą się tylko przez te węzły."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Społeczności P2P"
+        "subtitle": "Społeczności P2P",
+        "drawing": "Społeczności połączone bezpośrednio ze sobą."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Publiczny serwer lub przekaźnik",
         "blockchain": "Węzeł sieci lub dostawca usług",
         "bitsocial": "Zacznij na domowym komputerze"
-      },
-      "whoKeepsOnline": {
-        "label": "Kto udostępnia wpisy",
-        "federated": "Serwery i przekaźniki",
-        "blockchain": "Węzły i aplikacje",
-        "bitsocial": "Twój węzeł i czytelnicy z kopiami"
-      },
-      "scalingModel": {
-        "label": "Więcej czytelników",
-        "federated": "Większy ruch na serwerach",
-        "blockchain": "Więcej zapytań do węzłów i aplikacji",
-        "bitsocial": "Czytelnicy mogą rozłożyć obciążenie"
       },
       "customAntiSpam": {
         "label": "Ochrona przed spamem",
@@ -169,204 +160,26 @@
         "federated": "Publikowanie jest zwykle bezpłatne",
         "blockchain": "Opłaty, kredyty lub wynajem przestrzeni",
         "bitsocial": "Bez opłaty sieciowej za wpis"
+      },
+      "scalingModel": {
+        "label": "Więcej czytelników",
+        "federated": "Serwery płacą za większy ruch",
+        "blockchain": "Węzły i aplikacje płacą za więcej zapytań",
+        "bitsocial": "Czytelnicy mogą rozłożyć obciążenie"
+      },
+      "whoCanTurnOff": {
+        "label": "Kto może wyłączyć społeczność",
+        "federated": "Serwery i przekaźniki",
+        "blockchain": "Węzły i aplikacje",
+        "bitsocial": "Tylko jej właściciel"
       }
-    },
-    "deepComparison": {
-      "prompt": "Zobacz dogłębne porównanie z:",
-      "go": "Pokaż",
-      "modalEyebrow": "Dogłębne porównanie",
-      "modalTitle": "{{service}} kontra Bitsocial",
-      "close": "Zamknij dogłębne porównanie",
-      "tableCaption": "Zwięzła, oparta na źródłach tabela porównawcza {{service}} kontra Bitsocial",
-      "table": {
-        "topic": "Temat",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Własność konta",
-          "nostr": "Klucz prywatny jest w twoich rękach",
-          "bluesky": "Konto można przenieść do innego dostawcy",
-          "bitsocial": "Klucz prywatny jest w twoich rękach",
-          "detail": "Opcjonalne nazwy .bso rejestruje się w sieci Ethereum.",
-          "detailBluesky": "Możesz przenieść swój identyfikator. Klucz do podpisywania zwykle przechowuje Twój serwer.",
-          "mastodon": "Twój adres zawiera domenę serwera",
-          "detailMastodon": "Adres Twojego konta zawiera domenę Twojego serwera.",
-          "farcaster": "Twój portfel kontroluje twój identyfikator",
-          "detailFarcaster": "Portfel kontroluje Twój identyfikator. Możesz używać nazwy ENS.",
-          "lens": "Portfel może kontrolować twoje konto",
-          "detailLens": "Twój portfel może kontrolować konto Lens i jego nazwę użytkownika.",
-          "deso": "Kontrolujesz klucz swojego profilu",
-          "detailDeso": "Twój klucz kontroluje profil i nazwę użytkownika.",
-          "steemit": "Osobne klucze do publikowania i potwierdzania własności",
-          "detailSteemit": "Za publikowanie i własność konta odpowiadają oddzielne klucze.",
-          "lemmy": "Konto znajduje się na jednej instancji",
-          "detailNostr": "Klucz jest w Twoich rękach. Domena może potwierdzić Twoją nazwę.",
-          "detailLemmy": "Twoje konto należy do serwera, na którym je założono."
-        },
-        "dataLayer": {
-          "label": "Udostępnianie między czytelnikami",
-          "nostr": "Wpisy dostarczają przekaźniki",
-          "bluesky": "Aplikacje wyświetlają zindeksowane wpisy",
-          "bitsocial": "Czytelnicy mogą bezpośrednio przekazywać sobie wpisy",
-          "detail": "Twoja przeglądarka może pobierać wpisy bezpośrednio od innych uczestników sieci i je weryfikować. Czytelnicy z kopią wpisu mogą pomóc w przekazaniu go kolejnemu czytelnikowi.",
-          "detailBluesky": "Serwery kont przechowują posty. Aplikacje indeksują je dla czytelników.",
-          "mastodon": "Serwery wymieniają się kopiami",
-          "detailMastodon": "Twój serwer wysyła kopie wpisów na serwery osób, które Cię obserwują.",
-          "farcaster": "Aplikacje odczytują dane z węzłów Snapchain",
-          "detailFarcaster": "Węzły Snapchain przechowują wiadomości i udostępniają je aplikacjom.",
-          "lens": "Aplikacje pobierają wpisy z zewnętrznego magazynu danych",
-          "detailLens": "Aplikacje indeksują wpisy w łańcuchu bloków i pobierają tekst z zewnętrznego magazynu danych.",
-          "deso": "Węzły udostępniają wpisy zapisane w blockchainie",
-          "detailDeso": "Węzły udostępniają tekst z łańcucha bloków. Multimedia są przechowywane gdzie indziej.",
-          "steemit": "Węzły Steem udostępniają wpisy",
-          "detailSteemit": "Węzły Steem przechowują wpisy i komentarze.",
-          "lemmy": "Instancje wymieniają się kopiami",
-          "detailNostr": "Przekaźniki zapewniają dostępność wpisów w sieci i dostarczają je czytelnikom.",
-          "detailLemmy": "Serwer macierzysty przekazuje posty innym serwerom."
-        },
-        "communityModel": {
-          "label": "Zasady społeczności",
-          "nostr": "Przekaźnik obsługujący grupę egzekwuje jej zasady",
-          "bluesky": "Twórcy kanałów wybierają, co się wyświetla",
-          "bitsocial": "Ty wybierasz zasady i moderatorów",
-          "detail": "Każda społeczność ma własny klucz. Właściciel i moderatorzy ustalają zasady.",
-          "detailBluesky": "Użytkownicy dobierają treści do kanałów. AT Protocol obsługuje też grupy w osobnej wersji beta.",
-          "mastodon": "Administratorzy serwera ustalają zasady",
-          "detailMastodon": "Każdy serwer ma własnych administratorów i moderatorów.",
-          "farcaster": "Gospodarze kanału moderują w aplikacji",
-          "detailFarcaster": "Opiekunowie kanałów moderują treści w aplikacji.",
-          "lens": "Administratorzy określają zasady w inteligentnych kontraktach",
-          "detailLens": "Administratorzy grup konfigurują reguły inteligentnych kontraktów.",
-          "deso": "Aplikacje zarządzają członkostwem",
-          "detailDeso": "Aplikacje zarządzają członkostwem i dobierają treści do kanałów.",
-          "steemit": "Moderatorzy społeczności ustalają zasady",
-          "detailSteemit": "Moderatorzy zarządzają społecznościami w sieci Steem.",
-          "lemmy": "Administratorzy instancji mogą uchylać decyzje moderatorów",
-          "detailNostr": "Administratorzy zarządzają grupą działającą na relayu (NIP-29).",
-          "detailLemmy": "Moderatorzy społeczności dzielą uprawnienia z administratorem instancji."
-        },
-        "contentDiscovery": {
-          "label": "Odnajdywanie treści",
-          "nostr": "Aplikacje klienckie przeszukują relaye i otwierają udostępnione linki",
-          "bluesky": "Wyszukiwarka, własne kanały i rekomendacje",
-          "bitsocial": "Katalogi aplikacji, wyszukiwanie i udostępniane linki",
-          "detail": "W Bitsocial aplikacja może wyświetlać listę społeczności. Jeśli znasz już adres, możesz go użyć, by bezpośrednio znaleźć innych uczestników sieci.",
-          "mastodon": "Lokalne osie czasu, hashtagi i wyszukiwarka",
-          "farcaster": "Kanały, obserwowane konta i rekomendacje aplikacji",
-          "lens": "Aplikacje polecają grupy i kanały aktualności",
-          "deso": "Każdy węzeł może dobierać treści do własnych kanałów",
-          "steemit": "Tagi, rankingi i listy społeczności",
-          "lemmy": "Przeglądaj społeczności znane Twojemu serwerowi"
-        },
-        "replies": {
-          "label": "Ochrona przed spamem",
-          "nostr": "Relaye mogą ograniczać publikowanie w grupie",
-          "bluesky": "Autorzy mogą ograniczać odpowiedzi",
-          "bitsocial": "Wymagaj weryfikacji przed publikacją",
-          "detail": "Możesz poprosić nowych użytkowników o rozwiązanie testu CAPTCHA, zanim pojawi się ich pierwszy wpis.",
-          "detailBluesky": "Autorzy mogą ograniczyć odpowiedzi. W Spaces można ograniczyć członkostwo.",
-          "mastodon": "Serwery mogą blokować konta za nadużycia",
-          "detailMastodon": "Zasady serwera i widoczność posta ograniczają możliwość odpowiadania.",
-          "farcaster": "Prowadzący mogą blokować autorów wpisów na kanale",
-          "detailFarcaster": "Opiekunowie mogą blokować osoby publikujące na ich kanale.",
-          "lens": "Inteligentne kontrakty mogą ograniczać odpowiedzi",
-          "detailLens": "Kontrakty mogą zezwalać na publikowanie tylko członkom, a na odpowiadanie tylko obserwującym.",
-          "deso": "Aplikacje mogą ukrywać spam",
-          "detailDeso": "Komentarze są transakcjami. Aplikacje decydują, co wyświetlać.",
-          "steemit": "Moderatorzy mogą wyciszać spamerów",
-          "detailSteemit": "Steem pobiera kredyty za wykorzystanie zasobów. Moderatorzy mogą wyciszać użytkowników.",
-          "lemmy": "Moderatorzy mogą banować użytkowników lub zamykać wątki",
-          "detailNostr": "Relay grupy egzekwuje zasady członkostwa i publikowania postów.",
-          "detailLemmy": "Moderatorzy mogą zamykać wątki i blokować użytkowników."
-        },
-        "hosting": {
-          "label": "Hosting",
-          "bitsocial": "Hostuj w domu bez domeny",
-          "nostr": "Grupy potrzebują dostępnego przekaźnika",
-          "bluesky": "Publiczny serwer i domena",
-          "mastodon": "Publiczny serwer i domena",
-          "lemmy": "Publiczny serwer i domena",
-          "farcaster": "Wynajem miejsca na wpisy",
-          "lens": "Opłata za gaz obowiązuje, nawet gdy płaci aplikacja",
-          "deso": "Opłata transakcyjna za każdy wpis",
-          "steemit": "Wpisy zużywają kredyty zasobów",
-          "costLabel": "Koszt publikacji",
-          "noFee": "Bez opłaty sieciowej za wpis",
-          "detailNostr": "Grupa NIP-29 potrzebuje przekaźnika do przyjmowania i przechowywania wpisów. Możesz skorzystać z istniejącego przekaźnika lub uruchomić własny.",
-          "detailBluesky": "Do samodzielnego hostowania konta Bluesky potrzebujesz publicznie dostępnego serwera i domeny. Dostawca może zająć się jednym i drugim.",
-          "detailMastodon": "Możesz dołączyć do istniejącego serwera. Jeśli chcesz prowadzić własny, potrzebujesz domeny i publicznie dostępnego serwera.",
-          "detailFarcaster": "Farcaster udostępnia wpisy między aplikacjami. W Bitsocial każde forum może przyjmować wpisy bez opłat za wynajem miejsca w sieci.",
-          "detailLens": "Aplikacja może pokryć za Ciebie opłatę za gaz. Publikacja wpisu w Bitsocial nie wymaga transakcji w łańcuchu bloków.",
-          "detailDeso": "DeSo zapewnia aplikacjom wspólną publiczną historię. W Bitsocial możesz hostować tylko własną społeczność i publikować bez opłat sieciowych.",
-          "detailSteemit": "Steem używa kredytów zasobów, by ograniczać liczbę wpisów. Społeczności Bitsocial mogą przyjmować wpisy bez sprawdzania, ile tokenów masz w stakingu.",
-          "detailLemmy": "Jeden serwer może obsługiwać wiele forów. Adres każdego forum zawiera domenę tego serwera.",
-          "detail": "Na domowym komputerze możesz hostować małą społeczność. Aby przyjmować wpisy, węzeł społeczności musi być online."
-        },
-        "portability": {
-          "label": "Przenoszenie społeczności",
-          "bitsocial": "Zmień hosting, zachowaj adres",
-          "nostr": "Ten sam identyfikator grupy za zgodą nowego przekaźnika",
-          "bluesky": "Przenośne identyfikatory grup w wersji beta",
-          "mastodon": "Zmień serwer, zachowaj domenę",
-          "lemmy": "Adres powiązany z macierzystym serwerem",
-          "farcaster": "Ustawienia kanału zostają w aplikacji",
-          "lens": "Jedna grupa w wielu aplikacjach Lens",
-          "deso": "Aplikacje mogą ponownie wykorzystać dane o członkostwie",
-          "steemit": "Zgodne aplikacje współdzielą dane społeczności",
-          "detailNostr": "Inny relay może hostować grupę lub jej odgałęzienie pod tym samym identyfikatorem.",
-          "detailBluesky": "Konta można przenosić między dostawcami hostingu. Grupy w wersji beta mają własne przenośne identyfikatory.",
-          "detailMastodon": "Administrator może przenieść serwer i zachować jego domenę. Przy zmianie konta możesz przenieść obserwujących. Stare wpisy zostają na poprzednim koncie.",
-          "detailFarcaster": "Ustawienia kanału są zapisane w kliencie. Twoje konto działa w różnych aplikacjach.",
-          "detailLens": "Aplikacje mogą współdzielić grupę w sieci Lens Chain.",
-          "detailDeso": "Aplikacje mogą ponownie wykorzystywać wpisy w rejestrze i dane o członkostwie zapisane w łańcuchu bloków.",
-          "detailSteemit": "Zgodne aplikacje mogą odczytywać te same dane społeczności.",
-          "detailLemmy": "Adres społeczności jest powiązany z jej macierzystym serwerem.",
-          "detail": "Przywróć kopię zapasową z kluczem, aby zachować adres. Możesz zmienić hosting bez kupowania domeny."
-        },
-        "tradeoff": {
-          "label": "Zalety i ograniczenia",
-          "bitsocial": "Twój węzeł musi być online, by przyjmować nowe wpisy",
-          "nostr": "Kilka relayów może przechowywać kopie",
-          "bluesky": "Wyszukiwanie w całej sieci",
-          "mastodon": "Twój serwer obsługuje odzyskiwanie konta",
-          "lemmy": "Jedno konto na wiele forów",
-          "farcaster": "Wspólna historia w ramach limitu miejsca",
-          "lens": "Aplikacje mogą pokrywać opłaty sieciowe",
-          "deso": "Wspólna publiczna historia",
-          "steemit": "Wbudowane nagrody w tokenach",
-          "detailNostr": "Gdy publikujesz na kilku relayach, więcej kopii może pozostać w sieci.",
-          "detailBluesky": "Wspólne indeksy ułatwiają przeszukiwanie całej sieci.",
-          "detailMastodon": "Twój serwer odpowiada za hosting i odzyskiwanie konta.",
-          "detailFarcaster": "Aplikacje korzystają ze wspólnego rejestru w granicach wynajętej przestrzeni.",
-          "detailLens": "Kontrakty pozwalają aplikacjom korzystać ze wspólnych reguł. Aplikacje mogą pokrywać opłaty.",
-          "detailDeso": "Wspólna historia wiąże się z opłatą transakcyjną za każdy wpis.",
-          "detailSteemit": "Wbudowany system nagród daje większy wpływ osobom, które przeznaczają więcej tokenów na staking.",
-          "detailLemmy": "Jedna instancja może udostępniać swoim członkom wiele forów.",
-          "detail": "Stare wpisy są dostępne, dopóki ktoś udostępnia ich kopię."
-        }
-      },
-      "expand": "Dowiedz się więcej",
-      "collapse": "Ukryj wyjaśnienie",
-      "sourcesLabel": "Źródła:",
-      "docsLink": "Przeczytaj pełne porównanie w dokumentacji",
-      "docsLinksLabel": "Pełne porównania w dokumentacji:"
     },
     "result": {
       "benefit": "Zaleta",
       "limit": "Ograniczenie",
       "neutral": "Neutralne"
-    }
+    },
+    "docsLinksLabel": "Pełne porównania w dokumentacji:"
   },
   "masterPlan": {
     "title": "Wezwanie do twórców.",

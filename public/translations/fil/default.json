@@ -124,19 +124,22 @@
   "sanctuary": {
     "sectionLabel": "Desentralisado",
     "headline": "Hindi lang salitang uso.",
-    "supporting": "Walang server na uupahan, domain na bibilhin o blockchain na isi-sync. Patakbuhin ang komunidad mo mula sa bahay at magtakda ng sarili mong mga patakaran.",
+    "supporting": "Maraming network ang tinatawag na desentralisado, pero may nasa gitna pa ring puwedeng mag-off ng isang komunidad. Hindi iyan matatawag na censorship-resistant.",
     "approaches": {
       "federated": {
         "label": "Mga server at relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy"
+        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "drawing": "Tatlong magkakaugnay na server. May switch ang bawat isa para sa sarili nitong mga komunidad."
       },
       "blockchain": {
         "label": "Batay sa blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit"
+        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "drawing": "Apat na magkakaugnay na node, may switch ang bawat isa. Sa mga node lang dumadaan ang koneksiyon ng mga komunidad."
       },
       "bitsocial": {
         "label": "Bitsocial",
-        "subtitle": "Mga komunidad na P2P"
+        "subtitle": "Mga komunidad na P2P",
+        "drawing": "Mga komunidad na direktang magkakakonekta."
       }
     },
     "rows": {
@@ -145,18 +148,6 @@
         "federated": "Pampublikong server o relay",
         "blockchain": "Node ng network o provider",
         "bitsocial": "Magsimula sa computer mo sa bahay"
-      },
-      "whoKeepsOnline": {
-        "label": "Sino ang naghahatid ng mga post",
-        "federated": "Mga server at relay",
-        "blockchain": "Mga node at app",
-        "bitsocial": "Ang node mo at mga mambabasang may kopya"
-      },
-      "scalingModel": {
-        "label": "Mas maraming mambabasa",
-        "federated": "Mas maraming trapiko sa mga server",
-        "blockchain": "Mas maraming query sa mga node at app",
-        "bitsocial": "Puwedeng maghati sa trabaho ang mga mambabasa"
       },
       "customAntiSpam": {
         "label": "Proteksyon laban sa spam",
@@ -169,204 +160,26 @@
         "federated": "Karaniwang libre ang mag-post",
         "blockchain": "Bayarin, credit o upa sa storage",
         "bitsocial": "Walang bayad sa network kada post"
+      },
+      "scalingModel": {
+        "label": "Mas maraming mambabasa",
+        "federated": "Mga server ang nagbabayad sa dagdag na trapiko",
+        "blockchain": "Mga node at app ang nagbabayad sa dagdag na query",
+        "bitsocial": "Puwedeng maghati sa trabaho ang mga mambabasa"
+      },
+      "whoCanTurnOff": {
+        "label": "Sino ang puwedeng mag-off ng komunidad",
+        "federated": "Mga server at relay",
+        "blockchain": "Mga node at app",
+        "bitsocial": "Ang may-ari lang nito"
       }
-    },
-    "deepComparison": {
-      "prompt": "Tingnan ang mas malalim na paghahambing sa:",
-      "go": "Buksan",
-      "modalEyebrow": "Mas malalim na paghahambing",
-      "modalTitle": "{{service}} vs Bitsocial",
-      "close": "Isara ang paghahambing",
-      "tableCaption": "Maikling talahanayan ng paghahambing na may sanggunian para sa {{service}} vs Bitsocial",
-      "table": {
-        "topic": "Paksa",
-        "bitsocial": "Bitsocial"
-      },
-      "services": {
-        "nostr": "Nostr",
-        "bluesky": "Bluesky",
-        "mastodon": "Mastodon",
-        "farcaster": "Farcaster",
-        "lens": "Lens",
-        "deso": "DeSo",
-        "steemit": "Steemit",
-        "lemmy": "Lemmy"
-      },
-      "rows": {
-        "identity": {
-          "label": "Pagmamay-ari ng account",
-          "nostr": "Ikaw ang may hawak ng private key mo",
-          "bluesky": "Puwedeng ilipat ang account mo sa ibang host",
-          "bitsocial": "Ikaw ang may hawak ng private key mo",
-          "detail": "Opsyonal ang mga pangalang .bso at nakarehistro ang mga ito sa Ethereum.",
-          "detailBluesky": "Puwede mong dalhin ang ID mo sa paglipat. Karaniwang nasa server mo ang susi sa paglagda.",
-          "mastodon": "Kasama sa address mo ang domain ng server",
-          "detailMastodon": "Kasama sa address ng account mo ang domain ng server mo.",
-          "farcaster": "Wallet mo ang kumokontrol sa ID mo",
-          "detailFarcaster": "Wallet ang kumokontrol sa ID mo. Puwede kang gumamit ng pangalan sa ENS.",
-          "lens": "Puwedeng kontrolin ng wallet mo ang account mo",
-          "detailLens": "Puwedeng kontrolin ng wallet mo ang isang Lens account at ang username nito.",
-          "deso": "Ikaw ang may kontrol sa susi ng profile mo",
-          "detailDeso": "Ang susi mo ang kumokontrol sa profile at username mo.",
-          "steemit": "Magkaibang susi para sa pag-post at pagmamay-ari",
-          "detailSteemit": "Magkaibang susi ang kumokontrol sa pag-post at pagmamay-ari ng account.",
-          "lemmy": "Nasa iisang instance ang account mo",
-          "detailNostr": "Ikaw ang may hawak ng susi mo. Puwedeng patunayan ng isang domain ang pangalan mo.",
-          "detailLemmy": "Nakatali ang account mo sa server na sinalihan mo."
-        },
-        "dataLayer": {
-          "label": "Pagbabahagi ng mga mambabasa",
-          "nostr": "Mga relay ang naghahatid ng mga post",
-          "bluesky": "Nagpapakita ang mga app ng mga naka-index na post",
-          "bitsocial": "Puwedeng direktang maghatiran ng mga post ang mga mambabasa",
-          "detail": "Puwedeng direktang kunin ng browser mo ang mga post mula sa mga peer at beripikahin ang mga ito. Puwedeng tumulong ang mga mambabasang may kopya na maihatid ang post sa susunod na mambabasa.",
-          "detailBluesky": "Sine-save ng mga server ng account ang mga post. Ini-index ito ng mga app para sa mga mambabasa.",
-          "mastodon": "Nagpapalitan ng mga kopya ang mga server",
-          "detailMastodon": "Nagpapadala ang server mo ng mga kopya ng post sa mga server ng mga tagasubaybay mo.",
-          "farcaster": "Nagbabasa ang mga app mula sa mga node ng Snapchain",
-          "detailFarcaster": "Iniimbak ng mga node ng Snapchain ang mga mensahe at inihahatid ang mga ito sa mga app.",
-          "lens": "Kinukuha ng mga app ang mga post sa panlabas na storage",
-          "detailLens": "Ini-index ng mga app ang mga post sa blockchain at kinukuha ang teksto sa panlabas na storage.",
-          "deso": "Mga node ang naghahatid ng mga post mula sa blockchain",
-          "detailDeso": "Mga node ang naghahatid ng teksto mula sa blockchain. Sa ibang lugar nakaimbak ang media.",
-          "steemit": "Mga node ng Steem ang naghahatid ng mga post",
-          "detailSteemit": "Iniimbak ng mga node ng Steem ang mga post at komento.",
-          "lemmy": "Nagpapalitan ng mga kopya ang mga instance",
-          "detailNostr": "Pinananatiling online ng mga relay ang mga post at inihahatid ang mga ito sa mga mambabasa.",
-          "detailLemmy": "Ipinapasa ng orihinal na server ang mga post sa ibang server."
-        },
-        "communityModel": {
-          "label": "Mga patakaran ng komunidad",
-          "nostr": "Ang host relay ang nagpapatupad ng mga patakaran ng grupo",
-          "bluesky": "Pumipili ang gumawa ng feed kung ano ang lalabas",
-          "bitsocial": "Ikaw ang pipili ng mga patakaran at moderator",
-          "detail": "May sariling susi ang bawat komunidad. Ang may-ari at mga moderator ang nagtatakda ng mga patakaran.",
-          "detailBluesky": "Mga user ang pumipili ng laman ng mga feed. May suporta rin ang AT Protocol para sa mga grupo sa hiwalay na beta.",
-          "mastodon": "Mga admin ng server ang nagtatakda ng mga patakaran",
-          "detailMastodon": "May sariling mga admin at moderator ang bawat server.",
-          "farcaster": "Sa app nagmo-moderate ang mga host ng channel",
-          "detailFarcaster": "Ang mga host ng channel ang nagmo-moderate sa app.",
-          "lens": "Itinatakda ng mga admin ang mga patakaran sa mga smart contract",
-          "detailLens": "Mga admin ng grupo ang nagtatakda ng mga patakaran ng smart contract.",
-          "deso": "Mga app ang namamahala sa pagiging miyembro",
-          "detailDeso": "Pinamamahalaan ng mga app ang pagiging miyembro at pinipili ang laman ng mga feed.",
-          "steemit": "Mga moderator ng komunidad ang nagtatakda ng mga patakaran",
-          "detailSteemit": "Mga moderator ang namamahala sa mga komunidad sa Steem.",
-          "lemmy": "Maaaring baligtarin ng mga admin ng instance ang pasya ng mga moderator",
-          "detailNostr": "Mga admin ang namamahala sa grupong naka-host sa isang relay (NIP-29).",
-          "detailLemmy": "Magkahati sa kapangyarihan ang mga moderator ng komunidad at ang admin ng instance."
-        },
-        "contentDiscovery": {
-          "label": "Paghahanap ng content",
-          "nostr": "Naghahanap ang mga client sa mga relay at sinusundan ang mga ibinahaging link",
-          "bluesky": "Paghahanap, mga custom na feed at rekomendasyon",
-          "bitsocial": "Mga direktoryo sa app, paghahanap, at mga ibinahaging link",
-          "detail": "Sa Bitsocial, puwedeng magpakita ang app ng listahan ng mga komunidad. Kung may address ka na, puwede mo itong gamitin para direktang maghanap ng mga peer.",
-          "mastodon": "Mga lokal na timeline, hashtag at paghahanap",
-          "farcaster": "Mga channel, sinusundan mong account at rekomendasyon ng mga app",
-          "lens": "Nagrerekomenda ang mga app ng mga grupo at feed",
-          "deso": "Puwedeng pumili ang bawat node ng nilalaman ng sarili nitong mga feed",
-          "steemit": "Mga tag, ranggo at listahan ng mga komunidad",
-          "lemmy": "Tingnan ang mga komunidad na kilala ng server mo"
-        },
-        "replies": {
-          "label": "Proteksyon sa spam",
-          "nostr": "Puwedeng limitahan ng mga relay ang pag-post sa grupo",
-          "bluesky": "Puwedeng limitahan ng may-akda ang mga sagot",
-          "bitsocial": "Magpatupad ng pagsusuri bago mag-post",
-          "detail": "Puwede mong hilingin sa mga bagong miyembro na sagutan ang isang CAPTCHA bago lumabas ang una nilang post.",
-          "detailBluesky": "Puwedeng limitahan ng mga may-akda ang mga tugon. Sa Spaces, puwedeng limitahan kung sino ang makakasali.",
-          "mastodon": "Puwedeng i-block ng server ang mga abusadong account",
-          "detailMastodon": "Nililimitahan ng mga patakaran ng server at ng saklaw ng makakakita sa post kung sino ang makakatugon.",
-          "farcaster": "Puwedeng i-block ng host ang mga nagpo-post sa channel",
-          "detailFarcaster": "Puwedeng i-block ng mga host ang mga nagpo-post sa channel nila.",
-          "lens": "Puwedeng limitahan ng mga kontrata ang mga sagot",
-          "detailLens": "Puwedeng itakda sa kontrata na mga miyembro lang ang makakapag-post at mga tagasunod lang ang makakasagot.",
-          "deso": "Puwedeng itago ng mga app ang spam",
-          "detailDeso": "Mga transaksyon ang mga komento. Mga app ang nagpapasya kung ano ang ipapakita.",
-          "steemit": "Puwedeng i-mute ng mga mod ang mga spammer",
-          "detailSteemit": "Nagbabawas ang Steem ng mga resource credit. Puwedeng i-mute ng mga moderator ang mga user.",
-          "lemmy": "Puwedeng mag-ban ng user o mag-lock ng thread ang mga mod",
-          "detailNostr": "Ang relay ng grupo ang nagpapatupad ng mga patakaran sa pagsali at pag-post.",
-          "detailLemmy": "Puwedeng i-lock ng mga moderator ang mga thread at pagbawalan ang mga user na sumali."
-        },
-        "hosting": {
-          "label": "Pagho-host",
-          "bitsocial": "Mag-host sa bahay nang walang domain",
-          "nostr": "Kailangan ng mga grupo ng relay na makokonektahan",
-          "bluesky": "Pampublikong server at domain",
-          "mastodon": "Pampublikong server at domain",
-          "lemmy": "Pampublikong server at domain",
-          "farcaster": "Upa sa storage para sa mga post",
-          "lens": "May gas fee kahit app ang magbayad",
-          "deso": "Bayad sa transaksyon kada post",
-          "steemit": "Gumagamit ng mga resource credit ang mga post",
-          "costLabel": "Gastos sa pag-post",
-          "noFee": "Walang bayad sa network kada post",
-          "detailNostr": "Kailangan ng grupo sa NIP-29 ng relay na tatanggap at mag-iimbak ng mga post. Puwede kang gumamit ng kasalukuyang relay o magpatakbo ng sarili mo.",
-          "detailBluesky": "Para ikaw mismo ang mag-host ng Bluesky account mo, kailangan mo ng server na maa-access ng publiko at isang domain. Puwedeng asikasuhin ng provider ang dalawa para sa iyo.",
-          "detailMastodon": "Puwede kang sumali sa isang umiiral na server. Para magpatakbo ng sarili mo, kailangan mo ng domain at server na maa-access ng publiko.",
-          "detailFarcaster": "Sa Farcaster, ibinabahagi ang mga post sa iba’t ibang app. Sa Bitsocial, puwedeng tumanggap ng mga post ang bawat forum nang walang bayad sa pag-upa ng storage sa network.",
-          "detailLens": "Puwedeng sagutin ng app ang bayad sa gas para sa iyo. Hindi kailangan ng transaksyon sa blockchain para mag-post sa Bitsocial.",
-          "detailDeso": "Sa DeSo, iisa ang pampublikong kasaysayang ginagamit ng mga app. Sa Bitsocial, puwede mong i-host ang sarili mong komunidad lang at mag-post nang walang bayad sa network.",
-          "detailSteemit": "Gumagamit ang Steem ng mga resource credit para limitahan ang pag-post. Puwedeng tumanggap ng mga post ang mga komunidad sa Bitsocial nang hindi tinitingnan kung ilang token ang ini-stake mo.",
-          "detailLemmy": "Kayang mag-host ng iisang server ng maraming forum. Kasama sa address ng bawat forum ang domain ng server na iyon.",
-          "detail": "Kayang mag-host ng computer sa bahay ng maliit na komunidad. Kailangang online ang node ng komunidad para makatanggap ng mga post."
-        },
-        "portability": {
-          "label": "Paglipat ng komunidad",
-          "bitsocial": "Lumipat ng host, panatilihin ang address",
-          "nostr": "Parehong ID ng grupo kung papayag ang bagong relay",
-          "bluesky": "Nasa beta ang naililipat na ID ng grupo",
-          "mastodon": "Magpalit ng server gamit ang parehong domain",
-          "lemmy": "Nakatali ang address sa orihinal na server",
-          "farcaster": "Sa app lang ang mga setting ng channel",
-          "lens": "Iisang grupo sa mga app ng Lens",
-          "deso": "Puwedeng gamitin ulit ng mga app ang mga tala ng pagiging miyembro",
-          "steemit": "Iisa ang talaan ng komunidad sa mga tugmang app",
-          "detailNostr": "Puwedeng i-host ng ibang relay ang grupo o isang hiwalay na bersyon nito gamit ang parehong ID.",
-          "detailBluesky": "Puwedeng ilipat ang mga account sa ibang host. May sariling ID ang mga grupo sa beta na puwedeng isama sa paglipat.",
-          "detailMastodon": "Puwedeng ilipat ng admin ang server nang hindi binabago ang domain nito. Kung lilipat ka ng account, puwede mong isama ang mga tagasubaybay mo. Maiiwan ang mga lumang post sa dati mong account.",
-          "detailFarcaster": "Nasa client ang mga setting ng channel. Magagamit ang account mo sa iba’t ibang app.",
-          "detailLens": "Puwedeng gamitin ng iba’t ibang app ang iisang grupo sa Lens Chain.",
-          "detailDeso": "Puwedeng gamitin muli ng mga app ang mga tala at membership sa blockchain.",
-          "detailSteemit": "Mababasa ng mga tugmang app ang parehong mga tala ng komunidad.",
-          "detailLemmy": "Nakatali ang address ng komunidad sa orihinal na server nito.",
-          "detail": "Ibalik ang backup na may susi para mapanatili ang address. Puwede kang magpalit ng host nang hindi bumibili ng domain."
-        },
-        "tradeoff": {
-          "label": "Mga pakinabang at limitasyon",
-          "bitsocial": "Kailangang online ang node mo para sa mga bagong post",
-          "nostr": "Puwedeng magtago ng kopya ang ilang relay",
-          "bluesky": "Paghahanap sa buong network",
-          "mastodon": "Server mo ang bahala sa pagbawi ng account",
-          "lemmy": "Isang account para sa maraming forum",
-          "farcaster": "Iisang kasaysayan ayon sa limitasyon ng storage",
-          "lens": "Puwedeng sagutin ng mga app ang bayad sa network",
-          "deso": "Pampublikong kasaysayan na gamit ng lahat",
-          "steemit": "Kasama na ang mga gantimpalang token",
-          "detailNostr": "Kung magpo-post ka sa ilang relay, mas maraming kopya ang puwedeng manatiling online.",
-          "detailBluesky": "Mas madaling maghanap sa buong network gamit ang mga pinagsasaluhang index.",
-          "detailMastodon": "Ang server mo ang bahala sa hosting at pagbawi ng account.",
-          "detailFarcaster": "Iisa ang talaan ng mga app at limitado ito sa laki ng inuupahang storage.",
-          "detailLens": "Sa mga kontrata, puwedeng gumamit ng iisang hanay ng mga patakaran ang mga app. Puwede rin nilang sagutin ang mga bayarin.",
-          "detailDeso": "May bayad sa transaksyon para sa bawat post sa iisang pampublikong talaan.",
-          "detailSteemit": "Sa sistema ng gantimpala, mas malaki ang impluwensiya ng mga may mas maraming naka-stake na token.",
-          "detailLemmy": "Puwedeng mag-host ang isang instance ng maraming forum para sa mga miyembro nito.",
-          "detail": "Mababasa pa ang mga lumang post habang may nagbabahagi ng kopya."
-        }
-      },
-      "expand": "Matuto pa",
-      "collapse": "Itago ang paliwanag",
-      "sourcesLabel": "Mga sanggunian:",
-      "docsLink": "Basahin ang buong paghahambing sa docs",
-      "docsLinksLabel": "Mga buong paghahambing sa docs:"
     },
     "result": {
       "benefit": "Bentahe",
       "limit": "Limitasyon",
       "neutral": "Neutral"
-    }
+    },
+    "docsLinksLabel": "Mga buong paghahambing sa docs:"
   },
   "masterPlan": {
     "title": "Isang panawagan sa mga tagabuo.",
