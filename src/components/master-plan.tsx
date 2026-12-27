@@ -265,7 +265,7 @@ function MasterPlanIntro({
       >
         <m.div
           {...reveal(0)}
-          className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+          className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
         >
           <a
             href="#master-plan"
@@ -277,7 +277,7 @@ function MasterPlanIntro({
       </div>
       <m.h2
         {...reveal(0.1)}
-        className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+        className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
       >
         {t("masterPlan.title")}
       </m.h2>
@@ -369,7 +369,7 @@ function PhaseCardBody({ item }: { item: PhaseItem }) {
       </div>
       <div className="surface-pad flex flex-1 flex-col">
         <PhaseLabel item={item} />
-        <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-foreground/85">
+        <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-foreground/95">
           {item.title}
         </h3>
         {descriptions.map((description, index) => (
@@ -444,7 +444,7 @@ function PhaseStep({
             <div className="glass-card surface-pad">
               <p className="text-muted-foreground text-sm leading-relaxed">{epilogue}</p>
               <p className="mt-4 text-muted-foreground text-sm leading-relaxed">
-                <strong className="font-semibold text-foreground/90">{epilogueFinal}</strong>
+                <strong className="font-semibold text-foreground/95">{epilogueFinal}</strong>
               </p>
             </div>
           </>

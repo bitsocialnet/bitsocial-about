@@ -309,7 +309,7 @@ function AdoptionCurve({
                   textAnchor="middle"
                   fontSize={12}
                   fill="currentColor"
-                  className="text-muted-foreground/55"
+                  className="text-muted-foreground/85"
                 >
                   {cohort.pct}
                 </text>
@@ -323,7 +323,7 @@ function AdoptionCurve({
         {COHORTS.map((cohort) => (
           <li
             key={cohort.id}
-            className="grid grid-cols-[auto_1fr] items-baseline gap-2 text-xs leading-snug text-muted-foreground/80"
+            className="grid grid-cols-[auto_1fr] items-baseline gap-2 text-xs leading-snug text-muted-foreground/95"
           >
             <span
               className="h-2 w-2 rounded-[3px]"
@@ -331,7 +331,7 @@ function AdoptionCurve({
               aria-hidden
             />
             <span className="min-w-0">
-              <span className="whitespace-nowrap font-medium text-foreground/80">
+              <span className="whitespace-nowrap font-medium text-foreground/95">
                 {t(cohort.labelKey)}:
               </span>{" "}
               <span>{t(cohort.reasonKey)}</span>
@@ -340,7 +340,7 @@ function AdoptionCurve({
         ))}
       </ul>
 
-      <p className="mx-auto mt-4 max-w-lg text-center text-xs italic leading-relaxed text-muted-foreground/55">
+      <p className="mx-auto mt-4 max-w-lg text-center text-xs italic leading-relaxed text-muted-foreground/85">
         {t("adoptionThesis.curve.caption")}
       </p>
     </div>
@@ -372,7 +372,7 @@ export default function AdoptionThesis() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               href="#adoption-thesis"
@@ -386,7 +386,7 @@ export default function AdoptionThesis() {
         <m.h2
           id="adoption-thesis-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("adoptionThesis.title")}
         </m.h2>

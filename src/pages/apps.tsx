@@ -348,11 +348,11 @@ export default function Apps() {
       <main className="page-main">
         <div className="mx-auto max-w-7xl">
           <section className="mb-6">
-            <p className="route-eyebrow font-display uppercase tracking-[0.2em] text-foreground/45">
+            <p className="route-eyebrow font-display uppercase tracking-[0.2em] text-foreground/85">
               {t("apps.sectionLabel")}
             </p>
             <div className="mt-4 max-w-2xl">
-              <h1 className="route-title optical-display-start font-display font-semibold text-balance text-muted-foreground">
+              <h1 className="route-title optical-display-start font-display font-semibold text-balance text-headline">
                 {t("apps.title")}
               </h1>
               <p className="route-lede mt-3 text-balance text-muted-foreground">
@@ -397,9 +397,9 @@ export default function Apps() {
                       "touch-target inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-300 md:gap-2 md:px-4 md:py-2 md:text-sm",
                       active
                         ? "border-blue-core/30 text-foreground ring-glow shadow-[0_0_24px_rgba(37,99,235,0.12)] dark:border-blue-core/55"
-                        : "border-border/70 text-foreground/80 hover:border-blue-glow hover:text-foreground",
+                        : "border-border/70 text-foreground/95 hover:border-blue-glow hover:text-foreground",
                       disabled &&
-                        "cursor-not-allowed opacity-40 hover:!border-border/70 hover:!text-foreground/80",
+                        "cursor-not-allowed opacity-40 hover:!border-border/70 hover:!text-foreground/95",
                     );
                     const inner = (
                       <>
@@ -410,7 +410,7 @@ export default function Apps() {
                             "text-micro-fluid hidden rounded-full border px-2 py-0.5 md:inline",
                             active
                               ? "border-blue-core/20 text-foreground"
-                              : "border-border/60 text-foreground/65",
+                              : "border-border/60 text-foreground/90",
                           )}
                         >
                           {platform.count}
@@ -521,7 +521,7 @@ export default function Apps() {
                             "touch-target inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-300 md:gap-2 md:px-4 md:py-2 md:text-sm",
                             active
                               ? "border-blue-core/30 text-foreground ring-glow shadow-[0_0_24px_rgba(37,99,235,0.12)] dark:border-blue-core/55"
-                              : "border-border/70 text-foreground/80 hover:border-blue-glow hover:text-foreground",
+                              : "border-border/70 text-foreground/95 hover:border-blue-glow hover:text-foreground",
                           )}
                         >
                           <Icon className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -531,7 +531,7 @@ export default function Apps() {
                               "text-micro-fluid hidden rounded-full border px-2 py-0.5 md:inline",
                               active
                                 ? "border-blue-core/20 text-foreground"
-                                : "border-border/60 text-foreground/65",
+                                : "border-border/60 text-foreground/90",
                             )}
                           >
                             {platform.count}
@@ -573,7 +573,7 @@ export default function Apps() {
             <div className="apps-js-sidebar">
               {/* Mobile: collapsed under a disclosure to save vertical space. */}
               <details className="apps-mobile-categories group glass-card overflow-hidden lg:hidden">
-                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-display font-semibold uppercase tracking-[0.2em] text-foreground/55 [&::-webkit-details-marker]:hidden">
+                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-display font-semibold uppercase tracking-[0.2em] text-foreground/85 [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-2">
                     <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t("apps.directoryLabel")}</span>
@@ -615,7 +615,7 @@ export default function Apps() {
 
             <noscript>
               <details className="apps-mobile-categories group glass-card overflow-hidden lg:hidden">
-                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-display font-semibold uppercase tracking-[0.2em] text-foreground/55 [&::-webkit-details-marker]:hidden">
+                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-display font-semibold uppercase tracking-[0.2em] text-foreground/85 [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-2">
                     <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t("apps.directoryLabel")}</span>
@@ -661,7 +661,7 @@ export default function Apps() {
               />
               {filteredApps.length === 0 ? (
                 <div className="glass-card flex min-h-[24rem] flex-col items-center justify-center text-center">
-                  <p className="text-2xl font-display text-foreground/75">{t("apps.noMatches")}</p>
+                  <p className="text-2xl font-display text-foreground/90">{t("apps.noMatches")}</p>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
                     {t("apps.noMatchesDescription")}
                   </p>
@@ -715,7 +715,7 @@ export default function Apps() {
                 />
                 {filteredApps.length === 0 ? (
                   <div className="glass-card flex min-h-[24rem] flex-col items-center justify-center text-center">
-                    <p className="text-2xl font-display text-foreground/75">
+                    <p className="text-2xl font-display text-foreground/90">
                       {t("apps.noMatches")}
                     </p>
                     <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">

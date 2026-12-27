@@ -43,7 +43,7 @@ export default function AppDetail() {
         <main className="page-main">
           <div className="mx-auto max-w-4xl">
             <div className="glass-card surface-pad text-center">
-              <h1 className="text-3xl font-display font-normal text-muted-foreground">
+              <h1 className="text-3xl font-display font-normal text-headline">
                 {t("apps.notFound")}
               </h1>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -122,7 +122,7 @@ export default function AppDetail() {
                 </div>
               </div>
             </div>
-            <p className="mt-5 text-base font-medium leading-relaxed text-foreground/80">
+            <p className="mt-5 text-base font-medium leading-relaxed text-foreground/95">
               {tagline}
             </p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">

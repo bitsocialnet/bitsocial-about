@@ -60,7 +60,7 @@ function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
     <article className="glass-card flex h-full flex-col overflow-hidden">
       <ConceptFigure id={problem.id} variant="header" />
       <div className="surface-pad flex flex-1 flex-col">
-        <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/85">
+        <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/95">
           {t(keys.title)}
         </h3>
         <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -68,7 +68,7 @@ function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
         </p>
         {/* Gap lives on the paragraph so the tallest card keeps it; mt-auto only bottom-aligns. */}
         <div className="mt-auto flex flex-col gap-2 border-t border-border/50 pt-5">
-          <span className="text-micro-fluid pb-[10px] font-display uppercase tracking-[0.18em] text-muted-foreground/70">
+          <span className="text-micro-fluid pb-[10px] font-display uppercase tracking-[0.18em] text-muted-foreground/90">
             {t("problem.answerLabel")}
           </span>
           <CardInlineCta
@@ -229,7 +229,7 @@ export default function ProblemSection() {
         <div id="problem" data-home-section-label className="scroll-mt-[99px] md:scroll-mt-[103px]">
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               href="#problem"
@@ -243,7 +243,7 @@ export default function ProblemSection() {
         <m.h2
           id="problem-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("problem.title")}
         </m.h2>
@@ -283,7 +283,7 @@ export default function ProblemSection() {
 
         <m.blockquote
           {...reveal(0, 0.55, 0.8)}
-          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/75 dark:text-muted-foreground/70 md:text-sm"
+          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/90 md:text-sm"
         >
           &ldquo;{t("problem.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("problem.quoteAttribution")}</span>

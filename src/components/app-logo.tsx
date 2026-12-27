@@ -150,7 +150,7 @@ export default function AppLogo({
           )}
         </>
       ) : (
-        <Icon className={cn("text-foreground/80", styles.icon)} aria-hidden="true" />
+        <Icon className={cn("text-foreground/95", styles.icon)} aria-hidden="true" />
       )}
     </div>
   );

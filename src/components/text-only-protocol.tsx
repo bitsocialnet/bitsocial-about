@@ -62,11 +62,11 @@ function ConcernCard({ concern }: { concern: Concern }) {
   return (
     <article className="glass-card flex h-full flex-col overflow-hidden">
       <div className="surface-pad pb-5">
-        <p className="text-sm italic text-muted-foreground/55">
+        <p className="text-sm italic text-muted-foreground/85">
           &ldquo;{t(concern.mythKey)}&rdquo;
         </p>
 
-        <h3 className="card-title-fluid mt-1.5 font-display font-semibold leading-snug text-foreground/90">
+        <h3 className="card-title-fluid mt-1.5 font-display font-semibold leading-snug text-foreground/95">
           {t(concern.realityKey)}
         </h3>
       </div>
@@ -85,7 +85,7 @@ function ConcernCard({ concern }: { concern: Concern }) {
               >
                 <PointIcon className="h-3.5 w-3.5" />
               </span>
-              <span className="min-w-0 text-sm leading-relaxed text-muted-foreground/85">
+              <span className="min-w-0 text-sm leading-relaxed text-muted-foreground/95">
                 {t(point.key)}
               </span>
             </li>
@@ -233,7 +233,7 @@ export default function TextOnlyProtocol() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               href="#text-only-protocol"
@@ -247,7 +247,7 @@ export default function TextOnlyProtocol() {
         <m.h2
           id="text-only-protocol-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("textOnlyProtocol.title")}
         </m.h2>
@@ -284,7 +284,7 @@ export default function TextOnlyProtocol() {
 
         <m.blockquote
           {...reveal(0, 0.5, 0.8)}
-          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/75 dark:text-muted-foreground/70 md:text-sm"
+          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/90 md:text-sm"
         >
           &ldquo;{t("textOnlyProtocol.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("textOnlyProtocol.quoteAttribution")}</span>

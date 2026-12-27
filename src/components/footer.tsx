@@ -85,7 +85,7 @@ export default function Footer() {
 
           {exploreLinks.length > 0 ? (
             <div>
-              <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/70 mb-5">
+              <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
                 {t("footer.explore")}
               </h3>
               <ul className="space-y-2.5">
@@ -111,12 +111,12 @@ export default function Footer() {
           ) : null}
 
           <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/70 mb-5">
+            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
               {t("footer.resources")}
             </h3>
             <ul className="space-y-2.5">
               <li>
-                <span className="touch-target inline-flex cursor-default items-center gap-1.5 text-sm text-muted-foreground/60">
+                <span className="touch-target inline-flex cursor-default items-center gap-1.5 text-sm text-muted-foreground/90">
                   {t("nav.forum")}
                   <span className="rounded-full border border-border px-1.5 py-0.5 text-[0.625rem] uppercase leading-none tracking-wider">
                     {t("nav.soon")}
@@ -148,7 +148,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/70 mb-5">
+            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
               {t("footer.community")}
             </h3>
             <ul className="space-y-2.5">
@@ -200,7 +200,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-muted-foreground/70 text-xs">
+        <div className="pt-8 border-t border-border/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-muted-foreground/90 text-xs">
           <button
             type="button"
             onClick={() => setShowDominoEffect(true)}

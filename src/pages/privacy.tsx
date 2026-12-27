@@ -134,10 +134,10 @@ export default function Privacy() {
       <main className="page-main">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8">
-            <p className="route-eyebrow mb-3 font-display uppercase tracking-[0.2em] text-muted-foreground/65">
+            <p className="route-eyebrow mb-3 font-display uppercase tracking-[0.2em] text-muted-foreground/90">
               {privacy.eyebrow}
             </p>
-            <h1 className="route-title optical-display-start max-w-3xl font-display font-normal text-balance text-muted-foreground dark:text-foreground/90">
+            <h1 className="route-title optical-display-start max-w-3xl font-display font-normal text-balance text-headline">
               {privacy.title}
             </h1>
           </div>
@@ -145,7 +145,7 @@ export default function Privacy() {
           <div className="glass-card surface-pad space-y-8">
             {sections.map((section) => (
               <section key={section.title} className="space-y-3">
-                <h2 className="text-xl font-display font-semibold text-foreground/90 md:text-2xl">
+                <h2 className="text-xl font-display font-semibold text-foreground/95 md:text-2xl">
                   {section.title}
                 </h2>
                 {section.body.map((paragraph) => (
@@ -157,7 +157,7 @@ export default function Privacy() {
             ))}
 
             <section className="space-y-3 border-t border-border/40 pt-8">
-              <h2 className="text-xl font-display font-semibold text-foreground/90 md:text-2xl">
+              <h2 className="text-xl font-display font-semibold text-foreground/95 md:text-2xl">
                 {privacy.contact.title}
               </h2>
               <p className="leading-relaxed text-muted-foreground">

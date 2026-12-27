@@ -357,7 +357,7 @@ export default function Hero() {
         <h1
           id="hero-tagline"
           data-hero-tagline
-          className="hero-copy m-0 text-balance font-display font-normal text-muted-foreground"
+          className="hero-copy m-0 text-balance font-display font-normal text-headline"
         >
           <HighlightIndexCtx.Provider value={highlightedIndex}>
             <Trans

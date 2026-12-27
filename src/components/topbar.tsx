@@ -50,7 +50,7 @@ function UpcomingNavItem({ item, className }: { item: UpcomingLink; className?: 
   return (
     <span
       className={cn(
-        "flex min-h-11 cursor-default items-center gap-1.5 px-2 font-display text-lg leading-none text-muted-foreground/60 md:text-base",
+        "flex min-h-11 cursor-default items-center gap-1.5 px-2 font-display text-lg leading-none text-muted-foreground/90 md:text-base",
         className,
       )}
     >

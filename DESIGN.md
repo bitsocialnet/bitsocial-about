@@ -8,7 +8,10 @@ colors:
   protocol-blue: "#1a4fd0"
   electric-blue: "#2563eb"
   graphite: "#2f3336"
-  silver: "#9ca3af"
+  silver: "#b8babe"
+  silver-on-light: "#4e5156"
+  headline: "#cecfd2"
+  headline-on-light: "#3a3c40"
   silver-bright: "#e5e7eb"
   light-surface: "#f8fafc"
   light-panel: "#fafafc"
@@ -110,7 +113,8 @@ The palette is a restrained protocol palette: near-black and graphite foundation
 - **Stage Void** (`#0c0c10`): Deep background and visual baseline for dark sections.
 - **Stage Panel** (`#121218`): Raised dark surface and card foundation.
 - **Graphite** (`#2f3336`): Dark neutral support for rings, separators, and subdued UI.
-- **Silver** (`#9ca3af`): Secondary text, captions, app metadata, and de-emphasized labels.
+- **Silver** (`#b8babe` on dark, `#4e5156` on light): Body text, captions, app metadata, and labels. About 10.8:1 on black and 8:1 on white.
+- **Headline Silver** (`#cecfd2` on dark, `#3a3c40` on light): Section and page titles, one step stronger than body text.
 - **Silver Bright** (`#e5e7eb`): High-contrast foreground and bright UI details.
 - **Light Surface** (`#f8fafc`): Simplified light cards and Firefox or reduced graphics fallbacks.
 - **Soft Border** (`#e5e5e5`): Light-mode dividers and low-emphasis strokes.

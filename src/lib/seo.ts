@@ -778,7 +778,7 @@ function renderHomeStaticBody() {
               <h3 class="text-lg font-display font-semibold text-foreground">
                 <a href="/projects/${escapeHtml(app.slug)}" class="transition-colors hover:text-blue-glow">${escapeHtml(app.name)}</a>
               </h3>
-              <p class="mt-2 text-sm font-medium text-foreground/70">${escapeHtml(app.tagline)}</p>
+              <p class="mt-2 text-sm font-medium text-foreground/90">${escapeHtml(app.tagline)}</p>
               <p class="mt-3 leading-7 text-muted-foreground">${escapeHtml(app.description)}</p>
             </li>`,
     )
@@ -787,7 +787,7 @@ function renderHomeStaticBody() {
   return renderStaticShell(`
     <main class="pt-14">
       <section class="max-w-4xl">
-        <p class="text-xs font-display uppercase tracking-[0.24em] text-foreground/45">${SITE_NAME}</p>
+        <p class="text-xs font-display uppercase tracking-[0.24em] text-foreground/85">${SITE_NAME}</p>
         <h1 class="mt-4 max-w-4xl text-4xl font-display font-semibold leading-[1.05] text-balance text-foreground md:text-6xl">${escapeHtml(SITE_DESCRIPTION)}</h1>
         <p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">${escapeHtml(SITE_DESCRIPTION)}</p>
         <div class="mt-8 flex flex-wrap gap-3">
@@ -820,7 +820,7 @@ function renderProjectsStaticBody() {
               <h2 class="text-xl font-display font-semibold text-foreground">
                 <a href="/projects/${escapeHtml(app.slug)}" class="transition-colors hover:text-blue-glow">${escapeHtml(app.name)}</a>
               </h2>
-              <p class="mt-2 text-sm font-medium text-foreground/70">${escapeHtml(app.tagline)}</p>
+              <p class="mt-2 text-sm font-medium text-foreground/90">${escapeHtml(app.tagline)}</p>
               <p class="mt-3 leading-7 text-muted-foreground">${escapeHtml(app.description)}</p>
             </li>`,
   ).join("\n");
@@ -828,7 +828,7 @@ function renderProjectsStaticBody() {
   return renderStaticShell(`
     <main class="pt-14">
       <section class="max-w-4xl">
-        <p class="text-xs font-display uppercase tracking-[0.24em] text-foreground/45">Projects Directory</p>
+        <p class="text-xs font-display uppercase tracking-[0.24em] text-foreground/85">Projects Directory</p>
         <h1 class="mt-4 text-4xl font-display font-semibold leading-[1.05] text-balance text-foreground md:text-6xl">Bitsocial Projects</h1>
         <p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">Explore user-facing Bitsocial clients, anti-spam modules, and developer tools that run on the open peer-to-peer Bitsocial network.</p>
       </section>
@@ -858,9 +858,9 @@ function renderAppDetailStaticBody(app: AppData) {
     <main class="pt-14">
       <a href="/projects" class="text-sm text-muted-foreground transition-colors hover:text-foreground">All projects</a>
       <section class="mt-6 max-w-4xl rounded-[2rem] border border-border/60 bg-background/80 p-6 md:p-8">
-        <p class="text-xs font-display uppercase tracking-[0.24em] text-foreground/45">${escapeHtml(getApplicationCategory(getPrimaryCategorySlug(app)))}</p>
+        <p class="text-xs font-display uppercase tracking-[0.24em] text-foreground/85">${escapeHtml(getApplicationCategory(getPrimaryCategorySlug(app)))}</p>
         <h1 class="mt-4 text-4xl font-display font-semibold leading-[1.05] text-balance text-foreground md:text-5xl">${escapeHtml(app.name)}</h1>
-        <p class="mt-3 text-lg font-medium leading-7 text-foreground/70">${escapeHtml(app.tagline)}</p>
+        <p class="mt-3 text-lg font-medium leading-7 text-foreground/90">${escapeHtml(app.tagline)}</p>
         <p class="mt-5 max-w-3xl leading-8 text-muted-foreground">${escapeHtml(app.description)}</p>
         <p class="mt-4 text-sm text-muted-foreground">Platforms: ${escapeHtml(platformSummary || "Web")}</p>
         <h2 class="mt-8 text-xl font-display font-semibold text-foreground">Links</h2>

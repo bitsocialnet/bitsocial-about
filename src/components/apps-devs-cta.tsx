@@ -15,14 +15,14 @@ export default function AppsDevsCta() {
   return (
     <div className="glass-card mb-6 px-3 py-2.5 md:hidden">
       <div className="apps-lean-touch flex flex-wrap items-center justify-center gap-1.5 text-xs text-muted-foreground">
-        <span className="flex shrink-0 items-center gap-1.5 font-display font-semibold uppercase tracking-[0.16em] text-foreground/55">
+        <span className="flex shrink-0 items-center gap-1.5 font-display font-semibold uppercase tracking-[0.16em] text-foreground/85">
           <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t("apps.devsLabel", { defaultValue: "Devs:" })}</span>
         </span>
         <CardInlineCta href={SUBMIT_APP_URL} className={compactCtaClassName}>
           {t("apps.submitApp")}
         </CardInlineCta>
-        <span className="text-muted-foreground/70">{t("apps.or", { defaultValue: "or" })}</span>
+        <span className="text-muted-foreground/90">{t("apps.or", { defaultValue: "or" })}</span>
         <CardInlineCta href={BITSOCIAL_TOPIC_URL} className={`${compactCtaClassName} gap-1.5`}>
           <Github className="h-3.5 w-3.5" />
           <span>{t("apps.githubTopic.linkShort", { defaultValue: "Explore GitHub" })}</span>

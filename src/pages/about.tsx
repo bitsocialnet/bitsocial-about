@@ -37,12 +37,12 @@ export default function About() {
         <div className="mx-auto flex max-w-7xl flex-col gap-20 md:gap-24">
           <section aria-labelledby="about-heading" className="flex flex-col gap-8">
             <div className="flex max-w-[52rem] flex-col">
-              <p className="route-eyebrow font-display uppercase tracking-[0.2em] text-foreground/45">
+              <p className="route-eyebrow font-display uppercase tracking-[0.2em] text-foreground/85">
                 {t("about.sectionLabel")}
               </p>
               <h1
                 id="about-heading"
-                className="route-title optical-display-start mt-4 font-display font-semibold text-balance text-muted-foreground"
+                className="route-title optical-display-start mt-4 font-display font-semibold text-balance text-headline"
               >
                 {t("about.title")}
               </h1>

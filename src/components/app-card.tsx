@@ -121,7 +121,7 @@ export default function AppCard({
             />
           </div>
 
-          <p className="mt-2 text-sm font-medium leading-relaxed text-foreground/70">{tagline}</p>
+          <p className="mt-2 text-sm font-medium leading-relaxed text-foreground/90">{tagline}</p>
         </div>
       </div>
 

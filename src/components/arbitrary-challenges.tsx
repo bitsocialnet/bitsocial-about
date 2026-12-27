@@ -52,7 +52,7 @@ function PeerNode({
         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
           highlight
             ? "border-blue-core/45 bg-blue-core/[0.12] text-blue-glow dark:bg-blue-core/[0.22]"
-            : "border-[var(--glass-border-subtle)] bg-background/60 text-foreground/70 dark:bg-background/30"
+            : "border-[var(--glass-border-subtle)] bg-background/60 text-foreground/90 dark:bg-background/30"
         }`}
         aria-hidden
       >
@@ -62,7 +62,7 @@ function PeerNode({
         <p className="font-display text-sm font-semibold leading-tight text-foreground/88">
           {label}
         </p>
-        <p className="text-xs leading-tight text-muted-foreground/70">{hint}</p>
+        <p className="text-xs leading-tight text-muted-foreground/90">{hint}</p>
       </div>
     </div>
   );
@@ -85,7 +85,7 @@ function ExchangeConnector({
     <div className="relative flex w-full items-center justify-center md:w-auto">
       {/* Mobile vertical */}
       <div className="flex w-full flex-col items-center gap-1.5 md:hidden">
-        <span className="text-micro-fluid font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+        <span className="text-micro-fluid font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
           {requestLabel}
         </span>
         <svg
@@ -131,14 +131,14 @@ function ExchangeConnector({
           />
           <path d="M20 14 L26 6 L32 14" stroke="currentColor" strokeWidth="1.4" fill="none" />
         </svg>
-        <span className="text-micro-fluid font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+        <span className="text-micro-fluid font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
           {challengeLabel}
         </span>
       </div>
 
       {/* Desktop horizontal */}
       <div className="hidden flex-col items-center md:flex">
-        <span className="text-micro-fluid mb-1 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+        <span className="text-micro-fluid mb-1 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
           {requestLabel}
         </span>
         <svg
@@ -184,7 +184,7 @@ function ExchangeConnector({
           />
           <path d="M16 24 L8 30 L16 36" stroke="currentColor" strokeWidth="1.4" fill="none" />
         </svg>
-        <span className="text-micro-fluid mt-1 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+        <span className="text-micro-fluid mt-1 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
           {challengeLabel}
         </span>
       </div>
@@ -286,13 +286,13 @@ function ChallengeModule({ t }: { t: (key: string) => string }) {
           <p className="font-display text-sm font-semibold leading-tight text-foreground/88">
             {t("arbitraryChallenges.diagram.module")}
           </p>
-          <p className="text-xs leading-tight text-muted-foreground/70">
+          <p className="text-xs leading-tight text-muted-foreground/90">
             {t("arbitraryChallenges.diagram.moduleHint")}
           </p>
         </div>
       </div>
 
-      <p className="text-micro-fluid mb-2.5 mt-5 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+      <p className="text-micro-fluid mb-2.5 mt-5 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
         {t("arbitraryChallenges.optionsLabel")}
       </p>
       <ul className="flex flex-wrap gap-2">
@@ -331,7 +331,7 @@ export default function ArbitraryChallenges() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               href="#arbitrary-challenges"
@@ -348,7 +348,7 @@ export default function ArbitraryChallenges() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("arbitraryChallenges.title")}
         </m.h2>
@@ -392,7 +392,7 @@ export default function ArbitraryChallenges() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/75 dark:text-muted-foreground/70 md:text-sm"
+          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/90 md:text-sm"
         >
           &ldquo;{t("arbitraryChallenges.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("arbitraryChallenges.quoteAttribution")}</span>

@@ -46,7 +46,7 @@ export default function CategoryFilter({
     <aside className="h-fit lg:sticky lg:top-[6.5rem] lg:-m-2 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:p-2 lg:[scrollbar-width:thin]">
       {hideHeader ? null : (
         <div className="mb-3 px-1 pt-1">
-          <h2 className="text-xs font-display uppercase tracking-[0.2em] text-foreground/50">
+          <h2 className="text-xs font-display uppercase tracking-[0.2em] text-foreground/85">
             {directoryLabel}
           </h2>
         </div>
@@ -134,7 +134,7 @@ function CategoryButton({
       <span
         className={cn(
           "rounded-full border px-2.5 py-1 text-xs font-semibold",
-          active ? "border-blue-core/25 text-foreground" : "border-border/60 text-foreground/70",
+          active ? "border-blue-core/25 text-foreground" : "border-border/60 text-foreground/90",
         )}
       >
         {count}

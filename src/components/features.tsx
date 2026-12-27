@@ -427,7 +427,7 @@ export default function Features() {
         >
           <m.div
             {...sectionReveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               href="#core-features"
@@ -441,7 +441,7 @@ export default function Features() {
         <m.h2
           id="core-features-title"
           {...sectionReveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("features.title")}
         </m.h2>
@@ -489,14 +489,14 @@ export default function Features() {
                           <button
                             type="button"
                             onClick={() => handleTitleClick(feature.id)}
-                            className="touch-target js-only interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/85 focus-visible:outline-none"
+                            className="touch-target js-only interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/95 focus-visible:outline-none"
                           >
                             {featureTitleFromTaglineSegments(t, feature.id)}
                           </button>
                           <noscript>
                             <a
                               href="#hero-tagline"
-                              className="touch-target nojs-inline interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/85 focus-visible:outline-none"
+                              className="touch-target nojs-inline interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/95 focus-visible:outline-none"
                             >
                               {featureTitleFromTaglineSegments(t, feature.id)}
                             </a>

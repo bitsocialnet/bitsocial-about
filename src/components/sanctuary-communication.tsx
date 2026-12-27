@@ -180,9 +180,9 @@ const NoJsMobileComparisonList = memo(function NoJsMobileComparisonList({
                     {approach.label}
                   </span>
                 </div>
-                <p className="mt-1 text-sm text-muted-foreground/70">{approach.subtitle}</p>
+                <p className="mt-1 text-sm text-muted-foreground/90">{approach.subtitle}</p>
               </div>
-              <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/60" />
+              <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/90" />
             </summary>
 
             <ConceptFigure
@@ -656,7 +656,7 @@ export default function SanctuaryCommunication() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               data-sanctuary-label
@@ -674,7 +674,7 @@ export default function SanctuaryCommunication() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("sanctuary.headline")}
         </m.h2>
@@ -734,7 +734,7 @@ export default function SanctuaryCommunication() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="scroll-mt-[60vh] whitespace-nowrap font-semibold text-foreground/85 underline decoration-blue-core/35 underline-offset-4 transition-colors target:text-blue-glow target:decoration-blue-glow hover:text-blue-glow hover:decoration-blue-glow"
+                className="scroll-mt-[60vh] whitespace-nowrap font-semibold text-foreground/95 underline decoration-blue-core/35 underline-offset-4 transition-colors target:text-blue-glow target:decoration-blue-glow hover:text-blue-glow hover:decoration-blue-glow"
               >
                 {name}
               </a>

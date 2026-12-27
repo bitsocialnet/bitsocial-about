@@ -60,11 +60,11 @@ function ReceiptCard({ receipt }: { receipt: Receipt }) {
       />
 
       <div className="surface-pad flex flex-1 flex-col">
-        <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/90">
+        <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/95">
           {t(receipt.titleKey)}
         </h3>
 
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground/85 md:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground/95 md:text-base">
           <Trans i18nKey={receipt.descriptionKey} components={richTextComponents} />
         </p>
       </div>
@@ -107,7 +107,7 @@ export default function BrowserPeer() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/75 dark:text-muted-foreground/70"
+            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               href="#browser-peer"
@@ -121,7 +121,7 @@ export default function BrowserPeer() {
         <m.h2
           id="browser-peer-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-muted-foreground"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("browserPeer.title")}
         </m.h2>
