@@ -10,7 +10,8 @@
       "noBans": "uten globale utestengelser",
       "crypto": "der brukere og fellesskap er kryptografisk eiendom."
     },
-    "namesCta": ".bso-navn kan nå kjøpes"
+    "namesCta": ".bso-navn kan nå kjøpes",
+    "title": "Et sosialt lag ingen eier."
   },
   "nav": {
     "apps": "Apper",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Kjernefunksjoner",
-    "title": "Et sosialt lag ingen eier.",
+    "title": "Mange apper. Ett nettverk.",
     "supporting": "Et stadig voksende univers av sosiale medieapper, som alle bruker det samme underliggende desentraliserte sosiale nettverket — ett som ingen bedrift eier, og ingen kan ta fra deg.",
     "items": {
       "open-source": {

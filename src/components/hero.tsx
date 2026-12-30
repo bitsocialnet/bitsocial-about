@@ -33,7 +33,7 @@ import { CHAIN_NAMES_URL } from "@/lib/docs-links";
 import { hasInitialRenderCommitted, useIsHydrated } from "@/lib/initial-render";
 import { goToMailingListSection } from "@/lib/mailing-list-nav";
 import { rememberScrollReturn } from "@/lib/scroll-return";
-import { highlightedCtaClassName } from "@/components/card-inline-cta";
+import { highlightedCtaClassName, prominentCtaClassName } from "@/components/card-inline-cta";
 import { cn, triggerFeatureGlow } from "@/lib/utils";
 
 const PlanetGraphic = lazy(() => import("./planet-graphic"));
@@ -128,6 +128,7 @@ function TaglineLink({
   const isIntroActive = typeof index === "number" && highlightedIndex === index;
   const className = cn(
     "interactive-feature-link relative cursor-pointer focus-visible:outline-none",
+    hash === "peer-to-peer" && "inline-block max-w-full",
     isIntroActive && "highlight-text-glow",
   );
 
@@ -327,16 +328,13 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[min(100svh,58rem)] flex-col items-center justify-start overflow-x-clip px-[var(--space-page-inline)] pt-[var(--space-hero-top)] md:min-h-[min(100svh,60rem)]">
-      {/* Phones keep the actions gap. From md up the stack tightens, and a quarter of the
-          slack goes above the copy and the rest below the CTAs, which centers the stack
-          between the topbar and the top of the mesh. */}
       <m.div
         initial={copyEntranceInitial}
         animate={{ opacity: 1, y: -20 }}
         transition={{ delay: 0.3, duration: 0.6 }}
-        className="relative z-10 mb-[var(--space-hero-actions-gap)] px-2 text-center sm:px-4 md:mb-[var(--space-hero-stack-gap)] md:mt-[calc(var(--space-hero-stack-slack)/4)]"
+        className="relative z-10 mb-[var(--space-hero-stack-gap)] max-w-full text-center [overflow-wrap:anywhere]"
       >
-        <div className="mb-[var(--space-hero-actions-gap)] flex justify-center md:mb-[var(--space-hero-stack-gap)]">
+        <div className="mb-[var(--space-hero-stack-gap)] flex justify-center">
           <a
             href={CHAIN_NAMES_URL}
             target="_blank"
@@ -354,10 +352,13 @@ export default function Hero() {
             />
           </a>
         </div>
-        <h1
+        <h1 className="hero-title mx-auto mb-5 text-balance font-display font-semibold text-headline">
+          {t("hero.title")}
+        </h1>
+        <p
           id="hero-tagline"
           data-hero-tagline
-          className="hero-copy m-0 text-balance font-display font-normal text-headline"
+          className="hero-copy mx-auto text-balance font-display font-normal text-headline"
         >
           <HighlightIndexCtx.Provider value={highlightedIndex}>
             <Trans
@@ -408,23 +409,19 @@ export default function Hero() {
               }}
             />
           </HighlightIndexCtx.Provider>
-        </h1>
+        </p>
       </m.div>
 
       <m.div
         initial={copyEntranceInitial}
         animate={{ opacity: 1, y: -20 }}
         transition={{ delay: 0.5, duration: 0.6 }}
-        className="flex flex-col sm:flex-row gap-4 relative z-40 md:mb-[calc(var(--space-hero-stack-slack)*3/4)]"
+        className="relative z-40 flex max-w-full flex-wrap justify-center gap-3 [overflow-wrap:anywhere] sm:gap-4 max-sm:[&>a]:px-5"
       >
-        <a
-          href="/#mailing-list"
-          onClick={handleNewsletterClick}
-          className="glass-card ring-glow cta-glow min-h-11 rounded-full px-8 py-3 text-center font-display font-semibold text-foreground/82 hover:border-blue-glow hover:text-foreground md:text-start"
-        >
+        <a href="/#mailing-list" onClick={handleNewsletterClick} className={prominentCtaClassName}>
           {t("nav.newsletter")}
         </a>
-        <Link to="/projects?category=apps" className={`${highlightedCtaClassName} md:text-start`}>
+        <Link to="/projects?category=apps" className={highlightedCtaClassName}>
           {t("hero.exploreApps")}
         </Link>
       </m.div>
@@ -434,28 +431,18 @@ export default function Hero() {
         <div className="hero-full-bleed mt-10 sm:mt-12 md:mt-6 relative pointer-events-none overscroll-none">
           <HeroGraphicErrorBoundary onError={handleGraphicsInitError}>
             {/* P2P Mesh Network - behind the planet */}
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8, duration: 1.2 }}
-              className="absolute inset-0 z-0"
-            >
+            <div className="absolute inset-0 z-0">
               <Suspense fallback={null}>
                 <MeshGraphic onInitError={handleGraphicsInitError} />
               </Suspense>
-            </m.div>
+            </div>
 
             {/* Planet animation with parallax scroll */}
-            <m.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
-              className="relative z-30 pt-24 -mt-24 pointer-events-none"
-            >
+            <div className="relative z-30 pt-24 -mt-24 pointer-events-none">
               <Suspense fallback={<HeroGraphicLoadSpace />}>
                 <PlanetGraphic onInitError={handleGraphicsInitError} />
               </Suspense>
-            </m.div>
+            </div>
           </HeroGraphicErrorBoundary>
         </div>
       ) : showFallbackGraphic ? (

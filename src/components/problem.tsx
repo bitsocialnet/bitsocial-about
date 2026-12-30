@@ -10,8 +10,8 @@ import { triggerFeatureGlow } from "@/lib/utils";
 type ProblemId = "rented-identity" | "single-owner" | "one-rulebook";
 
 interface Problem {
-  /** Feature card id this consequence is answered by, mirrored 1:1 in the Core Features order. */
-  answeredBy: string;
+  /** The destination and its diagram always show the same solution. */
+  answeredBy: "cryptographic-property" | "no-servers" | "no-global-bans";
   id: ProblemId;
 }
 
@@ -57,8 +57,18 @@ function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
   const keys = PROBLEM_I18N[problem.id];
 
   return (
-    <article className="glass-card flex h-full flex-col overflow-hidden">
-      <ConceptFigure id={problem.id} variant="header" />
+    <article className="glass-card problem-card flex h-full flex-col overflow-hidden">
+      <div className="relative border-b border-[var(--glass-border-subtle)]">
+        <ConceptFigure
+          id={problem.id}
+          className="border-0 opacity-[calc(1-var(--solution-opacity,0))] transition-opacity duration-200 motion-reduce:transition-none"
+        />
+        <ConceptFigure
+          id={problem.answeredBy}
+          className="absolute inset-0 border-0 opacity-[var(--solution-opacity,0)] transition-opacity duration-200 motion-reduce:transition-none"
+          svgClassName="h-full"
+        />
+      </div>
       <div className="surface-pad flex flex-1 flex-col">
         <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/95">
           {t(keys.title)}

@@ -10,7 +10,8 @@
       "noBans": "utan globala avstängningar",
       "crypto": "där användare och gemenskaper är kryptografisk egendom."
     },
-    "namesCta": ".bso-namn går nu att köpa"
+    "namesCta": ".bso-namn går nu att köpa",
+    "title": "Ett socialt lager som ingen äger."
   },
   "nav": {
     "apps": "Appar",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Kärnfunktioner",
-    "title": "Ett socialt lager som ingen äger.",
+    "title": "Många appar. Ett nätverk.",
     "supporting": "Ett ständigt växande universum av sociala medieappar, som alla använder samma underliggande decentraliserade sociala nätverk — ett som ingen företag äger, och ingen kan ta ifrån dig.",
     "items": {
       "open-source": {

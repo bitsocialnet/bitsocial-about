@@ -287,24 +287,13 @@
     --space-page-inline: clamp(1rem, 0.6667rem + 1.4815vw, 2rem);
     --space-page-top: clamp(6.75rem, 6.5rem + 1.1111vw, 7.5rem);
     --space-page-bottom: clamp(4rem, 3.6667rem + 1.4815vw, 5rem);
-    --space-hero-actions-gap: clamp(2rem, 4vw, 3rem);
-    /* Gap inside the hero copy stack (developers link, tagline, CTAs). The height it saves
-       against the actions gap is slack the hero hands back around the stack, so the
-       graphics below keep their position. */
-    --space-hero-stack-gap: clamp(1.5rem, 2.5vw, 2rem);
-    --space-hero-stack-slack: calc(
-      2 * (var(--space-hero-actions-gap) - var(--space-hero-stack-gap))
-    );
-    --space-hero-top: clamp(
-      calc(max(0.75rem, env(safe-area-inset-top)) + 5rem + var(--space-hero-actions-gap)),
-      11vh,
-      9.5rem
-    );
+    --space-hero-stack-gap: clamp(1.75rem, 2.5vw, 2rem);
+    --space-hero-top: clamp(calc(max(0.75rem, env(safe-area-inset-top)) + 7rem), 11vh, 9.5rem);
     --space-section-block: clamp(4rem, 3.1667rem + 3.7037vw, 6.5rem);
     --space-surface: clamp(1.25rem, 1rem + 1.1111vw, 2rem);
     --text-route-title: clamp(2.5rem, 2rem + 2.2222vw, 4rem);
     --text-section-title: clamp(2.5rem, 1.9167rem + 2.5926vw, 4.25rem);
-    --text-hero: clamp(1.25rem, 1.0417rem + 0.9259vw, 1.875rem);
+    --text-hero: clamp(1.125rem, 1rem + 0.556vw, 1.5rem);
     --text-lede: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);
     --text-card-title: clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem);
     --text-compact: clamp(0.8125rem, 0.7917rem + 0.0926vw, 0.875rem);
@@ -492,8 +481,14 @@
     line-height: 1.08;
   }
 
+  .hero-title {
+    max-width: 19em;
+    font-size: clamp(2.125rem, 1.5rem + 2.5vw, 3.75rem);
+    line-height: 1.1;
+  }
+
   .hero-copy {
-    max-width: 46rem;
+    max-width: 26em;
     font-size: var(--text-hero);
     line-height: 1.45;
   }
@@ -677,6 +672,17 @@
     --face: color-mix(in srgb, theme(colors.silver-dark) 38%, hsl(var(--background)));
     --frame: hsl(var(--foreground) / 0.4);
     --tint: color-mix(in srgb, var(--signal) 14%, var(--face));
+  }
+
+  /* Keep the problem visible until the reader reaches its solution link. */
+  .problem-card:has(a:focus-visible) {
+    --solution-opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .problem-card:has(a:hover) {
+      --solution-opacity: 1;
+    }
   }
 
   .feature-connector-path {

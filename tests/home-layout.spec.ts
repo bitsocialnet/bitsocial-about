@@ -11,3 +11,27 @@ test("translated FAQ destinations fit on a narrow phone", async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test("focusing a solution previews the destination diagram without moving the card", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cards = page.locator('[aria-labelledby="problem-title"] article:visible');
+  await expect(cards).toHaveCount(3);
+  for (const card of await cards.all()) {
+    const link = card.getByRole("link");
+    const figures = card.locator("div:has(> svg.concept-figure)");
+    const target = await link.getAttribute("href");
+    const destination = page.locator(`${target} svg.concept-figure:visible`);
+    await expect(figures.first()).toBeVisible();
+    await expect(figures.last()).toHaveCSS("opacity", "0");
+    const height = await card.evaluate((el) => el.offsetHeight);
+    await link.focus();
+    await expect(figures.first()).toHaveCSS("opacity", "0");
+    await expect(figures.last()).toHaveCSS("opacity", "1");
+    expect(await figures.last().locator("svg.concept-figure").innerHTML()).toBe(
+      await destination.innerHTML(),
+    );
+    expect(await card.evaluate((el) => el.offsetHeight)).toBe(height);
+  }
+});

@@ -2,6 +2,7 @@ import { m } from "framer-motion";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
+import AppNetwork from "@/components/app-network";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import ConceptFigure from "@/components/concept-figure";
 import { DOCS_LINKS, STATS_LINKS, isDocsPath, isStatsPath } from "@/lib/docs-links";
@@ -448,12 +449,14 @@ export default function Features() {
 
         <m.p
           {...sectionReveal(20, 0.2)}
-          className="home-section-lede mx-auto mb-16 text-center text-balance text-muted-foreground"
+          className="home-section-lede mx-auto mb-8 text-center text-balance text-muted-foreground"
         >
           {t("features.supporting")}
         </m.p>
 
-        <div ref={featureListRef} className="relative">
+        <AppNetwork />
+
+        <div ref={featureListRef} className="relative mt-12 md:mt-16">
           {features.map((feature, index) => {
             const isEven = index % 2 === 0;
 

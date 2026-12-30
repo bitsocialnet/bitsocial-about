@@ -10,7 +10,8 @@
       "noBans": "uden globale udelukkelser",
       "crypto": "hvor brugere og fællesskaber er kryptografisk ejendom."
     },
-    "namesCta": ".bso-navne kan nu købes"
+    "namesCta": ".bso-navne kan nu købes",
+    "title": "Et socialt lag, ingen ejer."
   },
   "nav": {
     "apps": "Apps",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Kernefunktioner",
-    "title": "Et socialt lag, ingen ejer.",
+    "title": "Mange apps. Ét netværk.",
     "supporting": "Et stadigt voksende univers af sociale medieapps, der alle bruger det samme underliggende decentraliserede sociale netværk — et som ingen virksomhed ejer, og ingen kan tage fra dig.",
     "items": {
       "open-source": {

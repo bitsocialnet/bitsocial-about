@@ -10,7 +10,8 @@
       "noBans": "sin vetos globales",
       "crypto": "donde usuarios y comunidades son propiedad criptográfica."
     },
-    "namesCta": "Los nombres .bso ya están a la venta"
+    "namesCta": "Los nombres .bso ya están a la venta",
+    "title": "Una capa social que no es de nadie."
   },
   "nav": {
     "apps": "Aplicaciones",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Funciones principales",
-    "title": "Una capa social que no es de nadie.",
+    "title": "Muchas apps. Una sola red.",
     "supporting": "Un universo en constante expansión de aplicaciones de redes sociales, todas utilizando la misma red social descentralizada subyacente — una que ninguna empresa posee, y ninguna puede quitarte.",
     "items": {
       "open-source": {

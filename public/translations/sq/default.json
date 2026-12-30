@@ -10,7 +10,8 @@
       "noBans": "pa ndalime globale nga një qendër",
       "crypto": "ku përdoruesit dhe komunitetet janë pronë kriptografike."
     },
-    "namesCta": "Emrat .bso tani mund të blihen"
+    "namesCta": "Emrat .bso tani mund të blihen",
+    "title": "Një shtresë sociale që nuk i përket askujt."
   },
   "nav": {
     "apps": "Aplikacionet",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Karakteristikat Kryesore",
-    "title": "Një shtresë sociale që nuk i përket askujt.",
+    "title": "Shumë aplikacione. Një rrjet i vetëm.",
     "supporting": "Një univers gjithnjë i zgjeruar i aplikacioneve të mediave shoqerore, të gjitha duke përdorur të njëjtën rrjet shoqeror të decentralizuar themelor — një që nuk zotërohet nga asnjë kompani, dhe asnjë nuk mund ta të marrë atë.",
     "items": {
       "open-source": {

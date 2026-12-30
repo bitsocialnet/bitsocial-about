@@ -10,7 +10,8 @@
       "noBans": "ohne globale Sperren",
       "crypto": "in dem Nutzer und Communities kryptografisches Eigentum sind."
     },
-    "namesCta": ".bso-Namen jetzt zum Kauf verfügbar"
+    "namesCta": ".bso-Namen jetzt zum Kauf verfügbar",
+    "title": "Eine soziale Schicht, die niemandem gehört."
   },
   "nav": {
     "apps": "Apps",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Kernfunktionen",
-    "title": "Eine soziale Schicht, die niemandem gehört.",
+    "title": "Viele Apps. Ein Netzwerk.",
     "supporting": "Ein ständig wachsendes Universum von Social-Media-Apps, die alle das gleiche zugrunde liegende dezentralisierte soziale Netzwerk nutzen — eines, das kein Unternehmen besitzt, und keines dir wegnehmen kann.",
     "items": {
       "open-source": {

@@ -10,7 +10,8 @@
       "noBans": "bez globálních zákazů",
       "crypto": "kde uživatelé a komunity jsou kryptografický majetek."
     },
-    "namesCta": "Jména .bso jsou nyní k zakoupení"
+    "namesCta": "Jména .bso jsou nyní k zakoupení",
+    "title": "Sociální vrstva, kterou nikdo nevlastní."
   },
   "nav": {
     "apps": "Aplikace",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Klíčové funkce",
-    "title": "Sociální vrstva, kterou nikdo nevlastní.",
+    "title": "Spousta aplikací. Jedna síť.",
     "supporting": "Stále se rozšiřující vesmír aplikací sociálních médií, které všechny používají stejnou základní decentralizovanou sociální síť — jednu, kterou nevlastní žádná společnost, a žádná vám ji nemůže odebrat.",
     "items": {
       "open-source": {

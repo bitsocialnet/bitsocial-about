@@ -10,7 +10,8 @@
       "noBans": "sense vetos globals",
       "crypto": "on usuaris i comunitats són propietat criptogràfica."
     },
-    "namesCta": "Els noms .bso ja es poden comprar"
+    "namesCta": "Els noms .bso ja es poden comprar",
+    "title": "Una capa social que no és de ningú."
   },
   "nav": {
     "apps": "Aplicacions",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Característiques principals",
-    "title": "Una capa social que no és de ningú.",
+    "title": "Moltes aplicacions. Una sola xarxa.",
     "supporting": "Un univers cada vegada més gran d'aplicacions de mitjans socials, que utilitzen la mateixa xarxa social descentralitzada subjacent — una que cap empresa és propietària, i cap pot arrebatar-te.",
     "items": {
       "open-source": {

@@ -10,7 +10,8 @@
       "noBans": "walang pandaigdigang pagbabawal mula sa isang sentro",
       "crypto": "kung saan ang mga user at komunidad ay cryptographic property."
     },
-    "namesCta": "Mabibili na ang mga .bso name"
+    "namesCta": "Mabibili na ang mga .bso name",
+    "title": "Isang social layer na walang nagmamay-ari."
   },
   "nav": {
     "apps": "Mga App",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Mga Pangunahing Tampok",
-    "title": "Isang social layer na walang nagmamay-ari.",
+    "title": "Maraming app. Iisang network.",
     "supporting": "Isang patuloy na lumalaking uniberso ng mga social media app, lahat ay gumagamit ng parehong pinagbabatayan na desentralisadong social network — isang hindi pag-aari ng anumang kumpanya, at walang sinuman ang maaaring kunin mula sa iyo.",
     "items": {
       "open-source": {

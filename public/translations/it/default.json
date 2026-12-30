@@ -10,7 +10,8 @@
       "noBans": "senza ban globali",
       "crypto": "dove utenti e comunità sono proprietà crittografica."
     },
-    "namesCta": "I nomi .bso sono ora in vendita"
+    "namesCta": "I nomi .bso sono ora in vendita",
+    "title": "Un livello sociale che non è di nessuno."
   },
   "nav": {
     "apps": "App",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Funzionalità principali",
-    "title": "Un livello sociale che non è di nessuno.",
+    "title": "Tante app. Un’unica rete.",
     "supporting": "Un universo in continua espansione di app di social media, che utilizzano tutti la stessa rete sociale decentralizzata sottostante — una che nessuna azienda possiede, e nessuna può portarti via.",
     "items": {
       "open-source": {

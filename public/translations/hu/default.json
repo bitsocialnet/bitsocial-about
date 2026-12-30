@@ -10,7 +10,8 @@
       "noBans": "globális kitiltások nélkül",
       "crypto": "ahol a felhasználók és közösségek kriptográfiai tulajdon."
     },
-    "namesCta": "A .bso nevek már megvásárolhatók"
+    "namesCta": "A .bso nevek már megvásárolhatók",
+    "title": "Egy közösségi réteg, amely senkié."
   },
   "nav": {
     "apps": "Alkalmazások",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Alapfunkciók",
-    "title": "Egy közösségi réteg, amely senkié.",
+    "title": "Sok alkalmazás. Egyetlen hálózat.",
     "supporting": "Egy folyamatosan bővülő szociális médiaapplikációk univerzuma, amely mind ugyanazt az alapul szolgáló decentralizált közösségi hálózatot használja — egy olyan hálózatot, amelyet nem birtokol semmilyen vállalat, és senki nem veheti el tőled.",
     "items": {
       "open-source": {

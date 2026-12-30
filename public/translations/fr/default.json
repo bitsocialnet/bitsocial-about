@@ -10,7 +10,8 @@
       "noBans": "sans bannissements globaux",
       "crypto": "où utilisateurs et communautés sont une propriété cryptographique."
     },
-    "namesCta": "Les noms .bso sont désormais en vente"
+    "namesCta": "Les noms .bso sont désormais en vente",
+    "title": "Une couche sociale qui n'appartient à personne."
   },
   "nav": {
     "apps": "Applications",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Fonctionnalités principales",
-    "title": "Une couche sociale qui n'appartient à personne.",
+    "title": "Plusieurs applications. Un seul réseau.",
     "supporting": "Un univers en constante expansion d'applications de réseaux sociaux, utilisant toutes le même réseau social décentralisé sous-jacent — un qu'aucune entreprise ne possède, et qu'aucune ne peut vous retirer.",
     "items": {
       "open-source": {

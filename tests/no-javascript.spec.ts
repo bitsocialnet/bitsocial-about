@@ -3,6 +3,17 @@ import { expect, test, type Route } from "@playwright/test";
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 460 } });
 
+  test("the app diagram links to each project on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("/?lang=en#core-features");
+    const section = page.locator('[aria-labelledby="core-features-title"]');
+    for (const name of ["5chan", "Seedit", "bitbones"]) {
+      const link = section.getByRole("link", { name, exact: true });
+      await expect(link).toHaveAttribute("href", `/projects/${name.toLowerCase()}`);
+      await expect(link).toBeVisible();
+    }
+  });
+
   test("lands an old comparison link on the docs page that replaced it", async ({ page }) => {
     for (const { anchor, path } of [
       { anchor: "nostr-comparison", path: "/comparisons/nostr/" },

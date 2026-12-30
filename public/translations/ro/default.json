@@ -10,7 +10,8 @@
       "noBans": "fără interdicții globale",
       "crypto": "în care utilizatorii și comunitățile sunt proprietate criptografică."
     },
-    "namesCta": "Numele .bso pot fi cumpărate acum"
+    "namesCta": "Numele .bso pot fi cumpărate acum",
+    "title": "Un strat social care nu aparține nimănui."
   },
   "nav": {
     "apps": "Aplicații",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Funcționalități de bază",
-    "title": "Un strat social care nu aparține nimănui.",
+    "title": "Multe aplicații. O singură rețea.",
     "supporting": "Un univers în continuă expansiune de aplicații de rețele sociale, toate utilizând aceeași rețea socială descentralizată de bază — una pe care nicio companie nu o deține, și nicio nu ți-o poate lua.",
     "items": {
       "open-source": {

@@ -10,7 +10,8 @@
       "noBans": "zonder wereldwijde bans",
       "crypto": "waar gebruikers en communities cryptografisch eigendom zijn."
     },
-    "namesCta": ".bso-namen zijn nu te koop"
+    "namesCta": ".bso-namen zijn nu te koop",
+    "title": "Een sociale laag die van niemand is."
   },
   "nav": {
     "apps": "Apps",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Kernfuncties",
-    "title": "Een sociale laag die van niemand is.",
+    "title": "Veel apps. Eén netwerk.",
     "supporting": "Een voortdurend uitbreidend universum van social media-apps, die allemaal hetzelfde onderliggende gedecentraliseerde sociale netwerk gebruiken — er een dat geen bedrijf bezit, en niemand kan van je afnemen.",
     "items": {
       "open-source": {

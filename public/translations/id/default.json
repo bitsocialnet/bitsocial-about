@@ -10,7 +10,8 @@
       "noBans": "tanpa larangan global dari satu pihak",
       "crypto": "di mana pengguna dan komunitas adalah properti kriptografis."
     },
-    "namesCta": "Nama .bso kini tersedia untuk dibeli"
+    "namesCta": "Nama .bso kini tersedia untuk dibeli",
+    "title": "Lapisan sosial yang tak dimiliki siapa pun."
   },
   "nav": {
     "apps": "Aplikasi",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Fitur Inti",
-    "title": "Lapisan sosial yang tak dimiliki siapa pun.",
+    "title": "Banyak aplikasi. Satu jaringan.",
     "supporting": "Sebuah alam semesta aplikasi media sosial yang terus berkembang, semua menggunakan jaringan sosial terdesentralisasi yang sama — satu yang tidak dimiliki oleh perusahaan mana pun, dan tidak ada yang bisa mengambilnya dari Anda.",
     "items": {
       "open-source": {

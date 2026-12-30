@@ -10,7 +10,8 @@
       "noBans": "bez globalnych banów",
       "crypto": "gdzie użytkownicy i społeczności są własnością kryptograficzną."
     },
-    "namesCta": "Nazwy .bso można już kupić"
+    "namesCta": "Nazwy .bso można już kupić",
+    "title": "Warstwa społecznościowa, która nie należy do nikogo."
   },
   "nav": {
     "apps": "Aplikacje",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Kluczowe funkcje",
-    "title": "Warstwa społecznościowa, która nie należy do nikogo.",
+    "title": "Wiele aplikacji. Jedna sieć.",
     "supporting": "Stale rozszerzający się wszechświat aplikacji mediów społecznościowych, które wszystkie wykorzystują tę samą podstawową zdecentralizowaną sieć społecznościową — taką, której nie posiada żadne przedsiębiorstwo i której żadne nie może ci odebrać.",
     "items": {
       "open-source": {

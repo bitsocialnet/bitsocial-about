@@ -10,7 +10,8 @@
       "noBans": "no global bans",
       "crypto": "where users and communities are cryptographic property."
     },
-    "namesCta": ".bso names now available for purchase"
+    "namesCta": ".bso names now available for purchase",
+    "title": "A social layer nobody owns."
   },
   "nav": {
     "apps": "Apps",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Core Features",
-    "title": "A social layer nobody owns.",
+    "title": "Many apps. One network.",
     "supporting": "An ever-expanding universe of social media apps, all using the same underlying decentralized social network — one that no company owns, and none can take away from you.",
     "items": {
       "open-source": {

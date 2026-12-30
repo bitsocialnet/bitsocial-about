@@ -10,7 +10,8 @@
       "noBans": "herkesi susturacak küresel yasaklar da yoktur",
       "crypto": "kullanıcılar ve topluluklar kriptografik mülkiyettir."
     },
-    "namesCta": ".bso adları artık satın alınabilir"
+    "namesCta": ".bso adları artık satın alınabilir",
+    "title": "Kimsenin sahibi olmadığı bir sosyal katman."
   },
   "nav": {
     "apps": "Uygulamalar",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Temel Özellikler",
-    "title": "Kimsenin sahibi olmadığı bir sosyal katman.",
+    "title": "Birçok uygulama. Tek ağ.",
     "supporting": "Sosyal medya uygulamalarının sürekli genişleyen bir evreni, hepsi aynı temel merkezi olmayan sosyal ağı kullanıyor — hiçbir şirketin sahip olmadığı ve hiç kimse size alıp götüremeyeceği bir ağ.",
     "items": {
       "open-source": {

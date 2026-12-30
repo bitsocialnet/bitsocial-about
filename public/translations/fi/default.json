@@ -10,7 +10,8 @@
       "noBans": "ilman maailmanlaajuisia porttikieltoja",
       "crypto": "jossa käyttäjät ja yhteisöt ovat kryptografista omaisuutta."
     },
-    "namesCta": ".bso-nimet ovat nyt ostettavissa"
+    "namesCta": ".bso-nimet ovat nyt ostettavissa",
+    "title": "Sosiaalinen kerros, jota kukaan ei omista."
   },
   "nav": {
     "apps": "Sovellukset",
@@ -92,7 +93,7 @@
   },
   "features": {
     "sectionLabel": "Ydintoiminnot",
-    "title": "Sosiaalinen kerros, jota kukaan ei omista.",
+    "title": "Monta sovellusta. Yksi verkko.",
     "supporting": "Jatkuvasti laajeneva universumi sosiaalisen median sovelluksia, jotka kaikki käyttävät samaa taustalla olevaa hajautettua sosiaalista verkostoa — sellaista, jota mikään yritys ei omista, eikä kukaan voi ottaa sinulta.",
     "items": {
       "open-source": {
