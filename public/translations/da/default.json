@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Alle projekter",
     "allProjectsDescription": "Bitsocials fulde økosystem, fra brugerrettede klienter til protokolværktøjer.",
-    "linksSectionDescription": "Start appen, hent en build, eller brug et spejl uden at forlade mappen.",
     "searchPlaceholder": "Søg efter apps, værktøjer eller tags",
     "clearSearch": "Ryd søgning",
     "clearFilters": "Ryd filtre",
@@ -251,7 +250,6 @@
     "extraDownloads": "Ekstra builds",
     "subtitle": "Bitsocial er bygget til at vokse til tusindvis af apps, værktøjer og tjenester, som alle kan bygge, ikke kun dem gatekeepere godkender. Er du udvikler, så indsend din egen app.",
     "experimental": "Eksperimentel",
-    "sectionLabel": "Projektoversigt",
     "directoryLabel": "Projektkategorier",
     "notFoundDescription": "Appen, du leder efter, findes ikke i kataloget.",
     "title": "Bitsocial-projekter",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Apps",
-          "description": "Bitsocial-klienter vendt mod brugeren, som du kan åbne eller installere i dag."
+          "description": "Bitsocial-apps, herunder tidlige testversioner."
         },
         "anti-spam": {
           "label": "Antispam",
@@ -420,16 +418,16 @@
           "description": "AskWise er en AI-svarbot, som Bitsocial-fællesskaber selv vælger at slå til. I et fællesskab, der har installeret den, kan alle nævne <code>@askwise</code> eller <code>askwise.bso</code> i et opslag eller svar, hvorefter botten læser tråden, inklusive dens billeder, og svarer i den efter fællesskabets regler. Fællesskaber, der ikke har installeret den, ignoreres, og kun tråde, der nævner den, sendes til operatørens AI-udbyder. AskWise er et uafhængigt projekt, der kører på bitsocial-cli; det er hverken lavet eller drevet af Bitsocial."
         },
         "wetube": {
-          "tagline": "YouTube-alternativ på idéstadiet, hvor hver kanal er et Bitsocial-fællesskab, som dens skaber ejer.",
-          "description": "WeTube er et YouTube-alternativ, hvor hver kanal er et Bitsocial-fællesskab styret af skaberens nøgle, hver video angiver redundante indlejringskilder, så ingen enkelt vært kan fjerne den, og kanaler kurateres gennem fællesskabslister rangeret efter stemmer. En skrivebeskyttet webforhåndsvisning lader dig gennemse kanaler og afspiller videoer peer-to-peer; upload, visningstal og indtægtsgenerering er ikke bygget. Den fulde app hører til fase 5 i masterplanen for Bitsocial."
+          "tagline": "Et alternativ til YouTube, hvor hver kanal er et Bitsocial-fællesskab, der tilhører den, der har oprettet det.",
+          "description": "På WeTube er hver kanal et Bitsocial-fællesskab, som skaberen styrer med sin nøgle. En video har flere kilder. Fjerner en vært den, skifter afspilleren til næste kilde, og kommentarerne bevares. I denne tidlige prøveversion kan du udforske kanaler og se videoer. Skabere, der driver en Bitsocial-node, kan udgive videoer eller importere en kanal. Upload, visningstal og indtægtsgenerering er endnu ikke på plads."
         },
         "infinipedia": {
-          "tagline": "Encyklopædi på idéstadiet, hvor konkurrerende redaktionsgrupper udgiver deres egne versioner af hver artikel.",
-          "description": "Infinipedia er en encyklopædi, som ingen ejer. Redaktionelle grupper, menneskelige eller AI-assisterede, udgiver hver deres egne versioner af artikler oven på et Wikipedia-grundlag, hver revision er signeret af sin forfatter, og læserne vælger, hvis versioner de stoler på, og kan sammenligne to vilkårlige side om side. Intet er bygget endnu; repositoriet samler designet."
+          "tagline": "Den frie encyklopædi med uendeligt mange synsvinkler.",
+          "description": "Infinipedia kan åbne enhver artikel på den engelske Wikipedia. Når der er uenighed, kan du skifte synsvinkel i en menu ved siden af titlen. Kun den tekst, der er forskellig, fremhæves sammen med kilderne. Alle kan tilføje deres egen synsvinkel uden en konto, og et fællesskab kan offentliggøre de ændringer, som dets redaktører godkender. Der bliver aldrig lagt noget ud på Wikipedia. Det er en tidlig prøveversion, så forvent mangler og ændringer."
         },
         "gitcommons": {
-          "tagline": "Platform til kodesamarbejde på idéstadiet, der kombinerer peer-to-peer-Git med Bitsocials sociale lag.",
-          "description": "GitCommons er forskning i et GitHub-alternativ, der kombinerer et peer-to-peer-Git-lag i Radicle-stil med Bitsocials profiler, fællesskaber, opdagelse og omdømme. Diskussionerne i hvert repository ville være et Bitsocial-fællesskab, udviklerprofiler ville være Bitsocial-profiler, og CI ville komme fra konkurrerende runner-tjenester i stedet for én obligatorisk udbyder. GitCommons er et arbejdsnavn; projektet er ikke tilknyttet GitHub, Inc. eller Git-projektet."
+          "tagline": "Åbn et Git-projekt via et link, ret noget, og send en signeret patch, alt sammen i din browser.",
+          "description": "GitCommons er et alternativ til GitHub, som ingen virksomhed styrer. Du kan læse offentlige projekter, give dem en stjerne, sende og gennemgå signerede patches og deltage i projektets debatforum, der er et Bitsocial-fællesskab. Det er en fungerende prototype. Et repository er kun online, så længe nogen seeder eller hoster det. Almindelig git push kræver en server til repositories, som du selv driver. GitCommons er et arbejdsnavn. Projektet har ingen tilknytning til GitHub, Inc. eller Git-projektet."
         },
         "modelswarm": {
           "tagline": "Hugging Face-alternativ, hvor AI-modeller med åbne vægte deles af en sværm af peers.",
@@ -531,6 +529,10 @@
         "seeditarchive": {
           "tagline": "Permanent offentligt arkiv og fuldtekstsøgemaskine til Seedit-fællesskaber.",
           "description": "Seedit Archive crawler løbende fællesskaberne i den vedligeholdte Seedit-fortegnelse ved hjælp af Bitsocial Indexer og holder opslag og svar søgbare, efter de forlader aktive fællesskabssider. Den serverer server-renderede sider til holdbare links og driver Seedits indbyggede søgefelt. Seedit Archive er en open source-centraliseret tjeneste drevet af Bitsocial Forge, ikke Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Et arkiv med bøger, forskning, musik, film, billeder og software, som brugerne selv bevarer.",
+          "description": "Med People's Archive kan du finde, kontrollere og gemme filer, der ikke bør gå tabt, blandt andet bøger, forskning, musik, film, billeder og software. Filerne kommer fra signerede kilder, som alle kan oprette og dele. Søgningen foregår på din egen enhed, og du henter filerne via BitTorrent fra dem, der stadig har dem. I Bitsocial-fællesskaber diskuterer folk udgaver og deler kilder. Projektet starter med 1,39 millioner bøger, der er fri af ophavsret. Det er tidligt i udviklingen, så der er endnu hverken en hostet webapp eller et installationsprogram."
         }
       }
     },
@@ -549,7 +551,8 @@
     "or": "eller",
     "idea": "Idé",
     "filteringBy": "Filtrerer efter:",
-    "removeFilter": "Fjern filter: {{filter}}"
+    "removeFilter": "Fjern filter: {{filter}}",
+    "screenshots": "Skærmbilleder"
   },
   "privacy": {
     "eyebrow": "Sådan håndterer bitsocial.net data",

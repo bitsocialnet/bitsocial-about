@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Összes projekt",
     "allProjectsDescription": "A Bitsocial teljes ökoszisztémája, a felhasználóknak szánt kliensektől a protokolleszközökig.",
-    "linksSectionDescription": "Indítsd el az appot, tölts le egy buildet, vagy használj tükröt anélkül, hogy elhagynád a könyvtárat.",
     "searchPlaceholder": "Appok, eszközök vagy címkék keresése",
     "clearSearch": "Keresés törlése",
     "clearFilters": "Szűrők törlése",
@@ -251,7 +250,6 @@
     "extraDownloads": "További buildek",
     "subtitle": "A Bitsocialt úgy tervezték, hogy több ezer appá, eszközzé és szolgáltatássá nőjön, amelyeket bárki létrehozhat, nem csak a kapuőrök által jóváhagyottakat. Ha fejlesztő vagy, küldd be a saját appodat.",
     "experimental": "Kísérleti",
-    "sectionLabel": "Projektkönyvtár",
     "directoryLabel": "Projektkategóriák",
     "notFoundDescription": "A keresett app nem létezik a könyvtárban.",
     "title": "Bitsocial-projektek",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Alkalmazások",
-          "description": "Felhasználóbarát Bitsocial-kliensek, amelyeket ma megnyithatsz vagy telepíthetsz."
+          "description": "Bitsocial-alkalmazások, köztük korai előzetes verziók."
         },
         "anti-spam": {
           "label": "Spam elleni",
@@ -444,16 +442,16 @@
           "description": "Az AskWise egy AI válaszbot, amelyet a Bitsocial-közösségek saját döntésük alapján kapcsolhatnak be. Azokban a közösségekben, amelyek telepítették, bárki megemlítheti a botot egy posztban vagy válaszban <code>@askwise</code> vagy <code>askwise.bso</code> alakban, a bot pedig elolvassa a szálat a benne lévő képekkel együtt, és ott válaszol a közösség szabályait betartva. A bot figyelmen kívül hagyja azokat a közösségeket, amelyek nem telepítették, és csak azok a szálak jutnak el az üzemeltető AI-szolgáltatójához, amelyek megemlítik. Az AskWise független projekt, amely a bitsocial-cli-n fut; nem a Bitsocial készíti, és nem is a Bitsocial üzemelteti."
         },
         "wetube": {
-          "tagline": "Ötletszakaszban lévő YouTube-alternatíva, amelyben minden csatorna az alkotója tulajdonában lévő Bitsocial-közösség.",
-          "description": "A WeTube egy YouTube-alternatíva, amelyben minden csatorna egy, a létrehozója kulcsával irányított Bitsocial-közösség, minden videó redundáns beágyazási forrásokat sorol fel, így egyetlen tárhelyszolgáltató sem tudja egymaga eltávolítani, a csatornákat pedig szavazatok szerint rangsorolt közösségi listák válogatják. Egy csak olvasható webes előnézetben böngészni lehet a csatornákat, és a videók peer-to-peer módon játszhatók le; a feltöltés, a megtekintésszámlálás és a bevételszerzés nem készült el. A teljes alkalmazás a Bitsocial főtervének 5. fázisához tartozik."
+          "tagline": "A YouTube alternatívája, ahol minden csatorna a létrehozója tulajdonában lévő Bitsocial-közösség.",
+          "description": "A WeTube-on minden csatorna egy Bitsocial-közösség, amelyet a létrehozója a saját kulcsával irányít. Minden videóhoz több forrás tartozik. Ha az egyik tárhelyszolgáltató eltávolítja a videót, a lejátszó átvált a következő forrásra, a hozzászólások pedig megmaradnak. Ebben a korai előzetesben csatornákat böngészhetsz és videókat nézhetsz. A Bitsocial-csomópontot üzemeltető alkotók videókat tehetnek közzé, vagy csatornát importálhatnak. A fájlfeltöltés, a megtekintések számlálása és a bevételszerzés még nem érhető el."
         },
         "infinipedia": {
-          "tagline": "Ötletszakaszban lévő enciklopédia, amelyben egymással versengő szerkesztői csoportok minden cikkből saját változatot tesznek közzé.",
-          "description": "Az Infinipedia egy enciklopédia, amelyet senki sem birtokol. Emberi vagy AI által támogatott szerkesztőcsoportok mind a saját cikkváltozataikat teszik közzé egy Wikipedia-alapra építve, minden revíziót a szerzője ír alá, az olvasók pedig eldöntik, kiknek a változataiban bíznak meg, és bármely kettőt egymás mellett összehasonlíthatják. Még semmi sem készült el; a repository a terveket gyűjti."
+          "tagline": "A szabad enciklopédia végtelen sok nézőponttal.",
+          "description": "Az Infinipedia az angol Wikipédia bármelyik szócikkét megnyitja. Ahol eltérnek a vélemények, a cím melletti menüben másik nézőpontra válthatsz. Csak az eltérő szövegrészeket emeli ki a forrásaikkal együtt. Bárki hozzáadhatja a saját nézőpontját fiók nélkül, a közösség pedig közzéteheti a szerkesztői által jóváhagyott módosításokat. A Wikipédiára soha semmi nem kerül fel. Ez egy korai előzetes, így hiányosságokra és változásokra lehet számítani."
         },
         "gitcommons": {
-          "tagline": "Ötletszakaszban lévő platform közös kódfejlesztéshez, amely a peer-to-peer Gitet a Bitsocial közösségi rétegével ötvözi.",
-          "description": "A GitCommons egy GitHub-alternatíva kutatása, amely egy Radicle-szerű peer-to-peer Git-réteget ötvöz a Bitsocial profiljaival, közösségeivel, felfedezésével és reputációjával. Minden tároló beszélgetései egy Bitsocial-közösséget alkotnának, a fejlesztői profilok Bitsocial-profilok lennének, a CI pedig egymással versengő runner-szolgáltatásoktól származna egyetlen kötelező szolgáltató helyett. A GitCommons munkanév; a projekt nem áll kapcsolatban a GitHub, Inc. céggel vagy a Git projekttel."
+          "tagline": "Nyiss meg egy Git-projektet egy linkről, javíts ki valamit, és küldj be egy aláírt javítást, mindezt a böngésződben.",
+          "description": "A GitCommons a GitHub olyan alternatívája, amelyet egyetlen cég sem irányít. Böngészheted és csillaggal jelölheted a nyilvános projekteket, aláírt javításokat küldhetsz be és nézhetsz át, valamint csatlakozhatsz a projekt vitafórumához, amely egy Bitsocial-közösség. Ez egy működő prototípus. Egy tároló csak addig érhető el online, amíg valaki seedeli vagy tárhelyet biztosít neki. A szokásos git push parancshoz saját magadnak kell üzemeltetned a tárolót kiszolgáló szervert. A GitCommons munkanév. A projekt nem áll kapcsolatban sem a GitHub, Inc. vállalattal, sem a Git projekttel."
         },
         "modelswarm": {
           "tagline": "Hugging Face-alternatíva, amelyben nyílt súlyú MI-modelleket egy peerekből álló raj oszt meg.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Állandó nyilvános archívum és teljes szöveges keresőmotor a Seedit közösségeihez.",
           "description": "A Seedit Archive a Bitsocial Indexer segítségével folyamatosan feltérképezi a karbantartott Seedit-címtár közösségeit, így a bejegyzések és válaszok azután is kereshetők maradnak, hogy lekerültek az aktív közösségi oldalakról. Szerveroldalon renderelt oldalakat szolgál ki tartós hivatkozásokhoz, és működteti a Seedit alkalmazáson belüli keresősávját. A Seedit Archive a Bitsocial Forge által üzemeltetett nyílt forráskódú, központosított szolgáltatás, nem a Bitsocialé."
+        },
+        "peoples-archive": {
+          "tagline": "Könyvek, kutatások, zenék, filmek, képek és szoftverek archívuma, amelyet a használói őriznek meg.",
+          "description": "A People's Archive olyan fájlok keresésére, ellenőrzésére és megőrzésére szolgál, amelyeknek nem szabadna eltűnniük. Ilyenek a könyvek, a kutatási anyagok, a zenék, a filmek, a képek és a szoftverek. A fájlok digitálisan aláírt forrásokból származnak, amelyeket bárki létrehozhat és megoszthat. A keresés a saját eszközödön fut, a fájlokat pedig BitTorrenten keresztül töltöd le azoktól, akiknek még megvannak. A Bitsocial közösségeiben a felhasználók megvitatják az egyes kiadásokat és forrásokat osztanak meg. A projekt 1,39 millió közkincsnek számító könyvvel indul. A fejlesztés még az elején tart, így egyelőre sem üzemeltetett webalkalmazás, sem telepítő nem érhető el."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "vagy",
     "idea": "Ötlet",
     "filteringBy": "Szűrés:",
-    "removeFilter": "Szűrő eltávolítása: {{filter}}"
+    "removeFilter": "Szűrő eltávolítása: {{filter}}",
+    "screenshots": "Képernyőképek"
   },
   "privacy": {
     "eyebrow": "Hogyan kezeli a bitsocial.net az adatokat",

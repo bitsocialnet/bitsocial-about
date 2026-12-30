@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Lahat ng proyekto",
     "allProjectsDescription": "Ang buong ekosistema ng Bitsocial, mula sa mga client na para sa mga user hanggang sa mga tool ng protocol.",
-    "linksSectionDescription": "Ilunsad ang app, kumuha ng build, o gumamit ng mirror nang hindi umaalis sa direktoryo.",
     "searchPlaceholder": "Maghanap ng mga app, tool, o tag",
     "clearSearch": "I-clear ang paghahanap",
     "clearFilters": "I-clear ang mga filter",
@@ -251,7 +250,6 @@
     "extraDownloads": "Dagdag na build",
     "subtitle": "Ang Bitsocial ay nakatakdang lumago sa libu-libong app, tool, at serbisyo na kayang buuin ng kahit sino, hindi lang yaong aprubado ng gatekeepers. Kung dev ka, isumite ang sarili mong app.",
     "experimental": "Pang-eksperimento",
-    "sectionLabel": "Direktoryo ng mga proyekto",
     "directoryLabel": "Mga kategorya ng proyekto",
     "notFoundDescription": "Hindi umiiral sa direktoryo ang app na hinahanap mo.",
     "title": "Mga Proyekto ng Bitsocial",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Mga app",
-          "description": "Mga client ng Bitsocial na nakatuon sa user na puwede mong buksan o i-install ngayon."
+          "description": "Mga app ng Bitsocial, kasama ang mga unang bersyon na puwedeng silipin."
         },
         "anti-spam": {
           "label": "Anti-spam",
@@ -444,16 +442,16 @@
           "description": "Ang AskWise ay isang AI reply bot na pinipiling i-install ng mga komunidad sa Bitsocial. Sa isang komunidad na nag-install nito, puwedeng i-mention ng kahit sino ang <code>@askwise</code> o <code>askwise.bso</code> sa isang post o reply, at babasahin ng bot ang thread, kasama ang mga larawan nito, at sasagot doon habang sinusunod ang mga patakaran ng komunidad. Binabalewala nito ang mga komunidad na hindi nag-install nito, at ang mga thread lang na bumabanggit dito ang ipinapadala sa AI provider ng operator. Ang AskWise ay isang independiyenteng proyekto na tumatakbo sa bitsocial-cli; hindi ito gawa o pinapatakbo ng Bitsocial."
         },
         "wetube": {
-          "tagline": "Alternatibo sa YouTube na ideya pa lang, kung saan bawat channel ay isang komunidad ng Bitsocial na pag-aari ng creator nito.",
-          "description": "Ang WeTube ay isang alternatibo sa YouTube kung saan ang bawat channel ay isang Bitsocial community na kontrolado ng key ng creator nito, bawat video ay naglilista ng mga redundant na embed source para walang iisang host ang makapagtanggal dito, at ang mga channel ay kinu-curate sa pamamagitan ng mga community list na niraranggo ayon sa mga boto. May read-only na web preview kung saan maaaring mag-browse ng mga channel at mag-play ng mga video nang peer-to-peer; hindi pa nabubuo ang uploads, view counts, at monetization. Ang buong app ay bahagi ng Phase 5 ng Bitsocial Master Plan."
+          "tagline": "Alternatibo sa YouTube kung saan ang bawat channel ay isang komunidad sa Bitsocial na pag-aari ng lumikha nito.",
+          "description": "Sa WeTube, bawat channel ay isang komunidad sa Bitsocial na kontrolado gamit ang susi ng lumikha nito. Maraming nakalistang source ang bawat video. Kapag inalis ito ng isang host, lilipat ang player sa susunod na source at mananatili ang mga komento. Sa maagang preview na ito, puwede kang mag-browse ng mga channel at manood ng mga video. Puwedeng mag-publish ng mga video o mag-import ng channel ang mga creator na nagpapatakbo ng Bitsocial node. Wala pang mga feature para sa pag-upload, pagbibilang ng view at pagkita ng pera."
         },
         "infinipedia": {
-          "tagline": "Ensiklopedya na ideya pa lang, kung saan naglalathala ang magkakalabang grupong editoryal ng sarili nilang bersyon ng bawat artikulo.",
-          "description": "Ang Infinipedia ay isang ensiklopedya na walang nagmamay-ari. Ang mga editorial group, tao man o tinutulungan ng AI, ay naglalathala ng kani-kanilang bersyon ng mga artikulo sa ibabaw ng isang Wikipedia baseline, bawat rebisyon ay pinirmahan ng may-akda nito, at pinipili ng mga mambabasa kung kaninong mga bersyon ang pinagkakatiwalaan nila at maaari nilang paghambingin nang magkatabi ang alinmang dalawa. Wala pang nabubuo; tinitipon ng repository ang disenyo."
+          "tagline": "Ang malayang ensiklopedya na may walang hanggang mga pananaw.",
+          "description": "Kayang buksan ng Infinipedia ang anumang artikulo sa Ingles na Wikipedia. Kapag may hindi pagkakasundo, puwede kang pumili ng ibang pananaw sa menu sa tabi ng pamagat. Ang naiibang teksto lang ang itinatampok, kasama ang mga sanggunian nito. Kahit sino ay puwedeng magdagdag ng sariling pananaw nang walang account. Puwedeng ilathala ng komunidad ang mga pagbabagong inaprubahan ng mga editor nito. Walang inilalathala sa Wikipedia kahit kailan. Maagang preview pa lang ito, kaya may mga kulang at may magbabago pa."
         },
         "gitcommons": {
-          "tagline": "Plataporma para sa kolaborasyon sa code na ideya pa lang, na pinagsasama ang peer-to-peer Git at ang social layer ng Bitsocial.",
-          "description": "Ang GitCommons ay pananaliksik sa isang alternatibo sa GitHub na pinagsasama ang isang Radicle-style na peer-to-peer na Git layer at ang mga profile, komunidad, discovery, at reputasyon ng Bitsocial. Ang mga diskusyon ng bawat repository ay magiging isang komunidad sa Bitsocial, ang mga profile ng developer ay magiging mga profile sa Bitsocial, at manggagaling ang CI sa mga nagkokompitensiyang runner service sa halip na sa iisang sapilitang provider. Pansamantalang pangalan ang GitCommons; hindi kaanib ng GitHub, Inc. o ng proyektong Git ang proyekto."
+          "tagline": "Magbukas ng Git project mula sa isang link, gumawa ng pagwawasto at magpadala ng patch na may digital na lagda, lahat sa browser mo.",
+          "description": "Ang GitCommons ay alternatibo sa GitHub na walang kumpanyang kumokontrol. Puwede kang magbasa ng mga pampublikong proyekto, magbigay ng star, magpadala at magsuri ng mga patch na may digital na lagda, at sumali sa talakayan ng isang proyekto. Ang lugar ng talakayan ay isang komunidad ng Bitsocial. Gumagana na ang prototype. Online lang ang repository habang may nagse-seed o nagho-host nito. Para sa karaniwang git push, kailangan mong magpatakbo ng sarili mong repository host. Pansamantalang pangalan ang GitCommons. Walang kaugnayan ang proyekto sa GitHub, Inc. o sa proyektong Git."
         },
         "modelswarm": {
           "tagline": "Alternatibo sa Hugging Face kung saan ibinabahagi ng isang kawan ng mga peer ang mga open-weight na AI model.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Permanenteng pampublikong archive at full-text search engine para sa mga komunidad ng Seedit.",
           "description": "Patuloy na nag-crawl ang Seedit Archive sa mga pinapanatiling komunidad sa direktoryo ng Seedit gamit ang Bitsocial Indexer, kaya nananatiling mahahanap ang mga post at tugon kahit matapos itong mawala sa mga aktibong page ng komunidad. Naghahatid ito ng mga server-rendered na page para sa mga pangmatagalang link at nagpapatakbo sa in-app search bar ng Seedit. Ang Seedit Archive ay isang open-source na sentralisadong serbisyo na pinatatakbo ng Bitsocial Forge, hindi ng Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Isang arkibo ng mga libro, pananaliksik, musika, pelikula, larawan at software na iniingatan ng mga gumagamit nito.",
+          "description": "Ang People's Archive ay isang app para maghanap, magsuri at mag-ingat ng mga file na hindi dapat mawala, gaya ng mga libro, pananaliksik, musika, pelikula, larawan at software. Galing ang mga file sa mga source na may digital na lagda na puwedeng gawin at ibahagi ng kahit sino. Sa sarili mong device ginagawa ang paghahanap, at dina-download mo ang mga file sa BitTorrent mula sa mga taong may kopya pa. Sa mga komunidad ng Bitsocial, pinag-uusapan ang iba’t ibang edisyon at nagbabahagi ng mga source. Nagsisimula ang proyekto sa 1.39 milyong librong nasa pampublikong dominyo. Nasa unang yugto pa lang ito ng pagbuo kaya wala pang naka-host na web app o installer."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "o",
     "idea": "Ideya",
     "filteringBy": "Naka-filter ayon sa:",
-    "removeFilter": "Alisin ang filter: {{filter}}"
+    "removeFilter": "Alisin ang filter: {{filter}}",
+    "screenshots": "Mga screenshot"
   },
   "privacy": {
     "eyebrow": "Paano hinahandle ng bitsocial.net ang data",

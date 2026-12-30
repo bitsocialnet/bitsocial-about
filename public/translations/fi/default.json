@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Kaikki projektit",
     "allProjectsDescription": "Bitsocialin koko ekosysteemi, käyttäjille suunnatuista clienteistä protokollatyökaluihin.",
-    "linksSectionDescription": "Käynnistä sovellus, hae build tai käytä peiliä poistumatta hakemistosta.",
     "searchPlaceholder": "Etsi sovelluksia, työkaluja tai tunnisteita",
     "clearSearch": "Tyhjennä haku",
     "clearFilters": "Tyhjennä suodattimet",
@@ -251,7 +250,6 @@
     "extraDownloads": "Lisäversiot",
     "subtitle": "Bitsocial on tarkoitettu kasvamaan tuhansiksi appeiksi, työkaluiksi ja palveluiksi, joita kuka tahansa voi rakentaa, ei vain portinvartijoiden hyväksymiä. Jos olet kehittäjä, lähetä oma appisi.",
     "experimental": "Kokeellinen",
-    "sectionLabel": "Projektihakemisto",
     "directoryLabel": "Projektiluokat",
     "notFoundDescription": "Etsimääsi sovellusta ei ole hakemistossa.",
     "title": "Bitsocial-projektit",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Sovellukset",
-          "description": "Käyttäjille suunnatut Bitsocial-asiakkaat, jotka voit avata tai asentaa tänään."
+          "description": "Bitsocial-sovellukset, myös varhaiset esikatseluversiot."
         },
         "anti-spam": {
           "label": "Roskapostin esto",
@@ -444,16 +442,16 @@
           "description": "AskWise on tekoälyvastausbotti, jonka Bitsocial-yhteisöt voivat ottaa käyttöön omasta valinnastaan. Yhteisössä, joka on asentanut sen, kuka tahansa voi mainita <code>@askwise</code> tai <code>askwise.bso</code> julkaisussa tai vastauksessa, jolloin botti lukee ketjun kuvineen ja vastaa samaan ketjuun yhteisön sääntöjä noudattaen. Yhteisöt, jotka eivät ole asentaneet sitä, jätetään huomiotta, ja ylläpitäjän tekoälypalveluntarjoajalle lähetetään vain ketjut, joissa botti mainitaan. AskWise on itsenäinen projekti, joka toimii bitsocial-cli-ohjelman päällä; Bitsocial ei ole sen tekijä eikä ylläpitäjä."
         },
         "wetube": {
-          "tagline": "Ideavaiheen YouTube-vaihtoehto, jossa jokainen kanava on tekijänsä omistama Bitsocial-yhteisö.",
-          "description": "WeTube on YouTube-vaihtoehto, jossa jokainen kanava on tekijänsä avaimella hallittu Bitsocial-yhteisö, jokainen video listaa redundantteja upotuslähteitä, jotta mikään yksittäinen isäntä ei voi poistaa sitä, ja kanavat kuratoidaan äänten perusteella järjestettyjen yhteisölistojen kautta. Vain luku -tilassa toimivalla verkkoesikatselulla voi selata kanavia, ja se toistaa videoita peer-to-peer-yhteydellä; videoiden lataamista palveluun, katselukertoja ja kaupallistamista ei ole rakennettu. Koko sovellus kuuluu Bitsocialin yleissuunnitelman vaiheeseen 5."
+          "tagline": "Vaihtoehto YouTubelle, jossa jokainen kanava on tekijänsä omistama Bitsocial-yhteisö.",
+          "description": "WeTubessa jokainen kanava on Bitsocial-yhteisö, jota hallitaan sen luojan avaimella. Videolle on määritetty useita lähteitä. Jos yksi palveluntarjoaja poistaa videon, soitin vaihtaa seuraavaan lähteeseen ja kommentit säilyvät. Tässä varhaisessa esikatseluversiossa voit selata kanavia ja katsella videoita. Bitsocial-solmua ylläpitävät tekijät voivat julkaista videoita tai tuoda kanavan. Tiedostojen lähettämistä, katselukertojen laskentaa ja kaupallistamista ei ole vielä toteutettu."
         },
         "infinipedia": {
-          "tagline": "Ideavaiheen tietosanakirja, jossa kilpailevat toimitusryhmät julkaisevat omat versionsa jokaisesta artikkelista.",
-          "description": "Infinipedia on tietosanakirja, jota kukaan ei omista. Toimitusryhmät, ihmisten muodostamat tai tekoälyn avustamat, julkaisevat kukin omat versionsa artikkeleista Wikipedia-pohjan päälle, jokainen revisio on tekijänsä allekirjoittama, ja lukijat valitsevat, keiden versioihin he luottavat, ja voivat verrata mitä tahansa kahta rinnakkain. Mitään ei ole vielä rakennettu; repositorio kokoaa suunnitelman."
+          "tagline": "Vapaa tietosanakirja, jossa on loputtomasti näkökulmia.",
+          "description": "Infinipedia avaa minkä tahansa englanninkielisen Wikipedian artikkelin. Kun mielipiteet eroavat, voit vaihtaa näkökulmaa otsikon viereisestä valikosta. Vain toisistaan eroavat tekstikohdat lähteineen korostetaan. Kuka tahansa voi lisätä oman näkökulmansa ilman tiliä, ja yhteisö voi julkaista toimittajiensa hyväksymät muutokset. Wikipediaan ei koskaan julkaista mitään. Tämä on varhainen esikatseluversio, joten puutteita ja muutoksia on odotettavissa."
         },
         "gitcommons": {
-          "tagline": "Ideavaiheen koodiyhteistyöalusta, joka yhdistää peer-to-peer-Gitin Bitsocialin sosiaaliseen kerrokseen.",
-          "description": "GitCommons on tutkimusta GitHub-vaihtoehdosta, joka yhdistää Radiclen kaltaisen peer-to-peer-Git-kerroksen Bitsocialin profiileihin, yhteisöihin, löytämiseen ja maineeseen. Kunkin repositorion keskustelut olisivat Bitsocial-yhteisö, kehittäjäprofiilit olisivat Bitsocial-profiileja, ja CI tulisi kilpailevilta runner-palveluilta yhden pakollisen palveluntarjoajan sijaan. GitCommons on työnimi; projektilla ei ole yhteyttä GitHub, Inc. -yhtiöön eikä Git-projektiin."
+          "tagline": "Avaa Git-projekti linkistä, tee korjaus ja lähetä allekirjoitettu korjaustiedosto suoraan selaimessasi.",
+          "description": "GitCommons on vaihtoehto GitHubille, eikä sitä hallitse mikään yritys. Voit tutkia julkisia projekteja, merkitä niitä tähdellä, lähettää ja tarkistaa allekirjoitettuja korjaustiedostoja sekä liittyä projektin keskusteluun, joka käydään sen omassa Bitsocial-yhteisössä. Kyseessä on toimiva prototyyppi. Tietovarasto on verkossa vain niin kauan kuin joku jakaa sitä vertaisverkossa tai ylläpitää sitä palvelimella. Tavallinen git push vaatii itse ylläpitämäsi tietovarastopalvelimen. GitCommons on työnimi. Hankkeella ei ole yhteyttä GitHub, Inc. -yhtiöön eikä Git-projektiin."
         },
         "modelswarm": {
           "tagline": "Hugging Face -vaihtoehto, jossa vertaisten parvi jakaa avoimien painojen tekoälymalleja.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Pysyvä julkinen arkisto ja kokotekstihakukone Seeditin yhteisöille.",
           "description": "Seedit Archive indeksoi jatkuvasti ylläpidetyn Seedit-hakemiston yhteisöjä Bitsocial Indexerilla ja pitää julkaisut ja vastaukset haettavina sen jälkeen, kun ne poistuvat aktiivisilta yhteisösivuilta. Se tarjoilee palvelinpuolella renderöityjä sivuja pysyviä linkkejä varten ja pyörittää Seeditin sovelluksen sisäistä hakupalkkia. Seedit Archive on avoimen lähdekoodin keskitetty palvelu, jota ylläpitää Bitsocial Forge, ei Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Kirjojen, tutkimusten, musiikin, elokuvien, kuvien ja ohjelmistojen arkisto, jota sen käyttäjät itse ylläpitävät.",
+          "description": "People's Archive on sovellus, jolla voit etsiä, tarkistaa ja säilyttää tiedostoja, joiden ei pitäisi kadota. Niitä ovat esimerkiksi kirjat, tutkimukset, musiikki, elokuvat, kuvat ja ohjelmistot. Tiedostot tulevat allekirjoitetuista lähteistä, joita kuka tahansa voi luoda ja jakaa. Haku toimii omalla laitteellasi, ja lataat tiedostot BitTorrentin kautta ihmisiltä, joilla ne ovat vielä tallessa. Bitsocial-yhteisöissä keskustellaan eri painoksista ja jaetaan lähteitä. Hanke käynnistyy 1,39 miljoonalla tekijänoikeuksista vapaalla kirjalla. Kehitys on alkuvaiheessa, eikä saatavilla ole vielä valmiiksi ylläpidettyä verkkosovellusta tai asennusohjelmaa."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "tai",
     "idea": "Idea",
     "filteringBy": "Suodatus:",
-    "removeFilter": "Poista suodatin: {{filter}}"
+    "removeFilter": "Poista suodatin: {{filter}}",
+    "screenshots": "Kuvakaappaukset"
   },
   "privacy": {
     "eyebrow": "Miten bitsocial.net käsittelee tietoja",

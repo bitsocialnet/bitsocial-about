@@ -31,6 +31,7 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [Seedit](https://bitsocial.net/projects/seedit): Reddit-style communities on Bitsocial, for web, Android, and desktop.
 - [bitbones](https://bitsocial.net/projects/bitbones): A developer client for inspecting Bitsocial protocol data.
 - [ModelSwarm](https://bitsocial.net/projects/modelswarm): Hugging Face alternative where open-weight AI models are shared by a swarm of peers.
+- [People's Archive](https://bitsocial.net/projects/peoples-archive): An archive of books, research, music, film, images and software, kept by the people who use it.
 - [AI Moderation Challenge](https://bitsocial.net/projects/ai-moderation-challenge): Checks each post against the community's rules with an AI model the owner chooses.
 - [Image Classifier Bot](https://bitsocial.net/projects/image-classifier-bot): Mod-queue bot that only approves posts whose image matches what the community allows.
 - [SpamBlocker](https://bitsocial.net/projects/spamblocker): Hosted risk-scoring service that helps communities filter spam and ban evasion.
@@ -63,9 +64,9 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [Active Page Sort](https://bitsocial.net/projects/active-page-sort): Imageboard bump order where sage replies and threads past the bump limit stop bumping.
 - [Tipping Challenge](https://bitsocial.net/projects/tipping-challenge): Verified tips on replies, sent wallet to wallet and checked on chain by the community.
 - [5chan Board Manager](https://bitsocial.net/projects/5chan-board-manager): 4chan-style thread archiving, bump limits, and purging for 5chan boards.
-- [WeTube](https://bitsocial.net/projects/wetube): Idea-stage YouTube alternative where each channel is a Bitsocial community its creator owns.
-- [Infinipedia](https://bitsocial.net/projects/infinipedia): Idea-stage encyclopedia where competing editorial groups publish their own versions of each article.
-- [GitCommons](https://bitsocial.net/projects/gitcommons): Idea-stage code collaboration platform that pairs peer-to-peer Git with Bitsocial's social layer.
+- [WeTube](https://bitsocial.net/projects/wetube): A YouTube alternative where each channel is a Bitsocial community its creator owns.
+- [Infinipedia](https://bitsocial.net/projects/infinipedia): The free encyclopedia with infinite points of view.
+- [GitCommons](https://bitsocial.net/projects/gitcommons): Open a Git project from a link, fix something and send a signed patch, all in your browser.
 - [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Idea-stage forum client where each section belongs to whichever community wins it.
 - [Bitsocial Chat](https://bitsocial.net/projects/bitsocial-chat): Idea-stage live chat and private messages that work across every Bitsocial app.
 - [Bitsocial Graph](https://bitsocial.net/projects/bitsocial-graph): Idea-stage open crawler that maps which authors and communities are active on Bitsocial.

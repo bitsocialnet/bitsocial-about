@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Všechny projekty",
     "allProjectsDescription": "Celý ekosystém Bitsocial, od klientů pro uživatele až po protokolové nástroje.",
-    "linksSectionDescription": "Spusťte aplikaci, stáhněte si sestavení nebo použijte zrcadlo, aniž byste opustili adresář.",
     "searchPlaceholder": "Hledat aplikace, nástroje nebo štítky",
     "clearSearch": "Vymazat hledání",
     "clearFilters": "Vymazat filtry",
@@ -251,7 +250,6 @@
     "extraDownloads": "Další sestavení",
     "subtitle": "Bitsocial je navržen tak, aby mohl vyrůst v tisíce aplikací, nástrojů a služeb, které může vytvořit kdokoli, ne jen ty, které schválí strážci bran. Pokud jsi vývojář, přidej vlastní aplikaci.",
     "experimental": "Experimentální",
-    "sectionLabel": "Adresář projektů",
     "directoryLabel": "Kategorie projektů",
     "notFoundDescription": "Aplikace, kterou hledáte, v adresáři neexistuje.",
     "title": "Projekty Bitsocial",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Aplikace",
-          "description": "Uživatelské aplikace Bitsocial, které můžete dnes otevřít nebo nainstalovat."
+          "description": "Aplikace Bitsocial včetně raných zkušebních verzí."
         },
         "anti-spam": {
           "label": "Anti-spam",
@@ -420,16 +418,16 @@
           "description": "AskWise je AI bot pro odpovědi, kterého si komunity Bitsocial zapínají dobrovolně. V komunitě, která ho nainstalovala, může kdokoli zmínit <code>@askwise</code> nebo <code>askwise.bso</code> v příspěvku nebo odpovědi a bot si přečte vlákno včetně obrázků a odpoví v něm v souladu s pravidly komunity. Komunity, které ho nenainstalovaly, ignoruje a k poskytovateli AI jeho provozovatele se dostanou jen vlákna, ve kterých je zmíněn. AskWise je nezávislý projekt, který běží na bitsocial-cli; Bitsocial ho nevytváří ani neprovozuje."
         },
         "wetube": {
-          "tagline": "Alternativa k YouTube ve fázi nápadu, kde je každý kanál komunitou Bitsocial vlastněnou jeho tvůrcem.",
-          "description": "WeTube je alternativa k YouTube, v níž je každý kanál komunitou Bitsocial ovládanou klíčem tvůrce kanálu, každé video uvádí redundantní zdroje pro vložení, takže ho žádný jednotlivý hostitel nemůže stáhnout, a kanály se vybírají pomocí komunitních seznamů seřazených podle hlasů. Webový náhled jen pro čtení umožňuje procházet kanály a přehrává videa peer-to-peer; nahrávání, počty zhlédnutí a monetizace vytvořeny nejsou. Plná aplikace patří do fáze 5 hlavního plánu Bitsocial."
+          "tagline": "Alternativa k YouTube, kde je každý kanál komunitou na Bitsocial, kterou vlastní její tvůrce.",
+          "description": "Na WeTube je každý kanál komunitou na Bitsocial, kterou její tvůrce ovládá svým klíčem. U videa je uvedeno několik zdrojů. Když ho jeden z hostitelů odstraní, přehrávač přejde na další zdroj a komentáře zůstanou. V této rané ukázkové verzi můžete procházet kanály a sledovat videa. Tvůrci, kteří provozují uzel Bitsocial, mohou publikovat videa nebo importovat kanál. Nahrávání souborů, počítání zhlédnutí a monetizace zatím nejsou k dispozici."
         },
         "infinipedia": {
-          "tagline": "Encyklopedie ve fázi nápadu, kde konkurenční redakční skupiny publikují vlastní verze každého článku.",
-          "description": "Infinipedia je encyklopedie, kterou nikdo nevlastní. Redakční skupiny tvořené lidmi nebo s pomocí AI publikují každá vlastní verze článků nad výchozím základem z projektu Wikipedia, každá revize je podepsána svým autorem a čtenáři si vybírají, čí verze jsou pro ně důvěryhodné, a mohou libovolné dvě porovnat vedle sebe. Zatím není nic postaveno; repozitář shromažďuje návrh."
+          "tagline": "Svobodná encyklopedie s nekonečným množstvím úhlů pohledu.",
+          "description": "Infinipedia otevře kterýkoli článek z anglické Wikipedie. Kde se názory liší, můžete v nabídce vedle nadpisu přepnout na jiný úhel pohledu. Zvýrazní se jen odlišný text spolu se zdroji. Vlastní pohled může přidat kdokoli i bez účtu a komunita může zveřejnit úpravy schválené jejími editory. Na Wikipedii se nikdy nic nepublikuje. Jde o ranou ukázkovou verzi, počítejte proto s mezerami a změnami."
         },
         "gitcommons": {
-          "tagline": "Platforma pro spolupráci na kódu ve fázi nápadu, která spojuje peer-to-peer Git se sociální vrstvou Bitsocial.",
-          "description": "GitCommons je výzkum alternativy ke službě GitHub, která kombinuje peer-to-peer vrstvu Git ve stylu Radicle s profily, komunitami, objevováním a reputací Bitsocial. Diskuse každého repozitáře by byly komunitou Bitsocial, vývojářské profily by byly profily Bitsocial a CI by zajišťovaly konkurenční služby runnerů místo jednoho povinného poskytovatele. GitCommons je pracovní název; projekt není spojen se společností GitHub, Inc. ani s projektem Git."
+          "tagline": "Otevřete odkaz na projekt v Gitu, něco opravte a pošlete podepsaný patch. Vše přímo v prohlížeči.",
+          "description": "GitCommons je alternativa ke GitHubu, kterou neřídí žádná firma. Můžete procházet veřejné projekty, označit je hvězdičkou, posílat a kontrolovat podepsané patche a zapojit se do diskuse o projektu v jeho komunitě Bitsocial. Jde o funkční prototyp. Repozitář je online jen tehdy, když ho někdo seeduje nebo hostuje. Běžný příkaz git push vyžaduje, abyste sami provozovali server pro repozitáře. GitCommons je pracovní název. Projekt není nijak spojen se společností GitHub, Inc. ani s projektem Git."
         },
         "modelswarm": {
           "tagline": "Alternativa k Hugging Face, kde AI modely s otevřenými vahami sdílí roj peerů.",
@@ -531,6 +529,10 @@
         "seeditarchive": {
           "tagline": "Trvalý veřejný archiv a fulltextový vyhledávač pro komunity Seedit.",
           "description": "Seedit Archive průběžně prochází komunity spravovaného adresáře Seedit pomocí Bitsocial Indexer, takže příspěvky a odpovědi zůstávají vyhledatelné i poté, co opustí aktivní stránky komunity. Poskytuje serverově vykreslované stránky pro trvalé odkazy a pohání vyhledávací lištu přímo v aplikaci Seedit. Seedit Archive je open-source centralizovaná služba provozovaná Bitsocial Forge, nikoli Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Archiv knih, výzkumných prací, hudby, filmů, obrázků a softwaru, o který pečují sami uživatelé.",
+          "description": "People's Archive je aplikace na vyhledávání, ověřování a uchovávání souborů, které by neměly zmizet, od knih a výzkumných prací po hudbu, filmy, obrázky a software. Soubory pocházejí z podepsaných zdrojů, které může kdokoli vytvořit a sdílet. Vyhledávání probíhá přímo na vašem zařízení. Soubory stahujete přes BitTorrent od lidí, kteří je stále mají. V komunitách Bitsocial lidé diskutují o jednotlivých vydáních a sdílejí zdroje. Projekt začíná s 1,39 milionu volných knižních děl a je v rané fázi vývoje. Zatím není k dispozici hostovaná webová aplikace ani instalační program."
         }
       }
     },
@@ -549,7 +551,8 @@
     "or": "nebo",
     "idea": "Nápad",
     "filteringBy": "Filtrováno podle:",
-    "removeFilter": "Odebrat filtr: {{filter}}"
+    "removeFilter": "Odebrat filtr: {{filter}}",
+    "screenshots": "Snímky obrazovky"
   },
   "privacy": {
     "eyebrow": "Jak bitsocial.net zachází s daty",

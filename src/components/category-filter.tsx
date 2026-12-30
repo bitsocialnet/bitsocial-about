@@ -41,8 +41,7 @@ export default function CategoryFilter({
   totalCount,
 }: CategoryFilterProps) {
   return (
-    // While stuck, the sidebar scrolls on its own when it is taller than the space under the
-    // topbar; the padding/negative margin pair keeps the active card's glow from being clipped.
+    // Keep the sidebar scrollable under the topbar on short screens, including space for the active card's glow.
     <aside className="h-fit lg:sticky lg:top-[6.5rem] lg:-m-2 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:p-2 lg:[scrollbar-width:thin]">
       {hideHeader ? null : (
         <div className="mb-3 px-1 pt-1">
@@ -108,39 +107,37 @@ function CategoryButton({
 }) {
   const { t } = useTranslation();
   const className = cn(
-    "category-filter-button glass-card group flex w-full items-start justify-between rounded-[1.4rem] px-5 py-4 text-left transition-all duration-300",
+    "category-filter-button glass-card group block w-full rounded-[1.4rem] px-4 py-2.5 text-left transition-all duration-300",
     active
       ? "border-blue-core/30 text-foreground hover:border-blue-core/30 shadow-[0_0_24px_rgba(37,99,235,0.12)] dark:border-blue-core/55 dark:hover:border-blue-core/55"
       : "hover:border-blue-glow",
     disabled && "cursor-not-allowed opacity-40 hover:!border-border/60",
   );
+  // Only the selected row spells out its description, so the whole menu fits on one screen.
   const content = (
     <>
-      <div className="min-w-0 pr-4">
-        <div className="flex items-center gap-2">
-          <span className={cn(active ? "text-blue-glow" : "text-muted-foreground")}>{icon}</span>
-          <span className="font-display text-lg leading-none">{label}</span>
-        </div>
-        <p
+      <span className="flex items-center gap-2.5">
+        <span className={cn("shrink-0", active ? "text-blue-glow" : "text-muted-foreground")}>
+          {icon}
+        </span>
+        <span className="min-w-0 flex-1 font-display text-base font-medium leading-6">{label}</span>
+        <span
           className={cn(
-            "mt-2 text-xs leading-5",
-            active ? "text-foreground/72" : "text-muted-foreground",
+            "rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums",
+            active ? "border-blue-core/25 text-foreground" : "border-border/60 text-foreground/90",
           )}
         >
-          {description}
-        </p>
-      </div>
-
-      <span
-        className={cn(
-          "rounded-full border px-2.5 py-1 text-xs font-semibold",
-          active ? "border-blue-core/25 text-foreground" : "border-border/60 text-foreground/90",
-        )}
-      >
-        {count}
+          {count}
+        </span>
       </span>
+      {active ? (
+        <span className="mt-1 block ps-[1.625rem] text-xs leading-5 text-foreground/75">
+          {description}
+        </span>
+      ) : null}
     </>
   );
+  const tooltip = active ? undefined : description;
 
   if (disabled) {
     return (
@@ -156,7 +153,12 @@ function CategoryButton({
 
   if (href) {
     return (
-      <Link to={href} data-active={active ? "true" : undefined} className={className}>
+      <Link
+        to={href}
+        data-active={active ? "true" : undefined}
+        className={className}
+        title={tooltip}
+      >
         {content}
       </Link>
     );
@@ -166,8 +168,10 @@ function CategoryButton({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       data-active={active ? "true" : undefined}
       className={className}
+      title={tooltip}
     >
       {content}
     </button>

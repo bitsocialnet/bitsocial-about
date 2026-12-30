@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Tất cả dự án",
     "allProjectsDescription": "Toàn bộ hệ sinh thái Bitsocial, từ các ứng dụng dành cho người dùng đến các công cụ giao thức.",
-    "linksSectionDescription": "Khởi chạy ứng dụng, lấy một bản build, hoặc dùng một mirror mà không rời khỏi thư mục.",
     "searchPlaceholder": "Tìm ứng dụng, công cụ hoặc thẻ",
     "clearSearch": "Xóa tìm kiếm",
     "clearFilters": "Xóa bộ lọc",
@@ -251,7 +250,6 @@
     "extraDownloads": "Bản dựng bổ sung",
     "subtitle": "Bitsocial được xây dựng để phát triển thành hàng nghìn ứng dụng, công cụ và dịch vụ mà bất kỳ ai cũng có thể tạo ra, không chỉ những thứ được gatekeeper chấp thuận. Nếu bạn là dev, hãy gửi ứng dụng của riêng bạn.",
     "experimental": "Thử nghiệm",
-    "sectionLabel": "Thư mục dự án",
     "directoryLabel": "Danh mục dự án",
     "notFoundDescription": "Ứng dụng bạn đang tìm không tồn tại trong danh mục.",
     "title": "Dự án Bitsocial",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Ứng dụng",
-          "description": "Các client Bitsocial hướng tới người dùng mà bạn có thể mở hoặc cài đặt ngay hôm nay."
+          "description": "Các ứng dụng Bitsocial, bao gồm cả các bản xem trước ban đầu."
         },
         "anti-spam": {
           "label": "Chống spam",
@@ -444,16 +442,16 @@
           "description": "AskWise là bot trả lời AI mà các cộng đồng Bitsocial tự chọn bật. Trong cộng đồng đã cài đặt bot, bất kỳ ai cũng có thể nhắc đến <code>@askwise</code> hoặc <code>askwise.bso</code> trong bài đăng hoặc phản hồi, và bot sẽ đọc chủ đề, kể cả hình ảnh trong đó, rồi trả lời ngay tại chủ đề đó theo quy tắc của cộng đồng. Các cộng đồng chưa cài đặt bot sẽ bị bỏ qua, và chỉ những chủ đề có nhắc đến bot mới được gửi tới nhà cung cấp AI của người vận hành. AskWise là một dự án độc lập chạy trên bitsocial-cli; dự án này không do Bitsocial tạo ra hay vận hành."
         },
         "wetube": {
-          "tagline": "Giải pháp thay thế YouTube ở giai đoạn ý tưởng, nơi mỗi kênh là một cộng đồng Bitsocial thuộc sở hữu của người sáng tạo.",
-          "description": "WeTube là một giải pháp thay thế YouTube, trong đó mỗi kênh là một cộng đồng Bitsocial do khóa của người tạo kênh kiểm soát, mỗi video liệt kê các nguồn nhúng dự phòng để không một máy chủ lưu trữ đơn lẻ nào có thể gỡ nó xuống, và các kênh được tuyển chọn thông qua danh sách cộng đồng xếp hạng theo lượt bình chọn. Bản xem trước trên web chỉ đọc cho phép duyệt các kênh và phát video theo kiểu peer-to-peer; tính năng tải lên, số lượt xem và kiếm tiền chưa được xây dựng. Ứng dụng đầy đủ thuộc Giai đoạn 5 trong kế hoạch tổng thể của Bitsocial."
+          "tagline": "Một lựa chọn thay thế YouTube, nơi mỗi kênh là một cộng đồng Bitsocial thuộc sở hữu của người tạo kênh.",
+          "description": "Trên WeTube, mỗi kênh là một cộng đồng Bitsocial được kiểm soát bằng khóa của người tạo kênh. Mỗi video có nhiều nguồn. Nếu một bên lưu trữ gỡ video, trình phát sẽ chuyển sang nguồn tiếp theo và các bình luận vẫn được giữ lại. Trong bản xem trước đầu tiên này, bạn có thể duyệt các kênh và xem video. Nhà sáng tạo chạy nút Bitsocial có thể đăng video hoặc nhập một kênh. Các tính năng tải tệp lên, đếm lượt xem và kiếm tiền vẫn chưa được triển khai."
         },
         "infinipedia": {
-          "tagline": "Bách khoa toàn thư ở giai đoạn ý tưởng, nơi các nhóm biên tập cạnh tranh nhau xuất bản phiên bản riêng của từng bài viết.",
-          "description": "Infinipedia là một bách khoa toàn thư mà không ai sở hữu. Các nhóm biên tập, gồm con người hoặc có AI hỗ trợ, mỗi nhóm xuất bản phiên bản bài viết của riêng mình dựa trên nền tảng từ Wikipedia, mỗi bản sửa đổi đều được tác giả ký, và người đọc chọn tin tưởng phiên bản của ai và có thể so sánh song song hai phiên bản bất kỳ. Hiện chưa có gì được xây dựng; kho mã nguồn tập hợp phần thiết kế."
+          "tagline": "Bách khoa toàn thư tự do với vô vàn góc nhìn.",
+          "description": "Infinipedia mở được mọi bài viết trên Wikipedia tiếng Anh. Khi có bất đồng, bạn có thể chọn góc nhìn khác từ trình đơn bên cạnh tiêu đề. Chỉ những đoạn văn bản khác biệt được tô sáng, kèm theo nguồn tham khảo. Bất kỳ ai cũng có thể thêm góc nhìn của mình mà không cần tài khoản. Cộng đồng có thể đăng các chỉnh sửa đã được biên tập viên của mình phê duyệt. Không có nội dung nào được đăng lên Wikipedia. Đây là bản xem trước ở giai đoạn đầu nên sẽ còn thiếu sót và thay đổi."
         },
         "gitcommons": {
-          "tagline": "Nền tảng cộng tác mã nguồn ở giai đoạn ý tưởng, kết hợp Git peer-to-peer với lớp xã hội của Bitsocial.",
-          "description": "GitCommons là một nghiên cứu về một giải pháp thay thế GitHub, kết hợp một lớp Git peer-to-peer theo kiểu Radicle với hồ sơ, cộng đồng, khả năng khám phá và danh tiếng của Bitsocial. Phần thảo luận của mỗi kho mã sẽ là một cộng đồng Bitsocial, hồ sơ nhà phát triển sẽ là hồ sơ Bitsocial, và CI sẽ đến từ các dịch vụ runner cạnh tranh nhau thay vì một nhà cung cấp bắt buộc duy nhất. GitCommons chỉ là tên tạm; dự án không liên kết với GitHub, Inc. hay dự án Git."
+          "tagline": "Mở dự án Git từ một liên kết, sửa một lỗi và gửi bản vá có chữ ký số, tất cả ngay trong trình duyệt.",
+          "description": "GitCommons là một lựa chọn thay thế GitHub mà không công ty nào kiểm soát. Bạn có thể đọc các dự án công khai, gắn sao, gửi và xem xét các bản vá có chữ ký số, đồng thời tham gia diễn đàn thảo luận của dự án, vốn là một cộng đồng Bitsocial. Đây là bản mẫu đã hoạt động. Kho mã chỉ trực tuyến khi có người seed hoặc lưu trữ trên máy chủ. Lệnh git push thông thường cần máy chủ kho mã do bạn tự vận hành. GitCommons là tên tạm thời. Dự án không có quan hệ liên kết với GitHub, Inc. hay dự án Git."
         },
         "modelswarm": {
           "tagline": "Giải pháp thay thế Hugging Face, nơi các mô hình AI trọng số mở được chia sẻ bởi một bầy peer.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Kho lưu trữ công khai vĩnh viễn và công cụ tìm kiếm toàn văn cho các cộng đồng Seedit.",
           "description": "Seedit Archive liên tục thu thập dữ liệu các cộng đồng trong danh mục Seedit được duy trì bằng Bitsocial Indexer, giúp bài đăng và phản hồi vẫn có thể tìm kiếm được sau khi rời khỏi các trang cộng đồng đang hoạt động. Dịch vụ phục vụ các trang kết xuất phía máy chủ cho các liên kết bền vững và vận hành thanh tìm kiếm ngay trong ứng dụng Seedit. Seedit Archive là dịch vụ tập trung mã nguồn mở do Bitsocial Forge vận hành, không phải Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Kho lưu trữ sách, công trình nghiên cứu, nhạc, phim, hình ảnh và phần mềm do chính người dùng gìn giữ.",
+          "description": "People's Archive là ứng dụng để tìm, kiểm tra và lưu giữ những tệp không nên để thất lạc, từ sách, công trình nghiên cứu đến nhạc, phim, hình ảnh và phần mềm. Tệp đến từ các nguồn có chữ ký số mà ai cũng có thể tạo và chia sẻ. Việc tìm kiếm diễn ra trên thiết bị của bạn. Bạn tải tệp qua BitTorrent từ những người vẫn còn giữ chúng. Trong các cộng đồng Bitsocial, mọi người thảo luận về các ấn bản và chia sẻ nguồn. Dự án khởi đầu với 1,39 triệu cuốn sách thuộc phạm vi công cộng và vẫn đang ở giai đoạn phát triển ban đầu. Hiện chưa có ứng dụng web được triển khai sẵn hay trình cài đặt."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "hoặc",
     "idea": "Ý tưởng",
     "filteringBy": "Đang lọc theo:",
-    "removeFilter": "Bỏ bộ lọc: {{filter}}"
+    "removeFilter": "Bỏ bộ lọc: {{filter}}",
+    "screenshots": "Ảnh chụp màn hình"
   },
   "privacy": {
     "eyebrow": "bitsocial.net xử lý dữ liệu như thế nào",

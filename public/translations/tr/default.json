@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Tüm projeler",
     "allProjectsDescription": "Kullanıcıya dönük istemcilerden protokol araçlarına kadar Bitsocial ekosisteminin tamamı.",
-    "linksSectionDescription": "Uygulamayı başlatın, bir derleme alın ya da dizinden çıkmadan bir ayna kullanın.",
     "searchPlaceholder": "Uygulama, araç veya etiket ara",
     "clearSearch": "Aramayı temizle",
     "clearFilters": "Filtreleri temizle",
@@ -251,7 +250,6 @@
     "extraDownloads": "Ekstra derlemeler",
     "subtitle": "Bitsocial, herkesin inşa edebileceği, kapı bekçilerinin onayladıklarıyla sınırlı olmayan binlerce uygulama, araç ve hizmete dönüşmek için tasarlandı. Geliştiriciysen kendi uygulamanı gönder.",
     "experimental": "Deneysel",
-    "sectionLabel": "Proje dizini",
     "directoryLabel": "Proje kategorileri",
     "notFoundDescription": "Aradığınız uygulama dizinde yok.",
     "title": "Bitsocial Projeleri",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Uygulamalar",
-          "description": "Bugün açabileceğiniz veya yükleyebileceğiniz kullanıcıya dönük Bitsocial istemcileri."
+          "description": "Erken önizleme sürümleri de dahil olmak üzere Bitsocial uygulamaları."
         },
         "anti-spam": {
           "label": "Anti-spam",
@@ -444,16 +442,16 @@
           "description": "AskWise, Bitsocial topluluklarının kendi tercihiyle etkinleştirdiği bir AI yanıt botudur. Onu kurmuş bir toplulukta herkes bir gönderide veya yanıtta <code>@askwise</code> ya da <code>askwise.bso</code> yazarak botu anabilir; bot da thread'i görselleriyle birlikte okur ve topluluğun kurallarına uyarak orada yanıt verir. Onu kurmamış topluluklar yok sayılır ve yalnızca ondan bahseden thread'ler operatörün AI sağlayıcısına gönderilir. AskWise, bitsocial-cli üzerinde çalışan bağımsız bir projedir; Bitsocial tarafından geliştirilmemiştir ve işletilmemektedir."
         },
         "wetube": {
-          "tagline": "Her kanalın, yaratıcısına ait bir Bitsocial topluluğu olduğu, fikir aşamasında bir YouTube alternatifi.",
-          "description": "WeTube, her kanalın yaratıcısının anahtarıyla kontrol edilen bir Bitsocial topluluğu olduğu, her videonun hiçbir barındırma sağlayıcısının tek başına kaldıramaması için yedekli gömme kaynakları listelediği ve kanalların oylara göre sıralanan topluluk listeleriyle seçildiği bir YouTube alternatifidir. Salt okunur bir web önizlemesi kanallarda gezinmeyi sağlar ve videoları peer-to-peer oynatır; yükleme, izlenme sayaçları ve para kazanma özellikleri geliştirilmedi. Uygulamanın tamamı, Bitsocial Master Planı'nın Aşama 5'ine aittir."
+          "tagline": "Her kanalın, onu oluşturan kişiye ait bir Bitsocial topluluğu olduğu bir YouTube alternatifi.",
+          "description": "WeTube’da her kanal, kurucusunun anahtarıyla yönetilen bir Bitsocial topluluğudur. Her video için birden fazla kaynak listelenir. Barındırma hizmetlerinden biri videoyu kaldırırsa oynatıcı sonraki kaynağa geçer ve yorumlar korunur. Bu erken önizleme sürümünde kanallara göz atabilir ve video izleyebilirsiniz. Bitsocial düğümü çalıştıran içerik üreticileri video yayımlayabilir veya bir kanalı içe aktarabilir. Dosya yükleme, görüntüleme sayısını takip etme ve para kazanma özellikleri henüz hazır değil."
         },
         "infinipedia": {
-          "tagline": "Rakip editoryal grupların her makalenin kendi sürümlerini yayımladığı, fikir aşamasında bir ansiklopedi.",
-          "description": "Infinipedia, kimsenin sahip olmadığı bir ansiklopedidir. İnsanlardan oluşan ya da AI destekli editoryal grupların her biri, bir Wikipedia temeli üzerine makalelerin kendi sürümlerini yayımlar, her revizyon yazarı tarafından imzalanır ve okurlar kimin sürümlerine güveneceklerini seçer, herhangi iki sürümü yan yana karşılaştırabilir. Henüz hiçbir şey geliştirilmedi; depo tasarımı bir araya getiriyor."
+          "tagline": "Sonsuz bakış açısına sahip özgür ansiklopedi.",
+          "description": "Infinipedia, İngilizce Vikipedi’deki herhangi bir maddeyi açar. Görüş ayrılığı olduğunda başlığın yanındaki menüden başka bir bakış açısına geçebilirsiniz. Yalnızca farklı olan metin kaynaklarıyla birlikte vurgulanır. Herkes hesap açmadan kendi bakış açısını ekleyebilir. Bir topluluk, editörlerinin onayladığı değişiklikleri yayımlayabilir. Vikipedi’de hiçbir zaman bir şey yayımlanmaz. Bu bir erken önizleme sürümü olduğundan eksikler ve değişiklikler olabilir."
         },
         "gitcommons": {
-          "tagline": "Peer-to-peer Git'i Bitsocial'ın sosyal katmanıyla birleştiren, fikir aşamasında bir kod iş birliği platformu.",
-          "description": "GitCommons, Radicle tarzı bir peer-to-peer Git katmanını Bitsocial profilleri, toplulukları, keşfi ve itibarıyla birleştiren bir GitHub alternatifi üzerine yapılan bir araştırmadır. Her deponun tartışmaları bir Bitsocial topluluğu olurdu, geliştirici profilleri Bitsocial profilleri olurdu ve CI, tek bir zorunlu sağlayıcı yerine birbiriyle rekabet eden runner hizmetlerinden gelirdi. GitCommons geçici bir çalışma adıdır; proje GitHub, Inc. veya Git projesiyle bağlantılı değildir."
+          "tagline": "Bir bağlantıdan Git projesi açın, düzeltmenizi yapın ve imzalı bir yama gönderin. Hepsi tarayıcınızda.",
+          "description": "GitCommons, hiçbir şirketin yönetmediği bir GitHub alternatifidir. Herkese açık projeleri okuyabilir, yıldız verebilir, imzalı yamalar gönderip inceleyebilir ve projelerin birer Bitsocial topluluğu olan tartışma alanlarına katılabilirsiniz. Bu, çalışan bir prototiptir. Bir depo yalnızca biri onu eşler arası ağda paylaştığı veya barındırdığı sürece çevrimiçidir. Standart git push komutu için kendi işlettiğiniz bir depo sunucusu gerekir. GitCommons geçici bir addır. Projenin GitHub, Inc. veya Git projesiyle ilişkisi yoktur."
         },
         "modelswarm": {
           "tagline": "Açık ağırlıklı yapay zekâ modellerinin bir eş sürüsü tarafından paylaşıldığı bir Hugging Face alternatifi.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Seedit toplulukları için kalıcı herkese açık arşiv ve tam metin arama motoru.",
           "description": "Seedit Archive, Bitsocial Indexer kullanarak bakımı yapılan Seedit dizinindeki toplulukları sürekli olarak tarar; böylece gönderiler ve yanıtlar aktif topluluk sayfalarından ayrıldıktan sonra da aranabilir kalır. Kalıcı bağlantılar için sunucu tarafında işlenmiş sayfalar sunar ve Seedit'in uygulama içi arama çubuğunu destekler. Seedit Archive, Bitsocial tarafından değil Bitsocial Forge tarafından işletilen açık kaynaklı merkezi bir hizmettir."
+        },
+        "peoples-archive": {
+          "tagline": "Kitapları, araştırmaları, müzikleri, filmleri, görselleri ve yazılımları kullanıcılarının koruduğu bir arşiv.",
+          "description": "People's Archive kaybolmaması gereken kitap, araştırma, müzik, film, görsel ve yazılım dosyalarını bulmaya, doğrulamaya ve saklamaya yarayan bir uygulamadır. Dosyalar herkesin oluşturup paylaşabileceği imzalı kaynaklardan gelir. Arama kendi cihazınızda yapılır. Dosyaları hâlâ elinde bulunduran kişilerden BitTorrent üzerinden indirirsiniz. Bitsocial topluluklarında kullanıcılar farklı baskıları tartışır ve kaynak paylaşır. Proje kamu malı olan 1,39 milyon kitapla yola çıkıyor. Henüz geliştirmenin ilk aşamalarında olduğu için barındırılan bir web uygulaması veya kurulum programı yok."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "veya",
     "idea": "Fikir",
     "filteringBy": "Filtreleme:",
-    "removeFilter": "Filtreyi kaldır: {{filter}}"
+    "removeFilter": "Filtreyi kaldır: {{filter}}",
+    "screenshots": "Ekran görüntüleri"
   },
   "privacy": {
     "eyebrow": "bitsocial.net verileri nasıl işler",

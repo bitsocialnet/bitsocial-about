@@ -73,6 +73,7 @@ export default function AppCard({
   // Directory cards stay scannable: one primary action only. Every other link, mirror and
   // the source repo live on the project detail page.
   const primaryActionLink = getPrimaryLinks(app, preferredPlatform ?? undefined)[0];
+  const primaryActionClassName = `apps-frosted-cta apps-frosted-cta-highlighted ${highlightedCtaClassName} !px-4 !py-2 text-sm`;
   const tagline = getAppTagline(app, t);
   const description = getAppDescription(app, t);
   const descriptionKey = getAppDescriptionKey(app);
@@ -83,7 +84,7 @@ export default function AppCard({
     <article
       className={cn(
         "glass-card flex h-full min-w-0 flex-col overflow-hidden",
-        compact ? "gap-4 p-5" : "gap-5 p-5 md:p-6",
+        compact ? "p-5 transition-colors hover:border-blue-glow" : "gap-4 p-5 md:p-6",
       )}
     >
       <div className="flex items-start gap-4">
@@ -101,7 +102,11 @@ export default function AppCard({
             <h3 className="min-w-0 break-words font-display text-xl font-semibold leading-snug">
               <Link
                 to={resolvedDetailHref}
-                className="touch-target inline-flex items-center text-foreground transition-colors hover:text-blue-core"
+                className={cn(
+                  "touch-target inline-flex items-center text-foreground transition-colors hover:text-blue-core",
+                  // The whole compact card opens the project.
+                  compact && "after:absolute after:inset-0 after:rounded-3xl after:content-['']",
+                )}
               >
                 {app.name}
               </Link>
@@ -111,7 +116,7 @@ export default function AppCard({
               active={statusIsActive}
               disabled={isAtFilterCap && !activeStatus}
               href={
-                onStatusSelect
+                compact || onStatusSelect
                   ? undefined
                   : buildAppsHref
                     ? buildAppsHref({ status: statusIsActive ? null : app.status })
@@ -126,7 +131,7 @@ export default function AppCard({
       </div>
 
       {!compact ? (
-        <p className="text-sm leading-6 text-muted-foreground">
+        <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">
           {descriptionKey ? (
             <Trans
               i18nKey={descriptionKey}
@@ -139,93 +144,97 @@ export default function AppCard({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2">
-        {categories.map((category) => (
-          <AppTagPill
-            key={category.slug}
-            active={activeCategory === category.slug}
-            disabled={isAtFilterCap && !activeCategory}
-            href={
-              onCategorySelect
-                ? undefined
-                : buildAppsHref
-                  ? buildAppsHref({ category: category.slug })
-                  : `/projects?category=${encodeURIComponent(category.slug)}`
-            }
-            label={getCategoryLabel(category, t)}
-            onClick={onCategorySelect ? () => onCategorySelect(category.slug) : undefined}
-          />
-        ))}
-        {app.tags.map((tag) => {
-          const tagIsActive = tagsMatchFilter(activeTags, tag);
-          return (
-            <AppTagPill
-              key={tag}
-              active={tagIsActive}
-              disabled={isAtFilterCap && !tagIsActive}
-              href={
-                onTagSelect
-                  ? undefined
-                  : buildAppsHref
-                    ? buildAppsHref({ tag })
-                    : `/projects?tag=${encodeURIComponent(tag)}`
-              }
-              label={getAppTagLabel(tag, t)}
-              onClick={onTagSelect ? () => onTagSelect(tag) : undefined}
-            />
-          );
-        })}
-        {platformTags.map((platform) => (
-          <AppTagPill
-            key={platform}
-            active={activePlatform === platform}
-            disabled={isAtFilterCap && !activePlatform}
-            href={
-              onPlatformSelect
-                ? undefined
-                : buildAppsHref
-                  ? buildAppsHref({ platform })
-                  : `/projects?platform=${encodeURIComponent(platform)}`
-            }
-            label={getPlatformShortLabel(platform, t)}
-            onClick={onPlatformSelect ? () => onPlatformSelect(platform) : undefined}
-          />
-        ))}
-      </div>
+      {compact ? null : (
+        <>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <AppTagPill
+                key={category.slug}
+                active={activeCategory === category.slug}
+                disabled={isAtFilterCap && !activeCategory}
+                href={
+                  onCategorySelect
+                    ? undefined
+                    : buildAppsHref
+                      ? buildAppsHref({ category: category.slug })
+                      : `/projects?category=${encodeURIComponent(category.slug)}`
+                }
+                label={getCategoryLabel(category, t)}
+                onClick={onCategorySelect ? () => onCategorySelect(category.slug) : undefined}
+              />
+            ))}
+            {app.tags.map((tag) => {
+              const tagIsActive = tagsMatchFilter(activeTags, tag);
+              return (
+                <AppTagPill
+                  key={tag}
+                  active={tagIsActive}
+                  disabled={isAtFilterCap && !tagIsActive}
+                  href={
+                    onTagSelect
+                      ? undefined
+                      : buildAppsHref
+                        ? buildAppsHref({ tag })
+                        : `/projects?tag=${encodeURIComponent(tag)}`
+                  }
+                  label={getAppTagLabel(tag, t)}
+                  onClick={onTagSelect ? () => onTagSelect(tag) : undefined}
+                />
+              );
+            })}
+            {platformTags.map((platform) => (
+              <AppTagPill
+                key={platform}
+                active={activePlatform === platform}
+                disabled={isAtFilterCap && !activePlatform}
+                href={
+                  onPlatformSelect
+                    ? undefined
+                    : buildAppsHref
+                      ? buildAppsHref({ platform })
+                      : `/projects?platform=${encodeURIComponent(platform)}`
+                }
+                label={getPlatformShortLabel(platform, t)}
+                onClick={onPlatformSelect ? () => onPlatformSelect(platform) : undefined}
+              />
+            ))}
+          </div>
 
-      <div className="mt-auto flex flex-wrap gap-2">
-        <CardInlineCta
-          href={resolvedDetailHref}
-          className={`apps-frosted-cta ${cardInlineCtaClassName} !rounded-full !px-4 !py-2`}
-        >
-          <span className="inline-flex items-center gap-2">
-            <ArrowUpRight className="h-4 w-4" />
-            <span>{t("apps.viewDetails")}</span>
-          </span>
-        </CardInlineCta>
-
-        {!compact && primaryActionLink ? (
-          linkHasVerifiableStatus(primaryActionLink) ? (
-            <AppMirrorLinkCta
-              link={primaryActionLink}
-              onClick={() => trackAppLinkClick(app.slug, primaryActionLink)}
-              icon={getLinkIcon(primaryActionLink)}
-              className={`apps-frosted-cta apps-frosted-cta-highlighted ${highlightedCtaClassName} !px-4 !py-2 text-sm`}
-            />
-          ) : (
+          <div className="mt-auto flex flex-wrap gap-2">
             <CardInlineCta
-              href={primaryActionLink.url}
-              onClick={() => trackAppLinkClick(app.slug, primaryActionLink)}
-              className={`apps-frosted-cta apps-frosted-cta-highlighted ${highlightedCtaClassName} !px-4 !py-2 text-sm`}
+              href={resolvedDetailHref}
+              className={`apps-frosted-cta ${cardInlineCtaClassName} !rounded-full !px-4 !py-2`}
             >
               <span className="inline-flex items-center gap-2">
-                {getLinkIcon(primaryActionLink)}
-                <span>{getAppLinkLabel(primaryActionLink, t)}</span>
+                <ArrowUpRight className="h-4 w-4" />
+                <span>{t("apps.viewDetails")}</span>
               </span>
             </CardInlineCta>
-          )
-        ) : null}
-      </div>
+
+            {primaryActionLink ? (
+              linkHasVerifiableStatus(primaryActionLink) ? (
+                <AppMirrorLinkCta
+                  link={primaryActionLink}
+                  onClick={() => trackAppLinkClick(app.slug, primaryActionLink)}
+                  icon={getLinkIcon(primaryActionLink)}
+                  className={primaryActionClassName}
+                />
+              ) : (
+                <CardInlineCta
+                  href={primaryActionLink.url}
+                  onClick={() => trackAppLinkClick(app.slug, primaryActionLink)}
+                  className={primaryActionClassName}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    {getLinkIcon(primaryActionLink)}
+                    <span>{getAppLinkLabel(primaryActionLink, t)}</span>
+                  </span>
+                </CardInlineCta>
+              )
+            ) : null}
+          </div>
+        </>
+      )}
     </article>
   );
 }
@@ -234,14 +243,8 @@ const descriptionRichTextComponents = {
   code: (
     <code className="rounded bg-foreground/10 px-1 py-0.5 font-mono text-[0.85em] text-foreground" />
   ),
-  robot9000: (
-    <a
-      href="https://blog.xkcd.com/2008/01/14/robot9000-and-xkcd-signal-attacking-noise-in-chat/"
-      target="_blank"
-      rel="noreferrer"
-      className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-blue-core"
-    />
-  ),
+  // The full link belongs on the detail page. Clamped previews can hide a focusable link.
+  robot9000: <span />,
 };
 
 function getLinkIcon(link: AppLink) {

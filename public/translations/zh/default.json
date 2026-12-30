@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "所有项目",
     "allProjectsDescription": "完整的 Bitsocial 生态系统，从面向用户的客户端到协议工具。",
-    "linksSectionDescription": "启动应用、获取一个构建版本，或使用镜像，而无需离开目录。",
     "searchPlaceholder": "搜索应用、工具或标签",
     "clearSearch": "清除搜索",
     "clearFilters": "清除筛选",
@@ -251,7 +250,6 @@
     "extraDownloads": "额外构建",
     "subtitle": "Bitsocial 旨在成长为由任何人都能创建的成千上万款应用、工具和服务，而不是只经过守门人批准的那些。如果你是开发者，提交你自己的应用。",
     "experimental": "实验性",
-    "sectionLabel": "项目目录",
     "directoryLabel": "项目分类",
     "notFoundDescription": "你要找的应用在目录中不存在。",
     "title": "Bitsocial 项目",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "应用",
-          "description": "你今天就可以打开或安装的面向用户的 Bitsocial 客户端。"
+          "description": "Bitsocial 应用，包括早期预览版。"
         },
         "anti-spam": {
           "label": "反垃圾",
@@ -444,16 +442,16 @@
           "description": "AskWise 是一款由 Bitsocial 社区自主选择启用的 AI 回复机器人。在已安装它的社区中，任何人都可以在帖子或回复中提及 <code>@askwise</code> 或 <code>askwise.bso</code>，机器人会阅读该讨论串（包括其中的图片），并在遵守社区规则的前提下在原处作答。未安装它的社区会被忽略，只有提及它的讨论串才会发送给运营者的 AI 提供商。AskWise 是运行在 bitsocial-cli 上的独立项目，并非由 Bitsocial 开发或运营。"
         },
         "wetube": {
-          "tagline": "处于构想阶段的 YouTube 替代方案，每个频道都是由其创作者拥有的 Bitsocial 社区。",
-          "description": "WeTube 是一个 YouTube 替代方案，其中每个频道都是由创作者密钥控制的 Bitsocial 社区，每个视频都列出冗余的嵌入来源，因此没有任何单一托管方能将其下架，频道则通过按投票排序的社区列表进行精选。只读的网页预览可以浏览频道，并以点对点方式播放视频；上传、观看次数和变现功能均未实现。完整应用属于 Bitsocial 总体规划的第五阶段。"
+          "tagline": "一款 YouTube 替代应用，每个频道都是归创建者所有的 Bitsocial 社区。",
+          "description": "在 WeTube 上，每个频道都是一个 Bitsocial 社区，由创建者通过自己的密钥控制。每个视频都列有多个来源。如果某个托管方移除了视频，播放器就会切换到下一个来源，评论也会保留。在这个早期预览版中，你可以浏览频道、观看视频。运行 Bitsocial 节点的创作者还可以发布视频或导入频道。上传、播放量统计和变现功能尚未实现。"
         },
         "infinipedia": {
-          "tagline": "处于构想阶段的百科全书，相互竞争的编辑团体各自发布每篇文章的自有版本。",
-          "description": "Infinipedia 是一部无人拥有的百科全书。由人类组成或借助 AI 辅助的编辑团队各自在 Wikipedia 基线之上发布自己的文章版本，每次修订都由其作者签名，读者可以选择信任谁的版本，并能将任意两个版本并排比较。目前尚未构建任何内容；该代码仓库汇集了设计方案。"
+          "tagline": "拥有无限视角的自由百科全书。",
+          "description": "Infinipedia 可以打开英文维基百科中的任意条目。遇到观点分歧时，你可以通过标题旁的菜单切换到另一种观点，页面只会高亮显示不同的文字，并列出相应的来源。任何人都可以添加自己的观点，无需注册账号。社区可以发布经其编辑审核通过的修改。任何内容都不会发布到维基百科。这是早期预览版，内容难免有缺漏，后续也会有变化。"
         },
         "gitcommons": {
-          "tagline": "处于构想阶段的代码协作平台，将 peer-to-peer Git 与 Bitsocial 的社交层相结合。",
-          "description": "GitCommons 是一项关于 GitHub 替代方案的研究，它将 Radicle 式的 peer-to-peer Git 层与 Bitsocial 的个人资料、社区、发现机制和声誉相结合。每个仓库的讨论将是一个 Bitsocial 社区，开发者个人资料将是 Bitsocial 个人资料，CI 则来自相互竞争的 runner 服务，而非某一家强制指定的提供商。GitCommons 只是暂定名；本项目与 GitHub, Inc. 及 Git 项目均无关联。"
+          "tagline": "通过链接打开 Git 项目，做出修改并发送带签名的补丁，全程在浏览器中完成。",
+          "description": "GitCommons 是一个不受任何公司控制的 GitHub 替代方案。你可以查看公开项目、给项目加星、发送和审阅带签名的补丁，还可以加入项目的讨论区。每个讨论区都是一个 Bitsocial 社区。目前这是一个可以运行的原型。只有在有人做种或托管时，仓库才会在线。常规的 git push 命令需要你自己运行仓库服务器。GitCommons 是暂定名称，本项目与 GitHub, Inc. 或 Git 项目均无隶属或合作关系。"
         },
         "modelswarm": {
           "tagline": "Hugging Face 替代方案，由一群对等节点共享开放权重 AI 模型。",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "面向 Seedit 社区的永久公开存档和全文搜索引擎。",
           "description": "Seedit Archive 使用 Bitsocial Indexer 持续抓取维护中的 Seedit 目录社区，使帖子和回复离开活跃社区页面后依然可搜索。它为持久链接提供服务端渲染页面，并为 Seedit 应用内搜索栏提供支持。Seedit Archive 是由 Bitsocial Forge 而非 Bitsocial 运营的开源中心化服务。"
+        },
+        "peoples-archive": {
+          "tagline": "由使用者共同保存的书籍、研究成果、音乐、电影、图片和软件档案库。",
+          "description": "People's Archive 是一款用于查找、核验和保存重要文件的应用，帮助人们留住不该消失的书籍、研究成果、音乐、电影、图片和软件。文件来自带有数字签名的文件源，任何人都可以创建和分享这些来源。搜索在你自己的设备上进行，文件则通过 BitTorrent 从仍保有副本的用户那里下载。大家可以在 Bitsocial 社区里讨论不同版本、分享来源。项目从 139 万本公版书起步，目前仍处于开发初期，尚未提供托管的网页应用或安装程序。"
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "或",
     "idea": "构想中",
     "filteringBy": "筛选条件：",
-    "removeFilter": "移除筛选：{{filter}}"
+    "removeFilter": "移除筛选：{{filter}}",
+    "screenshots": "屏幕截图"
   },
   "privacy": {
     "eyebrow": "bitsocial.net 如何处理数据",

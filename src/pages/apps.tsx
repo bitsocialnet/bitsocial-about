@@ -348,10 +348,7 @@ export default function Apps() {
       <main className="page-main">
         <div className="mx-auto max-w-7xl">
           <section className="mb-6">
-            <p className="route-eyebrow font-display uppercase tracking-[0.2em] text-foreground/85">
-              {t("apps.sectionLabel")}
-            </p>
-            <div className="mt-4 max-w-2xl">
+            <div className="max-w-2xl">
               <h1 className="route-title optical-display-start font-display font-semibold text-balance text-headline">
                 {t("apps.title")}
               </h1>

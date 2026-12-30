@@ -121,6 +121,10 @@ const syncedAppLogos = [
   { file: "mintpass.svg", source: "bitsocialnet/mintpass/master/web/public/mintpass.svg" },
   { file: "modelswarm.svg", source: "bitsocialnet/modelswarm/master/public/logo.svg" },
   {
+    file: "peoples-archive.svg",
+    source: "bitsocialnet/peoples-archive/master/public/mark.svg",
+  },
+  {
     file: "spamblocker.svg",
     source: "bitsocialnet/spamblocker/master/design/logo/spam-blocker-mark.svg",
   },

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Download, Github, Package } from "lucide-react";
 import AppLinksSection from "@/components/app-links-section";
 import AppLogo from "@/components/app-logo";
+import AppScreenshots from "@/components/app-screenshots";
 import AppStatusBadge from "@/components/app-status-badge";
 import AppMirrorLinkCta from "@/components/app-mirror-link-cta";
 import AppTagPill from "@/components/app-tag-pill";
@@ -65,14 +66,15 @@ export default function AppDetail() {
 
   const categories = app.categories.flatMap((slug) => getCategoryBySlug(slug) ?? []);
   const platformTags = getAppPlatforms(app);
-  const primaryLinks = getPrimaryLinks(app);
+  // The links below the screenshots leave out what these buttons already offer.
+  const headerLinks = getPrimaryLinks(app).slice(0, 2);
   const githubUrl = getGithubUrl(app);
   const tagline = getAppTagline(app, t);
   const description = getAppDescription(app, t);
   const descriptionKey = getAppDescriptionKey(app);
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden supports-[overflow:clip]:overflow-x-clip">
       <Topbar />
       <main className="page-main">
         <div className="mx-auto max-w-5xl">
@@ -84,8 +86,8 @@ export default function AppDetail() {
             {t("apps.allProjects")}
           </Link>
 
-          <section className="glass-card surface-pad overflow-hidden">
-            <div className="flex items-start gap-4 sm:gap-5">
+          <header>
+            <div className="flex items-start gap-4 sm:gap-6">
               <AppLogo
                 name={app.name}
                 icon={app.icon}
@@ -93,39 +95,22 @@ export default function AppDetail() {
                 logoDarkSrc={app.logoDarkSrc}
                 loading="eager"
                 pixelated={app.logoPixelated}
-                size="md"
+                size="lg"
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <h1 className="project-title optical-display-start min-w-0 break-words font-display font-semibold text-foreground">
+                  <h1 className="project-title optical-display-start min-w-0 break-words font-display font-semibold text-headline">
                     {app.name}
                   </h1>
                   <AppStatusBadge status={app.status} href={`/projects?status=${app.status}`} />
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {categories.map((category) => (
-                    <span
-                      key={category.slug}
-                      className="rounded-full border border-border/70 px-2.5 py-1 text-xs font-medium text-muted-foreground"
-                    >
-                      {getCategoryLabel(category, t)}
-                    </span>
-                  ))}
-                  {platformTags.map((platform) => (
-                    <span
-                      key={platform}
-                      className="rounded-full border border-border/70 px-2.5 py-1 text-xs font-medium text-muted-foreground"
-                    >
-                      {getPlatformShortLabel(platform, t)}
-                    </span>
-                  ))}
-                </div>
+                <p className="mt-2 text-balance text-[clamp(1.0625rem,1rem+0.2778vw,1.25rem)] font-medium leading-normal text-foreground/90">
+                  {tagline}
+                </p>
               </div>
             </div>
-            <p className="mt-5 text-base font-medium leading-relaxed text-foreground/95">
-              {tagline}
-            </p>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+
+            <p className="mt-6 max-w-[72ch] leading-7 text-muted-foreground">
               {descriptionKey ? (
                 <Trans
                   i18nKey={descriptionKey}
@@ -137,18 +122,8 @@ export default function AppDetail() {
               )}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              {app.tags.map((tag) => (
-                <AppTagPill
-                  key={tag}
-                  href={`/projects?tag=${encodeURIComponent(tag)}`}
-                  label={getAppTagLabel(tag, t)}
-                />
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {primaryLinks.slice(0, 2).map((link, index) =>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {headerLinks.map((link, index) =>
                 linkHasVerifiableStatus(link) ? (
                   <AppMirrorLinkCta
                     key={link.url}
@@ -190,13 +165,38 @@ export default function AppDetail() {
                 </span>
               </CardInlineCta>
             </div>
-          </section>
 
-          <div className="mt-6">
-            <AppLinksSection app={app} />
+            <div className="mt-5 flex flex-wrap gap-2">
+              {categories.map((category) => (
+                <AppTagPill
+                  key={category.slug}
+                  href={`/projects?category=${encodeURIComponent(category.slug)}`}
+                  label={getCategoryLabel(category, t)}
+                />
+              ))}
+              {app.tags.map((tag) => (
+                <AppTagPill
+                  key={tag}
+                  href={`/projects?tag=${encodeURIComponent(tag)}`}
+                  label={getAppTagLabel(tag, t)}
+                />
+              ))}
+              {platformTags.map((platform) => (
+                <AppTagPill
+                  key={platform}
+                  href={`/projects?platform=${encodeURIComponent(platform)}`}
+                  label={getPlatformShortLabel(platform, t)}
+                />
+              ))}
+            </div>
+          </header>
+
+          <div className="mt-10 space-y-6 empty:hidden">
+            <AppScreenshots slug={app.slug} />
+            <AppLinksSection app={app} shownLinks={headerLinks} />
           </div>
 
-          <div className="mt-10">
+          <div className="mt-12">
             <RelatedApps app={app} />
           </div>
         </div>

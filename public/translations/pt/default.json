@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Todos os projetos",
     "allProjectsDescription": "O ecossistema completo do Bitsocial, de clientes voltados para o usuário até ferramentas de protocolo.",
-    "linksSectionDescription": "Abra o app, pegue uma build ou use um espelho sem sair do diretório.",
     "searchPlaceholder": "Pesquisar apps, ferramentas ou tags",
     "clearSearch": "Limpar pesquisa",
     "clearFilters": "Limpar filtros",
@@ -251,7 +250,6 @@
     "extraDownloads": "Builds extras",
     "subtitle": "Bitsocial foi pensado para crescer até milhares de apps, ferramentas e serviços criados por qualquer pessoa, não apenas os aprovados pelos porteiros. Se você é dev, envie o seu próprio app.",
     "experimental": "Em teste",
-    "sectionLabel": "Diretório de projetos",
     "directoryLabel": "Categorias de projetos",
     "notFoundDescription": "O app que você procura não existe no diretório.",
     "title": "Projetos Bitsocial",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Apps",
-          "description": "Clientes do Bitsocial voltados para o usuário, que você pode abrir ou instalar hoje."
+          "description": "Aplicativos do Bitsocial, incluindo versões preliminares."
         },
         "anti-spam": {
           "label": "Anti-spam",
@@ -444,16 +442,16 @@
           "description": "O AskWise é um bot de respostas com IA que as comunidades do Bitsocial ativam por escolha própria. Em uma comunidade que o instalou, qualquer pessoa pode mencionar <code>@askwise</code> ou <code>askwise.bso</code> em um post ou resposta, e o bot lê a thread, incluindo as imagens, e responde nela seguindo as regras da comunidade. Comunidades que não o instalaram são ignoradas, e somente as threads que o mencionam são enviadas ao provedor de IA do operador. O AskWise é um projeto independente que roda no bitsocial-cli; ele não é feito nem operado pelo Bitsocial."
         },
         "wetube": {
-          "tagline": "Alternativa ao YouTube em fase de ideia, em que cada canal é uma comunidade Bitsocial que pertence ao seu criador.",
-          "description": "WeTube é uma alternativa ao YouTube em que cada canal é uma comunidade Bitsocial controlada pela chave do seu criador, cada vídeo lista fontes de incorporação redundantes para que nenhum host sozinho possa derrubá-lo, e os canais são selecionados por meio de listas de comunidades classificadas por votos. Uma prévia web somente leitura permite navegar pelos canais e reproduz vídeos peer-to-peer; uploads, contagem de visualizações e monetização não foram desenvolvidos. O aplicativo completo pertence à Fase 5 do plano diretor do Bitsocial."
+          "tagline": "Uma alternativa ao YouTube em que cada canal é uma comunidade da Bitsocial que pertence a quem a criou.",
+          "description": "No WeTube, cada canal é uma comunidade da Bitsocial controlada pela chave de seu criador. Cada vídeo tem várias fontes. Se um provedor de hospedagem remover o vídeo, o player passa para a próxima fonte e os comentários continuam lá. Nesta prévia inicial, você pode explorar canais e assistir a vídeos. Os criadores que executam um nó da Bitsocial podem publicar vídeos ou importar um canal. O envio de arquivos, a contagem de visualizações e a monetização ainda não estão disponíveis."
         },
         "infinipedia": {
-          "tagline": "Enciclopédia em fase de ideia, em que grupos editoriais concorrentes publicam suas próprias versões de cada artigo.",
-          "description": "Infinipedia é uma enciclopédia que ninguém possui. Grupos editoriais, humanos ou assistidos por IA, publicam cada um suas próprias versões dos artigos sobre uma base da Wikipedia, cada revisão é assinada por seu autor, e os leitores escolhem as versões de quem consideram confiável e podem comparar quaisquer duas lado a lado. Nada foi construído ainda; o repositório reúne o design."
+          "tagline": "A enciclopédia livre com infinitos pontos de vista.",
+          "description": "A Infinipedia abre qualquer artigo da Wikipédia em inglês. Quando há divergências, um menu ao lado do título permite mudar de ponto de vista e destaca apenas o texto que muda, com as respectivas fontes. Qualquer pessoa pode adicionar seu ponto de vista sem ter uma conta, e cada comunidade pode publicar as alterações aprovadas por seus editores. Nada é publicado na Wikipédia. Esta é uma prévia inicial, então espere lacunas e mudanças."
         },
         "gitcommons": {
-          "tagline": "Plataforma de colaboração em código em fase de ideia que une Git peer-to-peer à camada social do Bitsocial.",
-          "description": "O GitCommons é uma pesquisa sobre uma alternativa ao GitHub que combina uma camada Git peer-to-peer no estilo do Radicle com perfis, comunidades, descoberta e reputação do Bitsocial. As discussões de cada repositório seriam uma comunidade do Bitsocial, os perfis de desenvolvedores seriam perfis do Bitsocial, e o CI viria de serviços de runners concorrentes em vez de um único provedor obrigatório. GitCommons é um nome provisório; o projeto não é afiliado ao GitHub, Inc. nem ao projeto Git."
+          "tagline": "Abra um projeto Git por um link, faça uma correção e envie um patch assinado, tudo no navegador.",
+          "description": "O GitCommons é uma alternativa ao GitHub que nenhuma empresa controla. Você pode consultar projetos públicos, marcá-los com uma estrela, enviar e revisar patches assinados e participar do fórum de cada projeto, que é uma comunidade do Bitsocial. Trata-se de um protótipo funcional. Um repositório só fica online enquanto alguém o distribui como seed ou o hospeda. Para usar o comando git push tradicional, você precisa manter seu próprio servidor de repositórios. GitCommons é um nome provisório. O projeto não tem vínculo com a GitHub, Inc. nem com o projeto Git."
         },
         "modelswarm": {
           "tagline": "Alternativa ao Hugging Face em que um enxame de peers compartilha modelos de IA de pesos abertos.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Arquivo público permanente e mecanismo de busca em texto completo para as comunidades do Seedit.",
           "description": "O Seedit Archive rastreia continuamente as comunidades do diretório mantido do Seedit usando o Bitsocial Indexer, mantendo publicações e respostas pesquisáveis depois que saem das páginas ativas da comunidade. Ele serve páginas renderizadas no servidor para links duradouros e alimenta a barra de busca integrada do Seedit. O Seedit Archive é um serviço centralizado de código aberto operado pela Bitsocial Forge, não pela Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Um acervo de livros, pesquisas, músicas, filmes, imagens e programas preservado por quem o utiliza.",
+          "description": "O People's Archive é um aplicativo para encontrar, verificar e guardar arquivos que não deveriam desaparecer, como livros, pesquisas, músicas, filmes, imagens e programas. Os arquivos vêm de fontes assinadas digitalmente que qualquer pessoa pode criar e compartilhar. As buscas são feitas no seu próprio dispositivo e você baixa os arquivos via BitTorrent de quem ainda os tem. Nas comunidades do Bitsocial, as pessoas discutem edições e compartilham fontes. O projeto começa com 1,39 milhão de livros em domínio público e ainda está no início do desenvolvimento. Ainda não há um aplicativo web hospedado nem um instalador."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "ou",
     "idea": "Ideia",
     "filteringBy": "Filtrando por:",
-    "removeFilter": "Remover filtro: {{filter}}"
+    "removeFilter": "Remover filtro: {{filter}}",
+    "screenshots": "Capturas de tela"
   },
   "privacy": {
     "eyebrow": "Como o bitsocial.net lida com dados",

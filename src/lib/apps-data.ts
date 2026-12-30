@@ -113,7 +113,7 @@ export interface AppData {
   links: AppLink[];
   relatedSlugs: string[];
   featured?: boolean;
-  /** "ready": in production use; "experimental": usable but unproven; "idea": Concepts entries, not built yet. */
+  /** "ready": in production use; "experimental": early previews or projects in development; "idea": Concepts entries, not built yet. */
   status: AppStatus;
   searchTerms?: string[];
 }
@@ -134,7 +134,7 @@ export const CATEGORIES: CategoryData[] = [
   {
     slug: "apps",
     label: "Apps",
-    description: "User-facing Bitsocial clients you can open or install today.",
+    description: "Bitsocial apps, including early previews.",
     icon: "layout-grid",
   },
   {
@@ -422,6 +422,10 @@ const APP_COPY_TRANSLATION_KEYS: Record<string, { tagline: string; description: 
     tagline: "apps.catalog.items.infinipedia.tagline",
     description: "apps.catalog.items.infinipedia.description",
   },
+  "peoples-archive": {
+    tagline: "apps.catalog.items.peoples-archive.tagline",
+    description: "apps.catalog.items.peoples-archive.description",
+  },
   gitcommons: {
     tagline: "apps.catalog.items.gitcommons.tagline",
     description: "apps.catalog.items.gitcommons.description",
@@ -651,7 +655,7 @@ export const APPS: AppData[] = [
     categories: ["apps"],
     tags: ["Imageboard", "Mirrors", "Downloadable"],
     icon: "image",
-    logoSrc: "https://5chan.app/favicon.ico?variant=nsfw",
+    logoSrc: "/assets/apps/5chan.webp",
     logoPixelated: true,
     githubRepo: "bitsocialnet/5chan",
     links: [
@@ -740,7 +744,7 @@ export const APPS: AppData[] = [
     categories: ["apps"],
     tags: ["Forums", "Downloadable"],
     icon: "message-square",
-    logoSrc: "https://www.seedit.app/favicon.ico",
+    logoSrc: "/assets/apps/seedit.webp",
     githubRepo: "bitsocialnet/seedit",
     links: [
       {
@@ -892,6 +896,23 @@ export const APPS: AppData[] = [
       "gguf",
       "llm",
     ],
+  },
+  {
+    slug: "peoples-archive",
+    name: "People's Archive",
+    tagline:
+      "An archive of books, research, music, film, images and software, kept by the people who use it.",
+    description:
+      "People's Archive is an app for finding, checking and keeping files that should not disappear: books, research, music, film, images and software. The files come in signed sources that anyone can make and share, search runs on your own device, and downloads come over BitTorrent from the people who still have them. People discuss editions and share sources in Bitsocial communities. It starts with 1.39 million public-domain books and is in early development: there is no hosted web app or installer yet.",
+    categories: ["apps"],
+    tags: ["Archives"],
+    icon: "archive",
+    logoSrc: "/assets/apps/peoples-archive.svg",
+    githubRepo: "bitsocialnet/peoples-archive",
+    links: [],
+    relatedSlugs: ["infinipedia", "wetube", "seedit"],
+    status: "experimental",
+    searchTerms: ["books", "library", "papers", "music", "film", "public domain", "bittorrent"],
   },
   {
     slug: "ai-moderation-challenge",
@@ -1728,54 +1749,56 @@ export const APPS: AppData[] = [
   {
     slug: "wetube",
     name: "WeTube",
-    tagline:
-      "Idea-stage YouTube alternative where each channel is a Bitsocial community its creator owns.",
+    tagline: "A YouTube alternative where each channel is a Bitsocial community its creator owns.",
     description:
-      "WeTube is a YouTube alternative in which every channel is a Bitsocial community controlled by its creator's key, every video lists redundant embed sources so no single host can take it down, and channels are curated through community lists ranked by votes. A read-only web preview browses channels and plays videos peer-to-peer; uploads, view counts and monetization are not built. The full app belongs to Phase 5 of the Bitsocial master plan.",
-    categories: ["concepts"],
+      "On WeTube, every channel is a Bitsocial community controlled by its creator's key. A video lists several sources, so when one host removes it the player moves to the next one and the comments stay. In this early preview you can browse channels and watch, and creators who run a Bitsocial node can publish videos or import a channel. Uploads, view counts and monetization are not built yet.",
+    categories: ["apps"],
     tags: ["Video"],
     icon: "image",
     logoSrc: "/assets/apps/wetube.svg",
     githubRepo: "bitsocialnet/wetube",
-    links: [],
+    links: [{ label: "Open web app", url: "https://wetube.me", kind: "launch", platform: "web" }],
     relatedSlugs: ["seedit", "infinipedia", "modelswarm"],
-    status: "idea",
+    status: "experimental",
     searchTerms: ["youtube", "video", "channels", "creators", "streaming"],
   },
   {
     slug: "infinipedia",
     name: "Infinipedia",
-    tagline:
-      "Idea-stage encyclopedia where competing editorial groups publish their own versions of each article.",
+    tagline: "The free encyclopedia with infinite points of view.",
     description:
-      "Infinipedia is an encyclopedia that nobody owns. Editorial groups, human or AI-assisted, each publish their own versions of articles on top of a Wikipedia baseline, every revision is signed by its author, and readers choose whose versions they trust and can compare any two side by side. Nothing is built yet; the repository collects the design.",
-    categories: ["concepts"],
+      "Infinipedia opens any English Wikipedia article. Where people disagree, a menu beside the title switches to another point of view and highlights only the text that differs, with its sources. Anyone can add their own without an account, and a community can publish the edits its editors approve. Nothing is ever posted to Wikipedia. It is an early preview, so expect gaps and changes.",
+    categories: ["apps"],
     tags: ["Encyclopedia"],
     icon: "book-open",
     logoSrc: "/assets/apps/infinipedia.svg",
     logoDarkSrc: "/assets/apps/infinipedia-dark.svg",
     githubRepo: "bitsocialnet/infinipedia",
-    links: [],
+    links: [
+      { label: "Open web app", url: "https://infinipedia.net", kind: "launch", platform: "web" },
+    ],
     relatedSlugs: ["seedit", "wetube", "gitcommons"],
-    status: "idea",
+    status: "experimental",
     searchTerms: ["wikipedia", "grokipedia", "encyclopedia", "wiki", "articles"],
   },
   {
     slug: "gitcommons",
     name: "GitCommons",
     tagline:
-      "Idea-stage code collaboration platform that pairs peer-to-peer Git with Bitsocial's social layer.",
+      "Open a Git project from a link, fix something and send a signed patch, all in your browser.",
     description:
-      "GitCommons is research into a GitHub alternative that combines a Radicle-style peer-to-peer Git layer with Bitsocial profiles, communities, discovery and reputation. Each repository's discussions would be a Bitsocial community, developer profiles would be Bitsocial profiles, and CI would come from competing runner services instead of one mandatory provider. GitCommons is a working name; the project is not affiliated with GitHub, Inc. or the Git project.",
-    categories: ["concepts"],
+      "GitCommons is a GitHub alternative with no company in charge. You can read public projects, star them, send and review signed patches, and join a project's discussion, which is a Bitsocial community. It is a working prototype: a repository is only online while someone seeds or hosts it, and ordinary git push needs a repository host you run yourself. GitCommons is a working name; the project is not affiliated with GitHub, Inc. or the Git project.",
+    categories: ["apps"],
     tags: ["Code hosting"],
     icon: "git-branch",
     logoSrc: "/assets/apps/gitcommons.svg",
     logoDarkSrc: "/assets/apps/gitcommons-dark.svg",
     githubRepo: "bitsocialnet/gitcommons",
-    links: [],
+    links: [
+      { label: "Open web app", url: "https://gitcommons.org", kind: "launch", platform: "web" },
+    ],
     relatedSlugs: ["bitsocial-cli", "modelswarm", "infinipedia"],
-    status: "idea",
+    status: "experimental",
     searchTerms: [
       "github",
       "decentralized github",

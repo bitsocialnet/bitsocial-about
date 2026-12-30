@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Tots els projectes",
     "allProjectsDescription": "L’ecosistema complet de Bitsocial, des dels clients orientats a l’usuari fins a les eines del protocol.",
-    "linksSectionDescription": "Llança l'app, descarrega una compilació o fes servir una rèplica sense sortir del directori.",
     "searchPlaceholder": "Cerca apps, eines o etiquetes",
     "clearSearch": "Esborra la cerca",
     "clearFilters": "Esborra els filtres",
@@ -251,7 +250,6 @@
     "extraDownloads": "Compilacions addicionals",
     "subtitle": "Bitsocial està pensat per créixer fins a milers d'aplicacions, eines i serveis creats per qualsevol persona, sense l'aprovació dels guardians de l'accés. Si ets dev, envia la teva pròpia app.",
     "experimental": "En proves",
-    "sectionLabel": "Directori de projectes",
     "directoryLabel": "Categories de projectes",
     "notFoundDescription": "L'app que busques no existeix al directori.",
     "title": "Projectes de Bitsocial",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Aplicacions",
-          "description": "Clients de Bitsocial orientats a l'usuari que pots obrir o instal·lar avui mateix."
+          "description": "Aplicacions de Bitsocial, incloses les versions preliminars."
         },
         "anti-spam": {
           "label": "Anti-spam",
@@ -444,16 +442,16 @@
           "description": "AskWise és un bot de respostes amb IA que les comunitats de Bitsocial activen per decisió pròpia. En una comunitat que l'ha instal·lat, qualsevol pot esmentar <code>@askwise</code> o <code>askwise.bso</code> en una publicació o resposta, i el bot llegeix el fil, imatges incloses, i hi respon seguint les regles de la comunitat. Les comunitats que no l'han instal·lat s'ignoren, i només els fils que l'esmenten s'envien al proveïdor d'IA de l'operador. AskWise és un projecte independent que funciona sobre bitsocial-cli; no l'ha creat ni el gestiona Bitsocial."
         },
         "wetube": {
-          "tagline": "Alternativa a YouTube en fase d'idea on cada canal és una comunitat de Bitsocial que pertany al seu creador.",
-          "description": "WeTube és una alternativa a YouTube en què cada canal és una comunitat de Bitsocial controlada per la clau del seu creador, cada vídeo indica fonts d'incrustació redundants perquè cap proveïdor d'allotjament no el pugui retirar per si sol, i els canals se seleccionen mitjançant llistes de comunitats ordenades per vots. Una previsualització web de només lectura permet navegar pels canals i reprodueix els vídeos peer-to-peer; les pujades, els comptadors de visualitzacions i la monetització no s'han construït. L'aplicació completa forma part de la fase 5 del pla director de Bitsocial."
+          "tagline": "Una alternativa a YouTube on cada canal és una comunitat de Bitsocial que pertany a qui l’ha creat.",
+          "description": "A WeTube, cada canal és una comunitat de Bitsocial controlada amb la clau del seu creador. Cada vídeo té diverses fonts. Si un servidor el retira, el reproductor passa a la font següent i els comentaris es conserven. En aquesta versió preliminar pots explorar canals i mirar vídeos. Els creadors que executen un node de Bitsocial poden publicar vídeos o importar un canal. Encara no s’han implementat les pujades de fitxers, el recompte de visualitzacions ni la monetització."
         },
         "infinipedia": {
-          "tagline": "Enciclopèdia en fase d'idea on grups editorials rivals publiquen les seves pròpies versions de cada article.",
-          "description": "Infinipedia és una enciclopèdia que ningú posseeix. Grups editorials, humans o assistits per IA, publiquen cadascun les seves pròpies versions dels articles a partir d'una base de Wikipedia, cada revisió està signada pel seu autor, i els lectors trien de qui són les versions en què confien i poden comparar-ne dues qualssevol una al costat de l'altra. Encara no hi ha res construït; el repositori recull el disseny."
+          "tagline": "L’enciclopèdia lliure amb infinits punts de vista.",
+          "description": "Infinipedia obre qualsevol article de la Viquipèdia en anglès. Quan hi ha desacord, un menú al costat del títol permet canviar de punt de vista i ressalta només el text que varia, amb les seves fonts. Qualsevol persona pot afegir-hi el seu punt de vista sense tenir un compte, i cada comunitat pot publicar els canvis que aprovin els seus editors. Mai no es publica res a la Viquipèdia. És una primera versió preliminar, així que hi trobaràs mancances i canvis."
         },
         "gitcommons": {
-          "tagline": "Plataforma de col·laboració en codi en fase d'idea que combina Git peer-to-peer amb la capa social de Bitsocial.",
-          "description": "GitCommons és una recerca sobre una alternativa a GitHub que combina una capa Git peer-to-peer a l'estil de Radicle amb els perfils, les comunitats, la descoberta i la reputació de Bitsocial. Les discussions de cada repositori serien una comunitat de Bitsocial, els perfils de desenvolupadors serien perfils de Bitsocial, i la CI vindria de serveis de runners que competeixen entre si en lloc d'un únic proveïdor obligatori. GitCommons és un nom provisional; el projecte no està afiliat a GitHub, Inc. ni al projecte Git."
+          "tagline": "Obre un projecte Git des d’un enllaç, fes-hi una correcció i envia un pedaç signat, tot des del navegador.",
+          "description": "GitCommons és una alternativa a GitHub que no controla cap empresa. Pots consultar projectes públics, marcar-los amb una estrella, enviar i revisar pedaços signats i participar en l’espai de debat de cada projecte, que és una comunitat de Bitsocial. És un prototip funcional. Un repositori només és en línia mentre algú el comparteix com a font o l’allotja. Per fer servir l’ordre git push habitual cal que gestionis el teu propi servidor de repositoris. GitCommons és un nom provisional. El projecte no està afiliat a GitHub, Inc. ni al projecte Git."
         },
         "modelswarm": {
           "tagline": "Alternativa a Hugging Face on un eixam de peers comparteix models d'IA de pesos oberts.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Arxiu públic permanent i motor de cerca de text complet per a les comunitats de Seedit.",
           "description": "Seedit Archive rastreja contínuament les comunitats del directori mantingut de Seedit mitjançant Bitsocial Indexer, mantenint les publicacions i respostes cercables després que surtin de les pàgines actives de la comunitat. Serveix pàgines renderitzades al servidor per a enllaços duradors i impulsa la barra de cerca integrada de Seedit. Seedit Archive és un servei centralitzat de codi obert operat per Bitsocial Forge, no per Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Un arxiu de llibres, recerca, música, cinema, imatges i programari que conserven les persones que el fan servir.",
+          "description": "People's Archive és una aplicació per trobar, verificar i conservar fitxers que no s’haurien de perdre, com ara llibres, treballs de recerca, música, pel·lícules, imatges i programari. Els fitxers provenen de fonts signades que tothom pot crear i compartir. La cerca es fa al teu dispositiu i els fitxers es descarreguen per BitTorrent de qui encara els conserva. A les comunitats de Bitsocial es comenten les edicions i es comparteixen fonts. El projecte arrenca amb 1,39 milions de llibres de domini públic i es troba en una fase inicial de desenvolupament. Encara no hi ha cap aplicació web allotjada ni cap instal·lador."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "o",
     "idea": "Idea",
     "filteringBy": "Filtrant per:",
-    "removeFilter": "Elimina el filtre: {{filter}}"
+    "removeFilter": "Elimina el filtre: {{filter}}",
+    "screenshots": "Captures de pantalla"
   },
   "privacy": {
     "eyebrow": "Com gestiona bitsocial.net les dades",

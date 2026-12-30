@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Alle projecten",
     "allProjectsDescription": "Het volledige Bitsocial-ecosysteem, van gebruiksgerichte clients tot protocoltools.",
-    "linksSectionDescription": "Start de app, haal een build op of gebruik een mirror zonder de map te verlaten.",
     "searchPlaceholder": "Zoek apps, tools of tags",
     "clearSearch": "Zoekopdracht wissen",
     "clearFilters": "Filters wissen",
@@ -251,7 +250,6 @@
     "extraDownloads": "Extra versies",
     "subtitle": "Bitsocial is bedoeld om uit te groeien tot duizenden apps, tools en diensten die door iedereen gebouwd kunnen worden, niet alleen door gatekeepers goedgekeurde. Ben je een dev, dien dan je eigen app in.",
     "experimental": "Experimenteel",
-    "sectionLabel": "Projectdirectory",
     "directoryLabel": "Projectcategorieën",
     "notFoundDescription": "De app die je zoekt bestaat niet in de directory.",
     "title": "Bitsocial-projecten",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Apps",
-          "description": "Bitsocial-clients voor gebruikers die je vandaag nog kunt openen of installeren."
+          "description": "Bitsocial-apps, inclusief vroege proefversies."
         },
         "anti-spam": {
           "label": "Anti-spam",
@@ -444,16 +442,16 @@
           "description": "AskWise is een AI-antwoordbot die Bitsocial-community's zelf kunnen inschakelen. In een community die hem heeft geïnstalleerd, kan iedereen <code>@askwise</code> of <code>askwise.bso</code> vermelden in een post of reactie; de bot leest dan de thread, inclusief de afbeeldingen, en antwoordt daar met inachtneming van de regels van de community. Community's die hem niet hebben geïnstalleerd, worden genegeerd, en alleen threads waarin hij wordt vermeld, worden naar de AI-provider van de beheerder gestuurd. AskWise is een onafhankelijk project dat draait op bitsocial-cli; het wordt niet door Bitsocial gemaakt of beheerd."
         },
         "wetube": {
-          "tagline": "YouTube-alternatief in de ideefase waarin elk kanaal een Bitsocial-community is die eigendom is van de maker.",
-          "description": "WeTube is een YouTube-alternatief waarin elk kanaal een Bitsocial-community is die wordt beheerd door de sleutel van de maker, elke video redundante insluitbronnen vermeldt zodat geen enkele host hem in zijn eentje offline kan halen, en kanalen worden samengesteld via communitylijsten die op stemmen zijn gerangschikt. Met een alleen-lezen webvoorbeeld kun je door kanalen bladeren en video's peer-to-peer afspelen; uploads, weergavetellers en monetisatie zijn niet gebouwd. De volledige app hoort bij fase 5 van het Bitsocial-masterplan."
+          "tagline": "Een alternatief voor YouTube waarbij elk kanaal een Bitsocial-community is die eigendom is van de maker.",
+          "description": "Op WeTube is elk kanaal een Bitsocial-community die wordt beheerd met de sleutel van de maker. Bij elke video staan meerdere bronnen vermeld. Als een host de video verwijdert, schakelt de speler over naar de volgende bron en blijven de reacties behouden. In deze vroege preview kun je kanalen verkennen en video’s bekijken. Makers die een Bitsocial-node draaien, kunnen video’s publiceren of een kanaal importeren. Uploaden, weergaven tellen en geld verdienen zijn nog niet mogelijk."
         },
         "infinipedia": {
-          "tagline": "Encyclopedie in de ideefase waarin concurrerende redactiegroepen hun eigen versies van elk artikel publiceren.",
-          "description": "Infinipedia is een encyclopedie waarvan niemand de eigenaar is. Redactiegroepen, menselijk of met AI-ondersteuning, publiceren elk hun eigen versies van artikelen bovenop een Wikipedia-basis, elke revisie is ondertekend door de auteur, en lezers kiezen wiens versies ze vertrouwen en kunnen er twee naar keuze naast elkaar vergelijken. Er is nog niets gebouwd; de repository verzamelt het ontwerp."
+          "tagline": "De vrije encyclopedie met oneindig veel gezichtspunten.",
+          "description": "Infinipedia opent elk artikel van de Engelstalige Wikipedia. Bij meningsverschillen kun je via een menu naast de titel van perspectief wisselen. Alleen de afwijkende tekst wordt gemarkeerd, met de bijbehorende bronnen. Iedereen kan zonder account een eigen perspectief toevoegen. Een community kan de wijzigingen publiceren die haar redacteuren goedkeuren. Er wordt nooit iets op Wikipedia geplaatst. Dit is een vroege preview, dus houd rekening met hiaten en veranderingen."
         },
         "gitcommons": {
-          "tagline": "Platform voor samenwerking aan code in de ideefase dat peer-to-peer Git combineert met de sociale laag van Bitsocial.",
-          "description": "GitCommons is onderzoek naar een GitHub-alternatief dat een peer-to-peer Git-laag in de stijl van Radicle combineert met de profielen, communities, ontdekking en reputatie van Bitsocial. De discussies van elke repository zouden een Bitsocial-community zijn, ontwikkelaarsprofielen zouden Bitsocial-profielen zijn, en CI zou komen van concurrerende runnerdiensten in plaats van één verplichte aanbieder. GitCommons is een werknaam; het project is niet verbonden aan GitHub, Inc. of het Git-project."
+          "tagline": "Open een Git-project via een link, verbeter iets en stuur een ondertekende patch, allemaal in je browser.",
+          "description": "GitCommons is een alternatief voor GitHub waar geen bedrijf de leiding heeft. Je kunt openbare projecten bekijken, ze een ster geven, ondertekende patches sturen en beoordelen en meepraten op het discussieforum van een project. Dat forum is een Bitsocial-community. Het is een werkend prototype. Een repository is alleen online zolang iemand die seedt of host. Voor de gebruikelijke git push heb je een repositoryserver nodig die je zelf beheert. GitCommons is een werknaam. Het project is niet verbonden aan GitHub, Inc. of het Git-project."
         },
         "modelswarm": {
           "tagline": "Hugging Face-alternatief waarin een zwerm peers AI-modellen met open gewichten deelt.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Permanent openbaar archief en full-text zoekmachine voor Seedit-community's.",
           "description": "Seedit Archive crawlt continu de community's in de onderhouden Seedit-directory met behulp van Bitsocial Indexer, zodat berichten en reacties doorzoekbaar blijven nadat ze de actieve communitypagina's verlaten. Het levert server-gerenderde pagina's voor duurzame links en drijft de ingebouwde zoekbalk van Seedit aan. Seedit Archive is een gecentraliseerde open-sourcedienst die wordt beheerd door Bitsocial Forge, niet door Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "Een archief van boeken, onderzoek, muziek, films, afbeeldingen en software dat de gebruikers zelf in stand houden.",
+          "description": "Met People's Archive kun je bestanden vinden, controleren en bewaren die niet verloren mogen gaan, zoals boeken, onderzoek, muziek, films, afbeeldingen en software. De bestanden komen uit digitaal ondertekende bronnen die iedereen kan maken en delen. Je zoekt op je eigen apparaat en downloadt de bestanden via BitTorrent van mensen die ze nog hebben. In Bitsocial-community’s bespreken gebruikers verschillende uitgaven en delen ze bronnen. Het project begint met 1,39 miljoen boeken uit het publieke domein en staat nog aan het begin van de ontwikkeling. Er is nog geen gehoste webapp of installatieprogramma."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "of",
     "idea": "Idee",
     "filteringBy": "Gefilterd op:",
-    "removeFilter": "Filter verwijderen: {{filter}}"
+    "removeFilter": "Filter verwijderen: {{filter}}",
+    "screenshots": "Schermafbeeldingen"
   },
   "privacy": {
     "eyebrow": "Hoe bitsocial.net met gegevens omgaat",

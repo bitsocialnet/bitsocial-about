@@ -237,7 +237,6 @@
   "apps": {
     "allProjects": "Toate proiectele",
     "allProjectsDescription": "Întregul ecosistem Bitsocial, de la clienții orientați către utilizator până la instrumentele de protocol.",
-    "linksSectionDescription": "Lansează aplicația, descarcă un build sau folosește o oglindă fără să părăsești directorul.",
     "searchPlaceholder": "Caută aplicații, instrumente sau etichete",
     "clearSearch": "Șterge căutarea",
     "clearFilters": "Șterge filtrele",
@@ -251,7 +250,6 @@
     "extraDownloads": "Builduri suplimentare",
     "subtitle": "Bitsocial este conceput să crească până la mii de aplicații, instrumente și servicii construite de oricine, nu doar cele aprobate de paznicii porții. Dacă ești dev, trimite-ți propria aplicație.",
     "experimental": "În testare",
-    "sectionLabel": "Director de proiecte",
     "directoryLabel": "Categorii de proiecte",
     "notFoundDescription": "Aplicația pe care o cauți nu există în director.",
     "title": "Proiecte Bitsocial",
@@ -265,7 +263,7 @@
       "categories": {
         "apps": {
           "label": "Aplicații",
-          "description": "Clienți Bitsocial destinați utilizatorilor, pe care îi poți deschide sau instala astăzi."
+          "description": "Aplicații Bitsocial, inclusiv versiuni preliminare."
         },
         "anti-spam": {
           "label": "Anti-spam",
@@ -444,16 +442,16 @@
           "description": "AskWise este un bot de răspunsuri AI pe care comunitățile Bitsocial îl activează din proprie alegere. Într-o comunitate care l-a instalat, oricine poate menționa <code>@askwise</code> sau <code>askwise.bso</code> într-o postare sau într-un răspuns, iar botul citește firul, inclusiv imaginile, și răspunde acolo respectând regulile comunității. Comunitățile care nu l-au instalat sunt ignorate și doar firele care îl menționează sunt trimise furnizorului de AI al operatorului. AskWise este un proiect independent care rulează pe bitsocial-cli; nu este creat și nici operat de Bitsocial."
         },
         "wetube": {
-          "tagline": "Alternativă la YouTube în stadiu de idee, în care fiecare canal este o comunitate Bitsocial deținută de creatorul său.",
-          "description": "WeTube este o alternativă la YouTube în care fiecare canal este o comunitate Bitsocial controlată de cheia creatorului său, fiecare videoclip listează surse de încorporare redundante, astfel încât niciun host să nu îl poată elimina singur, iar canalele sunt selectate prin liste de comunități ordonate după voturi. O previzualizare web doar pentru citire permite răsfoirea canalelor și redă videoclipuri peer-to-peer; încărcările, numărul de vizualizări și monetizarea nu au fost dezvoltate. Aplicația completă aparține Fazei 5 din Master Plan-ul Bitsocial."
+          "tagline": "O alternativă la YouTube în care fiecare canal este o comunitate Bitsocial deținută de creatorul său.",
+          "description": "Pe WeTube, fiecare canal este o comunitate Bitsocial controlată prin cheia creatorului său. Fiecare videoclip are mai multe surse. Dacă o gazdă îl elimină, playerul trece la sursa următoare, iar comentariile se păstrează. În această versiune preliminară poți explora canale și viziona videoclipuri. Creatorii care rulează un nod Bitsocial pot publica videoclipuri sau importa un canal. Încărcarea fișierelor, numărarea vizualizărilor și monetizarea nu sunt încă disponibile."
         },
         "infinipedia": {
-          "tagline": "Enciclopedie în stadiu de idee, în care grupuri editoriale concurente își publică propriile versiuni ale fiecărui articol.",
-          "description": "Infinipedia este o enciclopedie pe care nimeni nu o deține. Grupuri editoriale, umane sau asistate de AI, publică fiecare propriile versiuni ale articolelor pornind de la o bază Wikipedia, fiecare revizie este semnată de autorul ei, iar cititorii aleg în versiunile cui au încredere și pot compara oricare două una lângă alta. Încă nu s-a construit nimic; repository-ul adună designul."
+          "tagline": "Enciclopedia liberă cu o infinitate de puncte de vedere.",
+          "description": "Infinipedia deschide orice articol de pe Wikipedia în limba engleză. Când există opinii diferite, un meniu de lângă titlu îți permite să schimbi punctul de vedere și evidențiază doar textul care diferă, împreună cu sursele sale. Oricine își poate adăuga perspectiva fără un cont, iar o comunitate poate publica modificările aprobate de editorii săi. Nu se publică niciodată nimic pe Wikipedia. Este o primă versiune preliminară, așa că te poți aștepta la lacune și schimbări."
         },
         "gitcommons": {
-          "tagline": "Platformă de colaborare pe cod în stadiu de idee, care combină Git peer-to-peer cu stratul social al Bitsocial.",
-          "description": "GitCommons este o cercetare privind o alternativă la GitHub care combină un strat Git peer-to-peer în stilul Radicle cu profilurile, comunitățile, descoperirea și reputația Bitsocial. Discuțiile fiecărui depozit ar fi o comunitate Bitsocial, profilurile dezvoltatorilor ar fi profiluri Bitsocial, iar CI-ul ar veni de la servicii de runner concurente în locul unui singur furnizor obligatoriu. GitCommons este un nume provizoriu; proiectul nu este afiliat cu GitHub, Inc. sau cu proiectul Git."
+          "tagline": "Deschide un proiect Git dintr-un link, fă o corectură și trimite un patch semnat, totul din browser.",
+          "description": "GitCommons este o alternativă la GitHub pe care nu o controlează nicio companie. Poți consulta proiecte publice, le poți marca cu o stea, poți trimite și verifica patch-uri semnate și te poți alătura forumului de discuții al unui proiect, care este o comunitate Bitsocial. Este un prototip funcțional. Un depozit este online doar cât timp cineva îl distribuie ca seed sau îl găzduiește. Comanda obișnuită git push necesită un server pentru depozite pe care îl administrezi chiar tu. GitCommons este un nume provizoriu. Proiectul nu este afiliat companiei GitHub, Inc. sau proiectului Git."
         },
         "modelswarm": {
           "tagline": "Alternativă la Hugging Face în care un roi de peeri partajează modele AI cu ponderi deschise.",
@@ -538,6 +536,10 @@
         "seeditarchive": {
           "tagline": "Arhivă publică permanentă și motor de căutare full-text pentru comunitățile Seedit.",
           "description": "Seedit Archive indexează continuu comunitățile din directorul întreținut Seedit folosind Bitsocial Indexer, păstrând postările și răspunsurile ușor de căutat după ce părăsesc paginile active ale comunității. Servește pagini randate pe server pentru linkuri durabile și alimentează bara de căutare integrată din Seedit. Seedit Archive este un serviciu centralizat open-source operat de Bitsocial Forge, nu de Bitsocial."
+        },
+        "peoples-archive": {
+          "tagline": "O arhivă de cărți, cercetări, muzică, filme, imagini și software, păstrată de cei care o folosesc.",
+          "description": "People's Archive este o aplicație pentru găsirea, verificarea și păstrarea fișierelor care nu ar trebui să se piardă, de la cărți și lucrări de cercetare la muzică, filme, imagini și software. Fișierele provin din surse semnate digital, pe care oricine le poate crea și distribui. Căutarea se face pe dispozitivul tău, iar fișierele se descarcă prin BitTorrent de la cei care încă le au. În comunitățile Bitsocial, oamenii discută despre ediții și fac schimb de surse. Proiectul pornește cu 1,39 milioane de cărți din domeniul public și se află la începutul dezvoltării. Nu există încă o aplicație web găzduită sau un program de instalare."
         }
       }
     },
@@ -556,7 +558,8 @@
     "or": "sau",
     "idea": "Idee",
     "filteringBy": "Filtrare după:",
-    "removeFilter": "Elimină filtrul: {{filter}}"
+    "removeFilter": "Elimină filtrul: {{filter}}",
+    "screenshots": "Capturi de ecran"
   },
   "privacy": {
     "eyebrow": "Cum gestionează bitsocial.net datele",
