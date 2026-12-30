@@ -11,7 +11,7 @@
       "crypto": "dove utenti e comunità sono proprietà crittografica."
     },
     "namesCta": "I nomi .bso sono ora in vendita",
-    "title": "Un livello sociale che non è di nessuno."
+    "title": "Un social network che non appartiene a nessuno."
   },
   "nav": {
     "apps": "App",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problema",
     "title": "Lo strato sociale del web ha un proprietario.",
-    "supporting": "Non è una cospirazione, è un'architettura. Ogni grande piattaforma di social media è un database privato su server privati, e i mezzi di sussistenza, i commerci e le comunità ora vivono in essa, così le decisioni prese all'interno di una manciata di aziende arrivano direttamente nel mondo fisico. Questo progetto ha tre conseguenze, indipendentemente da chi lo gestisce.",
+    "supporting": "Sulla maggior parte dei social network, un’unica azienda controlla il tuo account, gestisce i server e decide le regole.",
     "items": {
       "rented-identity": {
         "title": "La tua identità è affittata.",
@@ -227,8 +227,9 @@
       "trySeedit": "Prova Seedit",
       "buildYourOwn": "Costruisci il tuo"
     },
-    "subtitle": "Bitsocial è un'unica rete, non un'unica app. Ogni fase vi aggiunge un nuovo tipo di app, così ogni app parte dagli utenti e dalle comunità portati da quelle precedenti. Gestisci la tua comunità inarrestabile, crea la tua app o avvia un'attività su Bitsocial. La marea sale con ogni costruttore.",
-    "sectionLabel": "Piano generale"
+    "subtitle": "Bitsocial è un'unica rete, non un'unica app. Ogni fase vi aggiunge un nuovo tipo di app, così ogni app parte dagli utenti e dalle comunità portati da quelle precedenti. Gestisci la tua comunità inarrestabile, crea la tua app o avvia un'attività su Bitsocial.",
+    "sectionLabel": "Piano generale",
+    "tide": "La marea sale con ogni persona che contribuisce."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} è ancora in costruzione. Sei stato reindirizzato alla pagina principale.",
@@ -847,23 +848,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innovatori",
-        "reason": "I tester, gli sviluppatori e i costruttori di protocolli dimostrano che le app funzionano, ottenendo al tempo stesso visibilità anticipata grazie all'essere i primi."
+        "reason": "Per sviluppare su una rete che non appartiene a nessuno."
       },
       "earlyAdopters": {
         "label": "primi utilizzatori",
-        "reason": "Le comunità arrivano quando una portata senza admin permette loro di tenere il proprio pubblico anche dopo il prossimo ban."
+        "reason": "Per tenersi il proprio pubblico anche dopo il prossimo ban."
       },
       "earlyMajority": {
         "label": "Maggioranza iniziale",
-        "reason": "Creator e operator seguono quando la monetizzazione rende una community degna di essere costruita attorno ad essa."
+        "reason": "Per guadagnare grazie alla comunità che hanno creato."
       },
       "lateMajority": {
         "label": "Maggioranza tardiva",
-        "reason": "Gli utenti comuni si fidano della rete quando la sua affidabilità dimostra che funziona ogni giorno."
+        "reason": "Perché funziona ogni giorno."
       },
       "laggards": {
         "label": "Adottanti tardivi",
-        "reason": "Si uniscono quando la loro gente è già lì e cambiare smette di sembrare rischioso."
+        "reason": "Perché i loro amici sono già qui."
       }
     }
   },

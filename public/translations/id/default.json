@@ -11,7 +11,7 @@
       "crypto": "di mana pengguna dan komunitas adalah properti kriptografis."
     },
     "namesCta": "Nama .bso kini tersedia untuk dibeli",
-    "title": "Lapisan sosial yang tak dimiliki siapa pun."
+    "title": "Jejaring sosial yang tidak dimiliki siapa pun."
   },
   "nav": {
     "apps": "Aplikasi",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Masalah",
     "title": "Lapisan sosial web memiliki pemilik.",
-    "supporting": "Ini bukan konspirasi, ini adalah arsitektur. Setiap platform media sosial utama adalah basis data pribadi di server pribadi, dan mata pencaharian, bisnis, dan komunitas sekarang tinggal di dalamnya, sehingga keputusan yang dibuat dalam segelintir perusahaan mencapai langsung ke dunia fisik. Desain ini memiliki tiga konsekuensi, terlepas dari siapa yang menjalankannya.",
+    "supporting": "Di sebagian besar jejaring sosial, satu perusahaan mengendalikan akunmu, mengelola server, dan menetapkan aturan.",
     "items": {
       "rented-identity": {
         "title": "Identitasmu disewa.",
@@ -227,8 +227,9 @@
       "trySeedit": "Coba Seedit",
       "buildYourOwn": "Bangun milik Anda sendiri"
     },
-    "subtitle": "Bitsocial adalah satu jaringan, bukan satu aplikasi. Setiap fase menambahkan jenis aplikasi baru ke dalamnya, sehingga setiap aplikasi dimulai dengan pengguna dan komunitas yang dibawa oleh aplikasi-aplikasi sebelumnya. Jalankan komunitas Anda sendiri yang tak terhentikan, bangun aplikasi Anda sendiri, atau mulai bisnis di atas Bitsocial. Gelombang pasang meningkat seiring dengan setiap pembangun.",
-    "sectionLabel": "Rencana Induk"
+    "subtitle": "Bitsocial adalah satu jaringan, bukan satu aplikasi. Setiap fase menambahkan jenis aplikasi baru ke dalamnya, sehingga setiap aplikasi dimulai dengan pengguna dan komunitas yang dibawa oleh aplikasi-aplikasi sebelumnya. Jalankan komunitas Anda sendiri yang tak terhentikan, bangun aplikasi Anda sendiri, atau mulai bisnis di atas Bitsocial.",
+    "sectionLabel": "Rencana Induk",
+    "tide": "Setiap kali ada yang ikut membangun, air pasang makin tinggi."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} masih dalam pengembangan. Anda telah dialihkan ke halaman utama.",
@@ -829,23 +830,23 @@
     "cohorts": {
       "innovators": {
         "label": "Inovator",
-        "reason": "Para tester, developer, dan pembangun protokol membuktikan aplikasi sambil meraih visibilitas lebih awal karena jadi yang pertama."
+        "reason": "Untuk berkarya di jaringan yang tidak dimiliki siapa pun."
       },
       "earlyAdopters": {
         "label": "pengguna awal",
-        "reason": "Komunitas hadir ketika jangkauan tanpa admin memungkinkan mereka mempertahankan audiensnya melewati pemblokiran berikutnya."
+        "reason": "Agar tidak kehilangan audiens meski diblokir lagi."
       },
       "earlyMajority": {
         "label": "Mayoritas awal",
-        "reason": "Para kreator dan operator akan ikut ketika monetisasi membuat sebuah komunitas layak dibangun di sekitarnya."
+        "reason": "Untuk memperoleh penghasilan dari komunitas yang mereka bangun."
       },
       "lateMajority": {
         "label": "Mayoritas lambat",
-        "reason": "Pengguna umum mempercayai jaringan ketika keandalannya membuktikan bahwa jaringan itu berjalan setiap hari."
+        "reason": "Karena bisa diandalkan setiap hari."
       },
       "laggards": {
         "label": "Pengadopsi akhir",
-        "reason": "Mereka baru bergabung saat orang-orang mereka sudah ada di sana dan berpindah tak lagi terasa berisiko."
+        "reason": "Karena teman-teman mereka sudah ada di sini."
       }
     }
   },

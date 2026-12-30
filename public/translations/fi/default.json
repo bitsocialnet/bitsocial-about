@@ -11,7 +11,7 @@
       "crypto": "jossa käyttäjät ja yhteisöt ovat kryptografista omaisuutta."
     },
     "namesCta": ".bso-nimet ovat nyt ostettavissa",
-    "title": "Sosiaalinen kerros, jota kukaan ei omista."
+    "title": "Sosiaalinen verkosto, jota kukaan ei omista."
   },
   "nav": {
     "apps": "Sovellukset",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Ongelma",
     "title": "Webin sosiaalisella kerroksella on omistaja.",
-    "supporting": "Se ei ole salaliitto, se on arkkitehtuuri. Jokainen pääasiallinen sosiaalisen median alusta on yksityinen tietokanta yksityisillä palvelimilla, ja toimeentulo, liiketoiminta ja yhteisöt asuvat nyt siinä, joten kourallisen yrityksen tekemät päätökset vaikuttavat suoraan fyysiseen maailmaan. Tämä rakenne johtaa kolmeen seuraukseen riippumatta siitä, kuka sitä hallinnoi.",
+    "supporting": "Useimmissa sosiaalisissa verkostoissa yksi yritys hallitsee tiliäsi, ylläpitää palvelimia ja määrää säännöt.",
     "items": {
       "rented-identity": {
         "title": "Identiteettisi on vuokrattu.",
@@ -227,8 +227,9 @@
       "trySeedit": "Kokeile Seedit:ta",
       "buildYourOwn": "Rakenna omasi"
     },
-    "subtitle": "Bitsocial on yksi verkko, ei yksi sovellus. Jokainen vaihe tuo siihen uudenlaisen sovelluksen, joten jokainen sovellus aloittaa niillä käyttäjillä ja yhteisöillä, jotka aiemmat sovellukset toivat mukanaan. Pyöritä omaa pysäyttämätöntä yhteisöäsi, rakenna oma sovelluksesi tai perusta yritys Bitsocialin päälle. Vuorovesi nousee jokaisen rakentajan mukana.",
-    "sectionLabel": "Yleissuunnitelma"
+    "subtitle": "Bitsocial on yksi verkko, ei yksi sovellus. Jokainen vaihe tuo siihen uudenlaisen sovelluksen, joten jokainen sovellus aloittaa niillä käyttäjillä ja yhteisöillä, jotka aiemmat sovellukset toivat mukanaan. Pyöritä omaa pysäyttämätöntä yhteisöäsi, rakenna oma sovelluksesi tai perusta yritys Bitsocialin päälle.",
+    "sectionLabel": "Yleissuunnitelma",
+    "tide": "Jokainen uusi rakentaja nostaa vedenpintaa."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} on vielä rakenteilla. Sinut on ohjattu etusivulle.",
@@ -838,23 +839,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innovoijat",
-        "reason": "Testaajat, kehittäjät ja protokollarakentajat todistavat sovellusten toimivuuden ja saavat samalla varhaista näkyvyyttä, kun he ovat ensimmäisten joukossa."
+        "reason": "Jotta he voivat rakentaa sovelluksia verkkoon, jota kukaan ei omista."
       },
       "earlyAdopters": {
         "label": "varhaiset käyttäjät",
-        "reason": "Yhteisöt saapuvat silloin, kun ylläpitäjätön tavoittavuus antaa niiden pitää yleisönsä seuraavaan kieltoon asti."
+        "reason": "Jotta he eivät menetä yleisöään seuraavankaan käyttökiellon takia."
       },
       "earlyMajority": {
         "label": "Varhainen enemmistö",
-        "reason": "Tekijät ja ylläpitäjät seuraavat perässä, kun ansainta tekee yhteisöstä rakentamisen arvoisen."
+        "reason": "Jotta he voivat ansaita rahaa luomansa yhteisön avulla."
       },
       "lateMajority": {
         "label": "Myöhäinen enemmistö",
-        "reason": "Tavalliset käyttäjät luottavat verkkoon, kun sen luotettavuus osoittaa, että se toimii joka päivä."
+        "reason": "Koska se toimii joka päivä."
       },
       "laggards": {
         "label": "Myöhäiset omaksujat",
-        "reason": "He liittyvät mukaan silloin, kun heidän omat ihmisensä ovat jo siellä ja vaihtaminen ei enää tunnu riskiltä."
+        "reason": "Koska heidän ystävänsä ovat jo täällä."
       }
     }
   },

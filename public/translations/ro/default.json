@@ -11,7 +11,7 @@
       "crypto": "în care utilizatorii și comunitățile sunt proprietate criptografică."
     },
     "namesCta": "Numele .bso pot fi cumpărate acum",
-    "title": "Un strat social care nu aparține nimănui."
+    "title": "O rețea socială care nu aparține nimănui."
   },
   "nav": {
     "apps": "Aplicații",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problema",
     "title": "Stratul social al internetului are proprietar.",
-    "supporting": "Nu este o conspirație, este arhitectură. Fiecare platformă majora de rețele sociale este o bază de date privată pe servere private, iar mijloace de trai, afaceri și comunități trăiesc acum în ea, deci deciziile luate în cadrul unui pumn de companii ajung direct în lumea fizică. Acest design are trei consecințe, indiferent cine o conduce.",
+    "supporting": "Pe majoritatea rețelelor sociale, o singură companie îți controlează contul, administrează serverele și stabilește regulile.",
     "items": {
       "rented-identity": {
         "title": "Identitatea ta este închiriată.",
@@ -227,8 +227,9 @@
       "trySeedit": "Încercați Seedit",
       "buildYourOwn": "Construiește-ți propriul tău"
     },
-    "subtitle": "Bitsocial este o singură rețea, nu o singură aplicație. Fiecare fază îi adaugă un nou tip de aplicație, astfel încât fiecare aplicație pornește cu utilizatorii și comunitățile aduse de cele dinainte. Condu-ți propria comunitate de neoprit, construiește-ți propria aplicație sau pornește o afacere pe Bitsocial. Valul crește cu fiecare constructor.",
-    "sectionLabel": "Master Plan"
+    "subtitle": "Bitsocial este o singură rețea, nu o singură aplicație. Fiecare fază îi adaugă un nou tip de aplicație, astfel încât fiecare aplicație pornește cu utilizatorii și comunitățile aduse de cele dinainte. Condu-ți propria comunitate de neoprit, construiește-ți propria aplicație sau pornește o afacere pe Bitsocial.",
+    "sectionLabel": "Master Plan",
+    "tide": "Mareea crește cu fiecare om care contribuie."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} este încă în construcție. Ai fost redirecționat către pagina principală.",
@@ -847,23 +848,23 @@
     "cohorts": {
       "innovators": {
         "label": "Inovatori",
-        "reason": "Testerii, dezvoltatorii și constructorii de protocoale dovedesc că aplicațiile funcționează, în timp ce câștigă vizibilitate timpurie fiind primii."
+        "reason": "Pentru a construi pe o rețea care nu aparține nimănui."
       },
       "earlyAdopters": {
         "label": "utilizatori timpurii",
-        "reason": "Comunitățile apar când acoperirea fără administrator le permite să-și păstreze publicul și după următoarea interdicție."
+        "reason": "Pentru a-și păstra publicul chiar și după următoarea suspendare."
       },
       "earlyMajority": {
         "label": "Majoritatea timpurie",
-        "reason": "Creatorii și operatorii urmează atunci când monetizarea face ca o comunitate să merite să fie construită în jurul ei."
+        "reason": "Pentru a câștiga bani din comunitatea pe care au construit-o."
       },
       "lateMajority": {
         "label": "Majoritatea târzie",
-        "reason": "Utilizatorii obișnuiți au încredere în rețea atunci când fiabilitatea ei arată că funcționează în fiecare zi."
+        "reason": "Pentru că funcționează în fiecare zi."
       },
       "laggards": {
         "label": "Adoptatori târzii",
-        "reason": "Se alătură când oamenii lor sunt deja acolo și schimbarea nu mai pare riscantă."
+        "reason": "Pentru că prietenii lor sunt deja aici."
       }
     }
   },

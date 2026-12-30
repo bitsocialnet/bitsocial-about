@@ -180,7 +180,7 @@ function HeroFallbackPicture({
         src={desktopPng}
         alt=""
         aria-hidden="true"
-        className="mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-16 object-contain object-bottom sm:translate-y-0"
+        className="mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-11 object-contain object-bottom sm:translate-y-0"
         // The other theme's picture is display:none; lazy loading keeps the browser from
         // downloading it until a theme switch shows it.
         loading={isActiveTheme ? "eager" : "lazy"}
@@ -330,11 +330,11 @@ export default function Hero() {
     <section className="relative flex min-h-[min(100svh,58rem)] flex-col items-center justify-start overflow-x-clip px-[var(--space-page-inline)] pt-[var(--space-hero-top)] md:min-h-[min(100svh,60rem)]">
       <m.div
         initial={copyEntranceInitial}
-        animate={{ opacity: 1, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.6 }}
         className="relative z-10 mb-[var(--space-hero-stack-gap)] max-w-full text-center [overflow-wrap:anywhere]"
       >
-        <div className="mb-[var(--space-hero-stack-gap)] flex justify-center">
+        <div className="mb-5 flex justify-center sm:mb-6">
           <a
             href={CHAIN_NAMES_URL}
             target="_blank"
@@ -352,7 +352,7 @@ export default function Hero() {
             />
           </a>
         </div>
-        <h1 className="hero-title mx-auto mb-5 text-balance font-display font-semibold text-headline">
+        <h1 className="hero-title mx-auto mb-4 text-balance font-display font-semibold text-headline">
           {t("hero.title")}
         </h1>
         <p
@@ -414,7 +414,7 @@ export default function Hero() {
 
       <m.div
         initial={copyEntranceInitial}
-        animate={{ opacity: 1, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.6 }}
         className="relative z-40 flex max-w-full flex-wrap justify-center gap-3 [overflow-wrap:anywhere] sm:gap-4 max-sm:[&>a]:px-5"
       >

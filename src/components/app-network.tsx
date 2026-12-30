@@ -49,53 +49,123 @@ const clients = [
       </g>
     ),
   },
+  {
+    name: "WeTube",
+    slug: "wetube",
+    preview: (
+      <>
+        <rect x="13" y="26" width="82" height="32" rx="4" fill={tint} stroke={edge} />
+        <path d="M49 34l13 8-13 8z" fill={signal} stroke={signal} />
+        <path d="M14 65h80" stroke={edge} strokeWidth="3" />
+        <path d="M14 65h32" stroke={signal} strokeWidth="3" />
+        <circle cx="46" cy="65" r="3" fill={signal} stroke="none" />
+      </>
+    ),
+  },
+  {
+    name: "Infinipedia",
+    slug: "infinipedia",
+    preview: (
+      <>
+        <path
+          d="M14 29q20-5 40 2 20-7 40-2v34q-20-5-40 2-20-7-40-2zM54 31v34"
+          fill={tint}
+          stroke={signal}
+        />
+        <path d="M23 37h15m25 14h21" stroke={signal} strokeWidth="3" />
+        <path d="M23 45h22m-22 7h17M63 37h22m-22 7h17" stroke={line} strokeWidth="2" />
+      </>
+    ),
+  },
+  {
+    name: "GitCommons",
+    slug: "gitcommons",
+    preview: (
+      <g strokeWidth="2">
+        <path d="M22 30v34" stroke={line} />
+        <path d="M22 58q0-12 12-12t12-12" stroke={signal} />
+        <Peer x={22} y={31} r={5} />
+        <Peer x={22} y={62} r={5} />
+        <Peer x={46} y={33} r={5} />
+        <path d="M60 33h32m-32 21h32m-32 8h20" stroke={line} />
+        <path d="M60 41h19" stroke={signal} />
+      </g>
+    ),
+  },
 ];
 
 export default function AppNetwork() {
   return (
-    <div className="concept-figure mx-auto max-w-lg">
-      <div className="grid grid-cols-3">
-        {clients.map(({ name, slug, preview }) => (
-          <Link
-            key={slug}
-            to={`/projects/${slug}`}
-            className="focus-ring-app group mx-auto flex w-5/6 max-w-32 flex-col items-center gap-2 rounded-xl py-1 hover:[--frame:var(--signal)] focus-visible:[--frame:var(--signal)]"
+    <div className="concept-figure mx-auto grid max-w-lg grid-cols-3 gap-y-1 md:max-w-5xl md:grid-cols-6">
+      {clients.map(({ name, slug, preview }) => (
+        <Link
+          key={slug}
+          to={`/projects/${slug}`}
+          className="focus-ring-app group flex flex-col items-center gap-2 rounded-xl py-1 hover:[--frame:var(--signal)] focus-visible:[--frame:var(--signal)]"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 112 80"
+            className="w-5/6 max-w-32"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.6"
           >
-            <svg
+            <Browser x={2} y={2} w={108} h={76}>
+              {preview}
+            </Browser>
+          </svg>
+          <span className="flex items-center gap-1 font-display text-xs font-semibold group-hover:underline group-focus-visible:underline underline-offset-4 min-[400px]:text-sm lg:text-base">
+            {name}
+            <ArrowRight
               aria-hidden="true"
-              viewBox="0 0 112 80"
-              className="w-full"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.6"
-            >
-              <Browser x={2} y={2} w={108} h={76}>
-                {preview}
-              </Browser>
-            </svg>
-            <span className="flex items-center gap-1 font-display text-sm font-semibold group-hover:underline group-focus-visible:underline underline-offset-4 sm:text-base">
-              {name}
-              <ArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
-            </span>
-          </Link>
-        ))}
-      </div>
+              className="hidden size-3.5 min-[400px]:block rtl:rotate-180"
+            />
+          </span>
+        </Link>
+      ))}
+      {/* On phones the network sits between the two rows of apps. */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 480 78"
-        className="mt-1 w-full"
+        viewBox="0 0 480 92"
+        className="col-span-full row-start-2 w-full md:hidden"
         fill="none"
         stroke={signal}
         strokeWidth="1.6"
       >
-        <path d="M80 0V28H400V0M240 0V28M80 28L160 64H320L400 28M160 64L240 28L320 64" />
+        <path d="M80 0V92M240 0V92M400 0V92M80 24H400L240 68 80 24M80 68H400L240 24 80 68" />
         {[80, 240, 400].map((x) => (
-          <Peer key={x} x={x} y={28} />
+          <g key={x}>
+            <Peer x={x} y={24} />
+            <Peer x={x} y={68} />
+          </g>
         ))}
-        <Peer x={160} y={64} />
-        <Peer x={320} y={64} />
+        <Peer x={160} y={46} />
+        <Peer x={320} y={46} />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 960 78"
+        className="col-span-full hidden w-full md:block"
+        fill="none"
+        stroke={signal}
+        strokeWidth="1.6"
+      >
+        <path d="M80 28H880M160 64H800" />
+        {clients.map(({ slug }, i) => (
+          <g key={slug} transform={`translate(${80 + 160 * i} 0)`}>
+            <path d="M0 0V28" />
+            {i < clients.length - 1 && (
+              <>
+                <path d="M0 28L80 64 160 28" />
+                <Peer x={80} y={64} />
+              </>
+            )}
+            <Peer x={0} y={28} />
+          </g>
+        ))}
       </svg>
     </div>
   );

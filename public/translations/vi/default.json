@@ -11,7 +11,7 @@
       "crypto": "nơi người dùng và cộng đồng là tài sản mã hóa."
     },
     "namesCta": "Tên .bso hiện đã mở bán",
-    "title": "Một tầng xã hội không thuộc về ai."
+    "title": "Một mạng xã hội không thuộc về ai."
   },
   "nav": {
     "apps": "Ứng dụng",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Vấn Đề",
     "title": "Lớp xã hội của web có chủ nhân.",
-    "supporting": "Đây không phải là âm mưu, đây là kiến trúc. Mỗi nền tảng phương tiện xã hội lớn là một cơ sở dữ liệu riêng trên các máy chủ riêng tư, và sinh kế, kinh doanh và cộng đồng hiện sống trong đó, vì vậy những quyết định được đưa ra bên trong một nhóm công ty nhỏ sẽ trực tiếp ảnh hưởng đến thế giới vật chất. Thiết kế này có ba hệ quả, bất kể ai quản lý nó.",
+    "supporting": "Trên hầu hết các mạng xã hội, một công ty duy nhất kiểm soát tài khoản của bạn, vận hành máy chủ và đặt ra các quy tắc.",
     "items": {
       "rented-identity": {
         "title": "Danh tính của bạn được cho thuê.",
@@ -227,8 +227,9 @@
       "trySeedit": "Hãy thử Seedit",
       "buildYourOwn": "Xây dựng của riêng bạn"
     },
-    "subtitle": "Bitsocial là một mạng lưới, không phải một ứng dụng. Mỗi giai đoạn bổ sung một loại ứng dụng mới vào mạng lưới đó, nên mọi ứng dụng đều khởi đầu với những người dùng và cộng đồng mà các ứng dụng trước đã mang về. Hãy điều hành cộng đồng không thể ngăn cản của riêng bạn, xây dựng ứng dụng của riêng bạn hoặc khởi nghiệp trên nền Bitsocial. Thủy triều dâng cao với mỗi người xây dựng.",
-    "sectionLabel": "Kế hoạch tổng thể"
+    "subtitle": "Bitsocial là một mạng lưới, không phải một ứng dụng. Mỗi giai đoạn bổ sung một loại ứng dụng mới vào mạng lưới đó, nên mọi ứng dụng đều khởi đầu với những người dùng và cộng đồng mà các ứng dụng trước đã mang về. Hãy điều hành cộng đồng không thể ngăn cản của riêng bạn, xây dựng ứng dụng của riêng bạn hoặc khởi nghiệp trên nền Bitsocial.",
+    "sectionLabel": "Kế hoạch tổng thể",
+    "tide": "Mỗi người góp sức xây dựng lại khiến thủy triều dâng cao hơn."
   },
   "home": {
     "dismissDevOnlyRouteNotice": "Đóng thông báo",
@@ -829,23 +830,23 @@
     "cohorts": {
       "innovators": {
         "label": "Những người đổi mới",
-        "reason": "Các tester, developer và nhà xây dựng giao thức chứng minh ứng dụng hoạt động, đồng thời có được độ hiển thị sớm nhờ đi đầu."
+        "reason": "Để xây dựng ứng dụng trên một mạng không thuộc về ai."
       },
       "earlyAdopters": {
         "label": "người dùng tiên phong",
-        "reason": "Cộng đồng xuất hiện khi khả năng tiếp cận không cần quản trị viên giúp họ giữ được khán giả của mình qua lệnh cấm tiếp theo."
+        "reason": "Để không mất người theo dõi ngay cả khi bị cấm lần nữa."
       },
       "earlyMajority": {
         "label": "Đa số sớm",
-        "reason": "Nhà sáng tạo và người vận hành sẽ đi theo khi việc kiếm tiền khiến một cộng đồng đáng để xây dựng xoay quanh nó."
+        "reason": "Để có thu nhập từ cộng đồng họ đã xây dựng."
       },
       "lateMajority": {
         "label": "Đa số muộn",
-        "reason": "Người dùng đại chúng tin tưởng vào mạng lưới khi độ tin cậy của nó chứng minh rằng nó hoạt động mỗi ngày."
+        "reason": "Vì ngày nào cũng dùng được."
       },
       "laggards": {
         "label": "Những người áp dụng muộn",
-        "reason": "Họ tham gia khi nhóm của họ đã ở đó sẵn và việc chuyển sang không còn thấy mạo hiểm nữa."
+        "reason": "Vì bạn bè họ đã ở đây rồi."
       }
     }
   },

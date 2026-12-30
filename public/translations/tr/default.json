@@ -11,7 +11,7 @@
       "crypto": "kullanıcılar ve topluluklar kriptografik mülkiyettir."
     },
     "namesCta": ".bso adları artık satın alınabilir",
-    "title": "Kimsenin sahibi olmadığı bir sosyal katman."
+    "title": "Kimseye ait olmayan bir sosyal ağ."
   },
   "nav": {
     "apps": "Uygulamalar",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Sorun",
     "title": "Web'in sosyal katmanının bir sahibi var.",
-    "supporting": "Bu bir komplo değil, mimaridir. Her büyük sosyal medya platformu özel sunucularda özel bir veri tabanıdır ve geçim kaynakları, işletmeler ve topluluklar şu anda burada yaşamaktadır, bu nedenle bir avuç şirket tarafından alınan kararlar doğrudan fiziksel dünyaya ulaşmaktadır. Bu tasarımın kim tarafından yönetilirse yönetilsin üç sonucu vardır.",
+    "supporting": "Çoğu sosyal ağda tek bir şirket hesabınızı kontrol eder, sunucuları işletir ve kuralları belirler.",
     "items": {
       "rented-identity": {
         "title": "Kimliğin kiraya verilmiş.",
@@ -227,8 +227,9 @@
       "trySeedit": "Seedit'yu deneyin",
       "buildYourOwn": "Kendinizinkini oluşturun"
     },
-    "subtitle": "Bitsocial tek bir uygulama değil, tek bir ağdır. Her aşama ağa yeni bir uygulama türü ekler; böylece her uygulama, öncekilerin getirdiği kullanıcılar ve topluluklarla başlar. Kendi durdurulamaz topluluğunuzu yönetin, kendi uygulamanızı geliştirin veya Bitsocial üzerinde bir iş kurun. Her inşaatçıyla birlikte dalga yükseliyor.",
-    "sectionLabel": "Master Planı"
+    "subtitle": "Bitsocial tek bir uygulama değil, tek bir ağdır. Her aşama ağa yeni bir uygulama türü ekler; böylece her uygulama, öncekilerin getirdiği kullanıcılar ve topluluklarla başlar. Kendi durdurulamaz topluluğunuzu yönetin, kendi uygulamanızı geliştirin veya Bitsocial üzerinde bir iş kurun.",
+    "sectionLabel": "Master Planı",
+    "tide": "Aramıza katılan her yeni geliştiriciyle sular biraz daha yükseliyor."
   },
   "home": {
     "dismissDevOnlyRouteNotice": "Bildirimi kapat",
@@ -838,23 +839,23 @@
     "cohorts": {
       "innovators": {
         "label": "Yenilikçiler",
-        "reason": "Testçiler, geliştiriciler ve protokol oluşturucular, uygulamaların işe yaradığını kanıtlarken ilk hareket edenler olmanın sağladığı erken görünürlükten de yararlanır."
+        "reason": "Kimseye ait olmayan bir ağ üzerinde uygulama geliştirmek için."
       },
       "earlyAdopters": {
         "label": "erken benimseyenler",
-        "reason": "Topluluklar, adminsiz erişim onlara bir sonraki ban sonrasında da kitlelerini koruma imkânı verdiğinde ortaya çıkar."
+        "reason": "Bir kez daha engellenseler bile kitlelerini korumak için."
       },
       "earlyMajority": {
         "label": "Erken çoğunluk",
-        "reason": "Para kazanma, bir topluluğu etrafında inşa etmeye değer hale getirdiğinde içerik üreticileri ve yöneticiler de peşinden gelir."
+        "reason": "Kurdukları topluluktan gelir elde etmek için."
       },
       "lateMajority": {
         "label": "Geç çoğunluk",
-        "reason": "Sıradan kullanıcılar, ağın her gün sorunsuz çalıştığını güvenilirliği kanıtladığında ona güvenir."
+        "reason": "Çünkü her gün çalışıyor."
       },
       "laggards": {
         "label": "Geç benimseyenler",
-        "reason": "İnsanları zaten oradayken ve geçiş artık riskli hissettirmediğinde katılırlar."
+        "reason": "Çünkü arkadaşları zaten burada."
       }
     }
   },

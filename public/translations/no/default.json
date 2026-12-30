@@ -11,7 +11,7 @@
       "crypto": "der brukere og fellesskap er kryptografisk eiendom."
     },
     "namesCta": ".bso-navn kan nå kjøpes",
-    "title": "Et sosialt lag ingen eier."
+    "title": "Et sosialt nettverk ingen eier."
   },
   "nav": {
     "apps": "Apper",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problem",
     "title": "Det sosiale laget på nettet har en eier.",
-    "supporting": "Det er ikke en konspirasjon, det er arkitektur. Hver stor sosiale medieplattform er en privat database på private servere, og levebrød, virksomheter og samfunn bor nå i den, så beslutninger tatt innen en håndfull selskaper når direkte inn i den fysiske verden. Dette designet har tre konsekvenser, uavhengig av hvem som driver det.",
+    "supporting": "På de fleste sosiale nettverk styrer ett selskap kontoen din, driver serverne og bestemmer reglene.",
     "items": {
       "rented-identity": {
         "title": "Din identitet er leid.",
@@ -227,8 +227,9 @@
       "trySeedit": "Prøv Seedit",
       "buildYourOwn": "Bygg din egen"
     },
-    "subtitle": "Bitsocial er ett nettverk, ikke én app. Hver fase tilfører det en ny type app, så hver app starter med brukerne og fellesskapene som de tidligere har hentet inn. Driv ditt eget ustoppelige fellesskap, bygg din egen app, eller start en bedrift på toppen av Bitsocial. Tidevannet stiger med hver byggherre.",
-    "sectionLabel": "Hovedplan"
+    "subtitle": "Bitsocial er ett nettverk, ikke én app. Hver fase tilfører det en ny type app, så hver app starter med brukerne og fellesskapene som de tidligere har hentet inn. Driv ditt eget ustoppelige fellesskap, bygg din egen app, eller start en bedrift på toppen av Bitsocial.",
+    "sectionLabel": "Hovedplan",
+    "tide": "Vannet stiger for hver ny person som blir med og bygger."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} er fortsatt under bygging. Du har blitt sendt til forsiden.",
@@ -838,23 +839,23 @@
     "cohorts": {
       "innovators": {
         "label": "Nyskapere",
-        "reason": "Testere, utviklere og protokollbyggere beviser at appene fungerer, samtidig som de får tidlig synlighet ved å være først ute."
+        "reason": "For å bygge på et nettverk ingen eier."
       },
       "earlyAdopters": {
         "label": "tidlige brukere",
-        "reason": "Fellesskap dukker opp når rekkevidde uten admin lar dem beholde publikumet sitt gjennom det neste forbudet."
+        "reason": "For å beholde publikummet sitt selv om de blir utestengt igjen."
       },
       "earlyMajority": {
         "label": "Tidlig majoritet",
-        "reason": "Skapere og driftere følger etter når inntektsgenerering gjør et fellesskap verdt å bygge rundt."
+        "reason": "For å tjene penger på fellesskapet de har bygd opp."
       },
       "lateMajority": {
         "label": "Sen majoritet",
-        "reason": "Vanlige brukere stoler på nettverket når påliteligheten viser at det fungerer hver dag."
+        "reason": "Fordi det fungerer hver dag."
       },
       "laggards": {
         "label": "Sene brukere",
-        "reason": "De blir med når folkene deres allerede er der, og det ikke lenger føles risikabelt å bytte."
+        "reason": "Fordi vennene deres allerede er her."
       }
     }
   },

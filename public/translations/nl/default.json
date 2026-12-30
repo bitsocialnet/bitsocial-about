@@ -11,7 +11,7 @@
       "crypto": "waar gebruikers en communities cryptografisch eigendom zijn."
     },
     "namesCta": ".bso-namen zijn nu te koop",
-    "title": "Een sociale laag die van niemand is."
+    "title": "Een sociaal netwerk dat van niemand is."
   },
   "nav": {
     "apps": "Apps",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Probleem",
     "title": "De sociale laag van het web heeft een eigenaar.",
-    "supporting": "Dit is geen samenzwering, het is architectuur. Elk groot socialmediaplatform is een privédatabase op privéservers, en levensonderhoud, bedrijven en gemeenschappen wonen er nu in, dus beslissingen genomen binnen een handvol bedrijven bereiken rechtstreeks de fysieke wereld. Dit ontwerp heeft drie gevolgen, ongeacht wie het beheert.",
+    "supporting": "Op de meeste sociale netwerken beheert één bedrijf je account, draait het de servers en bepaalt het de regels.",
     "items": {
       "rented-identity": {
         "title": "Je identiteit is gehuurd.",
@@ -227,8 +227,9 @@
       "trySeedit": "Probeer Seedit",
       "buildYourOwn": "Bouw je eigen"
     },
-    "subtitle": "Bitsocial is één netwerk, niet één app. Elke fase voegt er een nieuw soort app aan toe, zodat elke app begint met de gebruikers en community's die de eerdere apps hebben binnengebracht. Beheer je eigen onstuitbare community, bouw je eigen app of begin een bedrijf bovenop Bitsocial. Bij elke bouwer komt het tij op.",
-    "sectionLabel": "Masterplan"
+    "subtitle": "Bitsocial is één netwerk, niet één app. Elke fase voegt er een nieuw soort app aan toe, zodat elke app begint met de gebruikers en community's die de eerdere apps hebben binnengebracht. Beheer je eigen onstuitbare community, bouw je eigen app of begin een bedrijf bovenop Bitsocial.",
+    "sectionLabel": "Masterplan",
+    "tide": "Met iedereen die meebouwt, stijgt het water."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} is nog in aanbouw. Je bent doorgestuurd naar de startpagina.",
@@ -838,23 +839,23 @@
     "cohorts": {
       "innovators": {
         "label": "Vernieuwers",
-        "reason": "Testers, ontwikkelaars en protocolbouwers bewijzen dat apps werken terwijl ze vroege zichtbaarheid krijgen doordat ze als eerste bewegen."
+        "reason": "Om te bouwen op een netwerk dat van niemand is."
       },
       "earlyAdopters": {
         "label": "vroege gebruikers",
-        "reason": "Gemeenschappen ontstaan wanneer bereik zonder beheerder hen in staat stelt hun publiek vast te houden na het volgende verbod."
+        "reason": "Om hun publiek ook na de volgende blokkade te behouden."
       },
       "earlyMajority": {
         "label": "Vroege meerderheid",
-        "reason": "Makers en beheerders volgen wanneer monetisatie een community de moeite waard maakt om omheen te bouwen."
+        "reason": "Om geld te verdienen met de community die ze hebben opgebouwd."
       },
       "lateMajority": {
         "label": "Late meerderheid",
-        "reason": "Gewone gebruikers vertrouwen het netwerk zodra de betrouwbaarheid laat zien dat het elke dag werkt."
+        "reason": "Omdat het elke dag werkt."
       },
       "laggards": {
         "label": "Late volgers",
-        "reason": "Ze stappen in zodra hun mensen er al zijn en overstappen niet meer riskant voelt."
+        "reason": "Omdat hun vrienden hier al zijn."
       }
     }
   },

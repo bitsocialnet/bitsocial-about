@@ -11,7 +11,7 @@
       "crypto": "kde uživatelé a komunity jsou kryptografický majetek."
     },
     "namesCta": "Jména .bso jsou nyní k zakoupení",
-    "title": "Sociální vrstva, kterou nikdo nevlastní."
+    "title": "Sociální síť, kterou nikdo nevlastní."
   },
   "nav": {
     "apps": "Aplikace",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problém",
     "title": "Sociální vrstva webu má majitele.",
-    "supporting": "Není to spiknutí, je to architektura. Každá velká sociální síť je privátní databází na privátních serverech, a nyní v ní žijí živobytí, podniky a komunity, takže rozhodnutí přijatá v hrstce společností dosahují přímo do fyzického světa. Tento návrh má tři důsledky, bez ohledu na to, kdo jej řídí.",
+    "supporting": "Na většině sociálních sítí jedna firma ovládá váš účet, provozuje servery a určuje pravidla.",
     "items": {
       "rented-identity": {
         "title": "Vaše identita je pronajatá.",
@@ -227,8 +227,9 @@
       "trySeedit": "Zkuste Seedit",
       "buildYourOwn": "Sestavte si vlastní"
     },
-    "subtitle": "Bitsocial je jedna síť, ne jedna aplikace. Každá fáze do ní přidává nový druh aplikace, takže každá aplikace začíná s uživateli a komunitami, které přivedly ty předchozí. Provozujte vlastní nezastavitelnou komunitu, postavte si vlastní aplikaci nebo rozjeďte podnikání nad Bitsocial. S každým stavitelem stoupá příliv.",
-    "sectionLabel": "Hlavní plán"
+    "subtitle": "Bitsocial je jedna síť, ne jedna aplikace. Každá fáze do ní přidává nový druh aplikace, takže každá aplikace začíná s uživateli a komunitami, které přivedly ty předchozí. Provozujte vlastní nezastavitelnou komunitu, postavte si vlastní aplikaci nebo rozjeďte podnikání nad Bitsocial.",
+    "sectionLabel": "Hlavní plán",
+    "tide": "S každým dalším tvůrcem stoupá příliv."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} je stále ve výstavbě. Byli jste přesměrováni na úvodní stránku.",
@@ -849,23 +850,23 @@
     "cohorts": {
       "innovators": {
         "label": "Inovátoři",
-        "reason": "Testeři, vývojáři a tvůrci protokolů dokazují, že aplikace fungují, a zároveň získávají ranou viditelnost tím, že byli první."
+        "reason": "Aby mohli tvořit na síti, kterou nikdo nevlastní."
       },
       "earlyAdopters": {
         "label": "raní uživatelé",
-        "reason": "Komunity přicházejí ve chvíli, kdy jim dosah bez administrátora umožní udržet si publikum i po dalším zákazu."
+        "reason": "Aby si udrželi publikum i po dalším zablokování účtu."
       },
       "earlyMajority": {
         "label": "Raná většina",
-        "reason": "Tvůrci a provozovatelé se přidají, když zpeněžení udělá z komunity místo, kolem kterého má smysl stavět."
+        "reason": "Aby mohli vydělávat díky komunitě, kterou vybudovali."
       },
       "lateMajority": {
         "label": "Pozdní většina",
-        "reason": "Běžní uživatelé začnou síti věřit, až spolehlivost ukáže, že funguje každý den."
+        "reason": "Protože funguje každý den."
       },
       "laggards": {
         "label": "Pozdní osvojitelé",
-        "reason": "Přidají se, až tam už jsou jejich lidé a přechod přestane působit rizikově."
+        "reason": "Protože jejich přátelé už tu jsou."
       }
     }
   },

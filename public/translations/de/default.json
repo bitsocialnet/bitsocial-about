@@ -11,7 +11,7 @@
       "crypto": "in dem Nutzer und Communities kryptografisches Eigentum sind."
     },
     "namesCta": ".bso-Namen jetzt zum Kauf verfügbar",
-    "title": "Eine soziale Schicht, die niemandem gehört."
+    "title": "Ein soziales Netzwerk, das niemandem gehört."
   },
   "nav": {
     "apps": "Apps",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problem",
     "title": "Die soziale Schicht des Webs hat einen Besitzer.",
-    "supporting": "Es ist keine Verschwörung, es ist Architektur. Jede große Social-Media-Plattform ist eine private Datenbank auf privaten Servern, und Lebensgrundlagen, Geschäfte und Gemeinschaften leben jetzt darin, so dass Entscheidungen, die in einer Handvoll Unternehmen getroffen werden, direkt in die physische Welt wirken. Dieses Design hat drei Folgen, unabhängig davon, wer es betreibt.",
+    "supporting": "In den meisten sozialen Netzwerken kontrolliert ein einziges Unternehmen dein Konto, betreibt die Server und bestimmt die Regeln.",
     "items": {
       "rented-identity": {
         "title": "Deine Identität ist gemietet.",
@@ -227,8 +227,9 @@
       "trySeedit": "Versuchen Sie es mit Seedit",
       "buildYourOwn": "Bauen Sie Ihr eigenes"
     },
-    "subtitle": "Bitsocial ist ein einziges Netzwerk, nicht eine einzelne App. Jede Phase fügt ihm eine neue Art von App hinzu, sodass jede App mit den Nutzern und Communitys startet, die die früheren mitgebracht haben. Betreibe deine eigene unaufhaltsame Community, baue deine eigene App oder gründe ein Unternehmen auf Basis von Bitsocial. Die Flut steigt mit jedem Baumeister.",
-    "sectionLabel": "Masterplan"
+    "subtitle": "Bitsocial ist ein einziges Netzwerk, nicht eine einzelne App. Jede Phase fügt ihm eine neue Art von App hinzu, sodass jede App mit den Nutzern und Communitys startet, die die früheren mitgebracht haben. Betreibe deine eigene unaufhaltsame Community, baue deine eigene App oder gründe ein Unternehmen auf Basis von Bitsocial.",
+    "sectionLabel": "Masterplan",
+    "tide": "Mit jedem, der mitbaut, steigt die Flut."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} befindet sich noch im Aufbau. Du wurdest zur Startseite weitergeleitet.",
@@ -838,23 +839,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innovatoren",
-        "reason": "Tester, Entwickler und Protokollbauer beweisen die Apps und gewinnen dabei frühe Sichtbarkeit als Erste am Markt."
+        "reason": "Um auf einem Netzwerk aufzubauen, das niemandem gehört."
       },
       "earlyAdopters": {
         "label": "Frühanwender",
-        "reason": "Communities entstehen, wenn adminlose Reichweite ihnen erlaubt, ihr Publikum über das nächste Verbot hinweg zu behalten."
+        "reason": "Um ihr Publikum auch nach der nächsten Sperre zu behalten."
       },
       "earlyMajority": {
         "label": "Frühe Mehrheit",
-        "reason": "Creator und Betreiber ziehen mit, wenn Monetarisierung eine Community zu etwas macht, das sich lohnt, darum herum aufzubauen."
+        "reason": "Um mit der selbst aufgebauten Community Geld zu verdienen."
       },
       "lateMajority": {
         "label": "Späte Mehrheit",
-        "reason": "Alltagsnutzer vertrauen dem Netzwerk, sobald seine Zuverlässigkeit zeigt, dass es jeden Tag funktioniert."
+        "reason": "Weil es jeden Tag funktioniert."
       },
       "laggards": {
         "label": "Späte Anwender",
-        "reason": "Sie steigen ein, wenn ihre Leute schon dort sind und der Wechsel nicht mehr riskant wirkt."
+        "reason": "Weil ihre Freunde schon hier sind."
       }
     }
   },

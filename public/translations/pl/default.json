@@ -11,7 +11,7 @@
       "crypto": "gdzie użytkownicy i społeczności są własnością kryptograficzną."
     },
     "namesCta": "Nazwy .bso można już kupić",
-    "title": "Warstwa społecznościowa, która nie należy do nikogo."
+    "title": "Sieć społecznościowa, która nie należy do nikogo."
   },
   "nav": {
     "apps": "Aplikacje",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problem",
     "title": "Warstwa społeczna sieci ma właściciela.",
-    "supporting": "To nie spiskowanie, to architektura. Każda duża platforma mediów społecznych to prywatna baza danych na prywatnych serwerach, a utrzymanie się, biznes i społeczności mieszkają w niej teraz, więc decyzje podejmowane w kilku firmach docierają bezpośrednio do świata fizycznego. Ten projekt ma trzy konsekwencje, niezależnie od tego, kto nim kieruje.",
+    "supporting": "W większości sieci społecznościowych jedna firma kontroluje Twoje konto, obsługuje serwery i ustala zasady.",
     "items": {
       "rented-identity": {
         "title": "Twoja tożsamość jest wynajęta.",
@@ -227,8 +227,9 @@
       "trySeedit": "Wypróbuj Seedit",
       "buildYourOwn": "Zbuduj swój własny"
     },
-    "subtitle": "Bitsocial to jedna sieć, a nie jedna aplikacja. Każda faza dodaje do niej nowy rodzaj aplikacji, więc każda aplikacja zaczyna z użytkownikami i społecznościami, które przyciągnęły wcześniejsze. Prowadź własną niepowstrzymaną społeczność, zbuduj własną aplikację albo załóż firmę na bazie Bitsocial. Fala rośnie wraz z każdym budowniczym.",
-    "sectionLabel": "Plan główny"
+    "subtitle": "Bitsocial to jedna sieć, a nie jedna aplikacja. Każda faza dodaje do niej nowy rodzaj aplikacji, więc każda aplikacja zaczyna z użytkownikami i społecznościami, które przyciągnęły wcześniejsze. Prowadź własną niepowstrzymaną społeczność, zbuduj własną aplikację albo załóż firmę na bazie Bitsocial.",
+    "sectionLabel": "Plan główny",
+    "tide": "Z każdym nowym twórcą podnosi się poziom wody."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} jest nadal w budowie. Zostałeś przekierowany na stronę główną.",
@@ -856,23 +857,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innowatorzy",
-        "reason": "Testerzy, programiści i twórcy protokołów udowadniają, że aplikacje działają, jednocześnie zyskując wczesną widoczność dzięki temu, że są pierwsi."
+        "reason": "Żeby tworzyć w sieci, która nie należy do nikogo."
       },
       "earlyAdopters": {
         "label": "wczesni użytkownicy",
-        "reason": "Społeczności pojawiają się wtedy, gdy zasięg bez administratora pozwala im zachować swoją publiczność mimo kolejnego bana."
+        "reason": "Żeby nie stracić odbiorców nawet po kolejnej blokadzie."
       },
       "earlyMajority": {
         "label": "Wczesna większość",
-        "reason": "Twórcy i operatorzy podążają za tym, gdy monetyzacja sprawia, że wokół społeczności warto coś budować."
+        "reason": "Żeby zarabiać dzięki społeczności, którą zbudowali."
       },
       "lateMajority": {
         "label": "Późna większość",
-        "reason": "Zwykli użytkownicy ufają sieci, gdy jej niezawodność pokazuje, że działa każdego dnia."
+        "reason": "Bo działa każdego dnia."
       },
       "laggards": {
         "label": "Późni użytkownicy",
-        "reason": "Dołączają, gdy ich ludzie są już na miejscu, a przejście przestaje wydawać się ryzykowne."
+        "reason": "Bo ich znajomi już tu są."
       }
     }
   },

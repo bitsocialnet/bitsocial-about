@@ -11,7 +11,7 @@
       "crypto": "donde usuarios y comunidades son propiedad criptográfica."
     },
     "namesCta": "Los nombres .bso ya están a la venta",
-    "title": "Una capa social que no es de nadie."
+    "title": "Una red social que no pertenece a nadie."
   },
   "nav": {
     "apps": "Aplicaciones",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problema",
     "title": "La capa social del web tiene dueño.",
-    "supporting": "No es una conspiración, es arquitectura. Cada plataforma de redes sociales importante es una base de datos privada en servidores privados, y ahora los medios de vida, los negocios y las comunidades viven en ella, por lo que las decisiones tomadas dentro de un puñado de empresas llegan directamente al mundo físico. Este diseño tiene tres consecuencias, sin importar quién lo gestione.",
+    "supporting": "En la mayoría de las redes sociales, una sola empresa controla tu cuenta, gestiona los servidores y pone las reglas.",
     "items": {
       "rented-identity": {
         "title": "Tu identidad está alquilada.",
@@ -227,8 +227,9 @@
       "trySeedit": "Pruebe Seedit",
       "buildYourOwn": "Construye el tuyo propio"
     },
-    "subtitle": "Bitsocial es una sola red, no una sola aplicación. Cada fase le añade un nuevo tipo de aplicación, de modo que cada aplicación empieza con los usuarios y las comunidades que trajeron las anteriores. Gestiona tu propia comunidad imparable, crea tu propia aplicación o monta un negocio sobre Bitsocial. La marea sube con cada constructor.",
-    "sectionLabel": "Plan Maestro"
+    "subtitle": "Bitsocial es una sola red, no una sola aplicación. Cada fase le añade un nuevo tipo de aplicación, de modo que cada aplicación empieza con los usuarios y las comunidades que trajeron las anteriores. Gestiona tu propia comunidad imparable, crea tu propia aplicación o monta un negocio sobre Bitsocial.",
+    "sectionLabel": "Plan Maestro",
+    "tide": "La marea sube con cada nuevo creador."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} todavía está en construcción. Te hemos redirigido a la página principal.",
@@ -847,23 +848,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innovadores",
-        "reason": "Los testers, desarrolladores y constructores de protocolos demuestran que las apps funcionan mientras ganan visibilidad temprana por ser de los primeros."
+        "reason": "Para crear sobre una red que no pertenece a nadie."
       },
       "earlyAdopters": {
         "label": "adoptantes tempranos",
-        "reason": "Las comunidades llegan cuando el alcance sin administrador les permite conservar a su audiencia tras el siguiente veto."
+        "reason": "Para conservar su audiencia incluso después del próximo bloqueo."
       },
       "earlyMajority": {
         "label": "Mayoría temprana",
-        "reason": "Los creadores y los operadores siguen cuando la monetización hace que una comunidad merezca la pena construirse en torno a ella."
+        "reason": "Para obtener ingresos de la comunidad que crearon."
       },
       "lateMajority": {
         "label": "Mayoría tardía",
-        "reason": "Los usuarios comunes confían en la red cuando su fiabilidad demuestra que funciona a diario."
+        "reason": "Porque funciona todos los días."
       },
       "laggards": {
         "label": "Adoptantes tardíos",
-        "reason": "Se unen cuando su gente ya está allí y cambiar deja de sentirse arriesgado."
+        "reason": "Porque sus amigos ya están aquí."
       }
     }
   },

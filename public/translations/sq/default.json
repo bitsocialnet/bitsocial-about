@@ -11,7 +11,7 @@
       "crypto": "ku përdoruesit dhe komunitetet janë pronë kriptografike."
     },
     "namesCta": "Emrat .bso tani mund të blihen",
-    "title": "Një shtresë sociale që nuk i përket askujt."
+    "title": "Një rrjet social që nuk i përket askujt."
   },
   "nav": {
     "apps": "Aplikacionet",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problemi",
     "title": "Shtresa shoqërore e webit ka një pronar.",
-    "supporting": "Nuk është komplot, është arkitekturë. Çdo platformë mediash shoqerore madhore është një bazë të dhënash private në servera private, dhe puna, bizneset dhe komunitet jetojnë në të tani, kështu që vendimet e marra brenda një grushti kompanish arrijnë direkt në botën fizike. Ky dizajn ka tre pasoja, pavarësisht se kush e drejton atë.",
+    "supporting": "Në shumicën e rrjeteve sociale, një kompani e vetme kontrollon llogarinë tënde, administron serverët dhe vendos rregullat.",
     "items": {
       "rented-identity": {
         "title": "Identiteti yt është me qira.",
@@ -227,8 +227,9 @@
       "trySeedit": "Provoni Seedit",
       "buildYourOwn": "Ndërtoni tuajën"
     },
-    "subtitle": "Bitsocial është një rrjet i vetëm, jo një aplikacion i vetëm. Çdo fazë i shton një lloj të ri aplikacioni, kështu që çdo aplikacion nis me përdoruesit dhe komunitetet që sollën të mëparshmet. Drejto komunitetin tënd të pandalshëm, ndërto aplikacionin tënd ose nis një biznes mbi Bitsocial. Batica rritet me çdo ndërtues.",
-    "sectionLabel": "Master Plani"
+    "subtitle": "Bitsocial është një rrjet i vetëm, jo një aplikacion i vetëm. Çdo fazë i shton një lloj të ri aplikacioni, kështu që çdo aplikacion nis me përdoruesit dhe komunitetet që sollën të mëparshmet. Drejto komunitetin tënd të pandalshëm, ndërto aplikacionin tënd ose nis një biznes mbi Bitsocial.",
+    "sectionLabel": "Master Plani",
+    "tide": "Me çdo krijues të ri, batica ngrihet edhe më lart."
   },
   "home": {
     "dismissDevOnlyRouteNotice": "Mbyll njoftimin",
@@ -838,23 +839,23 @@
     "cohorts": {
       "innovators": {
         "label": "Inovatorët",
-        "reason": "Testuesit, zhvilluesit dhe ndërtuesit e protokolleve vërtetojnë që aplikacionet funksionojnë, ndërsa fitojnë dukshmëri të hershme duke qenë të parët."
+        "reason": "Për të krijuar në një rrjet që nuk i përket askujt."
       },
       "earlyAdopters": {
         "label": "adoptues të hershëm",
-        "reason": "Komunitetet shfaqen kur shtrirja pa administrator u lejon të mbajnë audiencën e tyre edhe pas ndalimit të radhës."
+        "reason": "Për të ruajtur audiencën e tyre edhe pas bllokimit të radhës."
       },
       "earlyMajority": {
         "label": "Shumica e hershme",
-        "reason": "Krijuesit dhe operatorët e ndjekin kur monetizimi e bën një komunitet të vlefshëm për t'u ndërtuar rreth tij."
+        "reason": "Për të fituar të ardhura nga komuniteti që kanë ndërtuar."
       },
       "lateMajority": {
         "label": "Shumica e vonë",
-        "reason": "Përdoruesit e zakonshëm i besojnë rrjetit kur besueshmëria e tij tregon se funksionon çdo ditë."
+        "reason": "Sepse funksionon çdo ditë."
       },
       "laggards": {
         "label": "Adoptues të vonshëm",
-        "reason": "Bashkohen kur njerëzit e tyre janë tashmë aty dhe kalimi nuk duket më i rrezikshëm."
+        "reason": "Sepse miqtë e tyre janë tashmë këtu."
       }
     }
   },

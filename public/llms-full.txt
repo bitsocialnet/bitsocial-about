@@ -31,14 +31,14 @@ Two interpretation notes matter:
 ## Landing page highlights
 
 - [Home](https://bitsocial.net/): Bitsocial is an open-source peer-to-peer network for social apps, with no servers, no global bans, where users and communities are cryptographic property.
-- [The problem](https://bitsocial.net/#problem): It's not a conspiracy, it's an architecture. Every mainstream social platform is a private database on private servers, and livelihoods, businesses, and communities now live on it, so decisions made inside a handful of companies reach directly into the physical world. That design has three consequences, no matter who runs it.
+- [The problem](https://bitsocial.net/#problem): On most social networks, one company controls your account, runs the servers, and sets the rules.
 - [Core features](https://bitsocial.net/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
 - [Browser P2P](https://bitsocial.net/#browser-peer): Open a Bitsocial web app in a normal tab and it joins the network itself, fetching posts from other peers and publishing your own. That's the hard part — and why every other decentralized social network still keeps a server in the middle.
 - [Sanctuary comparison](https://bitsocial.net/#decentralized): Compares Servers & relays (Nostr, Bluesky, Mastodon, Lemmy); Blockchain-based (Farcaster, Lens, DeSo, Steemit); Bitsocial (Peer-to-peer communities) on who can turn a community off, hosting, who pays when readers grow, spam protection and posting costs.
 - [Arbitrary Challenges](https://bitsocial.net/#arbitrary-challenges): Each node runs its own anti-spam challenge, exchanged purely peer-to-peer with the user. When spam evolves, nodes adapt without changing the protocol. Example modules include any code, AI-powered moderation, SMS OTP, whatever comes next.
 - [Text-only Protocol](https://bitsocial.net/#text-only-protocol): The protocol carries only text, and it's not a hidden network. There's no global admin and no server to seize, so nobody can ban you from the whole network. Moderation just moves closer to you.
 - [Adoption thesis](https://bitsocial.net/#adoption-thesis): It can't be censored, it never goes down, and you keep everything you earn. Here's who shows up — and why.
-- [Master Plan](https://bitsocial.net/#master-plan): Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial. The tide rises with every builder.
+- [Master Plan](https://bitsocial.net/#master-plan): Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial.
 - [Newsletter](https://bitsocial.net/#mailing-list): Get notified about protocol milestones, new Bitsocial apps, and ecosystem updates. Low frequency, high signal.
 - [FAQ](https://bitsocial.net/#faq): Every section of this site answers one. Click a question to jump to it.
 
@@ -106,7 +106,7 @@ Source: https://bitsocial.net/#problem
 
 The social layer of the web has an owner.
 
-It's not a conspiracy, it's an architecture. Every mainstream social platform is a private database on private servers, and livelihoods, businesses, and communities now live on it, so decisions made inside a handful of companies reach directly into the physical world. That design has three consequences, no matter who runs it.
+On most social networks, one company controls your account, runs the servers, and sets the rules.
 
 - Your identity is rented.: Your account, your audience, and your community exist because a company's database says so. Nothing you built there is yours. Bitsocial's answer: Cryptographic property.
 - One owner is one point of failure.: A company can be pressured, sold, shut down, or simply change its mind. Everything downstream of it changes with it. Bitsocial's answer: No servers.
@@ -190,11 +190,11 @@ Reasons to adopt:
 
 Adoption cohorts:
 
-- Innovators: Testers, developers, and protocol builders prove the apps while earning first-mover visibility.
-- Early adopters: Communities arrive when adminless reach lets them keep their audience through the next ban.
-- Early majority: Creators and operators follow when monetization makes a community worth building around.
-- Late majority: Mainstream users trust the network once resilience proves it works every day.
-- Laggards: They join once their people are already there and switching stops feeling risky.
+- Innovators: To build on a network nobody owns.
+- Early adopters: To keep their audience through the next ban.
+- Early majority: To earn from the community they built.
+- Late majority: Because it works every day.
+- Laggards: Because their friends are already here.
 
 ### Master Plan
 
@@ -202,7 +202,7 @@ Source: https://bitsocial.net/#master-plan
 
 A call to builders.
 
-Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial. The tide rises with every builder.
+Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial.
 
 - Phase 1 - Decentralize imageboards and forums: Imageboards and forums are the simplest social media to decentralize: a few default communities and no follow graph. 5chan and Seedit run today on web, Android, and desktop, with no company server and no global admins. They bring the network its first users and communities.
 - Phase 2 - Decentralize Twitter/X: The Bitsocial app is a focused alternative to Twitter/X: posts, replies, reposts, follows, and real-time public conversation. It is the main goal for 2027, and it launches into a network that already has users and communities, because every Bitsocial app shares the same ones.

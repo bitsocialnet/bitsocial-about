@@ -7,175 +7,111 @@ import { usePrefersReducedMotion } from "@/lib/use-media-query";
 type Pillar = {
   icon: LucideIcon;
   label: string;
-  description: string;
 };
 
-type Cohort = {
-  id: "innovators" | "earlyAdopters" | "earlyMajority" | "lateMajority" | "laggards";
-  labelKey: string;
-  reasonKey: string;
-  x0: number;
-  x1: number;
-  center: number;
-  color: string;
-  pct: string;
-};
+type CohortId = "innovators" | "earlyAdopters" | "earlyMajority" | "lateMajority" | "laggards";
 
-// Bell-curve geometry, in viewBox units. Boundaries follow the familiar
-// technology-adoption split: 2.5 / 13.5 / 34 / 34 / 16.
-const PLOT_LEFT = 28;
-const PLOT_RIGHT = 692;
-const BASELINE = 232;
-const PEAK = 44;
-const AMP = BASELINE - PEAK;
-const MEAN = 360;
-const SIGMA = 84;
-const CHASM_X = MEAN - SIGMA;
+// The technology-adoption split cuts the bell at whole standard deviations, so five equal columns
+// one deviation wide put each band directly above its own text. The last column stops at +2.
+const COLUMN = 200;
+const WIDTH = COLUMN * 5;
+const MEAN = COLUMN * 3;
+const CHASM_X = COLUMN * 2;
+const BASELINE = 250;
+const PEAK = 40;
 
 function curveY(x: number) {
-  return BASELINE - Math.exp(-((x - MEAN) ** 2) / (2 * SIGMA * SIGMA)) * AMP;
+  return BASELINE - Math.exp(-((x - MEAN) ** 2) / (2 * COLUMN * COLUMN)) * (BASELINE - PEAK);
 }
 
-function bandPath(start: number, end: number): string {
-  let d = `M${start},${BASELINE} L${start},${curveY(start).toFixed(1)}`;
-  for (let x = start; x <= end; x += 4) {
-    d += ` L${x},${curveY(x).toFixed(1)}`;
+function curvePoints(start: number, end: number): string {
+  let points = "";
+  for (let x = start; x <= end; x += 5) {
+    points += `${x === start ? "" : " "}${x},${curveY(x).toFixed(1)}`;
   }
-  return `${d} L${end},${curveY(end).toFixed(1)} L${end},${BASELINE} Z`;
+  return points;
 }
 
-const CURVE_PATH = (() => {
-  let d = `M${PLOT_LEFT},${curveY(PLOT_LEFT).toFixed(1)}`;
-  for (let x = PLOT_LEFT; x <= PLOT_RIGHT; x += 3) {
-    d += ` L${x},${curveY(x).toFixed(1)}`;
-  }
-  return d;
-})();
+const CURVE_PATH = `M${curvePoints(0, WIDTH)}`;
 
-const COHORTS: Cohort[] = [
+const COHORTS: Array<{
+  color: string;
+  id: CohortId;
+  labelKey: string;
+  reasonKey: string;
+}> = [
   {
     id: "innovators",
     labelKey: "adoptionThesis.cohorts.innovators.label",
     reasonKey: "adoptionThesis.cohorts.innovators.reason",
-    x0: PLOT_LEFT,
-    x1: 192,
-    center: 110,
     color: "#6cb0fb",
-    pct: "2.5%",
   },
   {
     id: "earlyAdopters",
     labelKey: "adoptionThesis.cohorts.earlyAdopters.label",
     reasonKey: "adoptionThesis.cohorts.earlyAdopters.reason",
-    x0: 192,
-    x1: CHASM_X,
-    center: 234,
     color: "#3b82f6",
-    pct: "13.5%",
   },
   {
     id: "earlyMajority",
     labelKey: "adoptionThesis.cohorts.earlyMajority.label",
     reasonKey: "adoptionThesis.cohorts.earlyMajority.reason",
-    x0: CHASM_X,
-    x1: MEAN,
-    center: 318,
     color: "#2563eb",
-    pct: "34%",
   },
   {
     id: "lateMajority",
     labelKey: "adoptionThesis.cohorts.lateMajority.label",
     reasonKey: "adoptionThesis.cohorts.lateMajority.reason",
-    x0: MEAN,
-    x1: 444,
-    center: 402,
     color: "#2f55b8",
-    pct: "34%",
   },
   {
     id: "laggards",
     labelKey: "adoptionThesis.cohorts.laggards.label",
     reasonKey: "adoptionThesis.cohorts.laggards.reason",
-    x0: 444,
-    x1: PLOT_RIGHT,
-    center: 568,
     color: "#64748b",
-    pct: "16%",
   },
 ];
-const DIVIDERS = [192, CHASM_X, MEAN, 444];
-
-function getSvgLabelLines(label: string) {
-  const words = label.split(" ");
-  if (words.length <= 1) return [label];
-
-  return [words[0], words.slice(1).join(" ")];
-}
 
 function getPillars(t: TFunction): Pillar[] {
   return [
     {
       icon: ShieldCheck,
       label: t("adoptionThesis.pillars.adminless.label"),
-      description: t("adoptionThesis.pillars.adminless.description"),
     },
     {
       icon: Server,
       label: t("adoptionThesis.pillars.serverless.label"),
-      description: t("adoptionThesis.pillars.serverless.description"),
     },
     {
       icon: DollarSign,
       label: t("adoptionThesis.pillars.economics.label"),
-      description: t("adoptionThesis.pillars.economics.description"),
     },
   ];
 }
 
 function PillarStrip({ pillars }: { pillars: Pillar[] }) {
   return (
-    <div className="grid gap-2.5 md:grid-cols-3">
-      {pillars.map((pillar) => {
-        const Icon = pillar.icon;
-
-        return (
-          <div
-            key={pillar.label}
-            className="rounded-xl border border-[var(--glass-border-subtle)] bg-background/50 px-3 py-2.5 dark:bg-background/20"
+    <ul className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
+      {pillars.map(({ icon: Icon, label }) => (
+        <li key={label} className="flex items-center gap-3.5">
+          <span
+            aria-hidden="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-blue-core/35 bg-blue-core/[0.08] text-blue-glow dark:border-blue-core/50 dark:bg-blue-core/[0.16]"
           >
-            <div className="flex items-center gap-2.5">
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-core/35 bg-blue-core/[0.08] text-blue-glow dark:border-blue-core/50 dark:bg-blue-core/[0.16]"
-                aria-hidden
-              >
-                <Icon className="h-3.5 w-3.5" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-compact-fluid font-display font-semibold leading-tight text-foreground/88">
-                  {pillar.label}
-                </p>
-                <p className="mt-1 text-xs leading-snug text-muted-foreground/78">
-                  {pillar.description}
-                </p>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+            <Icon className="h-5 w-5" />
+          </span>
+          <p className="font-display text-base font-semibold leading-tight text-foreground/95">
+            {label}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function AdoptionCurve({
-  diagramLabel,
-  prefersReducedMotion,
-  t,
-}: {
-  diagramLabel: string;
-  prefersReducedMotion: boolean;
-  t: TFunction;
-}) {
+function AdoptionCurve({ prefersReducedMotion }: { prefersReducedMotion: boolean }) {
+  const { t, i18n } = useTranslation();
+  const direction = i18n.dir();
   // A new key remounts the path when the preference turns to reduced motion after hydration;
   // otherwise it would keep the zero-length dash of the hydrated pathLength reveal.
   const pathKey = prefersReducedMotion ? "static" : "animated";
@@ -189,12 +125,20 @@ function AdoptionCurve({
       };
 
   return (
-    <div className="mx-auto mt-5 max-w-3xl">
+    // The curve reads left to right in every language, so its columns must not mirror under it.
+    <div dir="ltr" className="mt-8 md:mt-6">
+      <span
+        dir={direction}
+        className="relative block w-fit -translate-x-1/2 rounded-full bg-blue-core/10 px-2.5 py-0.5 font-display text-xs font-semibold text-blue-core dark:text-[#7cb2ff] md:text-sm"
+        style={{ left: `${(CHASM_X / WIDTH) * 100}%` }}
+      >
+        {t("adoptionThesis.curve.chasm")}
+      </span>
       <svg
-        viewBox="0 0 720 300"
-        className="mx-auto w-full select-none"
+        viewBox={`0 0 ${WIDTH} ${BASELINE}`}
+        className="block w-full select-none"
         role="img"
-        aria-label={diagramLabel}
+        aria-label={t("adoptionThesis.diagramLabel")}
       >
         <defs>
           <linearGradient id="adoption-curve-stroke" x1="0" y1="0" x2="1" y2="0">
@@ -204,38 +148,35 @@ function AdoptionCurve({
           </linearGradient>
         </defs>
 
-        <line
-          x1={PLOT_LEFT}
-          y1={BASELINE}
-          x2={PLOT_RIGHT}
-          y2={BASELINE}
-          stroke="currentColor"
-          className="text-muted-foreground/25"
-          strokeWidth={1}
-        />
+        {COHORTS.map(({ id, color }, index) => {
+          const start = index * COLUMN;
+          return (
+            <path
+              key={id}
+              d={`M${start},${BASELINE} L${curvePoints(start, start + COLUMN)} L${start + COLUMN},${BASELINE} Z`}
+              fill={color}
+              fillOpacity={0.38}
+            />
+          );
+        })}
 
-        {COHORTS.map((cohort) => (
-          <path
-            key={cohort.id}
-            d={bandPath(cohort.x0, cohort.x1)}
-            fill={cohort.color}
-            fillOpacity={0.38}
-          />
-        ))}
-
-        {DIVIDERS.map((x) => (
-          <line
-            key={x}
-            x1={x}
-            y1={curveY(x).toFixed(1)}
-            x2={x}
-            y2={BASELINE}
-            stroke="currentColor"
-            className="text-muted-foreground/20"
-            strokeWidth={1}
-            strokeDasharray="3 4"
-          />
-        ))}
+        {COHORTS.slice(1).map(({ id }, index) => {
+          const x = (index + 1) * COLUMN;
+          const isChasm = x === CHASM_X;
+          return (
+            <line
+              key={id}
+              x1={x}
+              x2={x}
+              y1={isChasm ? 0 : curveY(x)}
+              y2={BASELINE}
+              stroke="currentColor"
+              className={isChasm ? "text-blue-glow" : "text-muted-foreground/30"}
+              strokeWidth={isChasm ? 2 : 1.5}
+              strokeDasharray={isChasm ? "3 6" : "4 6"}
+            />
+          );
+        })}
 
         <m.path
           key={pathKey}
@@ -244,103 +185,33 @@ function AdoptionCurve({
           stroke="url(#adoption-curve-stroke)"
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth={2.4}
+          strokeWidth={3.5}
           {...motionProps}
         />
-
-        <g className="hidden sm:block">
-          <line
-            x1={CHASM_X}
-            y1={curveY(CHASM_X).toFixed(1)}
-            x2={CHASM_X}
-            y2={BASELINE}
-            stroke="currentColor"
-            className="text-blue-glow"
-            strokeWidth={1.4}
-            strokeDasharray="2 5"
-          />
-          <rect
-            x={CHASM_X - 39}
-            y={28}
-            width={78}
-            height={20}
-            rx={10}
-            fill="currentColor"
-            className="text-blue-core/10"
-            stroke="currentColor"
-            strokeWidth={0.5}
-          />
-          <text
-            x={CHASM_X}
-            y={42}
-            textAnchor="middle"
-            fontSize={12}
-            fill="currentColor"
-            className="text-blue-glow"
-          >
-            {t("adoptionThesis.curve.chasm")}
-          </text>
-        </g>
-
-        <g className="hidden sm:block">
-          {COHORTS.map((cohort) => {
-            const labelLines = getSvgLabelLines(t(cohort.labelKey));
-            const labelY = labelLines.length > 1 ? 245 : 256;
-
-            return (
-              <g key={cohort.id}>
-                <text
-                  x={cohort.center}
-                  y={labelY}
-                  textAnchor="middle"
-                  fontSize={12}
-                  fill="currentColor"
-                  className="text-muted-foreground"
-                >
-                  {labelLines.map((line, index) => (
-                    <tspan key={line} x={cohort.center} dy={index === 0 ? 0 : 14}>
-                      {line}
-                    </tspan>
-                  ))}
-                </text>
-                <text
-                  x={cohort.center}
-                  y={286}
-                  textAnchor="middle"
-                  fontSize={12}
-                  fill="currentColor"
-                  className="text-muted-foreground/85"
-                >
-                  {cohort.pct}
-                </text>
-              </g>
-            );
-          })}
-        </g>
       </svg>
 
-      <ul className="mx-auto mt-3.5 grid max-w-2xl gap-2">
-        {COHORTS.map((cohort) => (
-          <li
-            key={cohort.id}
-            className="grid grid-cols-[auto_1fr] items-baseline gap-2 text-xs leading-snug text-muted-foreground/95"
-          >
+      <ul className="grid gap-4 border-t border-[var(--glass-border-subtle)] pt-5 md:grid-cols-5 md:gap-0 md:pt-4">
+        {COHORTS.map(({ color, id, labelKey, reasonKey }) => (
+          <li key={id} dir={direction} className="flex gap-3 md:block md:px-3 md:text-center">
             <span
-              className="h-2 w-2 rounded-[3px]"
-              style={{ backgroundColor: cohort.color }}
-              aria-hidden
+              aria-hidden="true"
+              className="mt-1 h-3 w-3 shrink-0 rounded-[4px] md:hidden"
+              style={{ backgroundColor: color }}
             />
-            <span className="min-w-0">
-              <span className="whitespace-nowrap font-medium text-foreground/95">
-                {t(cohort.labelKey)}:
-              </span>{" "}
-              <span>{t(cohort.reasonKey)}</span>
-            </span>
+            <div>
+              <p className="text-sm text-muted-foreground">{t(labelKey)}</p>
+              <p className="mt-1 font-display text-base font-semibold leading-snug text-balance text-foreground/95">
+                {t(reasonKey)}
+              </p>
+            </div>
           </li>
         ))}
       </ul>
 
-      <p className="mx-auto mt-4 max-w-lg text-center text-xs italic leading-relaxed text-muted-foreground/85">
+      <p
+        dir={direction}
+        className="mx-auto mt-7 max-w-lg text-center text-sm italic leading-relaxed text-muted-foreground"
+      >
         {t("adoptionThesis.curve.caption")}
       </p>
     </div>
@@ -398,13 +269,12 @@ export default function AdoptionThesis() {
           {t("adoptionThesis.supporting")}
         </m.p>
 
-        <m.div {...reveal(20, 0.3)} className="glass-card mx-auto max-w-4xl p-4 md:p-5 lg:p-6">
+        <m.div
+          {...reveal(20, 0.3)}
+          className="glass-card surface-pad mx-auto max-w-5xl [overflow-wrap:anywhere]"
+        >
           <PillarStrip pillars={pillars} />
-          <AdoptionCurve
-            diagramLabel={t("adoptionThesis.diagramLabel")}
-            prefersReducedMotion={prefersReducedMotion}
-            t={t}
-          />
+          <AdoptionCurve prefersReducedMotion={prefersReducedMotion} />
         </m.div>
       </div>
     </section>

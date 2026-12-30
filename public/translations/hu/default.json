@@ -11,7 +11,7 @@
       "crypto": "ahol a felhasználók és közösségek kriptográfiai tulajdon."
     },
     "namesCta": "A .bso nevek már megvásárolhatók",
-    "title": "Egy közösségi réteg, amely senkié."
+    "title": "Egy közösségi háló, ami senkié."
   },
   "nav": {
     "apps": "Alkalmazások",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Probléma",
     "title": "Az internetes szociális rétegnek van tulajdonosa.",
-    "supporting": "Ez nem összeesküvés, ez architektura. Minden nagyobb közösségi média platform egy privát adatbázis privát szerveren, és az élet, az üzlet és a közösség most ebben lakik, ezért a néhány vállalat által hozott döntések közvetlenül a fizikai világba érnek. Ennek a tervnek három következménye van, függetlenül attól, hogy ki működteti.",
+    "supporting": "A legtöbb közösségi hálózaton egyetlen cég kezeli a fiókodat, üzemelteti a szervereket és határozza meg a szabályokat.",
     "items": {
       "rented-identity": {
         "title": "Az identitásod bérelt.",
@@ -227,8 +227,9 @@
       "trySeedit": "Próbáld ki a Seedit-t",
       "buildYourOwn": "Építsd meg a sajátodat"
     },
-    "subtitle": "A Bitsocial egyetlen hálózat, nem egyetlen alkalmazás. Minden fázis újfajta alkalmazással bővíti, így minden alkalmazás azokkal a felhasználókkal és közösségekkel indul, amelyeket a korábbiak hoztak. Működtesd a saját megállíthatatlan közösségedet, építsd meg a saját alkalmazásodat, vagy indíts vállalkozást a Bitsocialra építve. A dagály minden építővel együtt emelkedik.",
-    "sectionLabel": "Főterv"
+    "subtitle": "A Bitsocial egyetlen hálózat, nem egyetlen alkalmazás. Minden fázis újfajta alkalmazással bővíti, így minden alkalmazás azokkal a felhasználókkal és közösségekkel indul, amelyeket a korábbiak hoztak. Működtesd a saját megállíthatatlan közösségedet, építsd meg a saját alkalmazásodat, vagy indíts vállalkozást a Bitsocialra építve.",
+    "sectionLabel": "Főterv",
+    "tide": "Minden új építővel magasabbra emelkedik a víz."
   },
   "home": {
     "devOnlyRouteNotice": "A(z) {{path}} még fejlesztés alatt áll. Át lettél irányítva a főoldalra.",
@@ -838,23 +839,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innovátorok",
-        "reason": "A tesztelők, fejlesztők és protokollépítők bizonyítják az appok működését, miközben korai láthatóságot szereznek azzal, hogy elsők között lépnek."
+        "reason": "Hogy olyan hálózatra építhessenek, amely senkinek sem a tulajdona."
       },
       "earlyAdopters": {
         "label": "korai felhasználók",
-        "reason": "A közösségek akkor érkeznek meg, amikor az admin nélküli elérés lehetővé teszi, hogy a következő tiltás után is megtartsák a közönségüket."
+        "reason": "Hogy a következő kitiltás után is megtarthassák a közönségüket."
       },
       "earlyMajority": {
         "label": "Korai többség",
-        "reason": "Az alkotók és az üzemeltetők akkor követik, amikor a monetizáció egy közösséget olyan hellyé tesz, ami köré érdemes építkezni."
+        "reason": "Hogy bevételhez jussanak az általuk épített közösségből."
       },
       "lateMajority": {
         "label": "Késői többség",
-        "reason": "Az átlagos felhasználók akkor bíznak a hálózatban, amikor a megbízhatósága bizonyítja, hogy minden nap működik."
+        "reason": "Mert mindennap működik."
       },
       "laggards": {
         "label": "Késői alkalmazók",
-        "reason": "Akkor csatlakoznak, amikor az embereik már ott vannak, és a váltás többé nem tűnik kockázatosnak."
+        "reason": "Mert a barátaik már itt vannak."
       }
     }
   },

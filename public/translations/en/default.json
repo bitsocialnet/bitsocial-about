@@ -11,7 +11,7 @@
       "crypto": "where users and communities are cryptographic property."
     },
     "namesCta": ".bso names now available for purchase",
-    "title": "A social layer nobody owns."
+    "title": "A social network nobody owns."
   },
   "nav": {
     "apps": "Apps",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "The Problem",
     "title": "The social layer of the web has an owner.",
-    "supporting": "It's not a conspiracy, it's an architecture. Every mainstream social platform is a private database on private servers, and livelihoods, businesses, and communities now live on it, so decisions made inside a handful of companies reach directly into the physical world. That design has three consequences, no matter who runs it.",
+    "supporting": "On most social networks, one company controls your account, runs the servers, and sets the rules.",
     "items": {
       "rented-identity": {
         "title": "Your identity is rented.",
@@ -274,23 +274,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innovators",
-        "reason": "Testers, developers, and protocol builders prove the apps while earning first-mover visibility."
+        "reason": "To build on a network nobody owns."
       },
       "earlyAdopters": {
         "label": "Early adopters",
-        "reason": "Communities arrive when adminless reach lets them keep their audience through the next ban."
+        "reason": "To keep their audience through the next ban."
       },
       "earlyMajority": {
         "label": "Early majority",
-        "reason": "Creators and operators follow when monetization makes a community worth building around."
+        "reason": "To earn from the community they built."
       },
       "lateMajority": {
         "label": "Late majority",
-        "reason": "Mainstream users trust the network once resilience proves it works every day."
+        "reason": "Because it works every day."
       },
       "laggards": {
         "label": "Laggards",
-        "reason": "They join once their people are already there and switching stops feeling risky."
+        "reason": "Because their friends are already here."
       }
     }
   },
@@ -339,8 +339,9 @@
       "trySeedit": "Try Seedit",
       "buildYourOwn": "Build your own"
     },
-    "subtitle": "Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial. The tide rises with every builder.",
-    "sectionLabel": "Master Plan"
+    "subtitle": "Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial.",
+    "sectionLabel": "Master Plan",
+    "tide": "The tide rises with every builder."
   },
   "faq": {
     "sectionLabel": "FAQ",

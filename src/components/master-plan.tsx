@@ -1,11 +1,13 @@
-import { m, useInView } from "framer-motion";
+import { m } from "framer-motion";
 import type { TFunction } from "i18next";
-import { type ReactNode, type RefObject, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import EasterEggOverlay from "@/components/easter-egg-overlay";
 import { CHAIN_SITE_URL, DOCS_LINKS, HOOKS_SITE_URL } from "@/lib/docs-links";
+import { replaceUrlHash } from "@/lib/home-section-nav";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 const EASTER_EGG_GIF = "/spongebob-easter-egg.gif";
@@ -79,7 +81,7 @@ function MasterPlanLogoImage({ alt }: { alt: string }) {
 
 function PhaseCtas({ ctas }: { ctas: PhaseCta[] }) {
   return (
-    <div className="mt-auto flex flex-col items-stretch justify-end gap-2 pt-5 -mb-3 -mr-3 rtl:-ml-3 rtl:mr-0 sm:flex-row sm:flex-wrap sm:items-center md:-mb-4 md:-mr-4 md:rtl:-ml-4">
+    <div className="flex flex-col gap-2 pt-6 sm:flex-row sm:flex-wrap">
       {ctas.map((cta) => (
         <CardInlineCta
           key={`${cta.href}-${cta.label}`}
@@ -283,185 +285,189 @@ function MasterPlanIntro({
       </m.h2>
       <m.p
         {...reveal(0.2)}
-        className="home-section-lede mx-auto mb-16 text-center text-balance text-muted-foreground"
+        className="home-section-lede mx-auto text-center text-balance text-muted-foreground"
       >
         {subtitle}
+      </m.p>
+      <m.p
+        {...reveal(0.3)}
+        className="mt-8 text-center font-display text-xl font-semibold text-balance text-blue-glow dark:text-[#7cb2ff] md:text-2xl"
+      >
+        {t("masterPlan.tide")}
       </m.p>
     </>
   );
 }
 
-function TimelineLine({
-  prefersReducedMotion,
-  showTimeline,
-}: {
-  prefersReducedMotion: boolean;
-  showTimeline: boolean;
-}) {
-  return (
-    <m.div
-      initial={prefersReducedMotion ? { scaleY: 1, opacity: 1 } : { scaleY: 0, opacity: 0 }}
-      animate={prefersReducedMotion || showTimeline ? { scaleY: 1, opacity: 1 } : undefined}
-      transition={
-        prefersReducedMotion
-          ? { duration: 0 }
-          : { delay: 0.5, duration: 1.5, ease: [0.4, 0, 0.2, 1] }
-      }
-      style={{ transformOrigin: "top" }}
-      className="pointer-events-none absolute left-1/2 top-0 z-0 flex h-full w-0.5 -translate-x-1/2 flex-col"
-      aria-hidden
-    >
-      <div className="min-h-0 flex-1 bg-gradient-to-b from-blue-core via-blue-glow to-blue-core" />
-      <div className="h-16 shrink-0 bg-blue-glow" />
-      <svg width="2" height="64" className="block shrink-0 text-blue-glow">
-        <line
-          x1="1"
-          y1="0"
-          x2="1"
-          y2="64"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeDasharray="6 4"
-        />
-      </svg>
-      <svg width="2" height="56" className="block shrink-0 text-blue-glow">
-        <line
-          x1="1"
-          y1="0"
-          x2="1"
-          y2="56"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeDasharray="2 4"
-        />
-      </svg>
-    </m.div>
-  );
-}
+const PHASE_HASH_PREFIX = "#master-plan-phase-";
 
-function PhaseLabel({ item }: { item: PhaseItem }) {
-  return (
-    <div className="text-xs text-blue-glow/80 font-display font-medium uppercase tracking-widest mb-3">
-      <a
-        id={item.id}
-        href={`#${item.id}`}
-        className="touch-target touch-target-flush inline-flex scroll-mt-[99px] items-center rounded-md transition-[color,box-shadow] duration-300 hover:text-blue-glow md:scroll-mt-[103px]"
-      >
-        {item.phase}
-      </a>
-      {item.status ? (
-        <span className="ml-2 text-blue-glow [text-shadow:0_0_12px_rgba(37,99,235,0.8),0_0_24px_rgba(37,99,235,0.4)]">
-          {" — "}
-          {item.status}
-        </span>
-      ) : null}
-    </div>
-  );
-}
-
-function PhaseCardBody({ item }: { item: PhaseItem }) {
+function PhasePanel({ item }: { item: PhaseItem }) {
   const descriptions = [item.description, ...(item.extraDescriptions ?? [])];
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="md:hidden">
-        <ConceptFigure id={item.figure} variant="header" />
-      </div>
-      <div className="surface-pad flex flex-1 flex-col">
-        <PhaseLabel item={item} />
-        <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-foreground/95">
-          {item.title}
-        </h3>
-        {descriptions.map((description, index) => (
-          <p
-            key={`${item.id}-${description.id}`}
-            className={`text-muted-foreground text-sm leading-relaxed ${index > 0 ? "mt-4" : ""}`}
-          >
-            {description.content}
-          </p>
-        ))}
-        <PhaseCtas ctas={item.ctas} />
-      </div>
+    <div className="surface-pad !pt-0">
+      {descriptions.map((description) => (
+        <p
+          key={description.id}
+          className="mb-4 text-sm leading-relaxed text-muted-foreground last:mb-0 md:text-base"
+        >
+          {description.content}
+        </p>
+      ))}
+      <PhaseCtas ctas={item.ctas} />
     </div>
   );
 }
 
 function PhaseStep({
-  epilogue,
-  epilogueFinal,
   index,
-  isLast,
   item,
   prefersReducedMotion,
 }: {
-  epilogue: string;
-  epilogueFinal: string;
   index: number;
-  isLast: boolean;
   item: PhaseItem;
   prefersReducedMotion: boolean;
 }) {
   const isEven = index % 2 === 0;
-  const phaseCardBody = <PhaseCardBody item={item} />;
-  const stepMotion = prefersReducedMotion
-    ? { animate: { x: 0 }, transition: { duration: 0 } }
-    : {
-        initial: { x: isEven ? -40 : 40 },
-        whileInView: { x: 0 },
-        viewport: { once: true },
-        transition: { delay: index * 0.08, duration: 0.5 },
-      };
+  const stepReveal = prefersReducedMotion
+    ? { animate: "shown" }
+    : { initial: "hidden", whileInView: "shown", viewport: { once: true } };
+  const revealTransition = (duration: number) =>
+    prefersReducedMotion ? { duration: 0 } : { duration, ease: [0.4, 0, 0.2, 1] as const };
 
   return (
-    <m.div
-      {...stepMotion}
-      className="flex flex-col items-center gap-6 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center md:gap-10"
+    <m.li
+      {...stepReveal}
+      className="relative flex flex-col items-center gap-6 pb-14 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-10 md:py-9 md:[--plan-middle:min(11rem,(50cqi_-_4rem)/3)]"
     >
-      {/* Center milestone node sitting directly on the vertical timeline spine */}
-      <div className="relative z-10 flex-shrink-0 md:order-2">
-        <div
-          className={`flex size-10 items-center justify-center rounded-full border bg-background ${
-            item.status
-              ? "border-blue-core/60 text-blue-glow shadow-[0_0_20px_rgba(37,99,235,0.22)]"
-              : "border-border text-muted-foreground"
-          }`}
-        >
-          <span className="text-sm font-display font-semibold tabular-nums">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
-      </div>
+      <m.span
+        variants={{ hidden: { scaleY: 0 }, shown: { scaleY: 1 } }}
+        transition={revealTransition(0.9)}
+        aria-hidden="true"
+        className="absolute inset-y-0 left-1/2 -ml-px w-0.5 origin-top bg-gradient-to-b from-blue-core via-blue-glow to-blue-core"
+      />
 
-      {/* Phase card column */}
-      <div
-        className={`w-full max-w-lg ${
-          isEven ? "md:order-3 md:justify-self-start" : "md:order-1 md:justify-self-end"
-        } ${isLast ? "flex min-w-0 flex-col gap-[10px]" : ""}`}
-      >
-        {isLast ? (
-          <>
-            <div className="glass-card overflow-hidden">{phaseCardBody}</div>
-            <div className="glass-card surface-pad">
-              <p className="text-muted-foreground text-sm leading-relaxed">{epilogue}</p>
-              <p className="mt-4 text-muted-foreground text-sm leading-relaxed">
-                <strong className="font-semibold text-foreground/95">{epilogueFinal}</strong>
-              </p>
-            </div>
-          </>
-        ) : (
-          <div className="glass-card overflow-hidden">{phaseCardBody}</div>
-        )}
-      </div>
-
-      {/* Opposite-axis stage schematic on desktop */}
-      <div
-        className={`hidden md:flex w-full items-center ${
-          isEven ? "md:order-1 justify-end pr-2" : "md:order-3 justify-start pl-2"
+      {/* Align to the diagram, so expanding the panel never moves the header under the pointer. */}
+      <span
+        aria-hidden="true"
+        className={`relative grid size-10 place-items-center rounded-full border bg-background font-display text-sm font-semibold tabular-nums md:order-2 md:mt-[calc(var(--plan-middle)-1.25rem)] ${
+          item.status
+            ? "border-blue-core/60 text-blue-glow shadow-[0_0_20px_rgba(37,99,235,0.22)] dark:text-[#7cb2ff]"
+            : "border-border text-muted-foreground"
         }`}
       >
-        <ConceptFigure id={item.figure} variant="stage" className="max-w-[27rem]" />
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      <m.div
+        id={item.id}
+        variants={{ hidden: { x: isEven ? 40 : -40 }, shown: { x: 0 } }}
+        transition={revealTransition(0.5)}
+        className={`nojs-target-highlight relative w-full max-w-lg scroll-mt-[99px] rounded-3xl bg-background md:mt-[calc(var(--plan-middle)-3.75rem)] md:scroll-mt-[103px] ${
+          isEven ? "md:order-3 md:justify-self-start" : "md:order-1 md:justify-self-end"
+        }`}
+      >
+        <div className="glass-card overflow-hidden">
+          <div className="md:hidden">
+            <ConceptFigure id={item.figure} variant="header" />
+          </div>
+          <details
+            className="group/phase"
+            onToggle={({ currentTarget }) => {
+              const hash = `#${item.id}`;
+              if (currentTarget.open) replaceUrlHash(hash);
+              else if (window.location.hash === hash) replaceUrlHash("#master-plan");
+            }}
+          >
+            <summary className="surface-pad cursor-pointer list-none rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+              <h3 className="flex items-center justify-between gap-5">
+                <span>
+                  <span className="mb-2 block font-display text-xs font-medium uppercase tracking-widest text-blue-glow dark:text-[#7cb2ff]">
+                    {item.phase}
+                    {item.status ? ` — ${item.status}` : null}
+                  </span>
+                  <span className="block font-display text-xl font-semibold leading-tight text-balance text-foreground/95 md:text-2xl">
+                    {item.title}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-background text-muted-foreground transition-colors group-hover/phase:border-blue-glow group-open/phase:text-blue-glow motion-reduce:transition-none"
+                >
+                  <ChevronDown className="size-5 transition-transform duration-300 group-open/phase:rotate-180 motion-reduce:transition-none" />
+                </span>
+              </h3>
+            </summary>
+            <PhasePanel item={item} />
+          </details>
+        </div>
+      </m.div>
+
+      <div
+        className={`hidden w-full items-center md:flex md:h-[calc(var(--plan-middle)*2)] ${
+          isEven ? "md:order-1 md:justify-end" : "md:order-3 md:justify-start"
+        }`}
+      >
+        <ConceptFigure
+          id={item.figure}
+          variant="stage"
+          className="max-w-[33rem]"
+          svgClassName="w-full"
+        />
       </div>
-    </m.div>
+    </m.li>
+  );
+}
+
+function PhaseTimeline({
+  epilogue,
+  epilogueFinal,
+  phases,
+  prefersReducedMotion,
+}: {
+  epilogue: string;
+  epilogueFinal: string;
+  phases: PhaseItem[];
+  prefersReducedMotion: boolean;
+}) {
+  // Links from the docs and the FAQ point directly at individual phases.
+  useEffect(() => {
+    const openLinkedPhase = () => {
+      const { hash } = window.location;
+      if (!hash.startsWith(PHASE_HASH_PREFIX)) return;
+      const phase = document.getElementById(hash.slice(1))?.querySelector("details");
+      if (phase) phase.open = true;
+    };
+
+    openLinkedPhase();
+    window.addEventListener("hashchange", openLinkedPhase);
+    return () => window.removeEventListener("hashchange", openLinkedPhase);
+  }, []);
+
+  return (
+    <>
+      <ol className="mt-10 md:mt-6 md:[container-type:inline-size]">
+        {phases.map((item, index) => (
+          <PhaseStep
+            key={item.id}
+            index={index}
+            item={item}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        ))}
+      </ol>
+      <div className="glass-card surface-pad mx-auto max-w-3xl text-center">
+        <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{epilogue}</p>
+        <p className="mt-4 font-display text-lg font-semibold leading-snug text-balance text-foreground/95 md:text-xl">
+          {epilogueFinal}
+        </p>
+      </div>
+      <svg aria-hidden="true" width="2" height="144" className="mx-auto block text-blue-glow">
+        <path d="M1 0V48" stroke="currentColor" strokeWidth="2" />
+        <path d="M1 48V104" stroke="currentColor" strokeWidth="2" strokeDasharray="6 4" />
+        <path d="M1 104V144" stroke="currentColor" strokeWidth="2" strokeDasharray="2 4" />
+      </svg>
+    </>
   );
 }
 
@@ -469,33 +475,17 @@ function EndLogo({
   logoAlt,
   onClick,
   prefersReducedMotion,
-  showTimeline,
 }: {
   logoAlt: string;
   onClick: () => void;
   prefersReducedMotion: boolean;
-  showTimeline: boolean;
 }) {
   return (
-    <div className="flex justify-center mt-2">
+    <div className="mt-2 flex justify-center">
       <m.button
-        initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }}
-        animate={
-          prefersReducedMotion || showTimeline
-            ? { opacity: 1, scale: 1 }
-            : { opacity: 0, scale: 0.85 }
-        }
-        transition={
-          prefersReducedMotion
-            ? { duration: 0 }
-            : {
-                delay: showTimeline ? 0.5 + 1.5 : 0,
-                duration: 0.4,
-                ease: [0.4, 0, 0.2, 1],
-              }
-        }
+        type="button"
         onClick={onClick}
-        className="js-only relative z-10 flex-shrink-0 cursor-pointer transition-all duration-300"
+        className="js-only cursor-pointer"
         whileHover={prefersReducedMotion ? undefined : { scale: 1.1 }}
       >
         <MasterPlanLogoImage alt={logoAlt} />
@@ -505,7 +495,7 @@ function EndLogo({
           href={EASTER_EGG_GIF}
           target="_blank"
           rel="noopener noreferrer"
-          className="nojs-inline-flex relative z-10 flex-shrink-0 cursor-pointer transition-all duration-300"
+          className="nojs-inline-flex cursor-pointer"
         >
           <MasterPlanLogoImage alt={logoAlt} />
         </a>
@@ -514,91 +504,32 @@ function EndLogo({
   );
 }
 
-function PhaseTimeline({
-  epilogue,
-  epilogueFinal,
-  logoAlt,
-  onEndLogoClick,
-  phases,
-  prefersReducedMotion,
-  showTimeline,
-  timelineRef,
-}: {
-  epilogue: string;
-  epilogueFinal: string;
-  logoAlt: string;
-  onEndLogoClick: () => void;
-  phases: PhaseItem[];
-  prefersReducedMotion: boolean;
-  showTimeline: boolean;
-  timelineRef: RefObject<HTMLDivElement | null>;
-}) {
-  return (
-    <div ref={timelineRef} className="relative w-full">
-      <div className="relative w-full">
-        <TimelineLine prefersReducedMotion={prefersReducedMotion} showTimeline={showTimeline} />
-
-        <div className="space-y-16 md:space-y-20">
-          {phases.map((item, index) => (
-            <PhaseStep
-              key={item.phase}
-              epilogue={epilogue}
-              epilogueFinal={epilogueFinal}
-              index={index}
-              isLast={index === phases.length - 1}
-              item={item}
-              prefersReducedMotion={prefersReducedMotion}
-            />
-          ))}
-        </div>
-
-        <div aria-hidden className="h-[184px]" />
-      </div>
-
-      <EndLogo
-        logoAlt={logoAlt}
-        onClick={onEndLogoClick}
-        prefersReducedMotion={prefersReducedMotion}
-        showTimeline={showTimeline}
-      />
-    </div>
-  );
-}
-
 export default function MasterPlan() {
   const { t } = useTranslation();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [showGif, setShowGif] = useState(false);
-  const timelineRef = useRef<HTMLDivElement | null>(null);
-  const showTimeline = useInView(timelineRef, {
-    once: true,
-    amount: 0.1,
-  });
-
   const phases = getPhases(t);
-  const masterPlanSubtitle = t("masterPlan.subtitle");
-  const masterPlanEpilogue = t("masterPlan.epilogue");
-  const masterPlanEpilogueFinal = t("masterPlan.epilogueFinal");
   const easterEggAlt = t("masterPlan.easterEggAlt");
   const logoAlt = t("masterPlan.logoAlt");
 
   return (
-    <section className="home-section">
+    <section className="home-section overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         <MasterPlanIntro
           prefersReducedMotion={prefersReducedMotion}
-          subtitle={masterPlanSubtitle}
+          subtitle={t("masterPlan.subtitle")}
           t={t}
         />
         <PhaseTimeline
-          epilogue={masterPlanEpilogue}
-          epilogueFinal={masterPlanEpilogueFinal}
-          logoAlt={logoAlt}
-          onEndLogoClick={() => setShowGif(true)}
+          epilogue={t("masterPlan.epilogue")}
+          epilogueFinal={t("masterPlan.epilogueFinal")}
           phases={phases}
           prefersReducedMotion={prefersReducedMotion}
-          showTimeline={showTimeline}
-          timelineRef={timelineRef}
+        />
+        <EndLogo
+          logoAlt={logoAlt}
+          onClick={() => setShowGif(true)}
+          prefersReducedMotion={prefersReducedMotion}
         />
       </div>
 

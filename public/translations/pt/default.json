@@ -11,7 +11,7 @@
       "crypto": "onde utilizadores e comunidades são propriedade criptográfica."
     },
     "namesCta": "Os nomes .bso já estão à venda",
-    "title": "Uma camada social que não é de ninguém."
+    "title": "Uma rede social que não pertence a ninguém."
   },
   "nav": {
     "apps": "Aplicativos",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problema",
     "title": "A camada social da web tem dono.",
-    "supporting": "Não é uma conspiração, é arquitetura. Toda grande plataforma de mídia social é um banco de dados privado em servidores privados, e meios de subsistência, negócios e comunidades vivem nele agora, portanto decisões tomadas dentro de um punhado de empresas chegam diretamente ao mundo físico. Este design tem três consequências, independentemente de quem o administra.",
+    "supporting": "Na maioria das redes sociais, uma única empresa controla sua conta, administra os servidores e define as regras.",
     "items": {
       "rented-identity": {
         "title": "Sua identidade é alugada.",
@@ -227,8 +227,9 @@
       "trySeedit": "Experimente Seedit",
       "buildYourOwn": "Construa o seu próprio"
     },
-    "subtitle": "Bitsocial é uma só rede, não um só aplicativo. Cada fase acrescenta a ela um novo tipo de aplicativo, de modo que cada aplicativo começa com os usuários e as comunidades que os anteriores trouxeram. Administre sua própria comunidade imparável, crie seu próprio aplicativo ou abra um negócio em cima do Bitsocial. A maré sobe com cada construtor.",
-    "sectionLabel": "Plano Diretor"
+    "subtitle": "Bitsocial é uma só rede, não um só aplicativo. Cada fase acrescenta a ela um novo tipo de aplicativo, de modo que cada aplicativo começa com os usuários e as comunidades que os anteriores trouxeram. Administre sua própria comunidade imparável, crie seu próprio aplicativo ou abra um negócio em cima do Bitsocial.",
+    "sectionLabel": "Plano Diretor",
+    "tide": "A maré sobe a cada pessoa que ajuda a construir."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} ainda está em construção. Você foi redirecionado para a página inicial.",
@@ -847,23 +848,23 @@
     "cohorts": {
       "innovators": {
         "label": "Inovadores",
-        "reason": "Testadores, desenvolvedores e construtores de protocolo comprovam os apps enquanto ganham visibilidade antecipada por saírem na frente."
+        "reason": "Para criar em uma rede que não pertence a ninguém."
       },
       "earlyAdopters": {
         "label": "adotantes iniciais",
-        "reason": "As comunidades surgem quando o alcance sem administrador lhes permite manter seu público através do próximo banimento."
+        "reason": "Para manter seu público mesmo depois do próximo banimento."
       },
       "earlyMajority": {
         "label": "Maioria inicial",
-        "reason": "Criadores e operadores seguem quando a monetização faz de uma comunidade algo que vale a pena construir em torno dela."
+        "reason": "Para ganhar dinheiro com a comunidade que criaram."
       },
       "lateMajority": {
         "label": "Maioria tardia",
-        "reason": "Os usuários comuns confiam na rede quando sua confiabilidade mostra que ela funciona todos os dias."
+        "reason": "Porque funciona todos os dias."
       },
       "laggards": {
         "label": "Adotantes tardios",
-        "reason": "Eles entram quando o pessoal deles já está lá e mudar deixa de parecer arriscado."
+        "reason": "Porque seus amigos já estão aqui."
       }
     }
   },

@@ -11,7 +11,7 @@
       "crypto": "où utilisateurs et communautés sont une propriété cryptographique."
     },
     "namesCta": "Les noms .bso sont désormais en vente",
-    "title": "Une couche sociale qui n'appartient à personne."
+    "title": "Un réseau social qui n’appartient à personne."
   },
   "nav": {
     "apps": "Applications",
@@ -68,7 +68,7 @@
   "problem": {
     "sectionLabel": "Problème",
     "title": "La couche sociale du web a un propriétaire.",
-    "supporting": "Ce n'est pas une conspiration, c'est une architecture. Chaque grande plateforme de médias sociaux est une base de données privée sur des serveurs privés, et les moyens de subsistance, les entreprises et les communautés y vivent désormais, de sorte que les décisions prises au sein d'une poignée d'entreprises se répercutent directement dans le monde physique. Cette conception a trois conséquences, indépendamment de qui la gère.",
+    "supporting": "Sur la plupart des réseaux sociaux, une seule entreprise contrôle votre compte, gère les serveurs et fixe les règles.",
     "items": {
       "rented-identity": {
         "title": "Votre identité est louée.",
@@ -227,8 +227,9 @@
       "trySeedit": "Essayez Seedit",
       "buildYourOwn": "Construisez le vôtre"
     },
-    "subtitle": "Bitsocial est un seul réseau, pas une seule application. Chaque phase y ajoute un nouveau type d'application, si bien que chaque application démarre avec les utilisateurs et les communautés que les précédentes ont attirés. Gérez votre propre communauté imparable, créez votre propre application ou lancez une entreprise sur Bitsocial. La marée monte avec chaque constructeur.",
-    "sectionLabel": "Plan directeur"
+    "subtitle": "Bitsocial est un seul réseau, pas une seule application. Chaque phase y ajoute un nouveau type d'application, si bien que chaque application démarre avec les utilisateurs et les communautés que les précédentes ont attirés. Gérez votre propre communauté imparable, créez votre propre application ou lancez une entreprise sur Bitsocial.",
+    "sectionLabel": "Plan directeur",
+    "tide": "À chaque nouveau bâtisseur, la marée monte."
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} est encore en construction. Vous avez été redirigé vers la page d'accueil.",
@@ -847,23 +848,23 @@
     "cohorts": {
       "innovators": {
         "label": "Innovateurs",
-        "reason": "Les testeurs, les développeurs et les bâtisseurs de protocoles prouvent que les apps fonctionnent tout en gagnant une visibilité précoce en étant parmi les premiers."
+        "reason": "Pour bâtir sur un réseau qui n’appartient à personne."
       },
       "earlyAdopters": {
         "label": "adopteurs précoces",
-        "reason": "Les communautés arrivent quand une portée sans admin leur permet de garder leur audience malgré le prochain bannissement."
+        "reason": "Pour garder leur public même après le prochain bannissement."
       },
       "earlyMajority": {
         "label": "Majorité précoce",
-        "reason": "Les créateurs et les opérateurs suivent quand la monétisation rend une communauté digne d’être construite autour d’elle."
+        "reason": "Pour tirer des revenus de la communauté qu’ils ont créée."
       },
       "lateMajority": {
         "label": "Majorité tardive",
-        "reason": "Les utilisateurs grand public font confiance au réseau une fois que sa robustesse prouve qu’il fonctionne tous les jours."
+        "reason": "Parce que ça marche tous les jours."
       },
       "laggards": {
         "label": "Adoptants tardifs",
-        "reason": "Ils rejoignent quand leurs proches y sont déjà et que changer ne semble plus risqué."
+        "reason": "Parce que leurs amis sont déjà là."
       }
     }
   },

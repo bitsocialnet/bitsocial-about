@@ -7,10 +7,11 @@ test.describe("without JavaScript", () => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto("/?lang=en#core-features");
     const section = page.locator('[aria-labelledby="core-features-title"]');
-    for (const name of ["5chan", "Seedit", "bitbones"]) {
+    for (const name of ["5chan", "Seedit", "bitbones", "WeTube", "Infinipedia", "GitCommons"]) {
       const link = section.getByRole("link", { name, exact: true });
       await expect(link).toHaveAttribute("href", `/projects/${name.toLowerCase()}`);
       await expect(link).toBeVisible();
+      expect(await link.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     }
   });
 
