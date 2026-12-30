@@ -219,15 +219,14 @@ export default function Faq() {
                         {t(keys.question)}
                       </span>
 
-                      {/* `whitespace-nowrap` and no fixed width: a wrapped label would strand the
-                          vertically centred arrow at the far left of the box. */}
-                      <span className="text-micro-fluid flex shrink-0 items-center gap-1.5 whitespace-nowrap font-display uppercase tracking-[0.18em] text-muted-foreground/90 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none">
+                      {/* Keep the arrow beside the first line when a translated label wraps. */}
+                      <span className="text-micro-fluid flex shrink-0 items-start gap-1.5 font-display uppercase tracking-[0.18em] text-muted-foreground/90 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:max-w-[50%]">
                         <ArrowIcon
                           className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${arrowHoverClassName} motion-reduce:transform-none motion-reduce:transition-none`}
                           aria-hidden="true"
                         />
                         <span className="sr-only">{t("faq.answeredIn")} </span>
-                        {t(keys.sectionLabel)}
+                        <span className="[overflow-wrap:anywhere]">{t(keys.sectionLabel)}</span>
                       </span>
                     </span>
                   </>
