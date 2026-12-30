@@ -12,6 +12,32 @@ test("translated FAQ destinations fit on a narrow phone", async ({ page }) => {
   expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 });
 
+test("the whole card previews the solution but only its button navigates", async ({ page }) => {
+  await page.goto("/?lang=en#problem");
+  const card = page.locator(".problem-card:visible").first();
+  const heading = card.getByRole("heading");
+  const link = card.getByRole("link");
+  const solution = card.locator("div:has(> svg.concept-figure)").last();
+  await expect(solution).toHaveCSS("opacity", "0");
+  await expect(heading).toBeInViewport();
+  await heading.hover();
+  await expect(solution).toHaveCSS("opacity", "1");
+  await expect(link).not.toHaveCSS("box-shadow", "none");
+  const highlight = () =>
+    link.evaluate(async (el) => {
+      await Promise.all(el.getAnimations().map((animation) => animation.finished));
+      const { borderColor, boxShadow, color } = getComputedStyle(el);
+      return { borderColor, boxShadow, color };
+    });
+  const fromCard = await highlight();
+  await heading.click();
+  await expect(page).toHaveURL(/#problem$/);
+  await link.hover();
+  expect(await highlight()).toEqual(fromCard);
+  await link.click();
+  await expect(page).toHaveURL(/#cryptographic-property$/);
+});
+
 test("focusing a solution previews the destination diagram without moving the card", async ({
   page,
 }) => {
