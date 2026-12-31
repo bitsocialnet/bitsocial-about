@@ -16,8 +16,8 @@ export default function HomeBelowFold() {
     <>
       <ProblemSection />
       <Features />
-      <BrowserPeer />
       <SanctuaryCommunication />
+      <BrowserPeer />
       <ArbitraryChallenges />
       <TextOnlyProtocol />
       <AdoptionThesis />

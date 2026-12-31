@@ -74,8 +74,8 @@ const FAQ_I18N: Record<FaqId, { question: string; sectionLabel: string; route?: 
 const FAQ_IDS: FaqId[] = [
   "problem",
   "core-features",
-  "browser-peer",
   "decentralized",
+  "browser-peer",
   "arbitrary-challenges",
   "text-only-protocol",
   "adoption-thesis",

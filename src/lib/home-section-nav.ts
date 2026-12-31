@@ -12,8 +12,8 @@ export const FAQ_HASH = "#faq";
 export const HOME_SECTION_HASHES = new Set<string>([
   "#problem",
   "#core-features",
-  "#browser-peer",
   "#decentralized",
+  "#browser-peer",
   "#arbitrary-challenges",
   "#text-only-protocol",
   "#adoption-thesis",
