@@ -252,7 +252,6 @@
     "clearFilters": "Filtreleri temizle",
     "noMatches": "Bu filtrelerle eşleşen proje yok",
     "noMatchesDescription": "Farklı bir arama, platform veya kategori kombinasyonu deneyin.",
-    "viewDetails": "Ayrıntılar",
     "readyToUse": "Kullanıma hazır",
     "webLinks": "Web’de aç",
     "mobileDownloads": "Mobil indirmeler",
@@ -572,7 +571,6 @@
     "screenshots": "Ekran görüntüleri"
   },
   "privacy": {
-    "eyebrow": "bitsocial.net verileri nasıl işler",
     "title": "Gizlilik Bildirimi",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "İstek",
       "challenge": "Doğrulama"
     },
-    "optionsLabel": "Herhangi bir doğrulama ekleyin",
     "options": {
       "code": "herhangi bir kod",
       "service": "Yapay zeka destekli moderasyon",
@@ -880,7 +877,6 @@
     "title": "Tarayıcılar 2026'ya kadar hazır değildi."
   },
   "faq": {
-    "sectionLabel": "SSS",
     "title": "Sık sorulan sorular",
     "supporting": "Bu sitedeki her bölüm bunlardan birini yanıtlıyor. İlgili bölüme atlamak için bir soruya tıklayın.",
     "navLabel": "Bu sayfada yanıtlanan sorular",

@@ -221,7 +221,6 @@
       "request": "Request",
       "challenge": "Challenge"
     },
-    "optionsLabel": "Plug in any challenge",
     "options": {
       "code": "any code",
       "service": "AI-powered moderation",
@@ -345,7 +344,6 @@
     "sectionLabel": "Master Plan"
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Common Questions",
     "supporting": "Every section of this site answers one. Click a question to jump to it.",
     "navLabel": "Questions answered on this page",
@@ -413,7 +411,6 @@
     "noMatches": "No projects match these filters",
     "or": "or",
     "noMatchesDescription": "Try a different search, platform, or category combination.",
-    "viewDetails": "Details",
     "readyToUse": "Ready to use",
     "experimental": "Experimental",
     "mirrors": "Mirrors",
@@ -735,7 +732,6 @@
     "next": "Next"
   },
   "privacy": {
-    "eyebrow": "How bitsocial.net handles data",
     "title": "Privacy Notice",
     "sections": {
       "summary": {

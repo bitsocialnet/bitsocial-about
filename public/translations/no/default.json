@@ -252,7 +252,6 @@
     "clearFilters": "Tøm filtre",
     "noMatches": "Ingen prosjekter samsvarer med disse filtrene",
     "noMatchesDescription": "Prøv en annen kombinasjon av søk, plattform eller kategori.",
-    "viewDetails": "Detaljer",
     "readyToUse": "Klar til bruk",
     "webLinks": "Åpne på nettet",
     "mobileDownloads": "Nedlastinger for mobil",
@@ -572,7 +571,6 @@
     "screenshots": "Skjermbilder"
   },
   "privacy": {
-    "eyebrow": "Hvordan bitsocial.net håndterer data",
     "title": "Personvernerklæring",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Forespørsel",
       "challenge": "Verifisering"
     },
-    "optionsLabel": "Plugg inn hvilken som helst utfordring",
     "options": {
       "code": "vilkårlig kode",
       "service": "AI-drevet moderering",
@@ -880,7 +877,6 @@
     "title": "Nettleserne var ikke klare før i 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Ofte stilte spørsmål",
     "supporting": "Hver del av dette nettstedet svarer på ett av dem. Klikk på et spørsmål for å hoppe dit.",
     "navLabel": "Spørsmål som besvares på denne siden",

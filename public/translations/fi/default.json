@@ -252,7 +252,6 @@
     "clearFilters": "Tyhjennä suodattimet",
     "noMatches": "Mikään projekti ei täsmää näihin suodattimiin",
     "noMatchesDescription": "Kokeile eri hakua, alustaa tai kategoriaa.",
-    "viewDetails": "Tiedot",
     "readyToUse": "Valmis käytettäväksi",
     "webLinks": "Avaa verkossa",
     "mobileDownloads": "Mobiililataukset",
@@ -572,7 +571,6 @@
     "screenshots": "Kuvakaappaukset"
   },
   "privacy": {
-    "eyebrow": "Miten bitsocial.net käsittelee tietoja",
     "title": "Tietosuojailmoitus",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Pyyntö",
       "challenge": "Vahvistus"
     },
-    "optionsLabel": "Liitä mikä tahansa haaste",
     "options": {
       "code": "mikä tahansa koodi",
       "service": "Tekoälypohjainen moderointi",
@@ -880,7 +877,6 @@
     "title": "Selaimet eivät olleet valmiita ennen vuotta 2026."
   },
   "faq": {
-    "sectionLabel": "UKK",
     "title": "Usein kysytyt kysymykset",
     "supporting": "Sivuston jokainen osio vastaa yhteen niistä. Klikkaa kysymystä, niin siirryt sen kohdalle.",
     "navLabel": "Kysymykset, joihin tällä sivulla vastataan",

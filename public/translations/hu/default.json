@@ -252,7 +252,6 @@
     "clearFilters": "Szűrők törlése",
     "noMatches": "Egyetlen projekt sem felel meg ezeknek a szűrőknek",
     "noMatchesDescription": "Próbáljon ki egy másik keresési, platform- vagy kategóriakombinációt.",
-    "viewDetails": "Részletek",
     "readyToUse": "Használatra kész",
     "webLinks": "Megnyitás a weben",
     "mobileDownloads": "Mobil letöltések",
@@ -572,7 +571,6 @@
     "screenshots": "Képernyőképek"
   },
   "privacy": {
-    "eyebrow": "Hogyan kezeli a bitsocial.net az adatokat",
     "title": "Adatvédelmi tájékoztató",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Kérelem",
       "challenge": "Ellenőrzés"
     },
-    "optionsLabel": "Bármilyen kihívás csatlakoztatása",
     "options": {
       "code": "bármilyen kód",
       "service": "MI-alapú moderálás",
@@ -880,7 +877,6 @@
     "title": "A böngészők 2026-ig nem álltak készen."
   },
   "faq": {
-    "sectionLabel": "GYIK",
     "title": "Gyakran ismételt kérdések",
     "supporting": "Az oldal minden szakasza egy-egy kérdésre válaszol. Kattints egy kérdésre, és odaugrasz.",
     "navLabel": "Ezen az oldalon megválaszolt kérdések",

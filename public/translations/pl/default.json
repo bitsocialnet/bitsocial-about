@@ -252,7 +252,6 @@
     "clearFilters": "Wyczyść filtry",
     "noMatches": "Żadne projekty nie pasują do tych filtrów",
     "noMatchesDescription": "Spróbuj innej kombinacji wyszukiwania, platformy lub kategorii.",
-    "viewDetails": "Szczegóły",
     "readyToUse": "Gotowe do użycia",
     "webLinks": "Otwórz w sieci",
     "mobileDownloads": "Pobierania mobilne",
@@ -572,7 +571,6 @@
     "screenshots": "Zrzuty ekranu"
   },
   "privacy": {
-    "eyebrow": "Jak bitsocial.net przetwarza dane",
     "title": "Informacja o prywatności",
     "sections": {
       "summary": {
@@ -804,7 +802,6 @@
       "request": "Żądanie",
       "challenge": "Weryfikacja"
     },
-    "optionsLabel": "Podłącz dowolne wyzwanie",
     "options": {
       "code": "dowolny kod",
       "service": "Moderacja oparta na AI",
@@ -898,7 +895,6 @@
     "title": "Przeglądarki nie były na to gotowe przed 2026 rokiem."
   },
   "faq": {
-    "sectionLabel": "Najczęstsze pytania",
     "title": "Często zadawane pytania",
     "supporting": "Każda sekcja tej strony odpowiada na jedno z nich. Kliknij pytanie, aby przejść do odpowiedzi.",
     "navLabel": "Pytania, na które odpowiada ta strona",

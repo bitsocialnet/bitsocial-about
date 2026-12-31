@@ -252,7 +252,6 @@
     "clearFilters": "נקה מסננים",
     "noMatches": "אף פרויקט לא תואם למסננים האלה",
     "noMatchesDescription": "נסו שילוב אחר של חיפוש, פלטפורמה או קטגוריה.",
-    "viewDetails": "פרטים",
     "readyToUse": "מוכן לשימוש",
     "webLinks": "פתיחה באינטרנט",
     "mobileDownloads": "הורדות לנייד",
@@ -572,7 +571,6 @@
     "screenshots": "צילומי מסך"
   },
   "privacy": {
-    "eyebrow": "איך bitsocial.net מטפל בנתונים",
     "title": "הודעת פרטיות",
     "sections": {
       "summary": {
@@ -795,7 +793,6 @@
       "request": "בקשה",
       "challenge": "אימות"
     },
-    "optionsLabel": "חברו כל אתגר",
     "options": {
       "code": "כל קוד",
       "service": "מודרציה מבוססת בינה מלאכותית",
@@ -889,7 +886,6 @@
     "title": "הדפדפנים לא היו מוכנים עד 2026."
   },
   "faq": {
-    "sectionLabel": "שאלות נפוצות",
     "title": "שאלות נפוצות",
     "supporting": "כל חלק באתר הזה עונה על אחת מהן. לחצו על שאלה כדי לקפוץ אליה.",
     "navLabel": "שאלות שנענו בעמוד זה",

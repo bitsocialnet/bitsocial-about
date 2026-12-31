@@ -252,7 +252,6 @@
     "clearFilters": "Filters wissen",
     "noMatches": "Geen projecten komen overeen met deze filters",
     "noMatchesDescription": "Probeer een andere combinatie van zoekopdracht, platform of categorie.",
-    "viewDetails": "Gegevens",
     "readyToUse": "Klaar voor gebruik",
     "webLinks": "Openen op het web",
     "mobileDownloads": "Mobiele downloads",
@@ -572,7 +571,6 @@
     "screenshots": "Schermafbeeldingen"
   },
   "privacy": {
-    "eyebrow": "Hoe bitsocial.net met gegevens omgaat",
     "title": "Privacyverklaring",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Verzoek",
       "challenge": "Verificatie"
     },
-    "optionsLabel": "Sluit elke uitdaging aan",
     "options": {
       "code": "willekeurige code",
       "service": "AI-aangedreven moderatie",
@@ -880,7 +877,6 @@
     "title": "Browsers waren er pas in 2026 klaar voor."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Veelgestelde vragen",
     "supporting": "Elk onderdeel van deze site beantwoordt er een. Klik op een vraag om er naartoe te gaan.",
     "navLabel": "Vragen die op deze pagina worden beantwoord",

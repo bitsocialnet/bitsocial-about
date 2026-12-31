@@ -252,7 +252,6 @@
     "clearFilters": "Xóa bộ lọc",
     "noMatches": "Không có dự án nào khớp với các bộ lọc này",
     "noMatchesDescription": "Hãy thử một tổ hợp tìm kiếm, nền tảng hoặc danh mục khác.",
-    "viewDetails": "Chi tiết",
     "readyToUse": "Sẵn sàng để sử dụng",
     "webLinks": "Mở trên web",
     "mobileDownloads": "Tải xuống trên di động",
@@ -572,7 +571,6 @@
     "screenshots": "Ảnh chụp màn hình"
   },
   "privacy": {
-    "eyebrow": "bitsocial.net xử lý dữ liệu như thế nào",
     "title": "Thông báo quyền riêng tư",
     "sections": {
       "summary": {
@@ -777,7 +775,6 @@
       "request": "Yêu cầu",
       "challenge": "Xác minh"
     },
-    "optionsLabel": "Cắm vào bất kỳ thử thách nào",
     "options": {
       "code": "bất kỳ mã nào",
       "service": "Kiểm duyệt bằng AI",
@@ -871,7 +868,6 @@
     "title": "Trước năm 2026, trình duyệt chưa sẵn sàng."
   },
   "faq": {
-    "sectionLabel": "Câu hỏi thường gặp",
     "title": "Câu hỏi thường gặp",
     "supporting": "Mỗi phần của trang này trả lời một câu hỏi. Nhấp vào câu hỏi để chuyển đến phần đó.",
     "navLabel": "Các câu hỏi được trả lời trên trang này",

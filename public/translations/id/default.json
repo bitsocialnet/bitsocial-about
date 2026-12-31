@@ -252,7 +252,6 @@
     "clearFilters": "Hapus filter",
     "noMatches": "Tidak ada proyek yang cocok dengan filter ini",
     "noMatchesDescription": "Coba kombinasi pencarian, platform, atau kategori yang berbeda.",
-    "viewDetails": "Detail",
     "readyToUse": "Siap digunakan",
     "webLinks": "Buka di web",
     "mobileDownloads": "Unduhan seluler",
@@ -572,7 +571,6 @@
     "screenshots": "Tangkapan layar"
   },
   "privacy": {
-    "eyebrow": "Cara bitsocial.net menangani data",
     "title": "Pemberitahuan Privasi",
     "sections": {
       "summary": {
@@ -777,7 +775,6 @@
       "request": "Permintaan",
       "challenge": "Tantangan"
     },
-    "optionsLabel": "Pasang tantangan apa saja",
     "options": {
       "code": "kode apa pun",
       "service": "Moderasi bertenaga AI",
@@ -871,7 +868,6 @@
     "title": "Browser belum siap sebelum 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Pertanyaan umum",
     "supporting": "Setiap bagian situs ini menjawab satu pertanyaan. Klik salah satu untuk langsung menuju ke sana.",
     "navLabel": "Pertanyaan yang dijawab di halaman ini",

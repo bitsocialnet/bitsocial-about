@@ -252,7 +252,6 @@
     "clearFilters": "Cancella i filtri",
     "noMatches": "Nessun progetto corrisponde a questi filtri",
     "noMatchesDescription": "Prova una combinazione diversa di ricerca, piattaforma o categoria.",
-    "viewDetails": "Dettagli",
     "readyToUse": "Pronto all'uso",
     "webLinks": "Apri sul web",
     "mobileDownloads": "Download per dispositivi mobili",
@@ -572,7 +571,6 @@
     "screenshots": "Schermate"
   },
   "privacy": {
-    "eyebrow": "Come bitsocial.net gestisce i dati",
     "title": "Informativa sulla privacy",
     "sections": {
       "summary": {
@@ -795,7 +793,6 @@
       "request": "Richiesta",
       "challenge": "Verifica"
     },
-    "optionsLabel": "Collega qualsiasi sfida",
     "options": {
       "code": "codice qualsiasi",
       "service": "Moderazione alimentata da IA",
@@ -889,7 +886,6 @@
     "title": "I browser non erano pronti prima del 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Domande frequenti",
     "supporting": "Ogni sezione di questo sito risponde a una. Clicca su una domanda per raggiungerla.",
     "navLabel": "Domande a cui risponde questa pagina",

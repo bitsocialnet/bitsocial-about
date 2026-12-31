@@ -252,7 +252,6 @@
     "clearFilters": "Șterge filtrele",
     "noMatches": "Niciun proiect nu corespunde acestor filtre",
     "noMatchesDescription": "Încearcă o altă combinație de căutare, platformă sau categorie.",
-    "viewDetails": "Detalii",
     "readyToUse": "Gata de utilizare",
     "webLinks": "Deschide pe web",
     "mobileDownloads": "Descărcări pe mobil",
@@ -572,7 +571,6 @@
     "screenshots": "Capturi de ecran"
   },
   "privacy": {
-    "eyebrow": "Cum gestionează bitsocial.net datele",
     "title": "Notificare de confidențialitate",
     "sections": {
       "summary": {
@@ -795,7 +793,6 @@
       "request": "Cerere",
       "challenge": "Verificare"
     },
-    "optionsLabel": "Conectează orice provocare",
     "options": {
       "code": "orice cod",
       "service": "Moderare cu AI",
@@ -889,7 +886,6 @@
     "title": "Browserele nu au fost pregătite până în 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Întrebări frecvente",
     "supporting": "Fiecare secțiune a acestui site răspunde la una. Dă clic pe o întrebare ca să ajungi la ea.",
     "navLabel": "Întrebări la care răspunde această pagină",

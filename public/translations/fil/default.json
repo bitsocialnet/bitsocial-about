@@ -252,7 +252,6 @@
     "clearFilters": "I-clear ang mga filter",
     "noMatches": "Walang proyektong tumutugma sa mga filter na ito",
     "noMatchesDescription": "Subukan ang ibang kombinasyon ng paghahanap, platform, o kategorya.",
-    "viewDetails": "Mga detalye",
     "readyToUse": "Handa nang gamitin",
     "webLinks": "Buksan sa web",
     "mobileDownloads": "Mga download sa mobile",
@@ -572,7 +571,6 @@
     "screenshots": "Mga screenshot"
   },
   "privacy": {
-    "eyebrow": "Paano hinahandle ng bitsocial.net ang data",
     "title": "Paunawa sa Privacy",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Kahilingan",
       "challenge": "Challenge"
     },
-    "optionsLabel": "Magkabit ng anumang challenge",
     "options": {
       "code": "anumang code",
       "service": "AI-powered na moderation",
@@ -880,7 +877,6 @@
     "title": "Hindi pa handa ang mga browser bago ang 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Madalas na Tanong",
     "supporting": "Sinasagot ng bawat seksyon ng site na ito ang isa sa mga ito. I-click ang isang tanong para dumiretso roon.",
     "navLabel": "Mga tanong na sinasagot sa pahinang ito",

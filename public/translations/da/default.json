@@ -252,7 +252,6 @@
     "clearFilters": "Ryd filtre",
     "noMatches": "Ingen projekter matcher disse filtre",
     "noMatchesDescription": "Prøv en anden kombination af søgning, platform eller kategori.",
-    "viewDetails": "Detaljer",
     "readyToUse": "Klar til brug",
     "webLinks": "Åbn på nettet",
     "mobileDownloads": "Mobil-downloads",
@@ -565,7 +564,6 @@
     "screenshots": "Skærmbilleder"
   },
   "privacy": {
-    "eyebrow": "Sådan håndterer bitsocial.net data",
     "title": "Privatlivsmeddelelse",
     "sections": {
       "summary": {
@@ -779,7 +777,6 @@
       "request": "Anmodning",
       "challenge": "Bekræftelse"
     },
-    "optionsLabel": "Indsæt enhver udfordring",
     "options": {
       "code": "vilkårlig kode",
       "service": "AI-drevet moderation",
@@ -873,7 +870,6 @@
     "title": "Browserne var ikke klar før 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Hyppigt stillede spørgsmål",
     "supporting": "Hvert afsnit på denne side besvarer ét af dem. Klik på et spørgsmål for at hoppe derhen.",
     "navLabel": "Spørgsmål der besvares på denne side",

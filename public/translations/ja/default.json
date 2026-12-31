@@ -252,7 +252,6 @@
     "clearFilters": "フィルターをクリア",
     "noMatches": "これらのフィルターに一致するプロジェクトはありません",
     "noMatchesDescription": "別の検索、プラットフォーム、またはカテゴリの組み合わせを試してください。",
-    "viewDetails": "詳細",
     "readyToUse": "すぐ使えます",
     "webLinks": "ウェブで開く",
     "mobileDownloads": "モバイルダウンロード",
@@ -572,7 +571,6 @@
     "screenshots": "スクリーンショット"
   },
   "privacy": {
-    "eyebrow": "bitsocial.net がデータをどのように扱うか",
     "title": "プライバシー通知",
     "sections": {
       "summary": {
@@ -777,7 +775,6 @@
       "request": "リクエスト",
       "challenge": "チャレンジ"
     },
-    "optionsLabel": "どんなチャレンジも組み込める",
     "options": {
       "code": "任意のコード",
       "service": "AI駆動のモデレーション",
@@ -871,7 +868,6 @@
     "title": "ブラウザの準備が整ったのは2026年です。"
   },
   "faq": {
-    "sectionLabel": "よくある質問",
     "title": "よくある質問",
     "supporting": "このサイトの各セクションが、それぞれ1つの質問に答えます。質問をクリックして、その答えへジャンプしてください。",
     "navLabel": "このページで回答している質問",

@@ -252,7 +252,6 @@
     "clearFilters": "Rensa filter",
     "noMatches": "Inga projekt matchar dessa filter",
     "noMatchesDescription": "Prova en annan kombination av sökning, plattform eller kategori.",
-    "viewDetails": "Detaljer",
     "readyToUse": "Klar att använda",
     "webLinks": "Öppna på webben",
     "mobileDownloads": "Mobilnedladdningar",
@@ -572,7 +571,6 @@
     "screenshots": "Skärmbilder"
   },
   "privacy": {
-    "eyebrow": "Hur bitsocial.net hanterar data",
     "title": "Integritetsmeddelande",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Begäran",
       "challenge": "Verifiering"
     },
-    "optionsLabel": "Anslut vilken utmaning som helst",
     "options": {
       "code": "godtycklig kod",
       "service": "AI-driven moderering",
@@ -880,7 +877,6 @@
     "title": "Webbläsarna var inte redo förrän 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Vanliga frågor",
     "supporting": "Varje avsnitt på den här sidan svarar på en av dem. Klicka på en fråga för att hoppa dit.",
     "navLabel": "Frågor som besvaras på den här sidan",

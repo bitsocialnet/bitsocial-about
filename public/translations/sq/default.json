@@ -252,7 +252,6 @@
     "clearFilters": "Pastro filtrat",
     "noMatches": "Asnjë projekt nuk përputhet me këto filtra",
     "noMatchesDescription": "Provo një kombinim tjetër kërkimi, platforme ose kategorie.",
-    "viewDetails": "Detaje",
     "readyToUse": "Gati për përdorim",
     "webLinks": "Hape në web",
     "mobileDownloads": "Shkarkime për celular",
@@ -572,7 +571,6 @@
     "screenshots": "Pamje ekrani"
   },
   "privacy": {
-    "eyebrow": "Si i trajton bitsocial.net të dhënat",
     "title": "Njoftim për privatësinë",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Kërkesë",
       "challenge": "Sfidë"
     },
-    "optionsLabel": "Lidh çdo sfidë",
     "options": {
       "code": "çfarëdo kodi",
       "service": "Moderim i mbështetur nga AI",
@@ -880,7 +877,6 @@
     "title": "Shfletuesit nuk ishin gati deri në 2026."
   },
   "faq": {
-    "sectionLabel": "Pyetje të shpeshta",
     "title": "Pyetje të shpeshta",
     "supporting": "Çdo seksion i kësaj faqeje i përgjigjet njërës prej tyre. Kliko një pyetje për të kaluar te seksioni përkatës.",
     "navLabel": "Pyetjet që marrin përgjigje në këtë faqe",

@@ -252,7 +252,6 @@
     "clearFilters": "Limpar filtros",
     "noMatches": "Nenhum projeto corresponde a estes filtros",
     "noMatchesDescription": "Experimente outra combinação de pesquisa, plataforma ou categoria.",
-    "viewDetails": "Detalhes",
     "readyToUse": "Pronto para usar",
     "webLinks": "Abrir na web",
     "mobileDownloads": "Downloads para celular",
@@ -572,7 +571,6 @@
     "screenshots": "Capturas de tela"
   },
   "privacy": {
-    "eyebrow": "Como o bitsocial.net lida com dados",
     "title": "Aviso de privacidade",
     "sections": {
       "summary": {
@@ -795,7 +793,6 @@
       "request": "Solicitação",
       "challenge": "Verificação"
     },
-    "optionsLabel": "Conecte qualquer desafio",
     "options": {
       "code": "qualquer código",
       "service": "Moderação alimentada por IA",
@@ -889,7 +886,6 @@
     "title": "Os navegadores só ficaram prontos em 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Perguntas frequentes",
     "supporting": "Cada seção deste site responde a uma delas. Clique em uma pergunta para ir até ela.",
     "navLabel": "Perguntas respondidas nesta página",

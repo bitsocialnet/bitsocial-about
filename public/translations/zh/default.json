@@ -252,7 +252,6 @@
     "clearFilters": "清除筛选",
     "noMatches": "没有项目符合这些筛选条件",
     "noMatchesDescription": "试试其他搜索、平台或分类组合。",
-    "viewDetails": "详情",
     "readyToUse": "可直接使用",
     "webLinks": "在网页上打开",
     "mobileDownloads": "移动端下载",
@@ -572,7 +571,6 @@
     "screenshots": "屏幕截图"
   },
   "privacy": {
-    "eyebrow": "bitsocial.net 如何处理数据",
     "title": "隐私声明",
     "sections": {
       "summary": {
@@ -777,7 +775,6 @@
       "request": "请求",
       "challenge": "验证"
     },
-    "optionsLabel": "接入任意验证方式",
     "options": {
       "code": "任意代码",
       "service": "AI驱动的内容审核",
@@ -871,7 +868,6 @@
     "title": "浏览器到 2026 年才准备好。"
   },
   "faq": {
-    "sectionLabel": "常见问题",
     "title": "常见问题",
     "supporting": "本站的每个板块都回答其中一个问题。点击问题，跳转到对应板块。",
     "navLabel": "本页解答的问题",
