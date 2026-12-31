@@ -202,7 +202,7 @@
         "title": "Desentraliser bildetavler og fora",
         "description": "<strong>Bildetavler og fora er de sosiale mediene som er enklest å desentralisere</strong>: noen få standardfellesskap og ingen følgegraf. 5chan og Seedit kjører i dag på web, Android og desktop, uten selskapsserver og uten globale administratorer. De gir nettverket dets første brukere og fellesskap.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> holder på å bygge <rpcLink>Forge RPC</rpcLink>, den første ikke-forvarende hostingen for Bitsocial-apper: en node som alltid er på, for hver bruker og hvert fellesskap, mens nøklene blir værende hos eieren. <strong>Hvem som helst vil kunne opprette og drive et ustoppelig fellesskap fra en telefon</strong>, og hvem som helst kan fortsatt hoste selv eller drive en konkurrerende RPC.",
-        "directoriesDescription": "Begge appene har <strong>kataloger</strong>: et emnenavn er en plass som fellesskap konkurrerer om, ikke noe som den første som gjør krav på det, beholder for alltid. Fellesskapet som er rangert først, har navnet, og ingenting slettes om det mister det. Peer-to-peer-avstemning om disse plassene kjører allerede på et testnett."
+        "directoriesDescription": "Begge appene har <strong>kataloger</strong>: et emnenavn er en plass som fellesskap konkurrerer om, ikke noe som den første som gjør krav på det, beholder for alltid. Fellesskapet som er rangert først, har navnet, og ingenting slettes om det mister det. Peer-to-peer-avstemning avgjør allerede disse plassene på Ethereums hovednett."
       },
       "phase2": {
         "phase": "Fase 2",

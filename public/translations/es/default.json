@@ -202,7 +202,7 @@
         "title": "Descentralizar tableros de imágenes y foros",
         "description": "<strong>Los tableros de imágenes y los foros son las redes sociales más sencillas de descentralizar</strong>: unas pocas comunidades predeterminadas y ningún grafo de seguidores. 5chan y Seedit funcionan hoy en la web, en Android y en escritorio, sin ningún servidor de empresa y sin administradores globales. Aportan a la red sus primeros usuarios y comunidades.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> está construyendo <rpcLink>Forge RPC</rpcLink>, el primer alojamiento sin custodia para aplicaciones Bitsocial: un nodo siempre activo para cada usuario y cada comunidad, con las claves en manos de su propietario. <strong>Cualquiera podrá crear y gestionar una comunidad imparable desde un teléfono</strong>, y cualquiera puede seguir optando por el autoalojamiento o por ejecutar un RPC competidor.",
-        "directoriesDescription": "Ambas aplicaciones incluyen <strong>directorios</strong>: el nombre de un tema es un puesto por el que compiten las comunidades, no algo que la primera persona en reclamarlo conserva para siempre. La comunidad clasificada en primer lugar se queda con el nombre, y perderlo no borra nada. La votación peer-to-peer por esos puestos ya funciona en una testnet."
+        "directoriesDescription": "Ambas aplicaciones incluyen <strong>directorios</strong>: el nombre de un tema es un puesto por el que compiten las comunidades, no algo que la primera persona en reclamarlo conserva para siempre. La comunidad clasificada en primer lugar se queda con el nombre, y perderlo no borra nada. La votación peer-to-peer ya decide esos puestos, en la mainnet de Ethereum."
       },
       "phase2": {
         "phase": "Fase 2",

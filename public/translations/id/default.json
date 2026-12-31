@@ -202,7 +202,7 @@
         "title": "Desentralisasi imageboard dan forum",
         "description": "<strong>Imageboard dan forum adalah media sosial yang paling sederhana untuk didesentralisasi</strong>: hanya ada beberapa komunitas default dan tidak ada grafik pengikut. 5chan dan Seedit kini berjalan di web, Android, dan desktop, tanpa server perusahaan dan tanpa admin global. Keduanya membawa pengguna dan komunitas pertama ke jaringan.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> sedang membangun <rpcLink>Forge RPC</rpcLink>, hosting non-kustodial pertama untuk aplikasi Bitsocial: node yang selalu aktif untuk setiap pengguna dan komunitas, dengan kunci tetap berada di tangan pemiliknya. <strong>Siapa pun akan dapat membuat dan menjalankan komunitas yang tak terhentikan dari ponsel</strong>, dan siapa pun tetap dapat menghosting sendiri atau menjalankan RPC pesaing.",
-        "directoriesDescription": "Kedua aplikasi dilengkapi <strong>direktori</strong>: nama topik adalah slot yang diperebutkan oleh komunitas, bukan sesuatu yang disimpan selamanya oleh orang pertama yang mengklaimnya. Komunitas dengan peringkat pertama memegang nama itu, dan kehilangan nama tidak menghapus apa pun. Pemungutan suara peer-to-peer untuk slot tersebut sudah berjalan di testnet."
+        "directoriesDescription": "Kedua aplikasi dilengkapi <strong>direktori</strong>: nama topik adalah slot yang diperebutkan oleh komunitas, bukan sesuatu yang disimpan selamanya oleh orang pertama yang mengklaimnya. Komunitas dengan peringkat pertama memegang nama itu, dan kehilangan nama tidak menghapus apa pun. Pemungutan suara peer-to-peer sudah menentukan slot tersebut, di mainnet Ethereum."
       },
       "phase2": {
         "phase": "Fase 2",

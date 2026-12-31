@@ -202,7 +202,7 @@
         "title": "Decentralizzare imageboard e forum",
         "description": "<strong>Imageboard e forum sono i social media più semplici da decentralizzare</strong>: poche comunità predefinite e nessun grafo dei follow. 5chan e Seedit funzionano oggi su web, Android e desktop, senza alcun server aziendale e senza amministratori globali. Portano alla rete i suoi primi utenti e le sue prime comunità.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> sta sviluppando <rpcLink>Forge RPC</rpcLink>, il primo hosting non-custodial per le app Bitsocial: un nodo sempre attivo per ogni utente e ogni comunità, con le chiavi che restano nelle mani del proprietario. <strong>Chiunque potrà creare e gestire una comunità inarrestabile da un telefono</strong>, e chiunque può comunque ospitare tutto in autonomia o gestire un RPC concorrente.",
-        "directoriesDescription": "Entrambe le app includono le <strong>directory</strong>: il nome di un argomento è un posto che le comunità si contendono, non qualcosa che la prima persona a rivendicarlo si tiene per sempre. La comunità prima in classifica detiene il nome, e perderlo non cancella nulla. Il voto peer-to-peer per quei posti funziona già su una testnet."
+        "directoriesDescription": "Entrambe le app includono le <strong>directory</strong>: il nome di un argomento è un posto che le comunità si contendono, non qualcosa che la prima persona a rivendicarlo si tiene per sempre. La comunità prima in classifica detiene il nome, e perderlo non cancella nulla. Il voto peer-to-peer decide già quei posti, sulla mainnet di Ethereum."
       },
       "phase2": {
         "phase": "Fase 2",

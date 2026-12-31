@@ -202,7 +202,7 @@
         "title": "让图像板和论坛去中心化",
         "description": "<strong>图像板和论坛是最容易去中心化的社交媒体</strong>：只有少数几个默认社区，也没有关注图谱。5chan 和 Seedit 如今已在网页、Android 和桌面端运行，没有公司服务器，也没有全局管理员。它们为这个网络带来第一批用户和社区。",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> 正在构建 <rpcLink>Forge RPC</rpcLink>，这是首个面向 Bitsocial 应用的非托管式节点托管服务：为每位用户和每个社区提供一个始终在线的节点，密钥则留在所有者自己手中。<strong>任何人都将能够用一部手机创建并运营一个不可阻挡的社区</strong>，而且任何人仍然可以自托管，或运行与之竞争的 RPC。",
-        "directoriesDescription": "两款应用都内置了<strong>目录</strong>：话题名称是一个由社区竞争的席位，而不是谁先占下就永远归谁的东西。排名第一的社区持有该名称，而失去名称不会删除任何内容。针对这些席位的点对点投票已经在测试网上运行。"
+        "directoriesDescription": "两款应用都内置了<strong>目录</strong>：话题名称是一个由社区竞争的席位，而不是谁先占下就永远归谁的东西。排名第一的社区持有该名称，而失去名称不会删除任何内容。这些席位已经由 Ethereum 主网上的点对点投票决定。"
       },
       "phase2": {
         "phase": "第二阶段",

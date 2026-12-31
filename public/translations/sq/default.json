@@ -202,7 +202,7 @@
         "title": "Decentralizoni tabelat e imazheve dhe forumet",
         "description": "<strong>Tabelat e imazheve dhe forumet janë mediat sociale më të thjeshta për t'u decentralizuar</strong>: pak komunitete të paracaktuara dhe asnjë graf ndjekjesh. 5chan dhe Seedit funksionojnë sot në web, në Android dhe në desktop, pa asnjë server kompanie dhe pa administratorë globalë. Ato i sjellin rrjetit përdoruesit dhe komunitetet e tij të para.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> po ndërton <rpcLink>Forge RPC</rpcLink>, strehimin e parë jo-kujdestar për aplikacionet Bitsocial: një nyje gjithmonë aktive për çdo përdorues dhe çdo komunitet, me çelësat që mbeten në duart e pronarit. <strong>Çdokush do të mund të krijojë dhe të drejtojë një komunitet të pandalshëm nga një telefon</strong>, dhe çdokush mund ende të zgjedhë vetë-strehimin ose të drejtojë një RPC konkurrues.",
-        "directoriesDescription": "Të dy aplikacionet përfshijnë <strong>direktori</strong>: emri i një teme është një vend për të cilin komunitetet konkurrojnë, jo diçka që personi i parë që e kërkon e mban përgjithmonë. Komuniteti i renditur i pari e mban emrin, dhe humbja e tij nuk fshin asgjë. Votimi peer-to-peer për këto vende funksionon tashmë në një testnet."
+        "directoriesDescription": "Të dy aplikacionet përfshijnë <strong>direktori</strong>: emri i një teme është një vend për të cilin komunitetet konkurrojnë, jo diçka që personi i parë që e kërkon e mban përgjithmonë. Komuniteti i renditur i pari e mban emrin, dhe humbja e tij nuk fshin asgjë. Votimi peer-to-peer i vendos tashmë këto vende, në rrjetin kryesor të Ethereum."
       },
       "phase2": {
         "phase": "Faza 2",

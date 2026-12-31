@@ -202,7 +202,7 @@
         "title": "Descentralizarea imageboardurilor și a forumurilor",
         "description": "<strong>Imageboardurile și forumurile sunt cele mai simple rețele sociale de descentralizat</strong>: câteva comunități implicite și niciun graf de urmăriri. 5chan și Seedit rulează astăzi pe web, pe Android și pe desktop, fără niciun server al vreunei companii și fără administratori globali. Ele aduc rețelei primii utilizatori și primele comunități.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> construiește în prezent <rpcLink>Forge RPC</rpcLink>, prima găzduire fără custodie pentru aplicațiile Bitsocial: un nod mereu activ pentru fiecare utilizator și fiecare comunitate, cu cheile rămase în mâinile proprietarului. <strong>Oricine va putea crea și administra o comunitate de neoprit de pe un telefon</strong>, iar oricine poate în continuare să aleagă auto-găzduirea sau să ruleze un RPC concurent.",
-        "directoriesDescription": "Ambele aplicații vin cu <strong>directoare</strong>: numele unui subiect este o poziție pentru care comunitățile concurează, nu ceva ce prima persoană care îl revendică păstrează pentru totdeauna. Comunitatea clasată pe primul loc deține numele, iar pierderea lui nu șterge nimic. Votul peer-to-peer pentru aceste poziții rulează deja pe un testnet."
+        "directoriesDescription": "Ambele aplicații vin cu <strong>directoare</strong>: numele unui subiect este o poziție pentru care comunitățile concurează, nu ceva ce prima persoană care îl revendică păstrează pentru totdeauna. Comunitatea clasată pe primul loc deține numele, iar pierderea lui nu șterge nimic. Votul peer-to-peer decide deja aceste poziții, pe mainnetul Ethereum."
       },
       "phase2": {
         "phase": "Faza 2",

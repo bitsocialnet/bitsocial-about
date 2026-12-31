@@ -202,7 +202,7 @@
         "title": "Decentraliseer imageboards en forums",
         "description": "<strong>Imageboards en forums zijn de eenvoudigste sociale media om te decentraliseren</strong>: een paar standaardcommunity's en geen volggraaf. 5chan en Seedit draaien vandaag op het web, Android en desktop, zonder bedrijfsserver en zonder globale beheerders. Ze brengen het netwerk zijn eerste gebruikers en community's.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> bouwt aan <rpcLink>Forge RPC</rpcLink>, de eerste niet-bewarende hosting voor Bitsocial-apps: een knooppunt dat altijd online is voor elke gebruiker en elke community, waarbij de sleutels in handen van de eigenaar blijven. <strong>Iedereen zal vanaf een telefoon een onstuitbare community kunnen aanmaken en beheren</strong>, en iedereen kan nog steeds zelf hosten of een concurrerende RPC draaien.",
-        "directoriesDescription": "Beide apps bevatten <strong>directory's</strong>: een onderwerpnaam is een plek waar community's om strijden, niet iets wat de eerste persoon die hem claimt voor altijd houdt. De community die als eerste is gerangschikt, heeft de naam in handen, en bij verlies ervan wordt er niets verwijderd. Peer-to-peer stemmen om die plekken draait al op een testnet."
+        "directoriesDescription": "Beide apps bevatten <strong>directory's</strong>: een onderwerpnaam is een plek waar community's om strijden, niet iets wat de eerste persoon die hem claimt voor altijd houdt. De community die als eerste is gerangschikt, heeft de naam in handen, en bij verlies ervan wordt er niets verwijderd. Peer-to-peer stemmen beslist al over die plekken, op het Ethereum-mainnet."
       },
       "phase2": {
         "phase": "Fase 2",

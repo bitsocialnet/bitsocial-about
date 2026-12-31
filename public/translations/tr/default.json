@@ -202,7 +202,7 @@
         "title": "Resim panolarını ve forumları merkezi olmayan hale getirin",
         "description": "<strong>Resim panoları ve forumlar, merkeziyetsizleştirilmesi en basit sosyal medya türüdür</strong>: az sayıda varsayılan topluluk vardır ve takip grafiği yoktur. 5chan ve Seedit bugün web, Android ve masaüstünde çalışıyor; şirket sunucusu da küresel yöneticiler de yok. Ağa ilk kullanıcılarını ve topluluklarını onlar getiriyor.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink>, <rpcLink>Forge RPC</rpcLink> adlı hizmeti geliştiriyor: Bitsocial uygulamaları için ilk gözetimsiz (non-custodial) barındırma. Her kullanıcı ve topluluk için her zaman açık bir düğüm sunuyor, anahtarlar ise sahibinin elinde kalıyor. <strong>Herkes telefonundan durdurulamaz bir topluluk oluşturup yönetebilecek</strong>; ayrıca herkes yine de kendi kendine barındırabilir veya rakip bir RPC işletebilir.",
-        "directoriesDescription": "Her iki uygulamada da <strong>dizinler</strong> bulunur: bir konu adı, onu ilk alan kişinin sonsuza dek elinde tuttuğu bir şey değil, toplulukların uğruna yarıştığı bir yerdir. İlk sırada yer alan topluluk adı elinde tutar ve adı kaybetmek hiçbir şeyi silmez. Bu yerler için eşler arası oylama şimdiden bir test ağında çalışıyor."
+        "directoriesDescription": "Her iki uygulamada da <strong>dizinler</strong> bulunur: bir konu adı, onu ilk alan kişinin sonsuza dek elinde tuttuğu bir şey değil, toplulukların uğruna yarıştığı bir yerdir. İlk sırada yer alan topluluk adı elinde tutar ve adı kaybetmek hiçbir şeyi silmez. Bu yerleri şimdiden Ethereum ana ağındaki eşler arası oylama belirliyor."
       },
       "phase2": {
         "phase": "Aşama 2",
