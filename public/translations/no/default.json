@@ -971,7 +971,7 @@
       "network": {
         "title": "Nettverket er gratis.",
         "description": "Bitsocial er programvare med åpen kildekode. Protokollen tar ingenting for å poste, lese eller drive et fellesskap, og du trenger ikke et token til noe av det.",
-        "summary": "Det koster ingenting å poste, lese eller drive et fellesskap."
+        "summary": "Nettverket tar ingenting for å poste, lese eller drive et fellesskap."
       },
       "services": {
         "title": "Tjenester konkurrerer.",

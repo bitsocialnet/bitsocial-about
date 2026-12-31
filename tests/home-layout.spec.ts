@@ -93,8 +93,10 @@ test("the headline stays on one desktop line and is larger than every section ti
       return {
         lines: Math.round(headline.offsetHeight / Number.parseFloat(style.lineHeight)),
         title: Number.parseFloat(style.fontSize),
-        section: Number.parseFloat(
-          getComputedStyle(document.querySelector(".home-section-title")!).fontSize,
+        section: Math.max(
+          ...[...document.querySelectorAll(".home-section-title")].map((element) =>
+            Number.parseFloat(getComputedStyle(element).fontSize),
+          ),
         ),
       };
     });
@@ -136,8 +138,11 @@ test("the live apps arrows reach the last app and stop there", async ({ page }) 
   const next = apps.getByRole("button", { name: "Next" });
   const last = apps.getByRole("heading", { name: "bitbones" });
   await expect(last).not.toBeInViewport();
-  await next.click();
-  await expect(apps.getByRole("button", { name: "Previous" })).toBeEnabled();
+  // The arrows respond only once React has attached to the server-rendered page.
+  await expect(async () => {
+    await next.click();
+    await expect(apps.getByRole("button", { name: "Previous" })).toBeEnabled({ timeout: 1500 });
+  }).toPass();
   await next.click();
   await expect(next).toBeDisabled();
   await expect(last).toBeInViewport({ ratio: 1 });

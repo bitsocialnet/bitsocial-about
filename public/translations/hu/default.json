@@ -971,7 +971,7 @@
       "network": {
         "title": "A hálózat ingyenes.",
         "description": "A Bitsocial nyílt forráskódú szoftver. A protokoll semmit sem kér a posztolásért, az olvasásért vagy egy közösség működtetéséért, és egyikhez sincs szükséged tokenre.",
-        "summary": "Posztolni, olvasni és közösséget működtetni is ingyen lehet."
+        "summary": "A hálózat semmit nem kér a posztolásért, az olvasásért vagy egy közösség működtetéséért."
       },
       "services": {
         "title": "A szolgáltatások versengenek.",

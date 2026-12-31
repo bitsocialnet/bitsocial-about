@@ -86,7 +86,7 @@ export default function SwipeRow({
         {children}
       </List>
 
-      <div className="js-only mt-3 flex items-center justify-center gap-1.5 md:hidden">
+      <div className="js-only with-js mt-3 flex items-center justify-center gap-1.5 md:hidden">
         {itemLabels.map((itemLabel, index) => (
           <button
             key={itemLabel}
@@ -110,7 +110,7 @@ export default function SwipeRow({
       </div>
 
       {wide ? (
-        <div className="js-only mt-5 hidden justify-center gap-3 md:flex">
+        <div className="js-only with-js mt-5 hidden justify-center gap-3 md:flex">
           {([-1, 1] as const).map((direction) => {
             const Icon = direction === -1 ? ChevronLeft : ChevronRight;
             return (

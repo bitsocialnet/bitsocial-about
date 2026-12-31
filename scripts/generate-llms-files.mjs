@@ -39,6 +39,7 @@ const chainEnglishTranslationsPath = path.join(
   "default.json",
 );
 const docsStaticDir = path.join(docsRoot, "static");
+const liveAppsPath = path.join(repoRoot, "src", "components", "live-apps.tsx");
 const appsDataPath = path.join(repoRoot, "src", "lib", "apps-data.ts");
 const aboutEnglishTranslationsPath = path.join(
   repoRoot,
@@ -149,10 +150,8 @@ function rewriteMarkdownLinks(value, resolveTarget) {
   // absolute, and stay as they are.
   return value
     .replace(/(!?\[[^\]]*\]\()([^)]+)(\))/gu, rewrite)
-    .replace(
-      /(\[(?:[^[\]]|\[[^\]]*\])*\[[^\]]*\](?:[^[\]]|\[[^\]]*\])*\]\()([^)]+)(\))/gu,
-      rewrite,
-    );
+    .replace(/(\[(?:[^[\]]|\[[^\]]*\])*\[[^\]]*\](?:[^[\]]|\[[^\]]*\])*\]\()([^)]+)(\))/gu, rewrite)
+    .replace(/^( {0,3}\[[^\]]+\]:\s+)(\S+)([^\n]*)$/gmu, rewrite);
 }
 
 function resolveDocsLink(rawTarget, relativePath) {
@@ -398,6 +397,28 @@ function parseAppsFromAppsData(source, translations) {
   }
 
   return apps;
+}
+
+/** The apps shown on the home page, with the launch link and status each card shows. */
+function parseLiveApps(liveAppsSource, appsSource, apps) {
+  const slugs = [...liveAppsSource.matchAll(/\{ slug: "([^"]+)", screenshot:/gu)].map(
+    ([, slug]) => slug,
+  );
+  if (slugs.length === 0) {
+    throw new Error("could not find the live apps in src/components/live-apps.tsx");
+  }
+
+  return slugs.map((slug) => {
+    const start = appsSource.indexOf(`\n    slug: "${slug}",`);
+    const record = appsSource.slice(start, appsSource.indexOf("\n  },", start));
+    const url = record.match(/url:\s*"([^"]+)",\s*kind:\s*"launch"/u)?.[1];
+    const status = record.match(/^ {4}status:\s*"([^"]+)"/mu)?.[1];
+    const app = apps.find((candidate) => candidate.slug === slug);
+    if (start === -1 || !app || !url || !status) {
+      throw new Error(`could not read the live app ${slug} from src/lib/apps-data.ts`);
+    }
+    return { ...app, status: status === "ready" ? "ready to use" : status, url };
+  });
 }
 
 // A Markdown link, inline or reference-style. Its label may hold one level of brackets.
@@ -1111,6 +1132,8 @@ ${landing.liveApps.title}
 
 ${landing.liveApps.supporting}
 
+${landing.liveApps.apps.map((app) => `- [${app.name}](${app.url}) (${app.status}): ${app.description}`).join("\n")}
+
 ${landing.liveApps.flagship}
 
 ### Browser P2P
@@ -1475,6 +1498,7 @@ async function main() {
   const appsData = await readFile(appsDataPath, "utf8");
   const apps = parseAppsFromAppsData(appsData, aboutTranslations);
   const landing = buildLandingData(aboutTranslations);
+  landing.liveApps.apps = parseLiveApps(await readFile(liveAppsPath, "utf8"), appsData, apps);
   const chain = await readChainLandingData();
   const docs = (await collectDocs()).sort((left, right) =>
     left.sortKey.localeCompare(right.sortKey),

@@ -133,6 +133,13 @@ You can open these right now.
 
 Bitsocial is a network of many apps, not one app to download. These run in your browser, and the experimental ones are marked.
 
+- [5chan](https://5chan.app) (ready to use): Anonymous imageboards on Bitsocial, for web, Android, and desktop.
+- [Seedit](https://seedit.app) (experimental): Reddit-style communities on Bitsocial, for web, Android, and desktop.
+- [WeTube](https://wetube.me) (experimental): A YouTube alternative where each channel is a Bitsocial community its creator owns.
+- [Infinipedia](https://infinipedia.net) (experimental): The free encyclopedia with infinite points of view.
+- [GitCommons](https://gitcommons.org) (experimental): Open a Git project from a link, fix something and send a signed patch, all in your browser.
+- [bitbones](https://bitbones.app) (ready to use): A developer client for inspecting Bitsocial protocol data.
+
 An app called Bitsocial is coming. It will be our alternative to Twitter/X, on the same network as the apps above. We plan to release it by the end of 2027.
 
 ### Browser P2P
@@ -2957,7 +2964,7 @@ BSIP-23 sets the limits:
 | Voting rights                 | Its own pass, if the client uses one      | The voting library                 |
 | Expectations                  | Its own requirements, labels and warnings | The community's published settings |
 
-[dirs]: /directories/
+[dirs]: https://docs.bitsocial.net/directories/
 
 In BSIP-19, each family of clients has its own **namespace** of directories, so `/biz/` in one is
 unrelated to `biz` in another. Each namespace also decides whether its winners are voted, and who may

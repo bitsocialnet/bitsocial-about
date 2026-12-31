@@ -971,7 +971,7 @@
       "network": {
         "title": "Ağ ücretsizdir.",
         "description": "Bitsocial açık kaynak yazılımdır. Protokol; gönderi paylaşmak, okumak veya topluluk yönetmek için hiçbir ücret almaz ve bunların hiçbiri için token'a ihtiyacınız yoktur.",
-        "summary": "Gönderi paylaşmak, okumak veya topluluk yönetmek ücretsizdir."
+        "summary": "Ağ, gönderi paylaşmak, okumak veya topluluk yönetmek için ücret almaz."
       },
       "services": {
         "title": "Hizmetler rekabet eder.",

@@ -962,7 +962,7 @@
       "network": {
         "title": "Mạng lưới miễn phí.",
         "description": "Bitsocial là phần mềm mã nguồn mở. Giao thức không thu bất kỳ khoản phí nào khi bạn đăng bài, đọc hay điều hành cộng đồng, và bạn không cần token cho bất cứ việc nào trong số đó.",
-        "summary": "Đăng bài, đọc hay điều hành một cộng đồng đều không mất phí."
+        "summary": "Mạng không thu phí khi bạn đăng bài, đọc hay điều hành một cộng đồng."
       },
       "services": {
         "title": "Các dịch vụ cạnh tranh.",

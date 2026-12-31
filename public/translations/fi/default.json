@@ -971,7 +971,7 @@
       "network": {
         "title": "Verkko on ilmainen.",
         "description": "Bitsocial on avoimen lähdekoodin ohjelmisto. Protokolla ei veloita mitään julkaisemisesta, lukemisesta tai yhteisön pyörittämisestä, etkä tarvitse mihinkään niistä tokenia.",
-        "summary": "Julkaiseminen, lukeminen ja yhteisön pyörittäminen eivät maksa mitään."
+        "summary": "Verkko ei veloita mitään julkaisemisesta, lukemisesta tai yhteisön pyörittämisestä."
       },
       "services": {
         "title": "Palvelut kilpailevat.",

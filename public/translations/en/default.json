@@ -977,7 +977,7 @@
       "network": {
         "title": "The network is free.",
         "description": "Bitsocial is open-source software. The protocol charges nothing to post, read or run a community, and you don't need a token for any of it.",
-        "summary": "There is no fee to post, read or run a community."
+        "summary": "The network charges nothing to post, read or run a community."
       },
       "services": {
         "title": "Services compete.",

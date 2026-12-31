@@ -971,7 +971,7 @@
       "network": {
         "title": "Libre ang network.",
         "description": "Open-source na software ang Bitsocial. Walang sinisingil ang protocol para mag-post, magbasa, o magpatakbo ng komunidad, at hindi mo kailangan ng token para sa alinman sa mga ito.",
-        "summary": "Walang bayad ang pag-post, pagbabasa o pagpapatakbo ng komunidad."
+        "summary": "Walang sinisingil ang network sa pag-post, pagbabasa o pagpapatakbo ng komunidad."
       },
       "services": {
         "title": "Nagkukumpitensya ang mga serbisyo.",

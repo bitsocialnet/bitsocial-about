@@ -139,7 +139,7 @@ The palette is a restrained protocol palette: near-black and graphite foundation
 - **Headline** (400 to 600, `text-2xl` to `text-3xl`, tight line-height): Card titles, mailing-list title, app detail headings, category names.
 - **Title** (500 to 600, `text-lg` to `text-2xl`): App cards, feature cards, timeline phases, sheet titles.
 - **Body** (400, `text-sm` to `text-lg`, relaxed line-height): Explanatory copy, descriptions, app metadata, and form help text. Cap long prose near 65 to 75 characters.
-- **Section question** (400, 16 to 20px, sentence case): The FAQ question each home section answers, above its title. The FAQ section itself keeps an uppercase label.
+- **Section question** (400, 17 to 22px, sentence case): The FAQ question each home section answers, above its title. The FAQ section itself keeps an uppercase label.
 - **Label** (500 to 600, `text-xs`, uppercase, `0.18em` to `0.2em` tracking): Directory labels, mirror headers, and compact metadata.
 
 ### Named Rules

@@ -980,7 +980,7 @@
       "network": {
         "title": "Rețeaua este gratuită.",
         "description": "Bitsocial este software open source. Protocolul nu percepe nimic pentru a posta, a citi sau a administra o comunitate și nu ai nevoie de un token pentru nimic din toate acestea.",
-        "summary": "Nu există nicio taxă ca să postezi, să citești sau să administrezi o comunitate."
+        "summary": "Rețeaua nu cere nimic ca să postezi, să citești sau să administrezi o comunitate."
       },
       "services": {
         "title": "Serviciile concurează.",

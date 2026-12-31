@@ -980,7 +980,7 @@
       "network": {
         "title": "Le réseau est gratuit.",
         "description": "Bitsocial est un logiciel open source. Le protocole ne fait rien payer pour publier, lire ou gérer une communauté, et vous n'avez besoin d'aucun token pour tout cela.",
-        "summary": "Publier, lire ou gérer une communauté ne coûte rien."
+        "summary": "Le réseau ne fait rien payer pour publier, lire ou gérer une communauté."
       },
       "services": {
         "title": "Les services se font concurrence.",

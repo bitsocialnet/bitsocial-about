@@ -964,7 +964,7 @@
       "network": {
         "title": "Netværket er gratis.",
         "description": "Bitsocial er open source-software. Protokollen tager ikke penge for at slå noget op, læse eller drive et fællesskab, og du behøver ikke et token til noget af det.",
-        "summary": "Det koster ikke noget at slå noget op, læse eller drive et fællesskab."
+        "summary": "Netværket tager ikke noget for at slå noget op, læse eller drive et fællesskab."
       },
       "services": {
         "title": "Tjenester konkurrerer.",
