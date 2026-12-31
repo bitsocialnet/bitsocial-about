@@ -70,7 +70,9 @@ const landingTranslations = JSON.parse(
 // Check the same semantic sections after copy edits without pinning old slogans.
 const requiredLandingCopy = [
   "problem",
+  "liveApps",
   "browserPeer",
+  "economics",
   "adoptionThesis",
   "textOnlyProtocol",
   "mailingList",

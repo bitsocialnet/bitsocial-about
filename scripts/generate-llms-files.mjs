@@ -851,6 +851,8 @@ function buildLandingData(translations) {
   const problem = translations.problem ?? {};
   const features = translations.features?.items ?? {};
   const browserPeer = translations.browserPeer ?? {};
+  const liveApps = translations.liveApps ?? {};
+  const economics = translations.economics ?? {};
   const sanctuary = translations.sanctuary ?? {};
   const arbitraryChallenges = translations.arbitraryChallenges ?? {};
   const textOnlyProtocol = translations.textOnlyProtocol ?? {};
@@ -872,6 +874,20 @@ function buildLandingData(translations) {
         .filter((item) => item.title),
       quote: translationToSingleLine(problem.quote),
       quoteAttribution: translationToSingleLine(problem.quoteAttribution),
+    },
+    liveApps: {
+      title: translationToSingleLine(liveApps.title),
+      supporting: translationToSingleLine(liveApps.supporting),
+    },
+    economics: {
+      title: translationToSingleLine(economics.title),
+      supporting: translationToSingleLine(economics.supporting),
+      cards: Object.values(economics.cards ?? {})
+        .map((card) => ({
+          description: translationToSingleLine(card.description),
+          title: translationToSingleLine(card.title),
+        }))
+        .filter((card) => card.title),
     },
     browserPeer: {
       title: translationToSingleLine(browserPeer.title),
@@ -933,7 +949,10 @@ function buildLandingData(translations) {
     features: Object.entries(features)
       .map(([id, feature]) => ({
         title: titleFromId(id),
-        description: translationToSingleLine(feature.description),
+        description: [feature.description, feature.offline]
+          .filter(Boolean)
+          .map(translationToSingleLine)
+          .join(" "),
       }))
       .filter((feature) => feature.description),
     hero:
@@ -992,11 +1011,13 @@ function renderLandingShortIndex(landing, heading = "Landing page highlights") {
 - [Home](${siteOrigin}/): ${landing.hero}
 - [The problem](${siteOrigin}/#problem): ${landing.problem.supporting}
 - [Core features](${siteOrigin}/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
+- [Live apps](${siteOrigin}/#live-apps): ${landing.liveApps.supporting}
 - [Browser P2P](${siteOrigin}/#browser-peer): ${landing.browserPeer.supporting}
 - [Sanctuary comparison](${siteOrigin}/#decentralized): Compares ${landing.comparison.approaches.join("; ")} on who can turn a community off, hosting, who pays when readers grow, spam protection and posting costs.
 - [Arbitrary Challenges](${siteOrigin}/#arbitrary-challenges): ${landing.arbitraryChallenges.supporting} Example modules include ${challengeOptions}.
 - [Text-only Protocol](${siteOrigin}/#text-only-protocol): ${landing.textOnlyProtocol.supporting}
 - [Adoption thesis](${siteOrigin}/#adoption-thesis): ${landing.adoptionThesis.supporting}
+- [Economics](${siteOrigin}/#economics): ${landing.economics.supporting}
 - [Master Plan](${siteOrigin}/#master-plan): ${landing.masterPlan.subtitle}
 - [Newsletter](${siteOrigin}/#mailing-list): ${landing.mailingList.description}
 - [FAQ](${siteOrigin}/#faq): ${landing.faq.supporting}
@@ -1040,6 +1061,9 @@ function renderLandingFullCorpus(landing) {
   const browserPeerRows = landing.browserPeer.cards
     .map((card) => `- ${card.title}: ${card.description}`)
     .join("\n");
+  const economicsRows = landing.economics.cards
+    .map((card) => `- ${card.title}: ${card.description}`)
+    .join("\n");
   const textOnlyCardRows = landing.textOnlyProtocol.cards
     .map((card) => `- ${card.reality} ${card.points.join(" ")}`.trim())
     .join("\n");
@@ -1078,6 +1102,14 @@ Founder note: ${landing.problem.quote} ${landing.problem.quoteAttribution}
 ### Core features
 
 ${featureRows}
+
+### Live apps
+
+Source: ${siteOrigin}/#live-apps
+
+${landing.liveApps.title}
+
+${landing.liveApps.supporting}
 
 ### Browser P2P
 
@@ -1130,6 +1162,16 @@ ${adoptionPillarRows}
 Adoption cohorts:
 
 ${adoptionCohortRows}
+
+### Economics
+
+Source: ${siteOrigin}/#economics
+
+${landing.economics.title}
+
+${landing.economics.supporting}
+
+${economicsRows}
 
 ### Master Plan
 
