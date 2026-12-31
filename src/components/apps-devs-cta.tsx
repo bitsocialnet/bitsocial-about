@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Code2, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import CardInlineCta, { cardInlineCtaClassName } from "@/components/card-inline-cta";
 import { BITSOCIAL_TOPIC_URL, SUBMIT_APP_URL } from "@/lib/apps-urls";
 
@@ -13,10 +13,9 @@ export default function AppsDevsCta() {
   const { t } = useTranslation();
 
   return (
-    <div className="glass-card mb-6 px-3 py-2.5 md:hidden">
-      <div className="apps-lean-touch flex flex-wrap items-center justify-center gap-1.5 text-xs text-muted-foreground">
-        <span className="flex shrink-0 items-center gap-1.5 font-display font-semibold uppercase tracking-[0.16em] text-foreground/85">
-          <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+    <div className="mb-6 md:hidden">
+      <div className="apps-lean-touch flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+        <span className="shrink-0 font-display font-semibold text-foreground/90">
           <span>{t("apps.devsLabel", { defaultValue: "Devs:" })}</span>
         </span>
         <CardInlineCta href={SUBMIT_APP_URL} className={compactCtaClassName}>

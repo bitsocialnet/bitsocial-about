@@ -45,13 +45,13 @@ export default function CategoryFilter({
     <aside className="h-fit lg:sticky lg:top-[6.5rem] lg:-m-2 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:p-2 lg:[scrollbar-width:thin]">
       {hideHeader ? null : (
         <div className="mb-3 px-1 pt-1">
-          <h2 className="text-xs font-display uppercase tracking-[0.2em] text-foreground/85">
+          <h2 className="font-display text-base font-semibold text-foreground/95">
             {directoryLabel}
           </h2>
         </div>
       )}
 
-      <div className="space-y-2">
+      <div className="space-y-1">
         {/* "All Projects" only clears the category; never blocked by the cap. */}
         <CategoryButton
           active={activeCategory === null}
@@ -107,11 +107,11 @@ function CategoryButton({
 }) {
   const { t } = useTranslation();
   const className = cn(
-    "category-filter-button glass-card group block w-full rounded-[1.4rem] px-4 py-2.5 text-left transition-all duration-300",
+    "category-filter-button group block w-full rounded-2xl border px-4 py-2.5 text-start transition-colors duration-200",
     active
-      ? "border-blue-core/30 text-foreground hover:border-blue-core/30 shadow-[0_0_24px_rgba(37,99,235,0.12)] dark:border-blue-core/55 dark:hover:border-blue-core/55"
-      : "hover:border-blue-glow",
-    disabled && "cursor-not-allowed opacity-40 hover:!border-border/60",
+      ? "border-blue-core/30 bg-blue-core/[0.07] text-foreground dark:border-blue-core/55 dark:bg-blue-core/[0.14]"
+      : "border-transparent text-foreground/90 hover:bg-foreground/5",
+    disabled && "cursor-not-allowed opacity-40 hover:bg-transparent",
   );
   // Only the selected row spells out its description, so the whole menu fits on one screen.
   const content = (
@@ -121,14 +121,7 @@ function CategoryButton({
           {icon}
         </span>
         <span className="min-w-0 flex-1 font-display text-base font-medium leading-6">{label}</span>
-        <span
-          className={cn(
-            "rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums",
-            active ? "border-blue-core/25 text-foreground" : "border-border/60 text-foreground/90",
-          )}
-        >
-          {count}
-        </span>
+        <span className="text-sm tabular-nums text-muted-foreground">{count}</span>
       </span>
       {active ? (
         <span className="mt-1 block ps-[1.625rem] text-xs leading-5 text-foreground/75">
