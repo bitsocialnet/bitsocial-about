@@ -380,7 +380,10 @@ function PhaseStep({
                   <span className="mb-2 block font-display text-sm font-medium text-blue-glow dark:text-[#7cb2ff]">
                     {item.phase}
                     {item.status ? (
-                      <span className="ms-2.5 text-muted-foreground">{item.status}</span>
+                      <>
+                        {" "}
+                        <span className="ms-1.5 text-muted-foreground">{item.status}</span>
+                      </>
                     ) : null}
                   </span>
                   <span className="block font-display text-xl font-semibold leading-tight text-balance text-foreground/95 md:text-2xl">

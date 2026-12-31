@@ -202,7 +202,7 @@
         "title": "Phi tập trung hóa bảng hình ảnh và diễn đàn",
         "description": "<strong>Bảng hình ảnh (imageboard) và diễn đàn là loại mạng xã hội dễ phi tập trung hóa nhất</strong>: chỉ có vài cộng đồng mặc định và không có đồ thị theo dõi. 5chan và Seedit hiện đang chạy trên web, Android và máy tính để bàn, không có máy chủ của công ty nào và không có quản trị viên toàn cầu. Chúng mang về cho mạng lưới những người dùng và cộng đồng đầu tiên.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> đang xây dựng <rpcLink>Forge RPC</rpcLink>, dịch vụ lưu trữ phi lưu ký (non-custodial) đầu tiên cho các ứng dụng Bitsocial: một nút luôn hoạt động cho mọi người dùng và cộng đồng, trong khi khóa vẫn nằm trong tay chủ sở hữu. <strong>Bất kỳ ai cũng sẽ có thể tạo và điều hành một cộng đồng không thể ngăn cản ngay từ điện thoại</strong>, và ai cũng vẫn có thể tự lưu trữ hoặc vận hành một RPC cạnh tranh.",
-        "directoriesDescription": "Cả hai ứng dụng đều có sẵn <strong>danh mục</strong>: tên chủ đề là một vị trí mà các cộng đồng cạnh tranh để giành lấy, chứ không phải thứ mà người đầu tiên đăng ký sẽ giữ mãi mãi. Cộng đồng xếp hạng nhất sẽ giữ tên đó, và việc mất tên không xóa đi bất cứ thứ gì. Việc bỏ phiếu ngang hàng đã quyết định các vị trí này, trên mainnet của Ethereum."
+        "directoriesDescription": "Cả hai ứng dụng đều có sẵn <strong>danh mục</strong>: tên chủ đề là một vị trí mà các cộng đồng cạnh tranh để giành lấy, chứ không phải thứ mà người đầu tiên đăng ký sẽ giữ mãi mãi. Cộng đồng xếp hạng nhất sẽ giữ tên đó, và việc mất tên không xóa đi bất cứ thứ gì. Việc bỏ phiếu ngang hàng hiện quyết định các vị trí này, trên mainnet của Ethereum."
       },
       "phase2": {
         "phase": "Giai đoạn 2",
