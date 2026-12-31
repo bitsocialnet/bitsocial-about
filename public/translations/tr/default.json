@@ -953,10 +953,14 @@
   "liveApps": {
     "sectionLabel": "Yayındaki Uygulamalar",
     "title": "Bunları hemen şimdi açabilirsiniz.",
-    "supporting": "Tarayıcı sekmesinde çalışırlar, bir şey yüklemeniz gerekmez. Bazıları hâlâ deneysel, onları işaretledik.",
+    "supporting": "Bitsocial, indirilecek tek bir uygulama değil, birçok uygulamadan oluşan bir ağdır. Bunlar tarayıcınızda çalışır, deneysel olanlar işaretlidir.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Bitsocial adında bir uygulama geliyor.",
+      "description": "Yukarıdaki uygulamalarla aynı ağda, Twitter/X'e alternatifimiz olacak. 2027 sonuna kadar yayınlamayı planlıyoruz."
     }
   },
   "economics": {

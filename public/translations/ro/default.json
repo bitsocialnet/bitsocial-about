@@ -962,10 +962,14 @@
   "liveApps": {
     "sectionLabel": "Aplicații active",
     "title": "Pe acestea le poți deschide chiar acum.",
-    "supporting": "Rulează într-o filă de browser, fără să instalezi nimic. Unele sunt încă experimentale, iar acelea sunt marcate.",
+    "supporting": "Bitsocial este o rețea cu multe aplicații, nu o singură aplicație de descărcat. Acestea rulează în browser, iar cele experimentale sunt marcate.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Urmează o aplicație numită Bitsocial.",
+      "description": "Va fi alternativa noastră la Twitter/X, în aceeași rețea cu aplicațiile de mai sus. Plănuim să o lansăm până la sfârșitul lui 2027."
     }
   },
   "economics": {

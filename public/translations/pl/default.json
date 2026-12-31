@@ -971,10 +971,14 @@
   "liveApps": {
     "sectionLabel": "Działające aplikacje",
     "title": "Możesz je otworzyć już teraz.",
-    "supporting": "Działają w karcie przeglądarki i nie trzeba niczego instalować. Niektóre są jeszcze eksperymentalne i są odpowiednio oznaczone.",
+    "supporting": "Bitsocial to sieć wielu aplikacji, a nie jedna aplikacja do pobrania. Te działają w przeglądarce, a eksperymentalne są oznaczone.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Nadchodzi aplikacja o nazwie Bitsocial.",
+      "description": "Będzie naszą alternatywą dla Twittera/X, w tej samej sieci co aplikacje powyżej. Planujemy ją wydać do końca 2027 roku."
     }
   },
   "economics": {

@@ -953,10 +953,14 @@
   "liveApps": {
     "sectionLabel": "Élő alkalmazások",
     "title": "Ezeket már most megnyithatod.",
-    "supporting": "Böngészőlapon futnak, nem kell semmit telepíteni. Némelyik még kísérleti, ezeket megjelöltük.",
+    "supporting": "A Bitsocial sok alkalmazás hálózata, nem egyetlen letölthető alkalmazás. Ezek a böngészőben futnak, a kísérletieket pedig megjelöltük.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Készül egy Bitsocial nevű alkalmazás.",
+      "description": "Ez lesz a mi alternatívánk a Twitter/X helyett, ugyanazon a hálózaton, mint a fenti alkalmazások. A tervek szerint 2027 végéig jelenik meg."
     }
   },
   "economics": {

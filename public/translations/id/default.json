@@ -944,10 +944,14 @@
   "liveApps": {
     "sectionLabel": "Aplikasi Aktif",
     "title": "Semua ini bisa Anda buka sekarang.",
-    "supporting": "Semuanya berjalan di tab browser, tanpa perlu memasang apa pun. Beberapa masih eksperimental, dan yang itu diberi tanda.",
+    "supporting": "Bitsocial adalah jaringan berisi banyak aplikasi, bukan satu aplikasi untuk diunduh. Semua ini berjalan di browser, dan yang masih eksperimental diberi tanda.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Aplikasi bernama Bitsocial akan hadir.",
+      "description": "Ini akan menjadi alternatif kami untuk Twitter/X, di jaringan yang sama dengan aplikasi di atas. Kami berencana merilisnya sebelum akhir 2027."
     }
   },
   "economics": {

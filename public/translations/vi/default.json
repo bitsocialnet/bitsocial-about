@@ -944,10 +944,14 @@
   "liveApps": {
     "sectionLabel": "Ứng dụng đang hoạt động",
     "title": "Bạn có thể mở những ứng dụng này ngay.",
-    "supporting": "Chúng chạy trong một tab trình duyệt, không cần cài đặt gì. Một số vẫn còn thử nghiệm và đã được đánh dấu.",
+    "supporting": "Bitsocial là một mạng gồm nhiều ứng dụng, không phải một ứng dụng duy nhất để tải về. Các ứng dụng này chạy trong trình duyệt, và ứng dụng thử nghiệm có ghi rõ.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Sắp có một ứng dụng tên là Bitsocial.",
+      "description": "Đây sẽ là lựa chọn của chúng tôi thay cho Twitter/X, trên cùng mạng với các ứng dụng ở trên. Chúng tôi dự định phát hành trước cuối năm 2027."
     }
   },
   "economics": {

@@ -962,10 +962,14 @@
   "liveApps": {
     "sectionLabel": "Applications en ligne",
     "title": "Vous pouvez les ouvrir tout de suite.",
-    "supporting": "Elles tournent dans un onglet du navigateur, sans rien à installer. Certaines sont encore expérimentales, et c'est indiqué.",
+    "supporting": "Bitsocial est un réseau de nombreuses applications, pas une seule application à télécharger. Celles-ci s'ouvrent dans le navigateur, et les expérimentales sont signalées.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Une application nommée Bitsocial arrive.",
+      "description": "Ce sera notre alternative à Twitter/X, sur le même réseau que les applications ci-dessus. Nous prévoyons de la sortir d'ici fin 2027."
     }
   },
   "economics": {

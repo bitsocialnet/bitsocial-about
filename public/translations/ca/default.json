@@ -962,10 +962,14 @@
   "liveApps": {
     "sectionLabel": "Aplicacions actives",
     "title": "Aquestes ja les pots obrir ara mateix.",
-    "supporting": "Funcionen en una pestanya del navegador, sense instal·lar res. Algunes encara són experimentals, i estan marcades.",
+    "supporting": "Bitsocial és una xarxa de moltes aplicacions, no una sola aplicació per descarregar. Aquestes funcionen al navegador, i les experimentals estan marcades.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Arriba una aplicació anomenada Bitsocial.",
+      "description": "Serà la nostra alternativa a Twitter/X, a la mateixa xarxa que les aplicacions de dalt. Tenim previst publicar-la abans que acabi el 2027."
     }
   },
   "economics": {

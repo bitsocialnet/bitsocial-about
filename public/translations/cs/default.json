@@ -964,10 +964,14 @@
   "liveApps": {
     "sectionLabel": "Fungující aplikace",
     "title": "Tyhle můžete otevřít hned teď.",
-    "supporting": "Běží na kartě prohlížeče a nic se neinstaluje. Některé jsou zatím experimentální a ty jsou označené.",
+    "supporting": "Bitsocial je síť mnoha aplikací, ne jedna aplikace ke stažení. Tyto běží v prohlížeči a experimentální jsou označené.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Chystáme aplikaci s názvem Bitsocial.",
+      "description": "Bude to naše alternativa k Twitteru/X ve stejné síti jako aplikace výše. Vydat ji plánujeme do konce roku 2027."
     }
   },
   "economics": {

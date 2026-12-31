@@ -142,3 +142,19 @@ test("the live apps arrows reach the last app and stop there", async ({ page }) 
   await expect(next).toBeDisabled();
   await expect(last).toBeInViewport({ ratio: 1 });
 });
+
+test("the live apps section says Bitsocial is not one app and when its own app is due", async ({
+  page,
+}) => {
+  await page.goto("/?lang=en#live-apps");
+  const section = page.locator("section", { has: page.locator("#live-apps-title") });
+  await expect(section.getByText("not one app to download")).toBeVisible();
+  await expect(
+    section.getByRole("heading", { name: "An app called Bitsocial is coming." }),
+  ).toBeVisible();
+  await expect(section.getByText("by the end of 2027")).toBeVisible();
+  await expect(section.getByRole("link", { name: "Learn More" })).toHaveAttribute(
+    "href",
+    "https://docs.bitsocial.net/flagship-bitsocial-app/",
+  );
+});

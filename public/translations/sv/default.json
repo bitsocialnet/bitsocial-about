@@ -953,10 +953,14 @@
   "liveApps": {
     "sectionLabel": "Appar i drift",
     "title": "Du kan öppna de här redan nu.",
-    "supporting": "De körs i en webbläsarflik och du behöver inte installera något. Några är fortfarande experimentella, och de är markerade.",
+    "supporting": "Bitsocial är ett nätverk av många appar, inte en enda app att ladda ner. De här körs i webbläsaren, och de experimentella är märkta.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Det kommer en app som heter Bitsocial.",
+      "description": "Den blir vårt alternativ till Twitter/X, på samma nätverk som apparna ovan. Vi planerar att släppa den före slutet av 2027."
     }
   },
   "economics": {

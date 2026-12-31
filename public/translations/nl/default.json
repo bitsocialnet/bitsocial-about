@@ -953,10 +953,14 @@
   "liveApps": {
     "sectionLabel": "Live apps",
     "title": "Deze kun je nu meteen openen.",
-    "supporting": "Ze draaien in een browsertabblad en je hoeft niets te installeren. Sommige zijn nog experimenteel, en dat staat erbij.",
+    "supporting": "Bitsocial is een netwerk van veel apps, niet één app om te downloaden. Deze draaien in je browser, en de experimentele zijn gemarkeerd.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Er komt een app die Bitsocial heet.",
+      "description": "Het wordt ons alternatief voor Twitter/X, op hetzelfde netwerk als de apps hierboven. We willen de app voor eind 2027 uitbrengen."
     }
   },
   "economics": {

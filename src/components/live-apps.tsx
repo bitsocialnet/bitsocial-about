@@ -6,6 +6,7 @@ import CardInlineCta from "@/components/card-inline-cta";
 import SwipeRow from "@/components/swipe-row";
 import { getAppScreenshots } from "@/lib/app-screenshots";
 import { getAppBySlug, getAppLinkLabel, getAppTagline, getLaunchLinks } from "@/lib/apps-data";
+import { DOCS_LINKS } from "@/lib/docs-links";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 /** Apps anyone can open in a browser now, with the screenshot that reads best when small. */
@@ -143,6 +144,22 @@ export default function LiveApps() {
             </m.li>
           ))}
         </SwipeRow>
+
+        {/* People ask where to download "Bitsocial", so say that app exists and when to expect it. */}
+        <m.div
+          {...revealCard(20, 0.2)}
+          className="glass-card mx-auto mt-10 max-w-3xl px-6 py-7 text-center"
+        >
+          <h3 className="font-display text-xl font-semibold leading-snug text-balance text-foreground/95">
+            {t("liveApps.flagship.title")}
+          </h3>
+          <p className="mx-auto mb-5 mt-2 max-w-xl text-base leading-relaxed text-balance text-muted-foreground">
+            {t("liveApps.flagship.description")}
+          </p>
+          <CardInlineCta href={DOCS_LINKS.flagshipBitsocialApp}>
+            {t("masterPlan.cta.learnMore")}
+          </CardInlineCta>
+        </m.div>
       </div>
     </section>
   );

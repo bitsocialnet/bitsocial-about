@@ -953,10 +953,14 @@
   "liveApps": {
     "sectionLabel": "Sovellukset nyt",
     "title": "Voit avata nämä heti.",
-    "supporting": "Ne toimivat selaimen välilehdessä, eikä mitään tarvitse asentaa. Osa on vielä kokeellisia, ja ne on merkitty.",
+    "supporting": "Bitsocial on monen sovelluksen verkko, ei yksi ladattava sovellus. Nämä toimivat selaimessa, ja kokeelliset on merkitty.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Bitsocial-niminen sovellus on tulossa.",
+      "description": "Siitä tulee meidän vaihtoehtomme Twitterille/X:lle, samassa verkossa kuin yllä olevat sovellukset. Aiomme julkaista sen vuoden 2027 loppuun mennessä."
     }
   },
   "economics": {

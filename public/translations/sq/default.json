@@ -953,10 +953,14 @@
   "liveApps": {
     "sectionLabel": "Aplikacione aktive",
     "title": "Këto mund t'i hapësh që tani.",
-    "supporting": "Punojnë në një skedë të shfletuesit, pa instaluar asgjë. Disa janë ende eksperimentale, dhe ato janë të shënuara.",
+    "supporting": "Bitsocial është një rrjet me shumë aplikacione, jo një aplikacion i vetëm për t'u shkarkuar. Këto punojnë në shfletues, dhe ato eksperimentale janë të shënuara.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "Po vjen një aplikacion me emrin Bitsocial.",
+      "description": "Do të jetë alternativa jonë ndaj Twitter/X, në të njëjtin rrjet me aplikacionet më sipër. Planifikojmë ta nxjerrim deri në fund të vitit 2027."
     }
   },
   "economics": {

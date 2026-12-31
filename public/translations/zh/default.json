@@ -944,10 +944,14 @@
   "liveApps": {
     "sectionLabel": "已上线应用",
     "title": "这些应用现在就能打开。",
-    "supporting": "它们在浏览器标签页里运行，什么都不用安装。有些还在实验阶段，我们已经标出来了。",
+    "supporting": "Bitsocial 是由许多应用组成的网络，不是一个需要下载的应用。这些应用在浏览器里就能用，实验性的都有标注。",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "名为 Bitsocial 的应用即将到来。",
+      "description": "它将是我们推出的 Twitter/X 替代品，与上面的应用使用同一个网络。我们计划在 2027 年底前发布。"
     }
   },
   "economics": {

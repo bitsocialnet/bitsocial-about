@@ -878,6 +878,7 @@ function buildLandingData(translations) {
     liveApps: {
       title: translationToSingleLine(liveApps.title),
       supporting: translationToSingleLine(liveApps.supporting),
+      flagship: `${translationToSingleLine(liveApps.flagship?.title)} ${translationToSingleLine(liveApps.flagship?.description)}`,
     },
     economics: {
       title: translationToSingleLine(economics.title),
@@ -1109,6 +1110,8 @@ Source: ${siteOrigin}/#live-apps
 ${landing.liveApps.title}
 
 ${landing.liveApps.supporting}
+
+${landing.liveApps.flagship}
 
 ### Browser P2P
 

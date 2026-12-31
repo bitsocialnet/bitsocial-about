@@ -953,10 +953,14 @@
   "liveApps": {
     "sectionLabel": "Mga Live na App",
     "title": "Mabubuksan mo na ang mga ito ngayon.",
-    "supporting": "Tumatakbo ang mga ito sa isang tab ng browser, at walang kailangang i-install. Eksperimental pa ang ilan, at may marka ang mga iyon.",
+    "supporting": "Ang Bitsocial ay network ng maraming app, hindi iisang app na ida-download. Tumatakbo ang mga ito sa browser mo, at may marka ang mga eksperimental.",
     "items": {
       "5chan": {},
       "seedit": {}
+    },
+    "flagship": {
+      "title": "May paparating na app na Bitsocial ang pangalan.",
+      "description": "Ito ang magiging alternatibo namin sa Twitter/X, sa parehong network ng mga app sa itaas. Balak naming ilabas ito bago matapos ang 2027."
     }
   },
   "economics": {
