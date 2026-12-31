@@ -292,7 +292,8 @@
     --space-section-block: clamp(4rem, 3.1667rem + 3.7037vw, 6.5rem);
     --space-surface: clamp(1.25rem, 1rem + 1.1111vw, 2rem);
     --text-route-title: clamp(2.5rem, 2rem + 2.2222vw, 4rem);
-    --text-section-title: clamp(2.5rem, 1.75rem + 3.2vw, 4.75rem);
+    /* Stays below .hero-title at every width so the headline remains the largest text. */
+    --text-section-title: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
     --text-hero: clamp(1.125rem, 1rem + 0.556vw, 1.5rem);
     --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
     --text-card-title: clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem);
@@ -456,6 +457,23 @@
     mask-image: linear-gradient(to bottom, transparent, black 6rem);
   }
 
+  /* The still image ends mid-network, so every side fades out. */
+  .hero-still {
+    --fade-base: linear-gradient(
+      to top,
+      transparent 0%,
+      rgb(0 0 0 / 0.28) 9%,
+      black 22%,
+      black 92%,
+      transparent
+    );
+    --fade-sides: linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+    -webkit-mask-image: var(--fade-base), var(--fade-sides);
+    mask-image: var(--fade-base), var(--fade-sides);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
   .hero-full-bleed {
     width: calc(100% + var(--space-page-inline) + var(--space-page-inline));
     margin-inline: calc(0px - var(--space-page-inline));
@@ -493,13 +511,13 @@
   }
 
   .hero-title {
-    max-width: 12em;
-    font-size: clamp(2.5rem, 1.25rem + 4.6vw, 5.5rem);
-    line-height: 1.02;
+    max-width: 19em;
+    font-size: clamp(2.125rem, 1.5rem + 2.5vw, 3.75rem);
+    line-height: 1.1;
   }
 
   .hero-copy {
-    max-width: 32em;
+    max-width: 38em;
     font-size: var(--text-hero);
     line-height: 1.45;
   }
@@ -513,6 +531,17 @@
 
   .card-title-fluid {
     font-size: var(--text-card-title);
+  }
+
+  /* Long German, Russian and Hungarian words break with a hyphen instead of leaving the card. */
+  main :is(h3, h4, p, li) {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 5 5;
+  }
+
+  main :is(p, li) {
+    text-wrap: pretty;
   }
 
   .surface-pad {

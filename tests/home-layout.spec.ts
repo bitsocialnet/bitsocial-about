@@ -80,3 +80,25 @@ test("the FAQ lists the home sections in page order with the question each one s
   expect(sections).toHaveLength(10);
   expect(rows).toEqual(sections);
 });
+
+test("the headline stays on one desktop line and is larger than every section title", async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/?lang=en");
+    const { lines, title, section } = await page.evaluate(() => {
+      const headline = document.querySelector<HTMLElement>(".hero-title")!;
+      const style = getComputedStyle(headline);
+      return {
+        lines: Math.round(headline.offsetHeight / Number.parseFloat(style.lineHeight)),
+        title: Number.parseFloat(style.fontSize),
+        section: Number.parseFloat(
+          getComputedStyle(document.querySelector(".home-section-title")!).fontSize,
+        ),
+      };
+    });
+    expect(title).toBeGreaterThan(section);
+    if (width === 1440) expect(lines).toBe(1);
+  }
+});

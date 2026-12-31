@@ -55,8 +55,7 @@ const namesCtaClassName = cn(
 const TAGLINE_LINK_COUNT = 6;
 const INTRO_START_DELAY = TAGLINE_INTRO_START_MS;
 const INTRO_STEP_MS = 1000;
-const HERO_FALLBACK_BOTTOM_MASK =
-  "linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.28) 9%, black 22%, black 100%)";
+
 class HeroGraphicErrorBoundary extends Component<
   { children: React.ReactNode; onError: () => void },
   { hasError: boolean }
@@ -180,16 +179,12 @@ function HeroFallbackPicture({
         src={desktopPng}
         alt=""
         aria-hidden="true"
-        className="mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-11 object-contain object-bottom sm:translate-y-0"
+        className="hero-still mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-11 object-contain object-bottom sm:translate-y-0"
         // The other theme's picture is display:none; lazy loading keeps the browser from
         // downloading it until a theme switch shows it.
         loading={isActiveTheme ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={isActiveTheme ? "high" : "auto"}
-        style={{
-          maskImage: HERO_FALLBACK_BOTTOM_MASK,
-          WebkitMaskImage: HERO_FALLBACK_BOTTOM_MASK,
-        }}
       />
     </picture>
   );

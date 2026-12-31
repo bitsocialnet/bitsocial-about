@@ -234,7 +234,7 @@ function AdoptionCurve({ prefersReducedMotion }: { prefersReducedMotion: boolean
 
       <p
         dir={direction}
-        className="mx-auto mt-7 max-w-lg text-center text-sm italic leading-relaxed text-muted-foreground"
+        className="mx-auto mt-7 max-w-lg text-balance text-center text-sm italic leading-relaxed text-muted-foreground"
       >
         {t("adoptionThesis.curve.caption")}
       </p>

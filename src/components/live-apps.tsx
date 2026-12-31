@@ -57,7 +57,7 @@ function LiveAppCard({ app }: { app: (typeof LIVE_APPS)[number] }) {
           {t(app.descriptionKey)}
         </p>
 
-        <div className="mt-auto">
+        <div className="mt-auto flex justify-end rtl:justify-start md:justify-start">
           <CardInlineCta href={app.href}>{t(app.ctaKey)}</CardInlineCta>
         </div>
       </div>
