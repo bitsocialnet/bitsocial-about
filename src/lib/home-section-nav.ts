@@ -12,11 +12,13 @@ export const FAQ_HASH = "#faq";
 export const HOME_SECTION_HASHES = new Set<string>([
   "#problem",
   "#core-features",
+  "#live-apps",
   "#decentralized",
   "#browser-peer",
   "#arbitrary-challenges",
   "#text-only-protocol",
   "#adoption-thesis",
+  "#economics",
   "#master-plan",
   FAQ_HASH,
   ...COMPARISON_DOCS.map(({ anchor }) => `#${anchor}`),

@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial 并不要求每个社区都租用数据中心盒子、购买域名或管理 SSL 以保持在线状态。社区节点可以在家中在消费类硬件上运行，并且<strong>没有任何一个公司运行的后端可以使整个网络瘫痪</strong>。",
-        "cta": "查看网络状态"
+        "cta": "查看网络状态",
+        "offline": "如果社区的节点离线，社区并不会被删除，而是变为<offline>只读且可恢复</offline>：其他节点可以在有限时间内继续提供它的最新帖子，所有者也可以让它恢复运行。"
       },
       "no-global-bans": {
         "description": "适度仍然存在，但它仍然是局部的。社区所有者为自己的空间设置规则，应用程序可以选择索引或显示的内容，但<strong>没有协议级超级管理员</strong>可以删除个人资料或从网络本身夺取社区。",
@@ -902,6 +903,12 @@
       },
       "mailing-list": {
         "question": "我怎么持续关注进展？"
+      },
+      "live-apps": {
+        "question": "现在就能用吗？"
+      },
+      "economics": {
+        "question": "它如何盈利？有代币吗？"
       }
     },
     "ask": {
@@ -929,6 +936,38 @@
     "privacy": {
       "title": "Bitsocial | 隐私",
       "description": "了解 bitsocial.net 如何在主站、文档和统计页面处理简报订阅、注重隐私的统计分析、语言偏好以及第三方服务。"
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "已上线应用",
+    "title": "已经在运行。",
+    "supporting": "在浏览器标签页中打开 5chan 或 Seedit，就可以开始阅读。无需安装任何东西，两款应用也都能在 Android 和桌面端运行。",
+    "items": {
+      "5chan": {
+        "description": "匿名图像板：版块、讨论串和图片，背后没有公司服务器。"
+      },
+      "seedit": {
+        "description": "Reddit 风格的社区：帖子、投票和楼中楼评论，规则由每个社区的所有者制定。"
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "经济模式",
+    "title": "网络免费。服务收费。",
+    "supporting": "没有任何公司会因为你使用 Bitsocial 而收费。企业可以在其之上销售服务来赚钱，而你始终可以自由更换。",
+    "cards": {
+      "network": {
+        "title": "网络是免费的。",
+        "description": "Bitsocial 是开源软件。无论发帖、阅读还是运营社区，协议都不收取任何费用，你也不需要为此持有代币。"
+      },
+      "services": {
+        "title": "服务相互竞争。",
+        "description": "托管、信息流和审核都可以是付费服务。<forge>Bitsocial Forge</forge> 是一家正在构建其中一部分服务的公司。它并不拥有这个网络，而且<strong>任何人都可以与它竞争</strong>。"
+      },
+      "token": {
+        "title": "代币是可选的。",
+        "description": "<bso>BSO</bso> 于 2022 年免费发放，没有预售，也没有团队份额。<strong>使用 Bitsocial 永远不需要它。</strong>如果仍处于提案阶段的 <chain>Bitsocial Chain</chain> 得以推出，它将用于支付链上交易费用。"
+      }
     }
   }
 }

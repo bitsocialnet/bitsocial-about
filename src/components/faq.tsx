@@ -11,11 +11,13 @@ import { usePrefersReducedMotion } from "@/lib/use-media-query";
 type FaqId =
   | "problem"
   | "core-features"
+  | "live-apps"
   | "browser-peer"
   | "decentralized"
   | "arbitrary-challenges"
   | "text-only-protocol"
   | "adoption-thesis"
+  | "economics"
   | "master-plan"
   | "about"
   | "mailing-list";
@@ -34,6 +36,10 @@ const FAQ_I18N: Record<FaqId, { question: string; sectionLabel: string; route?: 
   "core-features": {
     question: "faq.items.core-features.question",
     sectionLabel: "features.sectionLabel",
+  },
+  "live-apps": {
+    question: "faq.items.live-apps.question",
+    sectionLabel: "liveApps.sectionLabel",
   },
   "browser-peer": {
     question: "faq.items.browser-peer.question",
@@ -55,6 +61,10 @@ const FAQ_I18N: Record<FaqId, { question: string; sectionLabel: string; route?: 
     question: "faq.items.adoption-thesis.question",
     sectionLabel: "adoptionThesis.sectionLabel",
   },
+  economics: {
+    question: "faq.items.economics.question",
+    sectionLabel: "economics.sectionLabel",
+  },
   "master-plan": {
     question: "faq.items.master-plan.question",
     sectionLabel: "masterPlan.sectionLabel",
@@ -74,11 +84,13 @@ const FAQ_I18N: Record<FaqId, { question: string; sectionLabel: string; route?: 
 const FAQ_IDS: FaqId[] = [
   "problem",
   "core-features",
+  "live-apps",
   "decentralized",
   "browser-peer",
   "arbitrary-challenges",
   "text-only-protocol",
   "adoption-thesis",
+  "economics",
   "master-plan",
   "about",
   "mailing-list",

@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial n'exige pas que chaque communauté loue un boîtier de centre de données, achète un domaine ou gère SSL juste pour rester en ligne. Un nœud communautaire peut fonctionner à domicile sur du matériel grand public, et <strong>il n'existe pas de backend géré par l'entreprise qui puisse mettre hors service l'ensemble du réseau</strong>.",
-        "cta": "Vérifier l’état du réseau"
+        "cta": "Vérifier l’état du réseau",
+        "offline": "Si le nœud d'une communauté se déconnecte, la communauté n'est pas supprimée. Elle passe <offline>en lecture seule et peut être réactivée</offline> : les pairs peuvent continuer à diffuser ses dernières publications pendant une durée limitée, et le propriétaire peut la remettre en ligne."
       },
       "no-global-bans": {
         "description": "La modération existe toujours, mais elle reste locale. Les propriétaires de communauté définissent des règles pour leurs propres espaces et les applications peuvent choisir ce qu'elles indexent ou affichent, mais <strong>il n'existe pas de super-administrateur au niveau du protocole</strong> qui puisse effacer un profil ou saisir une communauté du réseau lui-même.",
@@ -920,6 +921,12 @@
       },
       "mailing-list": {
         "question": "Comment rester informé ?"
+      },
+      "live-apps": {
+        "question": "Puis-je l'utiliser dès aujourd'hui ?"
+      },
+      "economics": {
+        "question": "Comment ça gagne de l'argent ? Y a-t-il un token ?"
       }
     },
     "ask": {
@@ -947,6 +954,38 @@
     "privacy": {
       "title": "Bitsocial | Confidentialité",
       "description": "Comment bitsocial.net gère les inscriptions à la newsletter, une mesure d'audience respectueuse de la vie privée, la langue et les services tiers sur le site, la doc et les stats."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Applications en ligne",
+    "title": "Déjà en service.",
+    "supporting": "Ouvrez 5chan ou Seedit dans un onglet du navigateur et commencez à lire. Il n'y a rien à installer, et les deux fonctionnent aussi sur Android et sur ordinateur.",
+    "items": {
+      "5chan": {
+        "description": "Des tableaux d'images anonymes : des sections, des fils et des images, sans aucun serveur d'entreprise derrière."
+      },
+      "seedit": {
+        "description": "Des communautés à la Reddit : des publications, des votes et des fils de commentaires, avec des règles fixées par le propriétaire de chaque communauté."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Économie",
+    "title": "Réseau gratuit. Services payants.",
+    "supporting": "Aucune entreprise ne prélève de frais pour l'utilisation de Bitsocial. Les entreprises peuvent gagner de l'argent en vendant des services par-dessus, et vous êtes toujours libre d'en changer.",
+    "cards": {
+      "network": {
+        "title": "Le réseau est gratuit.",
+        "description": "Bitsocial est un logiciel open source. Le protocole ne fait rien payer pour publier, lire ou gérer une communauté, et vous n'avez besoin d'aucun token pour tout cela."
+      },
+      "services": {
+        "title": "Les services se font concurrence.",
+        "description": "L'hébergement, les fils d'actualité et la modération peuvent tous être des services payants. <forge>Bitsocial Forge</forge> est une entreprise qui en développe certains. Elle ne possède pas le réseau, et <strong>n'importe qui peut lui faire concurrence</strong>."
+      },
+      "token": {
+        "title": "Le token est facultatif.",
+        "description": "<bso>BSO</bso> a été distribué gratuitement en 2022, sans prévente ni allocation pour l'équipe. <strong>Vous n'en avez jamais besoin pour utiliser Bitsocial.</strong> Il servirait à payer les transactions sur <chain>Bitsocial Chain</chain>, qui n'est encore qu'une proposition."
+      }
     }
   }
 }

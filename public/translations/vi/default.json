@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial không yêu cầu mọi cộng đồng phải thuê hộp trung tâm dữ liệu, mua tên miền hoặc quản lý SSL chỉ để duy trì trực tuyến. Nút cộng đồng có thể chạy tại nhà trên phần cứng của người tiêu dùng và <strong>không có chương trình phụ trợ nào do công ty điều hành có thể khiến toàn bộ mạng ngừng hoạt động</strong>.",
-        "cta": "Kiểm tra trạng thái mạng"
+        "cta": "Kiểm tra trạng thái mạng",
+        "offline": "Nếu nút của một cộng đồng ngoại tuyến, cộng đồng đó không bị xóa. Nó chuyển sang trạng thái <offline>chỉ đọc và có thể khôi phục</offline>: các peer có thể tiếp tục cung cấp những bài đăng mới nhất trong một thời gian giới hạn, và chủ sở hữu có thể đưa cộng đồng hoạt động trở lại."
       },
       "no-global-bans": {
         "description": "Sự kiểm duyệt vẫn tồn tại, nhưng nó vẫn mang tính cục bộ. Chủ sở hữu cộng đồng đặt ra quy tắc cho không gian riêng của họ và ứng dụng có thể chọn nội dung họ lập chỉ mục hoặc hiển thị, tuy nhiên <strong>không có siêu quản trị viên cấp giao thức nào</strong> có thể xóa hồ sơ hoặc chiếm giữ cộng đồng khỏi chính mạng đó.",
@@ -902,6 +903,12 @@
       },
       "mailing-list": {
         "question": "Làm sao để tôi luôn cập nhật?"
+      },
+      "live-apps": {
+        "question": "Tôi có thể dùng ngay hôm nay không?"
+      },
+      "economics": {
+        "question": "Dự án kiếm tiền bằng cách nào? Có token không?"
       }
     },
     "ask": {
@@ -929,6 +936,38 @@
     "privacy": {
       "title": "Bitsocial | Quyền riêng tư",
       "description": "Cách bitsocial.net xử lý đăng ký bản tin, phân tích tôn trọng quyền riêng tư, tùy chọn ngôn ngữ và dịch vụ bên thứ ba trên trang web, tài liệu và trang thống kê."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Ứng dụng đang hoạt động",
+    "title": "Đã chạy rồi.",
+    "supporting": "Mở 5chan hoặc Seedit trong một tab trình duyệt và bắt đầu đọc. Không cần cài đặt gì, và cả hai cũng chạy trên Android và máy tính để bàn.",
+    "items": {
+      "5chan": {
+        "description": "Bảng hình ảnh (imageboard) ẩn danh: các bảng, chủ đề và hình ảnh, không có máy chủ của công ty nào đứng sau."
+      },
+      "seedit": {
+        "description": "Cộng đồng kiểu Reddit: bài đăng, bình chọn và bình luận theo luồng, với quy tắc do chủ sở hữu từng cộng đồng đặt ra."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Kinh tế",
+    "title": "Mạng miễn phí. Dịch vụ trả phí.",
+    "supporting": "Không công ty nào thu phí sử dụng Bitsocial. Doanh nghiệp có thể kiếm tiền bằng cách bán dịch vụ trên nền Bitsocial, và bạn luôn được tự do đổi sang dịch vụ khác.",
+    "cards": {
+      "network": {
+        "title": "Mạng lưới miễn phí.",
+        "description": "Bitsocial là phần mềm mã nguồn mở. Giao thức không thu bất kỳ khoản phí nào khi bạn đăng bài, đọc hay điều hành cộng đồng, và bạn không cần token cho bất cứ việc nào trong số đó."
+      },
+      "services": {
+        "title": "Các dịch vụ cạnh tranh.",
+        "description": "Lưu trữ, bảng tin và kiểm duyệt đều có thể là dịch vụ trả phí. <forge>Bitsocial Forge</forge> là một công ty đang xây dựng một số dịch vụ đó. Công ty này không sở hữu mạng lưới, và <strong>bất kỳ ai cũng có thể cạnh tranh với họ</strong>."
+      },
+      "token": {
+        "title": "Token là tùy chọn.",
+        "description": "<bso>BSO</bso> được phát miễn phí vào năm 2022, không bán trước (presale) và không phân bổ cho đội ngũ. <strong>Bạn không bao giờ cần nó để dùng Bitsocial.</strong> Nó sẽ được dùng để trả phí giao dịch trên <chain>Bitsocial Chain</chain> nếu chuỗi này ra đời, vì hiện nay đây vẫn chỉ là một đề xuất."
+      }
     }
   }
 }

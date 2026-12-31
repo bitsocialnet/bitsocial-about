@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "A Bitsocial nem követeli meg minden közösségtől, hogy béreljen adatközpontot, vásároljon domaint vagy kezelje az SSL-t, csak az online maradás érdekében. Egy közösségi csomópont otthonról is futhat fogyasztói hardveren, és <strong>nincs egyetlen vállalati háttérrendszer, amely az egész hálózatot tönkretenné</strong>.",
-        "cta": "Hálózati állapot ellenőrzése"
+        "cta": "Hálózati állapot ellenőrzése",
+        "offline": "Ha egy közösség csomópontja lekapcsolódik, a közösség nem törlődik. <offline>Csak olvasható lesz, de újraéleszthető</offline>: a peerek korlátozott ideig továbbra is megoszthatják a legfrissebb bejegyzéseit, a tulajdonos pedig visszahozhatja."
       },
       "no-global-bans": {
         "description": "A mértéktartás továbbra is létezik, de marad a helyben. A közösségtulajdonosok szabályokat állítanak fel saját tereikhez, és az alkalmazások kiválaszthatják, hogy mit indexeljenek vagy mutassanak, de <strong>nincs protokollszintű szuperadminisztrátor</strong>, aki törölhetne egy profilt vagy lefoglalhatna egy közösséget magáról a hálózatról.",
@@ -911,6 +912,12 @@
       },
       "mailing-list": {
         "question": "Hogyan maradok naprakész?"
+      },
+      "live-apps": {
+        "question": "Használhatom már ma?"
+      },
+      "economics": {
+        "question": "Hogyan termel bevételt? Van tokenje?"
       }
     },
     "ask": {
@@ -938,6 +945,38 @@
     "privacy": {
       "title": "Bitsocial | Adatvédelem",
       "description": "Hogyan kezeli a bitsocial.net a hírlevél-feliratkozást, az adatvédelembarát analitikát, a nyelvválasztást és a külső szolgáltatásokat az oldalon, a dokumentációban és a statisztikákban."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Élő alkalmazások",
+    "title": "Már működik.",
+    "supporting": "Nyisd meg az 5chant vagy a Seeditet egy böngészőlapon, és kezdj el olvasni. Nincs mit telepíteni, és mindkettő fut Androidon és asztali gépen is.",
+    "items": {
+      "5chan": {
+        "description": "Névtelen képtáblák: táblák, szálak és képek, céges szerver nélkül a háttérben."
+      },
+      "seedit": {
+        "description": "Reddit-stílusú közösségek: bejegyzések, szavazatok és szálakba rendezett hozzászólások, a szabályokat pedig az adott közösség tulajdonosa határozza meg."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Gazdaság",
+    "title": "Ingyenes hálózat. Fizetős szolgáltatások.",
+    "supporting": "Egyetlen cég sem szed díjat a Bitsocial használatáért. A vállalkozások a ráépülő szolgáltatások eladásából kereshetnek, te pedig mindig szabadon válthatsz.",
+    "cards": {
+      "network": {
+        "title": "A hálózat ingyenes.",
+        "description": "A Bitsocial nyílt forráskódú szoftver. A protokoll semmit sem kér a posztolásért, az olvasásért vagy egy közösség működtetéséért, és egyikhez sincs szükséged tokenre."
+      },
+      "services": {
+        "title": "A szolgáltatások versengenek.",
+        "description": "A tárhely, a hírfolyamok és a moderálás mind lehetnek fizetős szolgáltatások. A <forge>Bitsocial Forge</forge> egy cég, amely ezek közül épít néhányat. A hálózat nem az övé, és <strong>bárki versenyezhet vele</strong>."
+      },
+      "token": {
+        "title": "A token nem kötelező.",
+        "description": "A <bso>BSO</bso> tokent 2022-ben ingyen osztották szét, előértékesítés és a csapatnak félretett rész nélkül. <strong>A Bitsocial használatához soha nincs rá szükséged.</strong> A <chain>Bitsocial Chain</chain> tranzakcióiért lehetne vele fizetni, de az egyelőre csak javaslat."
+      }
     }
   }
 }

@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Hindi hinihiling ng Bitsocial na magrenta ang bawat komunidad ng datacenter box, bumili ng domain, o pamahalaan ang SSL para lang manatiling online. Maaaring tumakbo mula sa bahay ang isang node ng komunidad sa hardware ng consumer, at <strong>walang iisang backend na pinapatakbo ng kumpanya na maaaring magpabagsak sa buong network</strong>.",
-        "cta": "Suriin ang status ng network"
+        "cta": "Suriin ang status ng network",
+        "offline": "Kapag nag-offline ang node ng isang komunidad, hindi nabubura ang komunidad. Nagiging <offline>read-only ito at puwedeng buhayin muli</offline>: maaaring patuloy na ibahagi ng mga peer ang mga pinakabagong post nito sa limitadong panahon, at maibabalik ito ng may-ari."
       },
       "no-global-bans": {
         "description": "Umiiral pa rin ang moderation, ngunit nananatili itong lokal. Nagtatakda ang mga may-ari ng komunidad ng mga panuntunan para sa kanilang sariling mga espasyo at maaaring piliin ng mga app kung ano ang kanilang ini-index o ipinapakita, ngunit <strong>walang super-admin sa antas ng protocol</strong> na maaaring magbura ng isang profile o kumuha ng isang komunidad mula sa mismong network.",
@@ -911,6 +912,12 @@
       },
       "mailing-list": {
         "question": "Paano ko masusubaybayan ang mga update?"
+      },
+      "live-apps": {
+        "question": "Magagamit ko na ba ito ngayon?"
+      },
+      "economics": {
+        "question": "Paano ito kumikita? May token ba?"
       }
     },
     "ask": {
@@ -938,6 +945,38 @@
     "privacy": {
       "title": "Bitsocial | Privacy",
       "description": "Paano hinahandle ng bitsocial.net ang pag-sign up sa newsletter, privacy-friendly na analytics, mga kagustuhan sa wika, at mga third-party na serbisyo sa site, docs, at stats."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Mga Live na App",
+    "title": "Tumatakbo na.",
+    "supporting": "Buksan ang 5chan o Seedit sa isang tab ng browser at magsimulang magbasa. Walang kailangang i-install, at tumatakbo rin ang dalawa sa Android at desktop.",
+    "items": {
+      "5chan": {
+        "description": "Mga anonymous na imageboard: mga board, thread, at larawan, nang walang server ng kumpanya sa likod ng mga ito."
+      },
+      "seedit": {
+        "description": "Mga komunidad na parang Reddit: mga post, boto, at naka-thread na komento, na may mga patakarang itinatakda ng may-ari ng bawat komunidad."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomiya",
+    "title": "Libreng network. Bayad na serbisyo.",
+    "supporting": "Walang kumpanyang naniningil sa paggamit ng Bitsocial. Maaaring kumita ang mga negosyo sa pagbebenta ng mga serbisyo sa ibabaw nito, at palagi kang malayang lumipat.",
+    "cards": {
+      "network": {
+        "title": "Libre ang network.",
+        "description": "Open-source na software ang Bitsocial. Walang sinisingil ang protocol para mag-post, magbasa, o magpatakbo ng komunidad, at hindi mo kailangan ng token para sa alinman sa mga ito."
+      },
+      "services": {
+        "title": "Nagkukumpitensya ang mga serbisyo.",
+        "description": "Maaaring maging bayad na serbisyo ang hosting, mga feed, at moderation. Ang <forge>Bitsocial Forge</forge> ay isang kumpanyang bumubuo ng ilan sa mga ito. Hindi nito pag-aari ang network, at <strong>puwedeng makipagkumpitensya rito ang sinuman</strong>."
+      },
+      "token": {
+        "title": "Opsyonal ang token.",
+        "description": "Ipinamigay nang libre ang <bso>BSO</bso> noong 2022, nang walang presale at walang alokasyon para sa team. <strong>Hindi mo ito kailanman kakailanganin para magamit ang Bitsocial.</strong> Ito sana ang ipambabayad sa mga transaksyon sa <chain>Bitsocial Chain</chain>, na isa pa lamang panukala."
+      }
     }
   }
 }

@@ -91,6 +91,12 @@ function buildFeatures(t: (key: string) => string): Feature[] {
 
 const featureCtaClassName = `${prominentCtaClassName} w-full md:w-auto`;
 const richTextComponents = {
+  offline: (
+    <a
+      href={`${DOCS_LINKS.contentPersistence}#when-a-communitys-node-goes-offline`}
+      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow"
+    />
+  ),
   strong: <strong className="font-semibold" />,
   ipfs: (
     <a
@@ -508,6 +514,14 @@ export default function Features() {
                         <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
                           {feature.description}
                         </p>
+                        {feature.id === "no-servers" && (
+                          <p className="mt-3 text-muted-foreground text-sm md:text-base leading-relaxed">
+                            <Trans
+                              i18nKey="features.items.no-servers.offline"
+                              components={richTextComponents}
+                            />
+                          </p>
+                        )}
                         <div className="mt-4 flex justify-end rtl:justify-start md:hidden -mb-2 -mr-2 rtl:-ml-2 rtl:mr-0">
                           <MobileFeatureCta feature={feature} />
                         </div>

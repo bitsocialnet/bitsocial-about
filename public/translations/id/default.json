@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial tidak mengharuskan setiap komunitas untuk menyewa kotak pusat data, membeli domain, atau mengelola SSL hanya untuk tetap online. Node komunitas dapat dijalankan dari rumah pada perangkat keras konsumen, dan <strong>tidak ada satu pun backend yang dikelola perusahaan yang dapat mematikan seluruh jaringan</strong>.",
-        "cta": "Periksa status jaringan"
+        "cta": "Periksa status jaringan",
+        "offline": "Jika node sebuah komunitas offline, komunitasnya tidak terhapus. Komunitas itu menjadi <offline>hanya bisa dibaca dan dapat dihidupkan kembali</offline>: peer dapat terus menyajikan postingan terbarunya untuk waktu terbatas, dan pemiliknya dapat mengaktifkannya lagi."
       },
       "no-global-bans": {
         "description": "Moderasi masih ada, namun tetap bersifat lokal. Pemilik komunitas menetapkan aturan untuk ruang mereka sendiri dan aplikasi dapat memilih apa yang mereka indeks atau tampilkan, namun <strong>tidak ada admin super tingkat protokol</strong> yang dapat menghapus profil atau mengambil komunitas dari jaringan itu sendiri.",
@@ -902,6 +903,12 @@
       },
       "mailing-list": {
         "question": "Bagaimana saya bisa mengikuti perkembangannya?"
+      },
+      "live-apps": {
+        "question": "Bisakah saya memakainya hari ini?"
+      },
+      "economics": {
+        "question": "Bagaimana cara menghasilkan uang? Apakah ada token?"
       }
     },
     "ask": {
@@ -929,6 +936,38 @@
     "privacy": {
       "title": "Bitsocial | Privasi",
       "description": "Cara bitsocial.net menangani pendaftaran buletin, analitik ramah privasi, preferensi bahasa, dan layanan pihak ketiga di situs utama, dokumentasi, dan halaman statistik."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Aplikasi Aktif",
+    "title": "Sudah berjalan.",
+    "supporting": "Buka 5chan atau Seedit di tab browser dan mulailah membaca. Tidak ada yang perlu dipasang, dan keduanya juga berjalan di Android dan desktop.",
+    "items": {
+      "5chan": {
+        "description": "Imageboard anonim: board, thread, dan gambar, tanpa server perusahaan di belakangnya."
+      },
+      "seedit": {
+        "description": "Komunitas bergaya Reddit: postingan, suara, dan komentar berutas, dengan aturan yang ditetapkan oleh pemilik setiap komunitas."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomi",
+    "title": "Jaringan gratis. Layanan berbayar.",
+    "supporting": "Tidak ada perusahaan yang memungut biaya untuk penggunaan Bitsocial. Bisnis dapat memperoleh pendapatan dengan menjual layanan di atasnya, dan Anda selalu bebas beralih.",
+    "cards": {
+      "network": {
+        "title": "Jaringannya gratis.",
+        "description": "Bitsocial adalah perangkat lunak sumber terbuka. Protokolnya tidak memungut biaya apa pun untuk memposting, membaca, atau menjalankan komunitas, dan Anda tidak memerlukan token untuk semua itu."
+      },
+      "services": {
+        "title": "Layanan bersaing.",
+        "description": "Hosting, feed, dan moderasi semuanya bisa menjadi layanan berbayar. <forge>Bitsocial Forge</forge> adalah perusahaan yang membangun sebagian di antaranya. Perusahaan ini tidak memiliki jaringannya, dan <strong>siapa pun dapat bersaing dengannya</strong>."
+      },
+      "token": {
+        "title": "Tokennya opsional.",
+        "description": "<bso>BSO</bso> dibagikan gratis pada 2022, tanpa prapenjualan dan tanpa alokasi untuk tim. <strong>Anda tidak pernah memerlukannya untuk menggunakan Bitsocial.</strong> Token ini nantinya akan dipakai untuk membayar transaksi di <chain>Bitsocial Chain</chain>, jika jadi dibangun, karena saat ini masih berupa usulan."
+      }
     }
   }
 }

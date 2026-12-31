@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial ei vaadi jokaista yhteisöä vuokraamaan datakeskuslaatikkoa, ostamaan verkkotunnusta tai hallitsemaan SSL:ää vain pysyäkseen verkossa. Yhteisösolmu voi toimia kotoa käsin kuluttajalaitteistolla, ja <strong>ei ole olemassa yhtä yrityksen ylläpitämää taustajärjestelmää, joka voisi kaataa koko verkon</strong>.",
-        "cta": "Tarkista verkon tila"
+        "cta": "Tarkista verkon tila",
+        "offline": "Jos yhteisön solmu putoaa verkosta, yhteisöä ei poisteta. Siitä tulee <offline>vain luettava ja elvytettävissä oleva</offline>: vertaiset voivat jakaa sen uusimpia julkaisuja rajoitetun ajan, ja omistaja voi palauttaa sen toimintaan."
       },
       "no-global-bans": {
         "description": "Maltillisuus on edelleen olemassa, mutta se pysyy paikallisena. Yhteisön omistajat asettavat sääntöjä omille tiloilleen, ja sovellukset voivat valita, mitä ne indeksoivat tai näyttävät, mutta <strong>ei ole protokollatason superjärjestelmänvalvojaa</strong>, joka voisi poistaa profiilin tai kaapata yhteisön verkosta.",
@@ -911,6 +912,12 @@
       },
       "mailing-list": {
         "question": "Miten pysyn ajan tasalla?"
+      },
+      "live-apps": {
+        "question": "Voinko käyttää sitä jo tänään?"
+      },
+      "economics": {
+        "question": "Miten se tuottaa rahaa? Onko sillä tokenia?"
       }
     },
     "ask": {
@@ -938,6 +945,38 @@
     "privacy": {
       "title": "Bitsocial | Tietosuoja",
       "description": "Miten bitsocial.net käsittelee uutiskirjetilaukset, yksityisyyttä kunnioittavan analytiikan, kieliasetukset ja ulkoiset palvelut sivustolla, dokumentaatiossa ja tilastoissa."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Sovellukset nyt",
+    "title": "Jo toiminnassa.",
+    "supporting": "Avaa 5chan tai Seedit selaimen välilehdessä ja ala lukea. Mitään ei tarvitse asentaa, ja molemmat toimivat myös Androidilla ja työpöydällä.",
+    "items": {
+      "5chan": {
+        "description": "Anonyymeja kuvatauluja: alueita, ketjuja ja kuvia, eikä taustalla ole yrityksen palvelinta."
+      },
+      "seedit": {
+        "description": "Reddit-tyylisiä yhteisöjä: julkaisuja, ääniä ja ketjutettuja kommentteja. Säännöt asettaa kunkin yhteisön omistaja."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Talous",
+    "title": "Ilmainen verkko. Maksullisia palveluja.",
+    "supporting": "Mikään yritys ei peri maksua Bitsocialin käytöstä. Yritykset voivat ansaita myymällä palveluja sen päälle, ja sinä voit aina vapaasti vaihtaa palvelua.",
+    "cards": {
+      "network": {
+        "title": "Verkko on ilmainen.",
+        "description": "Bitsocial on avoimen lähdekoodin ohjelmisto. Protokolla ei veloita mitään julkaisemisesta, lukemisesta tai yhteisön pyörittämisestä, etkä tarvitse mihinkään niistä tokenia."
+      },
+      "services": {
+        "title": "Palvelut kilpailevat.",
+        "description": "Isännöinti, syötteet ja moderointi voivat kaikki olla maksullisia palveluja. <forge>Bitsocial Forge</forge> on yritys, joka rakentaa osaa niistä. Se ei omista verkkoa, ja <strong>kuka tahansa voi kilpailla sen kanssa</strong>."
+      },
+      "token": {
+        "title": "Token on valinnainen.",
+        "description": "<bso>BSO</bso> jaettiin ilmaiseksi vuonna 2022 ilman ennakkomyyntiä ja ilman tiimille varattua osuutta. <strong>Et koskaan tarvitse sitä Bitsocialin käyttämiseen.</strong> Sillä maksettaisiin transaktiot <chain>Bitsocial Chainissa</chain>, joka on vasta ehdotus."
+      }
     }
   }
 }

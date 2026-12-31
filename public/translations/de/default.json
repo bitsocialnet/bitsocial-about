@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial verlangt nicht von jeder Community, eine Rechenzentrumsbox zu mieten, eine Domain zu kaufen oder SSL zu verwalten, nur um online zu bleiben. Ein Community-Knoten kann von zu Hause aus auf Verbraucherhardware ausgeführt werden, und <strong>es gibt kein einzelnes, von einem Unternehmen betriebenes Backend, das das gesamte Netzwerk lahmlegen kann</strong>.",
-        "cta": "Netzwerkstatus prüfen"
+        "cta": "Netzwerkstatus prüfen",
+        "offline": "Wenn der Knoten einer Community offline geht, wird die Community nicht gelöscht. Sie ist dann <offline>schreibgeschützt und wiederbelebbar</offline>: Peers können ihre neuesten Beiträge für begrenzte Zeit weiter bereitstellen, und der Eigentümer kann sie zurückholen."
       },
       "no-global-bans": {
         "description": "Moderation gibt es weiterhin, aber sie bleibt lokal. Die Eigentümer der Community legen die Regeln für ihre eigenen Bereiche fest, und Apps können wählen, was sie indexieren oder anzeigen, doch <strong>es gibt keinen Protokoll-Superadmin</strong>, der ein Profil löschen oder eine Community aus dem Netzwerk selbst heraus an sich reißen kann.",
@@ -911,6 +912,12 @@
       },
       "mailing-list": {
         "question": "Wie bleibe ich auf dem Laufenden?"
+      },
+      "live-apps": {
+        "question": "Kann ich es heute schon nutzen?"
+      },
+      "economics": {
+        "question": "Wie verdient es Geld? Gibt es einen Token?"
       }
     },
     "ask": {
@@ -938,6 +945,38 @@
     "privacy": {
       "title": "Bitsocial | Datenschutz",
       "description": "Wie bitsocial.net mit Newsletter-Anmeldungen, datenschutzfreundlicher Analyse, Spracheinstellungen und Drittanbieterdiensten auf Website, Doku und Statistikseiten umgeht."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Verfügbare Apps",
+    "title": "Läuft bereits.",
+    "supporting": "Öffne 5chan oder Seedit in einem Browser-Tab und fang an zu lesen. Du musst nichts installieren, und beide laufen auch auf Android und auf dem Desktop.",
+    "items": {
+      "5chan": {
+        "description": "Anonyme Imageboards: Boards, Threads und Bilder, ohne Firmenserver dahinter."
+      },
+      "seedit": {
+        "description": "Communitys im Reddit-Stil: Beiträge, Stimmen und verschachtelte Kommentare, mit Regeln, die der Eigentümer jeder Community festlegt."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Wirtschaft",
+    "title": "Kostenloses Netzwerk. Bezahlte Dienste.",
+    "supporting": "Kein Unternehmen verlangt eine Gebühr für die Nutzung von Bitsocial. Unternehmen können mit Diensten verdienen, die darauf aufbauen, und du kannst jederzeit frei wechseln.",
+    "cards": {
+      "network": {
+        "title": "Das Netzwerk ist kostenlos.",
+        "description": "Bitsocial ist Open-Source-Software. Das Protokoll verlangt nichts dafür, dass du postest, liest oder eine Community betreibst, und du brauchst für nichts davon einen Token."
+      },
+      "services": {
+        "title": "Dienste konkurrieren.",
+        "description": "Hosting, Feeds und Moderation können allesamt bezahlte Dienste sein. <forge>Bitsocial Forge</forge> ist ein Unternehmen, das einige davon baut. Das Netzwerk gehört ihm nicht, und <strong>jeder kann mit ihm konkurrieren</strong>."
+      },
+      "token": {
+        "title": "Der Token ist optional.",
+        "description": "<bso>BSO</bso> wurde 2022 verschenkt, ohne Vorverkauf und ohne Zuteilung für das Team. <strong>Du brauchst ihn nie, um Bitsocial zu nutzen.</strong> Er würde Transaktionen auf <chain>Bitsocial Chain</chain> bezahlen, die bisher nur ein Vorschlag ist."
+      }
     }
   }
 }

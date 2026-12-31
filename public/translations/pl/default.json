@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial nie wymaga, aby każda społeczność wynajmowała centrum danych, kupowała domenę lub zarządzała SSL, aby pozostać online. Węzeł społecznościowy może działać z domu na sprzęcie konsumenckim i <strong>nie istnieje pojedynczy backend prowadzony przez firmę, który mógłby wyłączyć całą sieć</strong>.",
-        "cta": "Sprawdź status sieci"
+        "cta": "Sprawdź status sieci",
+        "offline": "Jeśli węzeł społeczności przejdzie w tryb offline, społeczność nie zostaje usunięta. Staje się <offline>dostępna tylko do odczytu i można ją przywrócić</offline>: peery mogą przez ograniczony czas nadal udostępniać jej najnowsze posty, a właściciel może ją przywrócić do działania."
       },
       "no-global-bans": {
         "description": "Umiarkowanie nadal istnieje, ale pozostaje lokalne. Właściciele społeczności ustalają zasady dla swoich własnych przestrzeni, a aplikacje mogą wybierać, co indeksują lub wyświetlają, jednak <strong>nie ma superadministratora na poziomie protokołu</strong>, który mógłby usunąć profil lub przejąć społeczność z samej sieci.",
@@ -929,6 +930,12 @@
       },
       "mailing-list": {
         "question": "Jak mogę być na bieżąco?"
+      },
+      "live-apps": {
+        "question": "Czy mogę z tego korzystać już dziś?"
+      },
+      "economics": {
+        "question": "Jak to zarabia? Czy jest token?"
       }
     },
     "ask": {
@@ -956,6 +963,38 @@
     "privacy": {
       "title": "Bitsocial | Prywatność",
       "description": "Jak bitsocial.net obsługuje zapisy do biuletynu, analitykę przyjazną prywatności, preferencje językowe i usługi zewnętrzne na stronie, w dokumentacji i statystykach."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Działające aplikacje",
+    "title": "To już działa.",
+    "supporting": "Otwórz 5chan lub Seedit w karcie przeglądarki i zacznij czytać. Nie trzeba niczego instalować, a obie aplikacje działają też w wersjach Android i desktop.",
+    "items": {
+      "5chan": {
+        "description": "Anonimowe tablice graficzne: tablice, wątki i obrazy, za którymi nie stoi żaden firmowy serwer."
+      },
+      "seedit": {
+        "description": "Społeczności w stylu Reddita: posty, głosy i komentarze w wątkach, z zasadami ustalanymi przez właściciela każdej społeczności."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomia",
+    "title": "Darmowa sieć. Płatne usługi.",
+    "supporting": "Żadna firma nie pobiera opłat za korzystanie z Bitsocial. Firmy mogą zarabiać, sprzedając usługi na bazie tej sieci, a ty zawsze możesz swobodnie zmienić dostawcę.",
+    "cards": {
+      "network": {
+        "title": "Sieć jest darmowa.",
+        "description": "Bitsocial to oprogramowanie open source. Protokół nie pobiera opłat za publikowanie, czytanie ani prowadzenie społeczności i do niczego z tego nie potrzebujesz tokena."
+      },
+      "services": {
+        "title": "Usługi konkurują.",
+        "description": "Hosting, feedy i moderacja mogą być płatnymi usługami. <forge>Bitsocial Forge</forge> to firma, która tworzy niektóre z nich. Nie jest właścicielem sieci i <strong>każdy może z nią konkurować</strong>."
+      },
+      "token": {
+        "title": "Token jest opcjonalny.",
+        "description": "<bso>BSO</bso> rozdano za darmo w 2022 roku, bez przedsprzedaży i bez puli dla zespołu. <strong>Nigdy nie potrzebujesz go do korzystania z Bitsocial.</strong> Służyłby do opłacania transakcji w <chain>Bitsocial Chain</chain>, który wciąż jest tylko propozycją."
+      }
     }
   }
 }

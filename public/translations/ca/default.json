@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial no requereix que totes les comunitats lloguin una caixa de centre de dades, compren un domini o gestionen SSL només per mantenir-se en línia. Un node de comunitat es pot executar des de casa amb maquinari de consum, i <strong>no hi ha cap backend administrat per l'empresa que pugui desactivar tota la xarxa</strong>.",
-        "cta": "Consulta l'estat de la xarxa"
+        "cta": "Consulta l'estat de la xarxa",
+        "offline": "Si el node d'una comunitat es desconnecta, la comunitat no s'esborra. Passa a ser <offline>només de lectura i recuperable</offline>: els parells poden continuar servint les últimes publicacions durant un temps limitat, i el propietari la pot tornar a posar en marxa."
       },
       "no-global-bans": {
         "description": "La moderació encara existeix, però es manté local. Els propietaris de comunitats estableixen regles per als seus propis espais i les aplicacions poden triar què indexen o mostren, però <strong>no hi ha cap superadministrador a nivell de protocol</strong> que pugui esborrar un perfil o capturar una comunitat de la pròpia xarxa.",
@@ -920,6 +921,12 @@
       },
       "mailing-list": {
         "question": "Com puc estar al dia?"
+      },
+      "live-apps": {
+        "question": "El puc fer servir avui?"
+      },
+      "economics": {
+        "question": "Com guanya diners? Hi ha un token?"
       }
     },
     "ask": {
@@ -947,6 +954,38 @@
     "privacy": {
       "title": "Bitsocial | Privacitat",
       "description": "Com gestiona bitsocial.net les altes al butlletí, l'analítica respectuosa amb la privadesa, l'idioma preferit i els serveis de tercers al web, la documentació i les estadístiques."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Aplicacions actives",
+    "title": "Ja en funcionament.",
+    "supporting": "Obre 5chan o Seedit en una pestanya del navegador i comença a llegir. No cal instal·lar res, i totes dues també funcionen a Android i a l'escriptori.",
+    "items": {
+      "5chan": {
+        "description": "Taulers d'imatges anònims: taulers, fils i imatges, sense cap servidor d'empresa al darrere."
+      },
+      "seedit": {
+        "description": "Comunitats a l'estil de Reddit: publicacions, vots i comentaris en fils, amb les normes que fixa el propietari de cada comunitat."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Economia",
+    "title": "Xarxa gratuïta. Serveis de pagament.",
+    "supporting": "Cap empresa no cobra per l'ús de Bitsocial. Les empreses poden guanyar diners venent serveis a sobre, i tu sempre ets lliure de canviar.",
+    "cards": {
+      "network": {
+        "title": "La xarxa és gratuïta.",
+        "description": "Bitsocial és programari de codi obert. El protocol no cobra res per publicar, llegir o gestionar una comunitat, i no necessites cap token per fer-ho."
+      },
+      "services": {
+        "title": "Els serveis competeixen.",
+        "description": "L'allotjament, els feeds i la moderació poden ser serveis de pagament. <forge>Bitsocial Forge</forge> és una empresa que en construeix alguns. No és propietària de la xarxa, i <strong>qualsevol pot fer-li la competència</strong>."
+      },
+      "token": {
+        "title": "El token és opcional.",
+        "description": "<bso>BSO</bso> es va repartir gratuïtament el 2022, sense prevenda i sense cap assignació per a l'equip. <strong>No el necessites mai per fer servir Bitsocial.</strong> Serviria per pagar les transaccions a <chain>Bitsocial Chain</chain>, que encara és una proposta."
+      }
     }
   }
 }

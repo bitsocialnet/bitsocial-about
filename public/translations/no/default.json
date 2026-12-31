@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial krever ikke at alle fellesskap leier en datasenterboks, kjøper et domene eller administrerer SSL bare for å være online. En fellesskapsnode kan kjøres hjemmefra på forbrukermaskinvare, og <strong>det er ingen enkelt selskapsdrevet backend som kan ta hele nettverket ned</strong>.",
-        "cta": "Sjekk nettverksstatus"
+        "cta": "Sjekk nettverksstatus",
+        "offline": "Hvis noden til et fellesskap går offline, blir ikke fellesskapet slettet. Det blir <offline>skrivebeskyttet, men kan gjenopplives</offline>: peers kan fortsette å dele de siste innleggene i en begrenset periode, og eieren kan få det tilbake på nett."
       },
       "no-global-bans": {
         "description": "Moderasjon eksisterer fortsatt, men det forblir lokalt. Fellesskapseiere setter regler for sine egne områder, og apper kan velge hva de indekserer eller viser, men <strong>det er ingen superadministrator på protokollnivå</strong> som kan slette en profil eller gripe et fellesskap fra selve nettverket.",
@@ -911,6 +912,12 @@
       },
       "mailing-list": {
         "question": "Hvordan holder jeg meg oppdatert?"
+      },
+      "live-apps": {
+        "question": "Kan jeg bruke det i dag?"
+      },
+      "economics": {
+        "question": "Hvordan tjener det penger? Finnes det et token?"
       }
     },
     "ask": {
@@ -938,6 +945,38 @@
     "privacy": {
       "title": "Bitsocial | Personvern",
       "description": "Hvordan bitsocial.net håndterer påmelding til nyhetsbrev, personvernvennlig analyse, språkvalg og tredjepartstjenester på nettstedet, i dokumentasjonen og statistikken."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Apper i drift",
+    "title": "Allerede i gang.",
+    "supporting": "Åpne 5chan eller Seedit i en nettleserfane og begynn å lese. Du trenger ikke å installere noe, og begge kjører også på Android og desktop.",
+    "items": {
+      "5chan": {
+        "description": "Anonyme bildetavler: tavler, tråder og bilder, uten noen selskapsserver bak seg."
+      },
+      "seedit": {
+        "description": "Fellesskap i Reddit-stil: innlegg, stemmer og kommentarer i tråder, med regler som eieren av hvert fellesskap bestemmer."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Økonomi",
+    "title": "Gratis nettverk. Betalte tjenester.",
+    "supporting": "Ingen selskaper tar betalt for at du bruker Bitsocial. Bedrifter kan tjene penger på å selge tjenester på toppen av det, og du står alltid fritt til å bytte.",
+    "cards": {
+      "network": {
+        "title": "Nettverket er gratis.",
+        "description": "Bitsocial er programvare med åpen kildekode. Protokollen tar ingenting for å poste, lese eller drive et fellesskap, og du trenger ikke et token til noe av det."
+      },
+      "services": {
+        "title": "Tjenester konkurrerer.",
+        "description": "Hosting, feeder og moderering kan alle være betalte tjenester. <forge>Bitsocial Forge</forge> er et selskap som bygger noen av dem. Det eier ikke nettverket, og <strong>hvem som helst kan konkurrere med det</strong>."
+      },
+      "token": {
+        "title": "Tokenet er valgfritt.",
+        "description": "<bso>BSO</bso> ble gitt bort i 2022, uten forhåndssalg og uten tildeling til teamet. <strong>Du trenger det aldri for å bruke Bitsocial.</strong> Det ville blitt brukt til å betale for transaksjoner på <chain>Bitsocial Chain</chain>, som fortsatt bare er et forslag."
+      }
     }
   }
 }

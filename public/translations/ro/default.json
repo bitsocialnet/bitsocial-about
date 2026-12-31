@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial nu solicită fiecărei comunități să închirieze o casetă de centru de date, să cumpere un domeniu sau să gestioneze SSL doar pentru a rămâne online. Un nod comunitar poate rula de acasă pe hardware de consum și <strong>nu există un backend unic condus de companie care să poată distruge întreaga rețea</strong>.",
-        "cta": "Verifică starea rețelei"
+        "cta": "Verifică starea rețelei",
+        "offline": "Dacă nodul unei comunități trece offline, comunitatea nu este ștearsă. Devine <offline>disponibilă doar pentru citire și poate fi readusă la viață</offline>: peer-ii pot continua să distribuie cele mai recente postări pentru o perioadă limitată, iar proprietarul o poate reactiva."
       },
       "no-global-bans": {
         "description": "Moderația încă există, dar rămâne locală. Proprietarii comunității stabilesc reguli pentru propriile spații, iar aplicațiile pot alege ceea ce indexează sau afișează, dar <strong>nu există un super-administrator la nivel de protocol</strong> care să poată șterge un profil sau să confisc o comunitate din rețea însăși.",
@@ -920,6 +921,12 @@
       },
       "mailing-list": {
         "question": "Cum mă pot ține la curent?"
+      },
+      "live-apps": {
+        "question": "Îl pot folosi de astăzi?"
+      },
+      "economics": {
+        "question": "Cum face bani? Există un token?"
       }
     },
     "ask": {
@@ -947,6 +954,38 @@
     "privacy": {
       "title": "Bitsocial | Confidențialitate",
       "description": "Cum gestionează bitsocial.net abonările la buletin, analiza care respectă confidențialitatea, preferințele de limbă și serviciile terțe pe site, în documentație și în statistici."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Aplicații active",
+    "title": "Funcționează deja.",
+    "supporting": "Deschide 5chan sau Seedit într-o filă de browser și începe să citești. Nu ai nimic de instalat, iar ambele rulează și pe Android și pe desktop.",
+    "items": {
+      "5chan": {
+        "description": "Imageboarduri anonime: panouri, fire de discuție și imagini, fără niciun server al vreunei companii în spate."
+      },
+      "seedit": {
+        "description": "Comunități în stil Reddit: postări, voturi și comentarii în fire de discuție, cu reguli stabilite de proprietarul fiecărei comunități."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Economie",
+    "title": "Rețea gratuită. Servicii plătite.",
+    "supporting": "Nicio companie nu încasează o taxă pentru folosirea Bitsocial. Afacerile pot câștiga vânzând servicii pe baza lui, iar tu ești mereu liber să treci la altele.",
+    "cards": {
+      "network": {
+        "title": "Rețeaua este gratuită.",
+        "description": "Bitsocial este software open source. Protocolul nu percepe nimic pentru a posta, a citi sau a administra o comunitate și nu ai nevoie de un token pentru nimic din toate acestea."
+      },
+      "services": {
+        "title": "Serviciile concurează.",
+        "description": "Găzduirea, feed-urile și moderarea pot fi toate servicii plătite. <forge>Bitsocial Forge</forge> este o companie care construiește unele dintre ele. Nu deține rețeaua și <strong>oricine poate concura cu ea</strong>."
+      },
+      "token": {
+        "title": "Tokenul este opțional.",
+        "description": "<bso>BSO</bso> a fost oferit gratuit în 2022, fără prevânzare și fără alocare pentru echipă. <strong>Nu ai niciodată nevoie de el ca să folosești Bitsocial.</strong> Ar servi la plata tranzacțiilor pe <chain>Bitsocial Chain</chain>, care este încă doar o propunere."
+      }
     }
   }
 }

@@ -61,3 +61,22 @@ test("focusing a solution previews the destination diagram without moving the ca
     expect(await card.evaluate((el) => el.offsetHeight)).toBe(height);
   }
 });
+
+test("the FAQ lists the home sections in page order with the question each one shows", async ({
+  page,
+}) => {
+  await page.goto("/?lang=en");
+  const rows = await page
+    .locator('[aria-labelledby="faq-title"] nav a[href^="#"]:not([href="#mailing-list"])')
+    .evaluateAll((links) =>
+      links.map((link) => [
+        link.getAttribute("href"),
+        link.querySelector(".font-semibold.text-balance")?.textContent,
+      ]),
+    );
+  const sections = await page
+    .locator(".home-section-question a")
+    .evaluateAll((links) => links.map((link) => [link.getAttribute("href"), link.textContent]));
+  expect(sections).toHaveLength(10);
+  expect(rows).toEqual(sections);
+});

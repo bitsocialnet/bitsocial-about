@@ -7,6 +7,7 @@ export const DOCS_LINKS = {
   browserP2P: `${DOCS_SITE_URL}/browser-p2p/`,
   contentDiscovery: `${DOCS_SITE_URL}/content-discovery/`,
   contentPersistence: `${DOCS_SITE_URL}/content-persistence/`,
+  tokenHistory: `${DOCS_SITE_URL}/token-history/`,
   customChallenges: `${DOCS_SITE_URL}/custom-challenges/`,
   localModeration: `${DOCS_SITE_URL}/local-moderation/`,
   identityAndOwnership: `${DOCS_SITE_URL}/identity-and-ownership/`,

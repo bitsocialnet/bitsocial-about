@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial, her topluluğun yalnızca çevrimiçi kalabilmek için bir veri merkezi kutusu kiralamasını, alan adı satın almasını veya SSL'yi yönetmesini gerektirmez. Bir topluluk düğümü evden tüketici donanımı üzerinde çalıştırılabilir ve <strong>tüm ağı çökertebilecek, şirket tarafından işletilen tek bir arka uç yoktur</strong>.",
-        "cta": "Ağ durumunu kontrol et"
+        "cta": "Ağ durumunu kontrol et",
+        "offline": "Bir topluluğun düğümü çevrimdışı olursa topluluk silinmez. <offline>Salt okunur ve yeniden canlandırılabilir</offline> hâle gelir: eşler son gönderilerini sınırlı bir süre sunmaya devam edebilir, sahibi de topluluğu geri getirebilir."
       },
       "no-global-bans": {
         "description": "Moderasyon hala mevcut ancak yerel kalıyor. Topluluk sahipleri kendi alanları için kurallar koyar ve uygulamalar neyi indeksleyeceklerini veya göstereceklerini seçebilirler, ancak bir profili silebilecek veya bir topluluğu ağdan ele geçirebilecek <strong>protokol düzeyinde bir süper yönetici yoktur</strong>.",
@@ -911,6 +912,12 @@
       },
       "mailing-list": {
         "question": "Nasıl haberdar olabilirim?"
+      },
+      "live-apps": {
+        "question": "Bugün kullanabilir miyim?"
+      },
+      "economics": {
+        "question": "Nasıl para kazanıyor? Token'ı var mı?"
       }
     },
     "ask": {
@@ -938,6 +945,38 @@
     "privacy": {
       "title": "Bitsocial | Gizlilik",
       "description": "bitsocial.net'in bülten kayıtlarını, gizlilik dostu analitiği, dil tercihlerini ve üçüncü taraf hizmetleri site, dokümantasyon ve istatistik sayfalarında nasıl ele aldığı."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Yayındaki Uygulamalar",
+    "title": "Şimdiden çalışıyor.",
+    "supporting": "5chan'i veya Seedit'i bir tarayıcı sekmesinde açıp okumaya başlayın. Yüklemeniz gereken bir şey yok; ikisi de Android'de ve masaüstünde de çalışır.",
+    "items": {
+      "5chan": {
+        "description": "Anonim resim panoları: panolar, konular ve görseller; arkalarında şirket sunucusu yok."
+      },
+      "seedit": {
+        "description": "Reddit tarzı topluluklar: gönderiler, oylar ve iç içe yorumlar; kuralları her topluluğun sahibi belirler."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomi",
+    "title": "Ücretsiz ağ. Ücretli hizmetler.",
+    "supporting": "Hiçbir şirket Bitsocial'ı kullandığınız için ücret almaz. İşletmeler ağın üzerinde hizmet satarak kazanabilir; siz de her zaman başka bir hizmete geçmekte özgürsünüz.",
+    "cards": {
+      "network": {
+        "title": "Ağ ücretsizdir.",
+        "description": "Bitsocial açık kaynak yazılımdır. Protokol; gönderi paylaşmak, okumak veya topluluk yönetmek için hiçbir ücret almaz ve bunların hiçbiri için token'a ihtiyacınız yoktur."
+      },
+      "services": {
+        "title": "Hizmetler rekabet eder.",
+        "description": "Barındırma, akışlar ve moderasyon ücretli hizmetler olabilir. <forge>Bitsocial Forge</forge> bunların bazılarını geliştiren bir şirkettir. Ağın sahibi değildir ve <strong>herkes onunla rekabet edebilir</strong>."
+      },
+      "token": {
+        "title": "Token isteğe bağlıdır.",
+        "description": "<bso>BSO</bso> 2022'de ön satış ve ekip tahsisi olmadan ücretsiz dağıtıldı. <strong>Bitsocial'ı kullanmak için ona asla ihtiyacınız olmaz.</strong> Hâlâ bir öneri olan <chain>Bitsocial Chain</chain> hayata geçerse oradaki işlem ücretleri onunla ödenir."
+      }
     }
   }
 }

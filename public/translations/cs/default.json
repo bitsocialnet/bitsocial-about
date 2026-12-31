@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial nevyžaduje, aby si každá komunita pronajala box datového centra, zakoupila doménu nebo spravovala SSL, jen aby zůstala online. Komunitní uzel může běžet z domova na spotřebním hardwaru a <strong>neexistuje jediný podnikový backend, který by dokázal zničit celou síť</strong>.",
-        "cta": "Zkontrolovat stav sítě"
+        "cta": "Zkontrolovat stav sítě",
+        "offline": "Když uzel komunity přejde do režimu offline, komunita se nesmaže. Stane se <offline>komunitou jen pro čtení, kterou lze oživit</offline>: peery mohou po omezenou dobu dál poskytovat její nejnovější příspěvky a vlastník ji může znovu zprovoznit."
       },
       "no-global-bans": {
         "description": "Moderování stále existuje, ale zůstává lokální. Vlastníci komunity si nastavují pravidla pro své vlastní prostory a aplikace si mohou vybrat, co budou indexovat nebo zobrazovat, ale <strong>neexistuje žádný superadministrátor na úrovni protokolu</strong>, který by mohl vymazat profil nebo odebrat komunitu ze samotné sítě.",
@@ -922,6 +923,12 @@
       },
       "mailing-list": {
         "question": "Jak mohu zůstat v obraze?"
+      },
+      "live-apps": {
+        "question": "Mohu to používat už dnes?"
+      },
+      "economics": {
+        "question": "Jak to vydělává? Existuje token?"
       }
     },
     "ask": {
@@ -949,6 +956,38 @@
     "privacy": {
       "title": "Bitsocial | Soukromí",
       "description": "Jak bitsocial.net nakládá s odběrem zpravodaje, analytikou šetrnou k soukromí, jazykovými preferencemi a službami třetích stran na webu, v dokumentaci a statistikách."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Fungující aplikace",
+    "title": "Už to běží.",
+    "supporting": "Otevřete 5chan nebo Seedit na kartě prohlížeče a začněte číst. Nic se neinstaluje a obě aplikace běží také na Androidu a desktopu.",
+    "items": {
+      "5chan": {
+        "description": "Anonymní imageboardy: boardy, vlákna a obrázky, za kterými nestojí žádný firemní server."
+      },
+      "seedit": {
+        "description": "Komunity ve stylu Redditu: příspěvky, hlasy a komentáře ve vláknech, s pravidly, která určuje vlastník každé komunity."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomika",
+    "title": "Síť zdarma. Placené služby.",
+    "supporting": "Za používání Bitsocial si žádná firma neúčtuje poplatek. Firmy mohou vydělávat prodejem služeb nad ním a vy můžete kdykoli přejít jinam.",
+    "cards": {
+      "network": {
+        "title": "Síť je zdarma.",
+        "description": "Bitsocial je open-source software. Protokol si nic neúčtuje za přispívání, čtení ani provozování komunity a na nic z toho nepotřebujete token."
+      },
+      "services": {
+        "title": "Služby si konkurují.",
+        "description": "Hosting, feedy i moderování mohou být placené služby. <forge>Bitsocial Forge</forge> je firma, která některé z nich buduje. Síť nevlastní a <strong>konkurovat jí může kdokoli</strong>."
+      },
+      "token": {
+        "title": "Token je volitelný.",
+        "description": "<bso>BSO</bso> se v roce 2022 rozdával zdarma, bez předprodeje a bez podílu vyhrazeného pro tým. <strong>K používání Bitsocial ho nikdy nepotřebujete.</strong> Platily by se jím transakce na <chain>Bitsocial Chain</chain>, který je zatím jen návrhem."
+      }
     }
   }
 }

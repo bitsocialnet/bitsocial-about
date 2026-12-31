@@ -110,7 +110,8 @@
       },
       "no-servers": {
         "description": "Bitsocial nuk kërkon që çdo komunitet të marrë me qira një kuti qendre të dhënash, të blejë një domen ose të menaxhojë SSL vetëm për të qëndruar në internet. Një nyje e komunitetit mund të funksionojë nga shtëpia në pajisjen e konsumatorit dhe <strong>nuk ka asnjë bazë të vetme të drejtuar nga kompania që mund të heqë të gjithë rrjetin</strong>.",
-        "cta": "Kontrollo statusin e rrjetit"
+        "cta": "Kontrollo statusin e rrjetit",
+        "offline": "Nëse nyja e një komuniteti del jashtë linje, komuniteti nuk fshihet. Ai bëhet <offline>vetëm për lexim dhe mund të ringjallet</offline>: peer-ët mund të vazhdojnë t'i shpërndajnë postimet e fundit për një kohë të kufizuar, dhe pronari mund ta rikthejë në punë."
       },
       "no-global-bans": {
         "description": "Moderimi ekziston ende, por ai mbetet lokal. Pronarët e komunitetit vendosin rregulla për hapësirat e tyre dhe aplikacionet mund të zgjedhin atë që indeksojnë ose shfaqin, megjithatë <strong>nuk ka asnjë super-administrator të nivelit të protokollit</strong> që mund të fshijë një profil ose të kapë një komunitet nga vetë rrjeti.",
@@ -911,6 +912,12 @@
       },
       "mailing-list": {
         "question": "Si mund të qëndroj në hap?"
+      },
+      "live-apps": {
+        "question": "A mund ta përdor që sot?"
+      },
+      "economics": {
+        "question": "Si fiton para? A ka një token?"
       }
     },
     "ask": {
@@ -938,6 +945,38 @@
     "privacy": {
       "title": "Bitsocial | Privatësia",
       "description": "Si i trajton bitsocial.net regjistrimet në buletin, analitikën që respekton privatësinë, preferencat e gjuhës dhe shërbimet e palëve të treta në sajt, dokumentacion dhe statistika."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Aplikacione aktive",
+    "title": "Tashmë në punë.",
+    "supporting": "Hap 5chan ose Seedit në një skedë të shfletuesit dhe fillo të lexosh. Nuk ka asgjë për të instaluar, dhe të dy funksionojnë edhe në Android e në desktop.",
+    "items": {
+      "5chan": {
+        "description": "Tabela imazhesh anonime: borde, tema dhe imazhe, pa asnjë server kompanie pas tyre."
+      },
+      "seedit": {
+        "description": "Komunitete në stilin e Reddit: postime, vota dhe komente të ndërthurura, me rregulla të vendosura nga pronari i çdo komuniteti."
+      }
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomia",
+    "title": "Rrjet falas. Shërbime me pagesë.",
+    "supporting": "Asnjë kompani nuk merr tarifë për përdorimin e Bitsocial. Bizneset mund të fitojnë duke shitur shërbime mbi të, dhe ti je gjithmonë i lirë të kalosh te një tjetër.",
+    "cards": {
+      "network": {
+        "title": "Rrjeti është falas.",
+        "description": "Bitsocial është softuer me burim të hapur. Protokolli nuk kërkon asnjë pagesë për të postuar, për të lexuar ose për të drejtuar një komunitet, dhe nuk të duhet token për asnjë prej tyre."
+      },
+      "services": {
+        "title": "Shërbimet konkurrojnë.",
+        "description": "Strehimi, feed-et dhe moderimi mund të jenë të gjitha shërbime me pagesë. <forge>Bitsocial Forge</forge> është një kompani që po ndërton disa prej tyre. Ajo nuk e zotëron rrjetin, dhe <strong>çdokush mund të konkurrojë me të</strong>."
+      },
+      "token": {
+        "title": "Tokeni është opsional.",
+        "description": "<bso>BSO</bso> u shpërnda falas në vitin 2022, pa parashitje dhe pa pjesë të rezervuar për ekipin. <strong>Nuk të duhet kurrë për të përdorur Bitsocial.</strong> Do të shërbente për të paguar transaksionet në <chain>Bitsocial Chain</chain>, që është ende vetëm një propozim."
+      }
     }
   }
 }
