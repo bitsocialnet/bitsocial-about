@@ -80,12 +80,12 @@ const sizeMap = {
     icon: "h-5 w-5",
   },
   md: {
-    frame: "h-14 w-14 rounded-[1.15rem]",
+    frame: "h-14 w-14 rounded-2xl",
     image: "h-10 w-10",
     icon: "h-6 w-6",
   },
   lg: {
-    frame: "h-20 w-20 rounded-[1.5rem]",
+    frame: "h-20 w-20 rounded-3xl",
     image: "h-14 w-14",
     icon: "h-8 w-8",
   },

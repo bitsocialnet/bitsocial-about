@@ -73,7 +73,7 @@ export function FounderDonationPayments({ className }: { className?: string }) {
           <table className="w-full min-w-[30rem] border-collapse text-start text-sm">
             <caption className="sr-only">{t("about.founder.donations.tableCaption")}</caption>
             <thead className="sticky top-0 bg-background/95 backdrop-blur-[10px]">
-              <tr className="whitespace-nowrap font-display text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
+              <tr className="whitespace-nowrap font-display text-xs text-muted-foreground">
                 <th scope="col" className="px-3 py-2.5 text-start font-medium">
                   {t("about.founder.donations.columns.date")}
                 </th>

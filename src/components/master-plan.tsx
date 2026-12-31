@@ -377,9 +377,11 @@ function PhaseStep({
             <summary className="surface-pad cursor-pointer list-none rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
               <h3 className="flex items-center justify-between gap-5">
                 <span className="min-w-0">
-                  <span className="mb-2 block font-display text-xs font-medium uppercase tracking-widest text-blue-glow dark:text-[#7cb2ff]">
+                  <span className="mb-2 block font-display text-sm font-medium text-blue-glow dark:text-[#7cb2ff]">
                     {item.phase}
-                    {item.status ? ` — ${item.status}` : null}
+                    {item.status ? (
+                      <span className="ms-2.5 text-muted-foreground">{item.status}</span>
+                    ) : null}
                   </span>
                   <span className="block font-display text-xl font-semibold leading-tight text-balance text-foreground/95 md:text-2xl">
                     {item.title}

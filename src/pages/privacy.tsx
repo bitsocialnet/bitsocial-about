@@ -8,7 +8,6 @@ type PrivacySection = {
 };
 
 type PrivacyCopy = {
-  eyebrow: string;
   title: string;
   sections: {
     summary: PrivacySection;
@@ -23,7 +22,6 @@ type PrivacyCopy = {
 };
 
 const PRIVACY_FALLBACK: PrivacyCopy = {
-  eyebrow: "How bitsocial.net handles data",
   title: "Privacy Notice",
   sections: {
     summary: {
@@ -76,7 +74,6 @@ const PRIVACY_FALLBACK: PrivacyCopy = {
 export default function Privacy() {
   const { t } = useTranslation();
   const privacy: PrivacyCopy = {
-    eyebrow: t("privacy.eyebrow", { defaultValue: PRIVACY_FALLBACK.eyebrow }),
     title: t("privacy.title", { defaultValue: PRIVACY_FALLBACK.title }),
     sections: {
       summary: {
@@ -132,17 +129,14 @@ export default function Privacy() {
     <div className="min-h-screen">
       <Topbar />
       <main className="page-main">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-3xl">
           <div className="mb-8">
-            <p className="route-eyebrow mb-3 font-display uppercase tracking-[0.2em] text-muted-foreground/90">
-              {privacy.eyebrow}
-            </p>
-            <h1 className="route-title optical-display-start max-w-3xl font-display font-normal text-balance text-headline">
+            <h1 className="route-title optical-display-start font-display font-semibold text-balance text-headline">
               {privacy.title}
             </h1>
           </div>
 
-          <div className="glass-card surface-pad space-y-8">
+          <div className="space-y-10">
             {sections.map((section) => (
               <section key={section.title} className="space-y-3">
                 <h2 className="text-xl font-display font-semibold text-foreground/95 md:text-2xl">

@@ -19,7 +19,7 @@ export default function AboutMilestones() {
 
   return (
     <div className="flex flex-col gap-5 pt-3">
-      <h3 className="route-eyebrow font-display font-medium uppercase tracking-[0.2em] text-muted-foreground">
+      <h3 className="font-display text-lg font-semibold text-foreground/95">
         {t("about.milestones.title")}
       </h3>
       {/* Year columns line up with the chart's years at desktop width and stack on phones. Like the

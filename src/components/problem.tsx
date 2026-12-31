@@ -71,9 +71,7 @@ function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
         </p>
         {/* Gap lives on the paragraph so the tallest card keeps it; mt-auto only bottom-aligns. */}
         <div className="mt-auto flex flex-col gap-2 border-t border-border/50 pt-5">
-          <span className="text-micro-fluid pb-[10px] font-display uppercase tracking-[0.18em] text-muted-foreground/90">
-            {t("problem.answerLabel")}
-          </span>
+          <span className="pb-1.5 text-sm text-muted-foreground">{t("problem.answerLabel")}</span>
           <CardInlineCta
             href={`#${problem.answeredBy}`}
             onClick={(event) => onAnswerClick(event, problem.answeredBy)}

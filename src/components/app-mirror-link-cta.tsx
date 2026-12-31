@@ -455,10 +455,7 @@ function SignedReleaseBadge({
             >
               <span className="mb-1 block font-display text-sm font-semibold">{title}</span>
               {tooltip}{" "}
-              <span
-                className="text-micro-fluid mt-1 block uppercase tracking-[0.12em] text-popover-foreground/60"
-                translate="no"
-              >
+              <span className="mt-1 block text-xs text-popover-foreground/70" translate="no">
                 {tooltipMeta}
               </span>
             </span>,
@@ -630,10 +627,7 @@ function MirrorVerifiedBadge({
               ) : (
                 <>
                   {tooltip}{" "}
-                  <span
-                    className="text-micro-fluid mt-1 block uppercase tracking-[0.12em] text-popover-foreground/60"
-                    translate="no"
-                  >
+                  <span className="mt-1 block text-xs text-popover-foreground/70" translate="no">
                     {tooltipMeta}
                   </span>
                 </>

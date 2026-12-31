@@ -129,7 +129,7 @@ The palette is a restrained protocol palette: near-black and graphite foundation
 
 **Display Font:** Exo, locally hosted for headings and brand labels.
 **Body Font:** Manrope from Google Fonts, with sans-serif fallback.
-**Label Font:** Exo, usually uppercase with wide tracking.
+**Label Font:** Exo or Manrope in sentence case.
 
 **Character:** Exo gives the brand a technical, orbital shape without becoming monospace. Manrope keeps long explanations, app copy, forms, and docs-adjacent content readable.
 
@@ -139,10 +139,12 @@ The palette is a restrained protocol palette: near-black and graphite foundation
 - **Headline** (400 to 600, `text-2xl` to `text-3xl`, tight line-height): Card titles, mailing-list title, app detail headings, category names.
 - **Title** (500 to 600, `text-lg` to `text-2xl`): App cards, feature cards, timeline phases, sheet titles.
 - **Body** (400, `text-sm` to `text-lg`, relaxed line-height): Explanatory copy, descriptions, app metadata, and form help text. Cap long prose near 65 to 75 characters.
-- **Section question** (400, 17 to 22px, sentence case): The FAQ question each home section answers, above its title. The FAQ section itself keeps an uppercase label.
-- **Label** (500 to 600, `text-xs`, uppercase, `0.18em` to `0.2em` tracking): Directory labels, mirror headers, and compact metadata.
+- **Section question** (400, 17 to 22px, sentence case): The FAQ question each home section answers, above its title.
+- **Label** (400 to 600, `text-sm`, sentence case, normal tracking): Directory labels, mirror headers, and compact metadata.
 
 ### Named Rules
+
+**The Plain Label Rule.** No tracked-out uppercase labels, and no small label above a title that repeats it. The section questions on the home page are the only text above a title.
 
 **The Thesis Scale Rule.** Reserve the largest display sizes for route-level claims. Inside cards and controls, keep type compact and scannable.
 
@@ -163,7 +165,7 @@ The home route uses generous vertical spacing and large hero moments; the app di
 
 ## Elevation & Depth
 
-Depth is mostly tonal and atmospheric. The default surface is a bordered glass card with subtle gradient fill and backdrop blur. Shadows appear on hover states, focused controls, sheets, and selected filters. Project cards carry no status glow; every project has a status badge instead.
+Depth is mostly tonal and atmospheric. The default surface is a bordered glass card with subtle gradient fill and backdrop blur. Shadows appear on hover states, focused controls, sheets, and selected filters. Project cards carry no status glow. In lists, only projects that are not ready to use get a status badge; the project page always shows it.
 
 ### Shadow Vocabulary
 
@@ -205,7 +207,7 @@ Keep corner radius consistent within a surface tier and do not mix sharp and rou
 ### Chips
 
 - **Style:** Small pill, 1px border, neutral text when inactive.
-- **Active State:** Protocol Blue border, foreground text, optional ring-glow. Counts stay in nested tiny pills with subdued borders.
+- **Active State:** Protocol Blue border, foreground text, optional ring-glow. Counts are plain muted numbers beside the label.
 
 ### Cards / Containers
 
@@ -240,7 +242,8 @@ Keep corner radius consistent within a surface tier and do not mix sharp and rou
 **Don't:**
 
 - Add generic Web3 neon gradients, token dashboards, or speculative finance visuals.
-- Convert every section into identical icon cards.
+- Convert every section into identical icon cards, or put a card inside a card.
+- Use sparkle icons, icon tiles or numbers that only decorate.
 - Use decorative glass effects where a simple solid surface would be clearer.
 - Use broad glow as background decoration.
 - Hide technical details behind vague marketing copy.
