@@ -4,6 +4,7 @@ import { useTheme } from "next-themes";
 import {
   getHeroGraphicMaxPixelRatio,
   getIsMobileHeroGraphicLayout,
+  observeHeroGraphicSize,
 } from "@/lib/hero-graphic-performance";
 import { useWebGLContextRecovery } from "@/lib/webgl-context-recovery";
 
@@ -26,7 +27,6 @@ const DESKTOP_MESH_NODE_MAX_SIZE = 0.042;
 const MOBILE_MESH_NODE_COUNT = 56;
 const DESKTOP_MESH_NODE_MIN_COUNT = 120;
 const DESKTOP_MESH_NODE_MAX_COUNT = 180;
-const RESIZE_DEBOUNCE_MS = 140;
 const MOBILE_FRAME_BUDGET_MS = 33;
 
 function getIsMobileLayout(width: number) {
@@ -153,18 +153,6 @@ function buildCandidatePairs(nodes: Node[], candidateConnectionDistanceSq: numbe
   return candidatePairs;
 }
 
-function getViewportResizeKey(container: HTMLDivElement) {
-  const viewport = window.visualViewport;
-  return [
-    container.clientWidth,
-    container.clientHeight,
-    window.devicePixelRatio,
-    viewport?.width ?? 0,
-    viewport?.height ?? 0,
-    viewport?.scale ?? 1,
-  ].join(":");
-}
-
 export default function MeshGraphic({ onInitError }: { onInitError?: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -251,8 +239,9 @@ export default function MeshGraphic({ onInitError }: { onInitError?: () => void 
     }
     canvas.addEventListener("webglcontextlost", handleContextLost);
     registerContext(renderer.getContext());
-    renderer.setSize(container.clientWidth, container.clientHeight, false);
-    renderer.setPixelRatio(
+    renderer.setDrawingBufferSize(
+      container.clientWidth,
+      container.clientHeight,
       Math.min(window.devicePixelRatio, getHeroGraphicMaxPixelRatio(isMobile)),
     );
 
@@ -463,10 +452,7 @@ export default function MeshGraphic({ onInitError }: { onInitError?: () => void 
       }
       lastRenderTime = now;
 
-      if (getViewportResizeKey(container) !== lastResizeKey) {
-        handleResize();
-      }
-
+      sizeObserver.checkPixelRatio();
       time += 0.005;
 
       // Update node positions with subtle floating motion
@@ -526,15 +512,7 @@ export default function MeshGraphic({ onInitError }: { onInitError?: () => void 
     document.addEventListener("visibilitychange", handleVisibilityChange);
     syncAnimationState();
 
-    let resizeTimeoutId: ReturnType<typeof setTimeout> | null = null;
-    let lastResizeKey = getViewportResizeKey(container);
-    const handleResize = () => {
-      if (!container) return;
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-      if (!width || !height) return;
-
-      lastResizeKey = getViewportResizeKey(container);
+    const sizeObserver = observeHeroGraphicSize(container, (width, height) => {
       const nextIsMobile = getIsMobileLayout(width);
       const nextNodeCount = getMeshNodeCount(width, nextIsMobile);
 
@@ -551,10 +529,11 @@ export default function MeshGraphic({ onInitError }: { onInitError?: () => void 
       camera.position.set(0, nextCameraYOffset, 30);
       camera.lookAt(0, nextCameraYOffset, 0);
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(
+      renderer.setDrawingBufferSize(
+        width,
+        height,
         Math.min(window.devicePixelRatio, getHeroGraphicMaxPixelRatio(nextIsMobile)),
       );
-      renderer.setSize(width, height, false);
       pointsMaterial.uniforms.size.value = nextNodeSize * 100;
       layoutMeshNodes(nodes, width, height, nextIsMobile);
       syncPointPositions(pointPosArray, nodes);
@@ -562,30 +541,6 @@ export default function MeshGraphic({ onInitError }: { onInitError?: () => void 
       candidatePairs = buildCandidatePairs(nodes, candidateConnectionDistanceSq);
       updateConnections();
       renderer.render(scene, camera);
-    };
-
-    const scheduleResize = () => {
-      if (resizeTimeoutId) {
-        clearTimeout(resizeTimeoutId);
-      }
-      resizeTimeoutId = setTimeout(handleResize, RESIZE_DEBOUNCE_MS);
-    };
-
-    const scheduleResizeIfViewportChanged = () => {
-      if (!container) return;
-      const nextResizeKey = getViewportResizeKey(container);
-      if (nextResizeKey === lastResizeKey) return;
-      scheduleResize();
-    };
-
-    const resizeObserver = new ResizeObserver(scheduleResize);
-    resizeObserver.observe(container);
-    window.addEventListener("resize", scheduleResize, { passive: true });
-    window.visualViewport?.addEventListener("resize", scheduleResizeIfViewportChanged, {
-      passive: true,
-    });
-    window.visualViewport?.addEventListener("scroll", scheduleResizeIfViewportChanged, {
-      passive: true,
     });
 
     return () => {
@@ -593,15 +548,9 @@ export default function MeshGraphic({ onInitError }: { onInitError?: () => void 
       stopRenderLoop();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       intersectionObserver.disconnect();
-      if (resizeTimeoutId) {
-        clearTimeout(resizeTimeoutId);
-      }
+      sizeObserver.disconnect();
       canvas.removeEventListener("webglcontextlost", handleContextLost);
       registerContext(null);
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", scheduleResize);
-      window.visualViewport?.removeEventListener("resize", scheduleResizeIfViewportChanged);
-      window.visualViewport?.removeEventListener("scroll", scheduleResizeIfViewportChanged);
 
       pointsGeometry.dispose();
       pointsMaterial.dispose();

@@ -37,6 +37,8 @@ const BLUE_ON_DARK_B = 255;
 
 const MIN_SPEED = 2;
 const MAX_SPEED = 60;
+const GLOW_SCALE = 0.35;
+const MIN_GLOW = 0.015;
 const SWEEP_SPEED = 0.08;
 const SWEEP_THRESHOLD = 0.66;
 const SWEEP_SPATIAL_X = 0.0068;
@@ -207,6 +209,8 @@ function initMesh(
   let time = 0;
   let inViewport = true;
   let pageVisible = document.visibilityState === "visible";
+  let fullyClipped = false;
+  let paintedGlow = false;
   let scrollInjectedSpeed = 0;
   let lastScrollY = window.scrollY;
 
@@ -223,10 +227,15 @@ function initMesh(
     const clipTop =
       topOverscrollGuard > 0 ? topOverscrollGuard : Math.min(h, Math.max(0, rootRect.top));
     const clipBottom = Math.min(h, Math.max(0, h - rootRect.bottom));
+    fullyClipped = clipTop + clipBottom >= h;
     const clipValue = `inset(${clipTop}px 0px ${clipBottom}px 0px)`;
 
     viewport.style.clipPath = clipValue;
     viewport.style.setProperty("-webkit-clip-path", clipValue);
+  }
+
+  function canShowGlow() {
+    return shouldAnimate && !fullyClipped && smoothedSpeed * GLOW_SCALE >= MIN_GLOW;
   }
 
   function drawFrame() {
@@ -244,7 +253,8 @@ function initMesh(
     }
     ctx.stroke();
 
-    if (shouldAnimate) {
+    paintedGlow = canShowGlow();
+    if (paintedGlow) {
       for (const edge of edges) {
         const spatialPhase = fract(edge.mx * SWEEP_SPATIAL_X + edge.my * SWEEP_SPATIAL_Y);
         const blendedPhase =
@@ -252,8 +262,8 @@ function initMesh(
         const cycle = fract(blendedPhase - time * SWEEP_SPEED);
         const angleStrength = smoothstep(SWEEP_THRESHOLD, 1, cycle) * smoothedSpeed;
 
-        const totalGlow = angleStrength * 0.35;
-        if (totalGlow < 0.015) continue;
+        const totalGlow = angleStrength * GLOW_SCALE;
+        if (totalGlow < MIN_GLOW) continue;
 
         const alpha = Math.min(totalGlow * 0.55, 0.6) * (isDark ? 1.12 : 1);
         ctx.strokeStyle = `rgba(${glowR},${glowG},${glowB},${alpha})`;
@@ -278,6 +288,7 @@ function initMesh(
     updateViewportRect();
     curX = e.clientX - viewportRect.left;
     curY = e.clientY - viewportRect.top;
+    scheduleFrame();
   }
 
   function onTouchMove(e: TouchEvent) {
@@ -286,6 +297,7 @@ function initMesh(
     updateViewportRect();
     curX = touch.clientX - viewportRect.left;
     curY = touch.clientY - viewportRect.top;
+    scheduleFrame();
   }
 
   function onPointerLeave() {
@@ -300,6 +312,7 @@ function initMesh(
     lastScrollY = window.scrollY;
     scrollInjectedSpeed = Math.min(1, dy / 12);
     syncViewportClip();
+    if (shouldAnimate) scheduleFrame();
   }
 
   let resizeTimer: ReturnType<typeof setTimeout>;
@@ -362,8 +375,10 @@ function initMesh(
     scrollInjectedSpeed *= 0.85;
     smoothedSpeed += (speedTarget - smoothedSpeed) * (speedTarget > smoothedSpeed ? 0.25 : 0.035);
 
-    drawFrame();
-    scheduleFrame();
+    // Edges and dots stay fixed. Paint once more to erase the last glow,
+    // then let the input decay without repainting the full viewport.
+    if (paintedGlow || canShowGlow()) drawFrame();
+    if (smoothedSpeed > 0.0001) scheduleFrame();
   }
 
   if (!shouldAnimate) {

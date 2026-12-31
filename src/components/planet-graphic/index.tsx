@@ -6,10 +6,11 @@ import {
   getIsMobileHeroGraphicLayout,
   getPlanetGraphicMaxPixelRatio,
   getPlanetGraphicShouldAntialias,
+  observeHeroGraphicSize,
 } from "@/lib/hero-graphic-performance";
 import { getPlanetRingRotationDelaySeconds } from "@/lib/hero-intro-timing";
 import { getHeroGraphicViewportProgress } from "@/lib/hero-graphic-layout";
-import { loadGsap, type TweenLike } from "@/lib/motion-runtime";
+import { loadGsap } from "@/lib/motion-runtime";
 import { useWebGLContextRecovery } from "@/lib/webgl-context-recovery";
 
 const PLANET_MIN_FOV = 62;
@@ -30,7 +31,6 @@ function createMetallicRing(
   segments: number,
 ): THREE.BufferGeometry {
   const positions: number[] = [];
-  const normals: number[] = [];
   const indices: number[] = [];
 
   // Create ring by extruding a rectangle along a circular path
@@ -38,13 +38,10 @@ function createMetallicRing(
   for (let i = 0; i < segments; i++) {
     const angle = (i / segments) * Math.PI * 2;
 
-    // Center of the ring at this angle
-    const cx = Math.cos(angle) * radius;
-    const cz = Math.sin(angle) * radius;
-
-    // Radial direction (pointing outward from center)
     const rx = Math.cos(angle);
     const rz = Math.sin(angle);
+    const cx = rx * radius;
+    const cz = rz * radius;
 
     // Four corners of the rectangular cross-section
     // Inner-bottom, outer-bottom, outer-top, inner-top
@@ -58,26 +55,6 @@ function createMetallicRing(
     const innerTop = [cx - rx * halfW, halfH, cz - rz * halfW];
 
     positions.push(...innerBottom, ...outerBottom, ...outerTop, ...innerTop);
-
-    // Normals for each face
-    // Bottom face normals (pointing down)
-    // Top face normals (pointing up)
-    // Inner face normals (pointing inward)
-    // Outer face normals (pointing outward)
-    normals.push(
-      -rx,
-      -0.5,
-      -rz, // inner-bottom: blend of inner and bottom
-      rx,
-      -0.5,
-      rz, // outer-bottom: blend of outer and bottom
-      rx,
-      0.5,
-      rz, // outer-top: blend of outer and top
-      -rx,
-      0.5,
-      -rz, // inner-top: blend of inner and top
-    );
   }
 
   // Create faces connecting each segment to the next
@@ -104,7 +81,6 @@ function createMetallicRing(
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
 
@@ -135,16 +111,13 @@ function applyPlanetTheme(
   s.sphereMat.uniforms.midColor.value.set(isDark ? 0x081d3c : 0x153a78).convertLinearToSRGB();
   s.sphereMat.uniforms.shadowColor.value.set(isDark ? 0x081a37 : 0x112d61).convertLinearToSRGB();
 
-  const ringColor = isDark ? 0xa4afc0 : 0xd0d8e4;
-  for (const mat of [s.ringMat, s.ring2Mat]) {
-    mat.color.set(ringColor);
-    mat.metalness = isDark ? 0.9 : 0.95;
-    mat.roughness = isDark ? 0.18 : 0.14;
-    mat.envMapIntensity = isDark ? 0.7 : 0.9;
-    mat.clearcoat = isDark ? 0.5 : 0.6;
-    mat.clearcoatRoughness = isDark ? 0.1 : 0.06;
-    mat.needsUpdate = true;
-  }
+  s.ringMat.color.set(isDark ? 0xa4afc0 : 0xd0d8e4);
+  s.ringMat.metalness = isDark ? 0.9 : 0.95;
+  s.ringMat.roughness = isDark ? 0.18 : 0.14;
+  s.ringMat.envMapIntensity = isDark ? 0.7 : 0.9;
+  s.ringMat.clearcoat = isDark ? 0.5 : 0.6;
+  s.ringMat.clearcoatRoughness = isDark ? 0.1 : 0.06;
+  s.ringMat.needsUpdate = true;
 
   s.edgeLightL.intensity = isDark ? 0.65 : 0.75;
   s.edgeLightR.intensity = isDark ? 0.65 : 0.75;
@@ -167,7 +140,6 @@ function applyPlanetTheme(
 type PlanetThemeRefs = {
   sphereMat: THREE.ShaderMaterial;
   ringMat: THREE.MeshPhysicalMaterial;
-  ring2Mat: THREE.MeshPhysicalMaterial;
   edgeLightL: THREE.DirectionalLight;
   edgeLightR: THREE.DirectionalLight;
   topLight: THREE.DirectionalLight;
@@ -184,6 +156,7 @@ type PlanetGraphicDebugPose = {
 };
 
 type PlanetGraphicDebugState = {
+  getRenderCount: () => number;
   getPose: () => PlanetGraphicDebugPose;
 };
 
@@ -221,18 +194,6 @@ function getPlanetGeometrySegments(isMobileLayout: boolean) {
   }
 
   return DESKTOP_PLANET_GEOMETRY_SEGMENTS;
-}
-
-function getViewportResizeKey(container: HTMLDivElement) {
-  const viewport = window.visualViewport;
-  return [
-    container.clientWidth,
-    container.clientHeight,
-    window.devicePixelRatio,
-    viewport?.width ?? 0,
-    viewport?.height ?? 0,
-    viewport?.scale ?? 1,
-  ].join(":");
 }
 
 function hasVisibleWebGLPixels(renderer: THREE.WebGLRenderer) {
@@ -341,7 +302,6 @@ export default function PlanetGraphic({
 
       const canvas = canvasRef.current;
       const container = containerRef.current;
-      const resizeDebounceMs = 140;
       const isVisualTesting = Boolean((window as PlanetGraphicWindow).__VISUAL_TESTING__);
 
       const isDark = getCurrentIsDark();
@@ -375,8 +335,9 @@ export default function PlanetGraphic({
         requestContextRecovery();
         return;
       }
-      renderer.setSize(container.clientWidth, container.clientHeight, false);
-      renderer.setPixelRatio(
+      renderer.setDrawingBufferSize(
+        container.clientWidth,
+        container.clientHeight,
         Math.min(window.devicePixelRatio, getPlanetGraphicMaxPixelRatio(initialIsMobile)),
       );
       renderer.setClearColor(0x000000, 0);
@@ -462,23 +423,11 @@ export default function PlanetGraphic({
       scene.add(sphere);
 
       const ringRadius = 8.2;
-      const ringTubeWidthMobile = 0.5;
-      const ringTubeWidthDesktop = 0.3;
-      const getRingTubeWidth = (mobile: boolean) =>
-        mobile ? ringTubeWidthMobile : ringTubeWidthDesktop;
-      const getRingSegments = (mobile: boolean) => getPlanetGeometrySegments(mobile);
-      const tubeHeight = 0.2;
-
+      const createRingGeometry = (mobile: boolean) =>
+        createMetallicRing(ringRadius, mobile ? 0.5 : 0.3, 0.2, getPlanetGeometrySegments(mobile));
       let ringLayoutIsMobile = initialIsMobile;
-      let tubeWidth = getRingTubeWidth(initialIsMobile);
 
       const ringMaterial = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0xa4afc0 : 0xd0d8e4,
-        metalness: isDark ? 0.9 : 0.95,
-        roughness: isDark ? 0.18 : 0.14,
-        envMapIntensity: isDark ? 0.7 : 0.9,
-        clearcoat: isDark ? 0.5 : 0.6,
-        clearcoatRoughness: isDark ? 0.1 : 0.06,
         depthWrite: true,
         side: THREE.DoubleSide,
       });
@@ -487,18 +436,10 @@ export default function PlanetGraphic({
       const envMapCanvas = document.createElement("canvas");
       envMapCanvas.width = envMapSize;
       envMapCanvas.height = envMapSize;
-      const envCtx = envMapCanvas.getContext("2d");
-      if (!envCtx) {
+      if (!envMapCanvas.getContext("2d")) {
         reportInitError();
         return;
       }
-      const gradient = envCtx.createLinearGradient(0, 0, 0, envMapSize);
-      gradient.addColorStop(0, isDark ? "#919fb3" : "#a4afc0");
-      gradient.addColorStop(0.4, isDark ? "#d0d8e4" : "#f2f5fa");
-      gradient.addColorStop(0.6, isDark ? "#d0d8e4" : "#f2f5fa");
-      gradient.addColorStop(1, isDark ? "#49566b" : "#606f84");
-      envCtx.fillStyle = gradient;
-      envCtx.fillRect(0, 0, envMapSize, envMapSize);
       const envTexture = new THREE.CanvasTexture(envMapCanvas);
       envTexture.mapping = THREE.EquirectangularReflectionMapping;
       ringMaterial.envMap = envTexture;
@@ -536,96 +477,95 @@ export default function PlanetGraphic({
 
       // ============================================
 
-      let ring1Geometry = createMetallicRing(
-        ringRadius,
-        tubeWidth,
-        tubeHeight,
-        getRingSegments(initialIsMobile),
-      );
-      const ring1 = new THREE.Mesh(ring1Geometry, ringMaterial);
+      const ring1 = new THREE.Mesh(createRingGeometry(initialIsMobile), ringMaterial);
       ring1.rotation.set(ring1RotX, ring1RotY, ring1RotZ);
       ring1.position.set(ring1PosX, sphereY + ring1PosY, ring1PosZ);
       scene.add(ring1);
 
-      let ring2Geometry = createMetallicRing(
-        ringRadius,
-        tubeWidth,
-        tubeHeight,
-        getRingSegments(initialIsMobile),
-      );
-      const ring2Material = ringMaterial.clone();
-      ring2Material.envMap = envTexture;
-      const ring2 = new THREE.Mesh(ring2Geometry, ring2Material);
+      const ring2 = new THREE.Mesh(ring1.geometry, ringMaterial);
       ring2.rotation.set(ring2RotX, ring2RotY, ring2RotZ);
       ring2.position.set(ring2PosX, sphereY + ring2PosY, ring2PosZ);
       scene.add(ring2);
 
-      const ringRotationDuration = 7;
-      const ringRotationDelay = getPlanetRingRotationDelaySeconds();
-      const ringRotationPause = 5;
-      const ringRotationEase = "sine.inOut";
-      const ringRotationAmount = Math.PI * 2;
+      const sizeObserver = observeHeroGraphicSize(container, (width, height) => {
+        const isMobileNow = getIsMobileLayout(width);
+        const nextCameraLayout = getPlanetCameraLayout(width);
+
+        setIsMobile((prev) => (prev === isMobileNow ? prev : isMobileNow));
+        camera.fov = nextCameraLayout.fov;
+        camera.aspect = width / height;
+        camera.position.set(0, 1, nextCameraLayout.cameraZ);
+        camera.updateProjectionMatrix();
+        renderer.setDrawingBufferSize(
+          width,
+          height,
+          Math.min(window.devicePixelRatio, getPlanetGraphicMaxPixelRatio(isMobileNow)),
+        );
+
+        // Ring cross-section matches mobile vs desktop layout; rebuild only when crossing breakpoint.
+        if (isMobileNow !== ringLayoutIsMobile) {
+          ringLayoutIsMobile = isMobileNow;
+          ring1.geometry.dispose();
+          ring1.geometry = createRingGeometry(isMobileNow);
+          ring2.geometry = ring1.geometry;
+        }
+        renderer.render(scene, camera);
+      });
+
       const ring1BaseQuaternion = ring1.quaternion.clone();
       const ring2BaseQuaternion = ring2.quaternion.clone();
-      const ring1RotationQuaternion = new THREE.Quaternion();
-      const ring2RotationQuaternion = new THREE.Quaternion();
-      let shouldAnimate = false;
-
-      const getRandomRotationAxis = () => {
-        const axis = new THREE.Vector3(
-          Math.random() * 2 - 1,
-          Math.random() * 2 - 1,
-          Math.random() * 2 - 1,
-        );
-        if (axis.lengthSq() < 0.0001) {
-          axis.set(0, 1, 0);
+      const rotation = new THREE.Quaternion();
+      const axis1 = new THREE.Vector3();
+      const axis2 = new THREE.Vector3();
+      const randomizeAxes = () => {
+        for (const axis of [axis1, axis2]) {
+          axis.set(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1);
+          if (axis.lengthSq() < 0.0001) axis.set(0, 1, 0);
+          axis.normalize();
         }
-        return axis.normalize();
       };
 
-      const createRingRotationTween = (
-        ring: THREE.Mesh,
-        baseQuaternion: THREE.Quaternion,
-        rotationQuaternion: THREE.Quaternion,
-      ): TweenLike => {
-        const progress = { value: 0 };
-        let rotationAxis = getRandomRotationAxis();
-        return gsap.to(progress, {
-          value: 1,
-          duration: ringRotationDuration,
-          ease: ringRotationEase,
-          delay: ringRotationDelay,
-          repeat: -1,
-          repeatDelay: ringRotationPause,
-          onStart: () => {
-            rotationAxis = getRandomRotationAxis();
-          },
-          onRepeat: () => {
-            rotationAxis = getRandomRotationAxis();
-            ring.quaternion.copy(baseQuaternion);
-          },
-          onUpdate: () => {
-            rotationQuaternion.setFromAxisAngle(rotationAxis, progress.value * ringRotationAmount);
-            ring.quaternion.copy(baseQuaternion).premultiply(rotationQuaternion);
-          },
-        });
-      };
+      // The untextured sphere's gradient is in view space. Only the rings
+      // change the image, so GSAP's delay and repeatDelay need no render loop.
+      const progress = { value: 0 };
+      let lastRenderTime = 0;
+      const ringRotationTween = gsap.to(progress, {
+        value: 1,
+        duration: 7,
+        ease: "sine.inOut",
+        delay: getPlanetRingRotationDelaySeconds(),
+        repeat: -1,
+        repeatDelay: 5,
+        onStart: randomizeAxes,
+        onRepeat: randomizeAxes,
+        onUpdate: () => {
+          // Use the frame timestamp, independent of how late the callback runs.
+          // Always draw the final pose before the five-second hold.
+          const now = Number(document.timeline.currentTime ?? performance.now());
+          if (
+            ringLayoutIsMobile &&
+            now - lastRenderTime < MOBILE_FRAME_BUDGET_MS &&
+            progress.value < 1
+          ) {
+            return;
+          }
+          lastRenderTime = now;
+          sizeObserver.checkPixelRatio();
 
-      const ring1RotationTween = createRingRotationTween(
-        ring1,
-        ring1BaseQuaternion,
-        ring1RotationQuaternion,
-      );
-      const ring2RotationTween = createRingRotationTween(
-        ring2,
-        ring2BaseQuaternion,
-        ring2RotationQuaternion,
-      );
+          const angle = progress.value * Math.PI * 2;
+          ring1.quaternion
+            .copy(ring1BaseQuaternion)
+            .premultiply(rotation.setFromAxisAngle(axis1, angle));
+          ring2.quaternion
+            .copy(ring2BaseQuaternion)
+            .premultiply(rotation.setFromAxisAngle(axis2, angle));
+          renderer.render(scene, camera);
+        },
+      });
 
       themeRefs.current = {
         sphereMat: sphereMaterial,
         ringMat: ringMaterial,
-        ring2Mat: ring2Material,
         edgeLightL: edgeLightLeft,
         edgeLightR: edgeLightRight,
         topLight,
@@ -652,6 +592,7 @@ export default function PlanetGraphic({
 
       if ((window as PlanetGraphicWindow).__PLANET_GRAPHIC_DEBUG__) {
         (window as PlanetGraphicWindow).__PLANET_GRAPHIC_STATE__ = {
+          getRenderCount: () => renderer.info.render.frame,
           getPose: () => ({
             ring1: ring1.quaternion.toArray() as [number, number, number, number],
             ring1Base: ring1BaseQuaternion.toArray() as [number, number, number, number],
@@ -661,55 +602,10 @@ export default function PlanetGraphic({
         };
       }
 
-      // Animation — only schedule rAF while visible; avoid idle 60–120Hz wakeups (battery/heat).
-      let animationId: number | null = null;
       let pageVisible = document.visibilityState === "visible";
       let inViewport = true;
-      let lastRenderTime = 0;
-      const frameBudgetMs = initialIsMobile ? MOBILE_FRAME_BUDGET_MS : 0;
-
-      const stopRenderLoop = () => {
-        if (animationId != null) {
-          cancelAnimationFrame(animationId);
-          animationId = null;
-        }
-      };
-
-      const tick = (now: number) => {
-        animationId = null;
-        if (!shouldAnimate) return;
-
-        if (frameBudgetMs > 0 && now - lastRenderTime < frameBudgetMs) {
-          animationId = requestAnimationFrame(tick);
-          return;
-        }
-        lastRenderTime = now;
-
-        if (getViewportResizeKey(container) !== lastResizeKey) {
-          handleResize();
-        }
-
-        // Very slow rotation of the sphere
-        sphere.rotation.y += 0.0005;
-
-        renderer.render(scene, camera);
-        animationId = requestAnimationFrame(tick);
-      };
-
-      const startRenderLoop = () => {
-        if (animationId != null || !shouldAnimate) return;
-        animationId = requestAnimationFrame(tick);
-      };
-
       const syncAnimationState = () => {
-        const nextShouldAnimate = pageVisible && inViewport;
-        if (shouldAnimate === nextShouldAnimate) return;
-
-        shouldAnimate = nextShouldAnimate;
-        ring1RotationTween.paused?.(!shouldAnimate || isVisualTesting);
-        ring2RotationTween.paused?.(!shouldAnimate || isVisualTesting);
-        if (shouldAnimate) startRenderLoop();
-        else stopRenderLoop();
+        ringRotationTween.paused(!pageVisible || !inViewport || isVisualTesting);
       };
 
       const handleVisibilityChange = () => {
@@ -728,96 +624,24 @@ export default function PlanetGraphic({
       document.addEventListener("visibilitychange", handleVisibilityChange);
       syncAnimationState();
 
-      // Handle resize (debounced to avoid excessive reflows)
-      let resizeTimeoutId: ReturnType<typeof setTimeout> | null = null;
-      let lastResizeKey = getViewportResizeKey(container);
-      const handleResize = () => {
-        if (!container) return;
-        const width = container.clientWidth;
-        const height = container.clientHeight;
-        if (!width || !height) return;
-        lastResizeKey = getViewportResizeKey(container);
-        const isMobileNow = getIsMobileLayout(width);
-        const nextCameraLayout = getPlanetCameraLayout(width);
-
-        setIsMobile((prev) => (prev === isMobileNow ? prev : isMobileNow));
-        camera.fov = nextCameraLayout.fov;
-        camera.aspect = width / height;
-        camera.position.set(0, 1, nextCameraLayout.cameraZ);
-        camera.updateProjectionMatrix();
-        renderer.setPixelRatio(
-          Math.min(window.devicePixelRatio, getPlanetGraphicMaxPixelRatio(isMobileNow)),
-        );
-        renderer.setSize(width, height, false);
-
-        // Ring cross-section matches mobile vs desktop layout; rebuild only when crossing breakpoint.
-        if (isMobileNow !== ringLayoutIsMobile) {
-          ringLayoutIsMobile = isMobileNow;
-          tubeWidth = getRingTubeWidth(isMobileNow);
-          const nextRingSegments = getRingSegments(isMobileNow);
-          const newGeo1 = createMetallicRing(ringRadius, tubeWidth, tubeHeight, nextRingSegments);
-          const newGeo2 = createMetallicRing(ringRadius, tubeWidth, tubeHeight, nextRingSegments);
-          ring1Geometry.dispose();
-          ring2Geometry.dispose();
-          ring1Geometry = newGeo1;
-          ring2Geometry = newGeo2;
-          ring1.geometry = ring1Geometry;
-          ring2.geometry = ring2Geometry;
-        }
-      };
-
-      const scheduleResize = () => {
-        if (resizeTimeoutId) {
-          clearTimeout(resizeTimeoutId);
-        }
-        resizeTimeoutId = setTimeout(handleResize, resizeDebounceMs);
-      };
-
-      const scheduleResizeIfViewportChanged = () => {
-        if (!container) return;
-        const nextResizeKey = getViewportResizeKey(container);
-        if (nextResizeKey === lastResizeKey) return;
-        scheduleResize();
-      };
-
-      const resizeObserver = new ResizeObserver(scheduleResize);
-      resizeObserver.observe(container);
-      window.addEventListener("resize", scheduleResize, { passive: true });
-      window.visualViewport?.addEventListener("resize", scheduleResizeIfViewportChanged, {
-        passive: true,
-      });
-      window.visualViewport?.addEventListener("scroll", scheduleResizeIfViewportChanged, {
-        passive: true,
-      });
-
       dispose = () => {
         themeRefs.current = null;
-        stopRenderLoop();
+        sizeObserver.disconnect();
         canvas.removeEventListener("webglcontextlost", handleContextLost);
         registerContext(null);
         if (renderWatchdogTimeoutId) {
           clearTimeout(renderWatchdogTimeoutId);
         }
         document.removeEventListener("visibilitychange", handleVisibilityChange);
-        if (resizeTimeoutId) {
-          clearTimeout(resizeTimeoutId);
-        }
-        window.removeEventListener("resize", scheduleResize);
-        window.visualViewport?.removeEventListener("resize", scheduleResizeIfViewportChanged);
-        window.visualViewport?.removeEventListener("scroll", scheduleResizeIfViewportChanged);
-        resizeObserver.disconnect();
         intersectionObserver.disconnect();
 
-        ring1RotationTween.kill();
-        ring2RotationTween.kill();
+        ringRotationTween.kill();
         scene.remove(ring1);
         scene.remove(ring2);
         sphereGeometry.dispose();
         sphereMaterial.dispose();
-        ring1Geometry.dispose();
-        ring2Geometry.dispose();
+        ring1.geometry.dispose();
         ringMaterial.dispose();
-        ring2Material.dispose();
         envTexture.dispose();
 
         if ((window as PlanetGraphicWindow).__PLANET_GRAPHIC_STATE__) {

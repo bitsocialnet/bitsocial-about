@@ -24,6 +24,7 @@ type RingPose = {
 type TestWindow = Window & {
   __PLANET_GRAPHIC_DEBUG__?: boolean;
   __PLANET_GRAPHIC_STATE__?: {
+    getRenderCount: () => number;
     getPose: () => RingPose;
   };
   __PROFILING__?: boolean;
@@ -308,4 +309,56 @@ test("switching theme updates ring color without resetting ring rotation", async
   expect(quaternionAngle(afterThemeSwitch.ring2, afterThemeSwitch.ring2Base)).toBeGreaterThan(0.08);
   expect(quaternionAngle(afterThemeSwitch.ring1, beforeThemeSwitch.ring1)).toBeLessThan(0.75);
   expect(quaternionAngle(afterThemeSwitch.ring2, beforeThemeSwitch.ring2)).toBeLessThan(0.75);
+});
+
+test("the mobile planet rests between rotations, redraws on resize and resumes", async ({
+  baseURL,
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await prepareTestWindow(page, { debugPlanet: true });
+  await page.goto(getHomeUrl(baseURL));
+
+  const angle = async () => {
+    const pose = await getRingPose(page);
+    return quaternionAngle(pose.ring1, pose.ring1Base);
+  };
+  const renders = () =>
+    page.evaluate(() => (window as TestWindow).__PLANET_GRAPHIC_STATE__!.getRenderCount());
+
+  // Wait for a complete turn so the initial delay cannot pass as a repeat pause.
+  await expect.poll(angle).toBeGreaterThan(0.1);
+  await expect.poll(angle).toBeLessThan(0.000001);
+  const atRest = await renders();
+  await page.waitForTimeout(300);
+  expect(await renders()).toBe(atRest);
+
+  await page.setViewportSize({ width: 414, height: 844 });
+  await expect.poll(renders).toBeGreaterThan(atRest);
+  expect(await angle()).toBeLessThan(0.000001);
+
+  const resized = await renders();
+  await expect.poll(angle).toBeGreaterThan(0.1);
+  expect(await renders()).toBeGreaterThan(resized);
+});
+
+test("both animated canvases track a density change at the same viewport size", async ({
+  baseURL,
+  page,
+}) => {
+  await prepareTestWindow(page, { debugPlanet: true });
+  await page.goto(getHomeUrl(baseURL));
+  await waitForPlanetGraphic(page);
+
+  const bufferWidths = () =>
+    page
+      .locator(".hero-full-bleed canvas")
+      .evaluateAll((canvases) => canvases.map((canvas) => (canvas as HTMLCanvasElement).width));
+  await expect.poll(bufferWidths).toEqual([VIEWPORT.width, VIEWPORT.width]);
+
+  // A display-density change can reach the renderer without a resize event.
+  await page.evaluate(() => {
+    Object.defineProperty(window, "devicePixelRatio", { value: 2 });
+  });
+  await expect.poll(bufferWidths).toEqual([VIEWPORT.width * 2, VIEWPORT.width * 2]);
 });
