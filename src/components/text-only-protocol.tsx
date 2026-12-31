@@ -10,14 +10,12 @@ import {
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 type ConcernId = "communities" | "apps" | "media";
 
 type Concern = {
   id: ConcernId;
-  figure: ConceptFigureId;
   mythKey: string;
   realityKey: string;
   points: Array<{ icon: LucideIcon; key: string }>;
@@ -26,7 +24,6 @@ type Concern = {
 const CONCERNS: Concern[] = [
   {
     id: "communities",
-    figure: "community-rules",
     mythKey: "textOnlyProtocol.communities.myth",
     realityKey: "textOnlyProtocol.communities.reality",
     points: [
@@ -36,7 +33,6 @@ const CONCERNS: Concern[] = [
   },
   {
     id: "apps",
-    figure: "app-filters",
     mythKey: "textOnlyProtocol.apps.myth",
     realityKey: "textOnlyProtocol.apps.reality",
     points: [
@@ -46,7 +42,6 @@ const CONCERNS: Concern[] = [
   },
   {
     id: "media",
-    figure: "text-only",
     mythKey: "textOnlyProtocol.media.myth",
     realityKey: "textOnlyProtocol.media.reality",
     points: [
@@ -71,9 +66,7 @@ function ConcernCard({ concern }: { concern: Concern }) {
         </h3>
       </div>
 
-      <ConceptFigure id={concern.figure} variant="band" />
-
-      <ul className="surface-pad flex flex-1 flex-col space-y-3 pt-5">
+      <ul className="surface-pad flex flex-1 flex-col space-y-3 border-t border-[var(--glass-border-subtle)] pt-5">
         {concern.points.map((point) => {
           const PointIcon = point.icon;
 
