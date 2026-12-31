@@ -45,3 +45,9 @@ test.describe("without JavaScript", () => {
     }
   });
 });
+
+test("a link to a later phase brings it into the phone row", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?lang=en#master-plan-phase-3");
+  await expect(page.locator("#master-plan-phase-3 summary")).toBeInViewport({ ratio: 1 });
+});

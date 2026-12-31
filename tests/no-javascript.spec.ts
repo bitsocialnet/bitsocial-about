@@ -22,7 +22,7 @@ test.describe("without JavaScript", () => {
         anchor: "mastodon-comparison",
         path: "/comparisons/activitypub/#identity-belongs-to-a-domain",
       },
-      { anchor: "lemmy-comparison", path: "/comparisons/activitypub/#where-a-community-lives" },
+      { anchor: "freenet-comparison", path: "/comparisons/freenet/" },
     ]) {
       await page.goto(`/?lang=it&theme=dark#${anchor}`);
       const link = page.locator(`a#${anchor}`);

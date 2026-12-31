@@ -1,202 +1,26 @@
 import { m } from "framer-motion";
-import {
-  Ban,
-  BadgeCheck,
-  FileText,
-  Globe,
-  Network,
-  ShieldCheck,
-  type LucideIcon,
-} from "lucide-react";
-import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
+import SwipeRow from "@/components/swipe-row";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
-type ConcernId = "communities" | "apps" | "media";
-
-type Concern = {
-  id: ConcernId;
-  figure: ConceptFigureId;
-  mythKey: string;
-  realityKey: string;
-  points: Array<{ icon: LucideIcon; key: string }>;
-};
-
-const CONCERNS: Concern[] = [
+const CARDS: Array<{ descriptionKey: string; figure: ConceptFigureId; titleKey: string }> = [
   {
-    id: "communities",
     figure: "community-rules",
-    mythKey: "textOnlyProtocol.communities.myth",
-    realityKey: "textOnlyProtocol.communities.reality",
-    points: [
-      { icon: ShieldCheck, key: "textOnlyProtocol.communities.rules" },
-      { icon: Globe, key: "textOnlyProtocol.communities.noGlobalAdmin" },
-    ],
+    titleKey: "textOnlyProtocol.communities.title",
+    descriptionKey: "textOnlyProtocol.communities.description",
   },
   {
-    id: "apps",
     figure: "app-filters",
-    mythKey: "textOnlyProtocol.apps.myth",
-    realityKey: "textOnlyProtocol.apps.reality",
-    points: [
-      { icon: Ban, key: "textOnlyProtocol.apps.blacklist" },
-      { icon: BadgeCheck, key: "textOnlyProtocol.apps.reputation" },
-    ],
+    titleKey: "textOnlyProtocol.apps.title",
+    descriptionKey: "textOnlyProtocol.apps.description",
   },
   {
-    id: "media",
     figure: "text-only",
-    mythKey: "textOnlyProtocol.media.myth",
-    realityKey: "textOnlyProtocol.media.reality",
-    points: [
-      { icon: Network, key: "textOnlyProtocol.media.notPrivate" },
-      { icon: FileText, key: "textOnlyProtocol.media.textOnly" },
-    ],
+    titleKey: "textOnlyProtocol.media.title",
+    descriptionKey: "textOnlyProtocol.media.description",
   },
 ];
-
-function ConcernCard({ concern }: { concern: Concern }) {
-  const { t } = useTranslation();
-
-  return (
-    <article className="glass-card flex h-full flex-col overflow-hidden">
-      <div className="surface-pad pb-5">
-        <p className="text-sm italic text-muted-foreground/85">
-          &ldquo;{t(concern.mythKey)}&rdquo;
-        </p>
-
-        <h3 className="card-title-fluid mt-1.5 font-display font-semibold leading-snug text-foreground/95">
-          {t(concern.realityKey)}
-        </h3>
-      </div>
-
-      <ConceptFigure id={concern.figure} variant="band" />
-
-      <ul className="surface-pad flex flex-1 flex-col space-y-3 pt-5">
-        {concern.points.map((point) => {
-          const PointIcon = point.icon;
-
-          return (
-            <li key={point.key} className="flex items-start gap-3">
-              <span
-                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--glass-border-subtle)] bg-background/55 text-blue-glow dark:bg-background/25"
-                aria-hidden
-              >
-                <PointIcon className="h-3.5 w-3.5" />
-              </span>
-              <span className="min-w-0 text-sm leading-relaxed text-muted-foreground/95">
-                {t(point.key)}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </article>
-  );
-}
-
-// Subtle scale (not opacity) de-emphasizes inactive panels. The cards paint
-// their background with a backdrop-filter, which the browser suppresses while an
-// ancestor is at opacity < 1 — so fading a panel would drop its glass surface.
-const CARD_FOCUS_TRANSITION = {
-  type: "spring" as const,
-  stiffness: 280,
-  damping: 30,
-  mass: 0.9,
-};
-
-function MobileConcernCarousel({ prefersReducedMotion }: { prefersReducedMotion: boolean }) {
-  const { t } = useTranslation();
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const getPanels = () =>
-    carouselRef.current
-      ? Array.from(carouselRef.current.querySelectorAll<HTMLElement>("[data-concern-panel]"))
-      : [];
-
-  const scrollToIndex = (index: number) => {
-    const carousel = carouselRef.current;
-    const panel = getPanels()[index];
-    if (!carousel || !panel) return;
-
-    const left = panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2;
-    carousel.scrollTo({
-      left: Math.max(0, left),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  };
-
-  const handleScroll = () => {
-    const carousel = carouselRef.current;
-    if (!carousel) return;
-
-    const center = carousel.scrollLeft + carousel.clientWidth / 2;
-    let nearest = 0;
-    let smallest = Number.POSITIVE_INFINITY;
-    getPanels().forEach((panel, index) => {
-      const distance = Math.abs(panel.offsetLeft + panel.offsetWidth / 2 - center);
-      if (distance < smallest) {
-        smallest = distance;
-        nearest = index;
-      }
-    });
-
-    setActiveIndex((current) => (current === nearest ? current : nearest));
-  };
-
-  return (
-    <div role="group" aria-label={t("textOnlyProtocol.carouselLabel")}>
-      <div className="-mx-6 overflow-visible">
-        <div
-          ref={carouselRef}
-          onScroll={handleScroll}
-          className="snap-x snap-mandatory overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          style={{ WebkitOverflowScrolling: "touch" }}
-        >
-          <div className="flex items-stretch gap-3">
-            <div aria-hidden className="w-9 shrink-0" />
-            {CONCERNS.map((concern, index) => (
-              <m.div
-                key={concern.id}
-                data-concern-panel
-                animate={{ scale: activeIndex === index ? 1 : 0.985 }}
-                transition={prefersReducedMotion ? { duration: 0 } : CARD_FOCUS_TRANSITION}
-                className="w-[calc(100vw-4.5rem)] shrink-0 snap-center px-2 transform-gpu"
-              >
-                <ConcernCard concern={concern} />
-              </m.div>
-            ))}
-            <div aria-hidden className="w-9 shrink-0" />
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex justify-center gap-1.5">
-        {CONCERNS.map((concern, index) => (
-          <button
-            key={concern.id}
-            type="button"
-            aria-label={t(concern.realityKey)}
-            aria-current={activeIndex === index}
-            onClick={() => scrollToIndex(index)}
-            className="group touch-target flex items-center justify-center"
-          >
-            <span
-              aria-hidden="true"
-              className={`h-1.5 w-6 origin-center transform-gpu rounded-full transition-[transform,background-color] duration-200 motion-reduce:transition-none ${
-                activeIndex === index
-                  ? "scale-x-100 bg-blue-glow"
-                  : "scale-x-[0.25] bg-muted-foreground/20 group-hover:bg-muted-foreground/40"
-              }`}
-            />
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function TextOnlyProtocol() {
   const { t } = useTranslation();
@@ -233,13 +57,13 @@ export default function TextOnlyProtocol() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#text-only-protocol"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("textOnlyProtocol.sectionLabel")}
+              {t("faq.items.text-only-protocol.question")}
             </a>
           </m.div>
         </div>
@@ -259,32 +83,31 @@ export default function TextOnlyProtocol() {
           {t("textOnlyProtocol.supporting")}
         </m.p>
 
-        {/* Mobile: swipeable carousel (JS only) */}
-        <m.div {...revealCard(20, 0.25)} className="js-only md:hidden">
-          <MobileConcernCarousel prefersReducedMotion={prefersReducedMotion} />
-        </m.div>
-
-        {/* Mobile fallback: stacked cards when JS is unavailable */}
-        <noscript>
-          <div className="space-y-4 md:hidden">
-            {CONCERNS.map((concern) => (
-              <ConcernCard key={concern.id} concern={concern} />
-            ))}
-          </div>
-        </noscript>
-
-        {/* Desktop: three-column grid */}
-        <div className="hidden gap-4 md:grid md:grid-cols-3 lg:gap-5">
-          {CONCERNS.map((concern, index) => (
-            <m.div key={concern.id} {...revealCard(20, 0.3 + index * 0.08)}>
-              <ConcernCard concern={concern} />
-            </m.div>
+        <SwipeRow
+          className="md:grid md:grid-cols-3 md:gap-4 lg:gap-5"
+          itemLabels={CARDS.map(({ titleKey }) => t(titleKey))}
+          label={t("textOnlyProtocol.sectionLabel")}
+        >
+          {CARDS.map((card, index) => (
+            <m.li key={card.figure} {...revealCard(20, 0.3 + index * 0.08)}>
+              <article className="glass-card flex h-full flex-col overflow-hidden">
+                <ConceptFigure id={card.figure} variant="header" />
+                <div className="surface-pad">
+                  <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/95">
+                    {t(card.titleKey)}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground/95 md:text-base">
+                    {t(card.descriptionKey)}
+                  </p>
+                </div>
+              </article>
+            </m.li>
           ))}
-        </div>
+        </SwipeRow>
 
         <m.blockquote
           {...reveal(0, 0.5, 0.8)}
-          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/90 md:text-sm"
+          className="mx-auto mt-14 block max-w-2xl text-balance text-center text-sm italic text-muted-foreground/90 md:text-base"
         >
           &ldquo;{t("textOnlyProtocol.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("textOnlyProtocol.quoteAttribution")}</span>

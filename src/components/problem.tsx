@@ -1,8 +1,8 @@
 import { m } from "framer-motion";
-import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CardInlineCta from "@/components/card-inline-cta";
 import ConceptFigure from "@/components/concept-figure";
+import SwipeRow from "@/components/swipe-row";
 import { rememberScrollReturn } from "@/lib/scroll-return";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 import { triggerFeatureGlow } from "@/lib/utils";
@@ -40,13 +40,6 @@ const PROBLEMS: Problem[] = [
   { id: "one-rulebook", answeredBy: "no-global-bans" },
 ];
 
-const CARD_FOCUS_TRANSITION = {
-  type: "spring" as const,
-  stiffness: 280,
-  damping: 30,
-  mass: 0.9,
-};
-
 interface ProblemCardProps {
   onAnswerClick: (event: React.MouseEvent<HTMLAnchorElement>, answeredBy: string) => void;
   problem: Problem;
@@ -73,7 +66,7 @@ function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
         <h3 className="card-title-fluid mb-3 font-display font-semibold text-balance text-foreground/95">
           {t(keys.title)}
         </h3>
-        <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
+        <p className="mb-6 text-sm leading-relaxed text-muted-foreground md:text-base">
           {t(keys.description)}
         </p>
         {/* Gap lives on the paragraph so the tallest card keeps it; mt-auto only bottom-aligns. */}
@@ -90,106 +83,6 @@ function ProblemCard({ onAnswerClick, problem }: ProblemCardProps) {
         </div>
       </div>
     </article>
-  );
-}
-
-interface MobileProblemCarouselProps {
-  onAnswerClick: (event: React.MouseEvent<HTMLAnchorElement>, answeredBy: string) => void;
-  prefersReducedMotion: boolean;
-}
-
-function MobileProblemCarousel({
-  onAnswerClick,
-  prefersReducedMotion,
-}: MobileProblemCarouselProps) {
-  const { t } = useTranslation();
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const getPanels = () =>
-    carouselRef.current
-      ? Array.from(carouselRef.current.querySelectorAll<HTMLElement>("[data-problem-panel]"))
-      : [];
-
-  const scrollToIndex = (index: number) => {
-    const carousel = carouselRef.current;
-    const panel = getPanels()[index];
-    if (!carousel || !panel) return;
-
-    const left = panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2;
-    carousel.scrollTo({
-      left: Math.max(0, left),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  };
-
-  const handleScroll = () => {
-    const carousel = carouselRef.current;
-    if (!carousel) return;
-
-    const center = carousel.scrollLeft + carousel.clientWidth / 2;
-    let nearest = 0;
-    let smallest = Number.POSITIVE_INFINITY;
-    getPanels().forEach((panel, index) => {
-      const distance = Math.abs(panel.offsetLeft + panel.offsetWidth / 2 - center);
-      if (distance < smallest) {
-        smallest = distance;
-        nearest = index;
-      }
-    });
-
-    setActiveIndex((current) => (current === nearest ? current : nearest));
-  };
-
-  return (
-    <div role="group" aria-label={t("problem.carouselLabel")}>
-      <div className="-mx-6 overflow-visible">
-        <div
-          ref={carouselRef}
-          onScroll={handleScroll}
-          className="snap-x snap-mandatory overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          style={{ WebkitOverflowScrolling: "touch" }}
-        >
-          <div className="flex items-stretch gap-3">
-            <div aria-hidden className="w-9 shrink-0" />
-            {PROBLEMS.map((problem, index) => (
-              <m.div
-                key={problem.id}
-                data-problem-panel
-                animate={{ scale: activeIndex === index ? 1 : 0.985 }}
-                transition={prefersReducedMotion ? { duration: 0 } : CARD_FOCUS_TRANSITION}
-                className="w-[calc(100vw-4.5rem)] shrink-0 snap-center px-2 transform-gpu"
-              >
-                <ProblemCard problem={problem} onAnswerClick={onAnswerClick} />
-              </m.div>
-            ))}
-            <div aria-hidden className="w-9 shrink-0" />
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex justify-center gap-1.5">
-        {PROBLEMS.map((problem, index) => (
-          <button
-            key={problem.id}
-            type="button"
-            aria-label={t(PROBLEM_I18N[problem.id].title)}
-            aria-current={activeIndex === index}
-            onClick={() => scrollToIndex(index)}
-            className="group touch-target flex items-center justify-center"
-          >
-            <span
-              aria-hidden="true"
-              className={`h-1.5 w-6 origin-center transform-gpu rounded-full transition-[transform,background-color] duration-200 motion-reduce:transition-none ${
-                activeIndex === index
-                  ? "scale-x-100 bg-blue-glow"
-                  : "scale-x-[0.25] bg-muted-foreground/20 group-hover:bg-muted-foreground/40"
-              }`}
-            />
-          </button>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -239,13 +132,13 @@ export default function ProblemSection() {
         <div id="problem" data-home-section-label className="scroll-mt-[99px] md:scroll-mt-[103px]">
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#problem"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("problem.sectionLabel")}
+              {t("faq.items.problem.question")}
             </a>
           </m.div>
         </div>
@@ -265,35 +158,21 @@ export default function ProblemSection() {
           {t("problem.supporting")}
         </m.p>
 
-        {/* Mobile: swipeable carousel (JS only) */}
-        <m.div {...revealCard(20, 0.25)} className="js-only md:hidden">
-          <MobileProblemCarousel
-            onAnswerClick={handleAnswerClick}
-            prefersReducedMotion={prefersReducedMotion}
-          />
-        </m.div>
-
-        {/* Mobile fallback: stacked cards when JS is unavailable */}
-        <noscript>
-          <div className="space-y-4 md:hidden">
-            {PROBLEMS.map((problem) => (
-              <ProblemCard key={problem.id} problem={problem} onAnswerClick={handleAnswerClick} />
-            ))}
-          </div>
-        </noscript>
-
-        {/* Desktop: three-column grid */}
-        <div className="hidden gap-4 md:grid md:grid-cols-3 lg:gap-5">
+        <SwipeRow
+          className="md:grid md:grid-cols-3 md:gap-4 lg:gap-5"
+          itemLabels={PROBLEMS.map(({ id }) => t(PROBLEM_I18N[id].title))}
+          label={t("problem.carouselLabel")}
+        >
           {PROBLEMS.map((problem, index) => (
-            <m.div key={problem.id} {...revealCard(20, 0.3 + index * 0.08)}>
+            <m.li key={problem.id} {...revealCard(20, 0.3 + index * 0.08)}>
               <ProblemCard problem={problem} onAnswerClick={handleAnswerClick} />
-            </m.div>
+            </m.li>
           ))}
-        </div>
+        </SwipeRow>
 
         <m.blockquote
           {...reveal(0, 0.55, 0.8)}
-          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/90 md:text-sm"
+          className="mx-auto mt-14 block max-w-2xl text-balance text-center text-sm italic text-muted-foreground/90 md:text-base"
         >
           &ldquo;{t("problem.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("problem.quoteAttribution")}</span>

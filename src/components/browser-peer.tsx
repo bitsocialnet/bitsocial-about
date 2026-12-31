@@ -2,6 +2,8 @@ import { m } from "framer-motion";
 import { Trans, useTranslation } from "react-i18next";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
+import ReadMore from "@/components/read-more";
+import SwipeRow from "@/components/swipe-row";
 import { DOCS_LINKS } from "@/lib/docs-links";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
@@ -12,6 +14,7 @@ type Receipt = {
   figure: ConceptFigureId;
   titleKey: string;
   descriptionKey: string;
+  summaryKey: string;
 };
 
 const RECEIPTS: Receipt[] = [
@@ -19,12 +22,14 @@ const RECEIPTS: Receipt[] = [
     id: "node",
     figure: "browser-node",
     titleKey: "browserPeer.cards.node.title",
+    summaryKey: "browserPeer.cards.node.summary",
     descriptionKey: "browserPeer.cards.node.description",
   },
   {
     id: "unstoppable",
     figure: "browser-unstoppable",
     titleKey: "browserPeer.cards.unstoppable.title",
+    summaryKey: "browserPeer.cards.unstoppable.summary",
     descriptionKey: "browserPeer.cards.unstoppable.description",
   },
 ];
@@ -65,8 +70,13 @@ function ReceiptCard({ receipt }: { receipt: Receipt }) {
         </h3>
 
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground/95 md:text-base">
-          <Trans i18nKey={receipt.descriptionKey} components={richTextComponents} />
+          {t(receipt.summaryKey)}
         </p>
+        <ReadMore topic={t(receipt.titleKey)}>
+          <p>
+            <Trans i18nKey={receipt.descriptionKey} components={richTextComponents} />
+          </p>
+        </ReadMore>
       </div>
     </article>
   );
@@ -107,13 +117,13 @@ export default function BrowserPeer() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#browser-peer"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("browserPeer.sectionLabel")}
+              {t("faq.items.browser-peer.question")}
             </a>
           </m.div>
         </div>
@@ -133,13 +143,17 @@ export default function BrowserPeer() {
           {t("browserPeer.supporting")}
         </m.p>
 
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 lg:gap-5">
+        <SwipeRow
+          className="md:grid md:grid-cols-2 md:gap-4 lg:gap-5"
+          itemLabels={RECEIPTS.map(({ titleKey }) => t(titleKey))}
+          label={t("browserPeer.sectionLabel")}
+        >
           {RECEIPTS.map((receipt, index) => (
-            <m.div key={receipt.id} {...revealCard(20, 0.3 + index * 0.08)}>
+            <m.li key={receipt.id} {...revealCard(20, 0.3 + index * 0.08)}>
               <ReceiptCard receipt={receipt} />
-            </m.div>
+            </m.li>
           ))}
-        </div>
+        </SwipeRow>
 
         <m.div
           {...reveal(20, 0.45)}

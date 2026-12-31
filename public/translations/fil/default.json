@@ -1,13 +1,13 @@
 {
   "hero": {
-    "tagline": "<openSource>Ang Bitsocial ay open-source na</openSource> <p2p>peer-to-peer network</p2p> <socialApps>para sa mga social app</socialApps>, <noServers>walang sentral na mga server</noServers>, <noBans>walang pandaigdigang pagbabawal mula sa isang sentro</noBans>, <crypto>kung saan ang mga user at komunidad ay cryptographic property.</crypto>",
-    "exploreApps": "Tuklasin ang Mga App",
+    "tagline": "<openSource>Ang Bitsocial ay open-source na</openSource> <p2p>peer-to-peer network</p2p> <socialApps>para sa mga social app</socialApps>, <noServers>walang sentral na mga server</noServers>, <noBans>walang pandaigdigang pag-ban</noBans>, <crypto>kung saan ang mga user at komunidad ay cryptographic property.</crypto>",
+    "exploreApps": "Tuklasin ang mga app",
     "taglineSegments": {
       "openSource": "Ang Bitsocial ay open-source na",
       "p2p": "peer-to-peer network",
       "socialApps": "para sa mga social app",
       "noServers": "walang sentral na mga server",
-      "noBans": "walang pandaigdigang pagbabawal mula sa isang sentro",
+      "noBans": "walang pandaigdigang pag-ban",
       "crypto": "kung saan ang mga user at komunidad ay cryptographic property."
     },
     "namesCta": "Mabibili na ang mga .bso name",
@@ -47,8 +47,8 @@
     "explore": "Tuklasin"
   },
   "mailingList": {
-    "title": "Manatiling naka-antabay",
-    "description": "Makatanggap ng abiso tungkol sa mga milestone ng protocol, bagong Bitsocial apps, at ecosystem updates. Mababa ang dalas, mataas ang halaga.",
+    "title": "Makatanggap ng balita sa email",
+    "description": "Sumusulat kami kapag may bagong app o may naabot na milestone ang protocol, at hindi madalas.",
     "placeholder": "you@example.com",
     "inputLabel": "Email address",
     "subscribe": "Mag-subscribe",
@@ -67,74 +67,81 @@
   },
   "problem": {
     "sectionLabel": "Ang Problema",
-    "title": "Ang social layer ng web ay may may-ari.",
+    "title": "Iilang kumpanya ang may-ari ng social media.",
     "supporting": "Sa karamihan ng mga social network, iisang kumpanya ang kumokontrol sa account mo, nagpapatakbo ng mga server, at nagtatakda ng mga patakaran.",
     "items": {
       "rented-identity": {
-        "title": "Ang iyong pagkakakilanlan ay inuupa.",
-        "description": "Ang iyong account, ang iyong audience, at ang iyong komunidad ay umiiral dahil ito ay sinasabi ng database ng isang kumpanya. Walang kahit anuman sa iyong binuo doon na sa iyo.",
-        "answer": "Kriptograpikong Ari-arian"
+        "title": "Hindi sa iyo ang account mo.",
+        "description": "Nandiyan lang ito dahil iyon ang sabi ng database ng isang kumpanya. Ganoon din ang mga follower mo at ang komunidad mo.",
+        "answer": "Cryptographic property"
       },
       "single-owner": {
-        "title": "Isang may-ari ay isang punto ng pagkabigo.",
-        "description": "Ang isang kumpanya ay maaaring mapigilan, mabenta, masarahan, o simpleng baguhin ang isip. Lahat ng nakadepende dito ay nagbabago kasama nito.",
+        "title": "Kayang isara ng isang kumpanya ang lahat.",
+        "description": "Puwede itong i-pressure, ibenta o ipasara, o basta magbago ng isip.",
         "answer": "Walang mga server"
       },
       "one-rulebook": {
-        "title": "Isang patakaran ang nangingibabaw sa lahat.",
-        "description": "Isang iisang hanay ng mga patakaran, isinulat nang pribado at inilapat sa pandaigdig, ay tumutukoy kung ano ang maaaring sabihin ng milyun-milyong tao sa isa't isa.",
-        "answer": "Walang pandaigdigang pagbabawal"
+        "title": "Iisa ang patakaran para sa lahat.",
+        "description": "Palihim itong isinusulat ng isang kumpanya, saka ipinapatupad sa bilyun-bilyong tao.",
+        "answer": "Walang pandaigdigang pag-ban"
       }
     },
     "answerLabel": "Solusyon ng Bitsocial",
-    "carouselLabel": "Ang tatlong kahihinatnan ng isang pribadong pag-aari na social layer",
+    "carouselLabel": "Ang tatlong kahihinatnan ng social layer na pribadong pag-aari",
     "quote": "Ano'ng saysay ng paglikha ng isang kumpanya o produkto para pagandahin ang mundo, kung puwede ka lang basta i-ban ng mga sentralisadong social media app, at hindi mo na maaabot ang mga customer mo?",
     "quoteAttribution": "— Esteban Abaroa, tagapagtatag ng Bitsocial"
   },
   "features": {
     "sectionLabel": "Mga Pangunahing Tampok",
-    "title": "Maraming app. Iisang network.",
-    "supporting": "Isang patuloy na lumalaking uniberso ng mga social media app, lahat ay gumagamit ng parehong pinagbabatayan na desentralisadong social network — isang hindi pag-aari ng anumang kumpanya, at walang sinuman ang maaaring kunin mula sa iyo.",
+    "title": "Iisang network ang gamit ng lahat ng app.",
+    "supporting": "May sariling itsura at paraan ng paggana ang bawat app. Sa ilalim, puwede silang magbahagi ng parehong mga komunidad, at walang kumpanyang may-ari ng network.",
     "items": {
       "open-source": {
-        "description": "Ang Bitsocial ay <strong>libre at open source</strong> na software: ang protocol at mga kliyente ay pampubliko, forkable, at bukas sa mga kontribusyon sa labas. <strong>Maaaring suriin ng sinuman ang code</strong>, mga pagpapahusay sa barko, o bumuo ng isang katugmang app nang hindi humihingi ng pahintulot mula sa isang kumpanya.",
-        "cta": "Tingnan ang source code"
+        "description": "Ang Bitsocial ay <strong>libre at open source</strong> na software: ang protocol at mga client ay pampubliko, puwedeng i-fork ninuman, at bukas sa mga kontribusyon sa labas. <strong>Maaaring suriin ng sinuman ang code</strong>, magdagdag ng mga pagpapahusay, o bumuo ng isang katugmang app nang hindi humihingi ng pahintulot mula sa isang kumpanya.",
+        "cta": "Tingnan ang source code",
+        "summary": "Kahit sino ay puwedeng magbasa ng code, baguhin ito, o gumawa ng katugmang app. Hindi mo kailangang humingi ng pahintulot kaninuman."
       },
       "peer-to-peer": {
-        "description": "Ang Bitsocial ay hindi <strong>ni federated o on-chain</strong>. Ang bawat komunidad ay isang peer-to-peer swarm na gumagamit ng <ipfs>IPFS</ipfs>, <strong>mas malapit sa BitTorrent</strong> kaysa sa isang hosted website: ang mga user ay madaling nagseseed, ang mga node ay tumatakbo sa murang hardware, at ang bawat komunidad ay ganap na independent at may kapangyarihan. Ang isang browser tab ay maaaring sumali sa swarm bilang peer, kaya ang web app ay hindi client ng server ng iba.",
-        "cta": "Matuto kung paano gumagana ang p2p"
+        "description": "Ang Bitsocial ay <strong>hindi federated at hindi rin on-chain</strong>. Ang bawat komunidad ay isang peer-to-peer swarm na gumagamit ng <ipfs>IPFS</ipfs>, <strong>mas malapit sa BitTorrent</strong> kaysa sa isang hosted website: ang mga user ay madaling nakakapag-seed, ang mga node ay tumatakbo sa murang hardware, at ang bawat komunidad ay ganap na independent at may sariling soberanya. Ang isang browser tab ay maaaring sumali sa swarm bilang peer, kaya ang web app ay hindi client ng server ng iba.",
+        "cta": "Alamin kung paano gumagana ang p2p",
+        "summary": "Mas katulad ito ng BitTorrent kaysa sa isang website. Direktang kumokonekta ang mga device ng mga tao at ipinapasa nila ang mga post sa isa't isa."
       },
       "social-apps": {
-        "description": "Sinuman ay maaaring bumuo ng isang Bitsocial app na may sarili nitong interface, modelo ng pagtuklas, o mga default. Ang mga app ay nakikipagkumpitensya sa kalidad ng produkto sa halip na i-lock ang mga user sa isang pribadong database, dahil ang mga katugmang kliyente ay maaaring <strong>magbahagi ng parehong mga komunidad, pagkakakilanlan, at network</strong>.",
-        "cta": "Galugarin ang mga app"
+        "description": "Sinuman ay maaaring bumuo ng isang Bitsocial app na may sarili nitong interface, modelo ng pagtuklas, o mga default. Ang mga app ay nakikipagkumpitensya sa kalidad ng produkto sa halip na i-lock ang mga user sa isang pribadong database, dahil ang mga katugmang client ay maaaring <strong>magbahagi ng parehong mga komunidad, pagkakakilanlan, at network</strong>.",
+        "cta": "Galugarin ang mga app",
+        "summary": "Kahit sino ay puwedeng gumawa ng app na may sariling itsura at sariling mga default, at buksan doon ang parehong mga komunidad."
       },
       "no-servers": {
-        "description": "Hindi hinihiling ng Bitsocial na magrenta ang bawat komunidad ng datacenter box, bumili ng domain, o pamahalaan ang SSL para lang manatiling online. Maaaring tumakbo mula sa bahay ang isang node ng komunidad sa hardware ng consumer, at <strong>walang iisang backend na pinapatakbo ng kumpanya na maaaring magpabagsak sa buong network</strong>.",
-        "cta": "Suriin ang status ng network"
+        "description": "Hindi hinihiling ng Bitsocial na magrenta ang bawat komunidad ng server sa datacenter, bumili ng domain, o pamahalaan ang SSL para lang manatiling online. Maaaring tumakbo mula sa bahay ang isang node ng komunidad sa karaniwang hardware, at <strong>walang iisang backend na pinapatakbo ng kumpanya na maaaring magpabagsak sa buong network</strong>.",
+        "cta": "Suriin ang status ng network",
+        "offline": "Kapag nag-offline ang node ng isang komunidad, hindi nabubura ang komunidad. Nagiging <offline>read-only ito at puwedeng buhayin muli</offline>: maaaring patuloy na ibahagi ng mga peer ang mga pinakabagong post nito sa limitadong panahon, at maibabalik ito ng may-ari.",
+        "summary": "Puwedeng patakbuhin ang isang komunidad sa ordinaryong computer sa bahay. Walang server ng kumpanya na puwedeng ipasara."
       },
       "no-global-bans": {
         "description": "Umiiral pa rin ang moderation, ngunit nananatili itong lokal. Nagtatakda ang mga may-ari ng komunidad ng mga panuntunan para sa kanilang sariling mga espasyo at maaaring piliin ng mga app kung ano ang kanilang ini-index o ipinapakita, ngunit <strong>walang super-admin sa antas ng protocol</strong> na maaaring magbura ng isang profile o kumuha ng isang komunidad mula sa mismong network.",
-        "cta": "Basahin ang mga tala sa moderasyon"
+        "cta": "Basahin ang mga tala sa moderation",
+        "summary": "Bawat komunidad ang nagtatakda ng sarili nitong mga patakaran. Walang makakabura sa iyo sa buong network."
       },
       "cryptographic-property": {
         "description": "Ang mga profile at komunidad ay kinokontrol ng mga pribadong key, hindi ng mga maaaring bawiin na platform account. Maaari mong italaga ang pagho-host nang hindi ibinibigay ang pagmamay-ari, kaya <strong>ang iyong pagkakakilanlan at komunidad ay kumikilos nang mas katulad ng pag-aari na kontrolado ng wallet</strong> kaysa sa isang username na nirentahan mula sa isang kumpanya.",
-        "cta": "Basahin ang mga tala sa pagmamay-ari"
+        "cta": "Basahin ang mga tala sa pagmamay-ari",
+        "summary": "Hawak mo ang mga pribadong key ng profile mo at ng komunidad mo, kaya walang kumpanyang makakabawi sa mga ito."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Desentralisado",
-    "headline": "Hindi lang salitang uso.",
-    "supporting": "Maraming network ang tinatawag na desentralisado, pero may nasa gitna pa ring puwedeng mag-off ng isang komunidad. Hindi iyan matatawag na censorship-resistant.",
+    "headline": "Hindi desentralisado ang “sapat na desentralisado.”",
+    "supporting": "Sa mga network na ito, may nasa gitna pa ring puwedeng mag-off ng isang komunidad. Hindi iyan matatawag na censorship-resistant. Sa Bitsocial, ang may-ari lang ang makakagawa niyan, o ang host na pinili niya.",
     "approaches": {
       "federated": {
         "label": "Mga server at relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Tatlong magkakaugnay na server. May switch ang bawat isa para sa sarili nitong mga komunidad."
       },
       "blockchain": {
         "label": "Batay sa blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Apat na magkakaugnay na node, may switch ang bawat isa. Sa mga node lang dumadaan ang koneksiyon ng mga komunidad."
       },
       "bitsocial": {
@@ -183,11 +190,11 @@
     "docsLinksLabel": "Mga buong paghahambing sa docs:"
   },
   "masterPlan": {
-    "title": "Isang panawagan sa mga tagabuo.",
+    "title": "Kailangan namin ng mas maraming gagawa nito.",
     "logoAlt": "Logo",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "Ang end state ay hindi isang app. Ito ay isang merkado ng mga kliyente, node, serbisyo, at komunidad na maaaring palitan ang pagmamay-ari ng platform ng kumpetisyon sa protocol.",
-    "epilogueFinal": "Sa wakas, natagpuan ng social media ang ekwilibriyo nito: isang ganap na desentralisado, peer-to-peer na social network na walang nagmamay-ari; Bitsocial.",
+    "epilogue": "Walang iisang app na kailangang manalo. Puwedeng iba't ibang tao ang magpatakbo ng maraming app, node at serbisyo, at makakaalis ka sa alinman sa mga ito nang hindi nawawala ang account mo.",
+    "epilogueFinal": "Iyan ang layunin: isang social network na walang may-ari.",
     "phases": {
       "phase1": {
         "phase": "Phase 1",
@@ -212,7 +219,7 @@
       },
       "phase4": {
         "phase": "Phase 4",
-        "title": "I-scale ang Bitsocial na ekonomiya",
+        "title": "I-scale ang mga ekonomiya ng Bitsocial",
         "description": "<strong>Hindi dapat ang Bitsocial Forge lang ang matagumpay na negosyo sa Bitsocial.</strong> Dapat magkumpitensya ang mga kumpanya, independent na team, anonymous na operator, at komunidad sa pagpapatakbo ng mga RPC, hosting, feed algorithm, AI moderation, media, at discovery. Nananatiling napapalitan ang bawat serbisyo, kaya kumikita ang mga provider sa pagiging kapaki-pakinabang at wala sa kanila ang nagiging bagong platform. Dapat itulak ng pagpopondo ang pluralismong iyon, para gawing mas mabilis, mas mura, mas maaasahan, at mas mahirap sakupin ang network."
       },
       "phase5": {
@@ -225,15 +232,17 @@
       "learnMore": "Matuto pa",
       "try5chan": "Subukan ang 5chan",
       "trySeedit": "Subukan ang Seedit",
-      "buildYourOwn": "Bumuo ng iyong sarili"
+      "buildYourOwn": "Bumuo ng sarili mo"
     },
-    "subtitle": "Ang Bitsocial ay isang network, hindi isang app. Bawat phase ay nagdaragdag dito ng bagong uri ng app, kaya nagsisimula ang bawat app na may mga user at komunidad na dinala ng mga nauna. Patakbuhin ang sarili mong hindi mapipigilang komunidad, bumuo ng sarili mong app, o magsimula ng negosyo sa ibabaw ng Bitsocial.",
-    "sectionLabel": "Master Plan",
-    "tide": "Tumataas ang tubig sa bawat bagong sumasali sa pagbuo."
+    "subtitle": "Bawat phase ay nagdadagdag ng bagong uri ng app, na nagsisimula sa mga user at komunidad na dinala ng mga nauna. Puwede kang magpatakbo ng komunidad, gumawa ng app, o magsimula ng negosyo rito.",
+    "sectionLabel": "Master Plan"
   },
   "home": {
     "devOnlyRouteNotice": "Ang {{path}} ay kasalukuyang ginagawa pa. Na-redirect ka sa front page.",
-    "dismissDevOnlyRouteNotice": "Isara ang paunawa"
+    "dismissDevOnlyRouteNotice": "Isara ang paunawa",
+    "readMore": "Magbasa pa",
+    "previous": "Nakaraan",
+    "next": "Susunod"
   },
   "apps": {
     "allProjects": "Lahat ng proyekto",
@@ -765,70 +774,63 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Handa sa hinaharap.",
-    "supporting": "Ang bawat node ay tumatakbo ng sarili nitong <antiSpamChallenge>anti-spam challenge</antiSpamChallenge>, na ipinagpalit purong peer-to-peer sa user. Kapag umuunlad ang spam, ang mga node ay umaangkop nang hindi nagbabago ng protocol.",
+    "title": "May sariling pagsusuri kontra spam ang bawat komunidad.",
+    "supporting": "Bago makalusot ang isang post, puwedeng humingi ang node ng komunidad ng anumang <antiSpamChallenge>pagsusuri</antiSpamChallenge> na gusto nito. Kapag nakahanap ng paraan ang mga spammer, puwede itong lumipat sa iba.",
     "diagram": {
-      "user": "Gumagamit",
+      "user": "User",
       "userHint": "naglalathala ng post",
       "node": "Node ng Bitsocial",
-      "nodeHint": "pinagtutupad ang hamon",
+      "nodeHint": "nagpapatakbo ng challenge",
       "module": "Challenge module",
-      "moduleHint": "anumang code-backed na pagsusulit",
+      "moduleHint": "anumang test na gawa sa code",
       "request": "Kahilingan",
-      "challenge": "Hamon"
+      "challenge": "Challenge"
     },
-    "optionsLabel": "Mag-plug ng anumang hamon",
+    "optionsLabel": "Magkabit ng anumang challenge",
     "options": {
       "code": "anumang code",
       "service": "AI-powered na moderation",
       "proof": "SMS OTP",
       "next": "anuman ang susunod"
     },
-    "quote": "Ang tanging innovation ng Bitsocial ay ang paglutas sa spam at DDoS gamit ang arbitrary challenges tulad ng captchas sa p2p.",
+    "quote": "Ang tanging innovation ng Bitsocial ay ang paglutas sa spam at DDoS gamit ang anumang challenge, tulad ng mga captcha, sa p2p.",
     "quoteAttribution": "— Esteban Abaroa, tagapagtatag ng Bitsocial"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Protocol na Teksto Lamang",
-    "title": "May moderation pa rin ang kalayaan.",
-    "supporting": "Teksto lang ang dinadala ng protocol, at hindi ito isang nakatagong network. Walang pandaigdigang admin at walang server na puwedeng kumpiskahin, kaya walang makakapag-ban sa iyo sa buong network. Mas lumalapit lang sa iyo ang moderation.",
-    "carouselLabel": "Mga karaniwang alalahanin, sinagot",
+    "title": "Mga komunidad at app ang nagmo-moderate.",
+    "supporting": "Walang nagpapatakbo sa buong network, kaya walang admin na nasa ibabaw nito. Mas malapit sa iyo ang moderation.",
     "communities": {
-      "myth": "Kapag walang ban, wala nang patakaran ang lahat.",
-      "reality": "Nagmo-moderate ang mga komunidad.",
-      "rules": "Ang bawat komunidad ay may sariling mga patakaran na ipinapatupad nito, kasama ang sarili nitong anti-spam.",
-      "noGlobalAdmin": "Wala lang iisang admin sa ibabaw ng network na puwedeng mag-ban sa iyo kahit saan."
+      "title": "Mga komunidad ang nagtatakda ng patakaran.",
+      "description": "May sariling mga patakaran at sariling pagsusuri kontra spam ang bawat isa. Wala ni isa sa kanila ang makakapag-ban sa iyo sa lahat ng lugar."
     },
     "apps": {
-      "myth": "Ibig sabihin ng bukas na client ay walang mananagot.",
-      "reality": "Nagmo-moderate din ang mga app.",
-      "blacklist": "Maaaring itago ng mga developer ng client ang mga komunidad na kilalang mapanganib.",
-      "reputation": "Maaaring magpatakbo ang mga developer ng opt-in na serbisyo sa reputasyon at pagmamarka para mapataas ang kaligtasan."
+      "title": "Mga app ang pumipili ng ipapakita.",
+      "description": "Puwedeng itago ng mga developer ng app ang mga komunidad na alam nilang mapanganib, o mag-alok ng mga reputation score na puwede mong i-on."
     },
     "media": {
-      "myth": "Magkakalat ng ilegal na nilalaman ang mga tao.",
-      "reality": "Hindi itong nakatagong network.",
-      "notPrivate": "Ang peer-to-peer ay hindi ganap na anonymous: tulad ng BitTorrent, makikita ng mga peer ang iyong IP.",
-      "textOnly": "Protocol na teksto lamang: ang mga larawan at video ay naka-embed mula sa mga panlabas na website."
+      "title": "Teksto lang ang dala ng network.",
+      "description": "Naka-embed ang mga larawan at video mula sa ibang website. Hindi rin ito nakatagong network: tulad sa BitTorrent, nakikita ng ibang peer ang IP address mo."
     },
     "quote": "Walang makapipilit sa isang komunidad na i-censor ka, at walang makapipilit dito na huwag kang i-censor. Kung may masasamang moderator ang isang komunidad, puwede kang gumamit ng iba.",
     "quoteAttribution": "— Esteban Abaroa, tagapagtatag ng Bitsocial"
   },
   "adoptionThesis": {
     "sectionLabel": "Tesis ng Pagtanggap",
-    "title": "Mas mabuting magmay-ari kaysa umupa.",
-    "supporting": "Hindi ito puwedeng i-censor, hindi ito bumabagsak, at sa'yo ang lahat ng kinikita mo. Narito kung sino ang lumalabas — at kung bakit.",
+    "title": "Walang makakaagaw nito sa iyo.",
+    "supporting": "Hindi ka puwedeng paalisin sa network, at sa iyo ang kinikita mo rito. Iba-iba ang magiging dahilan ng mga taong pupunta rito.",
     "diagramLabel": "Kurba ng pag-adopt na nagpapakita kung bakit gumagamit ng Bitsocial ang bawat pangkat ng user.",
     "curve": {
       "chasm": "ang agwat",
-      "caption": "Ang pagkakakitaan ang magdadala sa Bitsocial sa kabila ng bangin, ang puwang kung saan namamatay ang karamihan sa mga network."
+      "caption": "Sa agwat na iyon namamatay ang karamihan sa mga network. Sa tingin namin, makakatawid ang Bitsocial dahil kumikita rito ang mga tao."
     },
     "pillars": {
       "adminless": {
-        "label": "Walang makapagtatanggal sa'yo sa platforma",
+        "label": "Walang makakapag-ban sa iyo sa lahat ng lugar",
         "description": "Walang protocol super-admin na maaaring magbura ng profile o umagaw ng komunidad."
       },
       "serverless": {
-        "label": "Hindi ito kailanman bumabagsak",
+        "label": "Walang kumpanyang makakapagsara nito",
         "description": "Walang backend ng kumpanya o naka-host na instance ang makakapagpabagsak sa buong network."
       },
       "economics": {
@@ -863,17 +865,19 @@
     "cards": {
       "node": {
         "description": "Ang pahina ay nagsisimula ng isang <helia>Helia</helia> node at nagsasalita ng parehong protokol tulad ng desktop at CLI nodes, umaabot sa mga peers sa pamamagitan ng parehong uri ng encrypted connection na ginagamit ng anumang website. Ang paglalathala mula sa isang browser ay naging maaasahan sa <gossipsub>2026</gossipsub>, sa sandaling dumating ang huling upstream fix.",
-        "title": "Ang tab ay tumatakbo ng isang node"
+        "title": "Ang tab ay tumatakbo ng isang node",
+        "summary": "Kusang kumokonekta ang page sa mga node ng ibang tao, gamit ang parehong protocol ng isang desktop node."
       },
       "unstoppable": {
         "description": "Ang pahina ay isang kliyente lamang: anumang kopya nito, sa anumang domain o bilang desktop application, umabot sa parehong network. <strong>Ang iyong pagkakakilanlan at ang iyong komunidad ay mga susi na iyong pinagmamalayan</strong>, hindi mga hanay sa database ng isang kumpanya, kaya walang account na mawawalan at walang host na mapwedeng kunin.",
-        "title": "Walang mapapigilan"
+        "title": "Walang mapapigilan",
+        "summary": "Daan lang papasok ang page. Anumang kopya nito, sa anumang address, ay papunta sa parehong network."
       }
     },
     "docsCta": "Paano gumagana ang P2P sa browser",
     "sectionLabel": "Browser P2P",
-    "supporting": "Buksan ang isang Bitsocial web app sa ordinaryong tab at kusa na itong sasali sa network: kinukuha nito ang mga post mula sa ibang peer at inilalathala ang sa iyo. Iyan ang mahirap na bahagi — at iyan din ang dahilan kung bakit bawat ibang desentralisadong social network ay may server pa rin sa gitna.",
-    "title": "Ang browser mismo ang breakthrough."
+    "supporting": "Kusang sumasali sa network ang isang Bitsocial app sa ordinaryong tab ng browser. Direkta nitong kinukuha ang mga post mula sa ibang tao at inilalathala ang sa iyo, nang walang server sa gitna.",
+    "title": "Hindi pa handa ang mga browser bago ang 2026."
   },
   "faq": {
     "sectionLabel": "FAQ",
@@ -911,6 +915,12 @@
       },
       "mailing-list": {
         "question": "Paano ko masusubaybayan ang mga update?"
+      },
+      "live-apps": {
+        "question": "Magagamit ko na ba ito ngayon?"
+      },
+      "economics": {
+        "question": "Paano ito kumikita? May token ba?"
       }
     },
     "ask": {
@@ -938,6 +948,41 @@
     "privacy": {
       "title": "Bitsocial | Privacy",
       "description": "Paano hinahandle ng bitsocial.net ang pag-sign up sa newsletter, privacy-friendly na analytics, mga kagustuhan sa wika, at mga third-party na serbisyo sa site, docs, at stats."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Mga Live na App",
+    "title": "Mabubuksan mo na ang mga ito ngayon.",
+    "supporting": "Ang Bitsocial ay network ng maraming app, hindi iisang app na ida-download. Tumatakbo ang mga ito sa browser mo, at may marka ang mga eksperimental.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "May paparating na app na Bitsocial ang pangalan.",
+      "description": "Ito ang magiging alternatibo namin sa Twitter/X, sa parehong network ng mga app sa itaas. Balak naming ilabas ito bago matapos ang 2027."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomiya",
+    "title": "Walang maniningil sa iyo sa paggamit ng network.",
+    "supporting": "Puwedeng magbenta ng mga serbisyo ang mga negosyo sa ibabaw nito. Lagi kang puwedeng lumipat sa iba o magpatakbo ng sarili mo.",
+    "cards": {
+      "network": {
+        "title": "Libre ang network.",
+        "description": "Open-source na software ang Bitsocial. Walang sinisingil ang protocol para mag-post, magbasa, o magpatakbo ng komunidad, at hindi mo kailangan ng token para sa alinman sa mga ito.",
+        "summary": "Walang sinisingil ang network sa pag-post, pagbabasa o pagpapatakbo ng komunidad."
+      },
+      "services": {
+        "title": "Nagkukumpitensya ang mga serbisyo.",
+        "description": "Maaaring maging bayad na serbisyo ang hosting, mga feed, at moderation. Ang <forge>Bitsocial Forge</forge> ay isang kumpanyang bumubuo ng ilan sa mga ito. Hindi nito pag-aari ang network, at <strong>puwedeng makipagkumpitensya rito ang sinuman</strong>.",
+        "summary": "Puwedeng maging bayad na serbisyo ang hosting, mga feed at moderation, at kahit sino ay puwedeng mag-alok ng mga ito."
+      },
+      "token": {
+        "title": "Opsyonal ang token.",
+        "description": "Ipinamigay nang libre ang <bso>BSO</bso> noong 2022, nang walang presale at walang alokasyon para sa team. <strong>Hindi mo ito kailanman kakailanganin para magamit ang Bitsocial.</strong> Ito sana ang ipambabayad sa mga transaksyon sa <chain>Bitsocial Chain</chain>, na isa pa lamang panukala.",
+        "summary": "Hindi mo kailanman kakailanganin ang BSO para magamit ang Bitsocial. Ipinamigay ito nang libre noong 2022, nang walang presale."
+      }
     }
   }
 }

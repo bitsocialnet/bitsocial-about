@@ -1,6 +1,6 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial là mạng mã nguồn mở</openSource> <p2p>peer-to-peer</p2p> <socialApps>dành cho ứng dụng xã hội</socialApps>, <noServers>không có máy chủ trung tâm</noServers>, <noBans>không có lệnh cấm toàn cầu từ một trung tâm</noBans>, <crypto>nơi người dùng và cộng đồng là tài sản mã hóa.</crypto>",
+    "tagline": "<openSource>Bitsocial là mạng mã nguồn mở</openSource> <p2p>peer-to-peer</p2p> <socialApps>dành cho ứng dụng xã hội</socialApps>, <noServers>không có máy chủ trung tâm</noServers>, <noBans>không có lệnh cấm toàn cầu từ một trung tâm</noBans>, <crypto>nơi người dùng và cộng đồng là tài sản được bảo đảm bằng mật mã.</crypto>",
     "exploreApps": "Khám phá Ứng dụng",
     "taglineSegments": {
       "openSource": "Bitsocial là mạng mã nguồn mở",
@@ -8,7 +8,7 @@
       "socialApps": "dành cho ứng dụng xã hội",
       "noServers": "không có máy chủ trung tâm",
       "noBans": "không có lệnh cấm toàn cầu từ một trung tâm",
-      "crypto": "nơi người dùng và cộng đồng là tài sản mã hóa."
+      "crypto": "nơi người dùng và cộng đồng là tài sản được bảo đảm bằng mật mã."
     },
     "namesCta": "Tên .bso hiện đã mở bán",
     "title": "Một mạng xã hội không thuộc về ai."
@@ -47,8 +47,8 @@
     "explore": "Khám phá"
   },
   "mailingList": {
-    "title": "Luôn cập nhật",
-    "description": "Nhận thông báo về các mốc của giao thức, ứng dụng Bitsocial mới và cập nhật hệ sinh thái. Ít gửi, nhiều giá trị.",
+    "title": "Nhận tin mới qua email",
+    "description": "Chúng tôi viết khi có ứng dụng mới ra mắt hoặc giao thức đạt một cột mốc, và không thường xuyên.",
     "placeholder": "you@example.com",
     "inputLabel": "Địa chỉ email",
     "subscribe": "Đăng ký",
@@ -66,23 +66,23 @@
     "noResults": "Không có ngôn ngữ phù hợp với tìm kiếm của bạn."
   },
   "problem": {
-    "sectionLabel": "Vấn Đề",
-    "title": "Lớp xã hội của web có chủ nhân.",
+    "sectionLabel": "Vấn đề",
+    "title": "Mạng xã hội nằm trong tay vài công ty.",
     "supporting": "Trên hầu hết các mạng xã hội, một công ty duy nhất kiểm soát tài khoản của bạn, vận hành máy chủ và đặt ra các quy tắc.",
     "items": {
       "rented-identity": {
-        "title": "Danh tính của bạn được cho thuê.",
-        "description": "Tài khoản của bạn, lượng người theo dõi và cộng đồng của bạn tồn tại chỉ vì một cơ sở dữ liệu của công ty nói như vậy. Không có gì trong những gì bạn xây dựng ở đó là của bạn.",
-        "answer": "Tài sản mã hóa"
+        "title": "Tài khoản của bạn không phải của bạn.",
+        "description": "Nó tồn tại vì cơ sở dữ liệu của một công ty ghi như vậy. Người theo dõi và cộng đồng của bạn cũng thế.",
+        "answer": "Tài sản bảo đảm bằng mật mã"
       },
       "single-owner": {
-        "title": "Một chủ là một điểm lỗi duy nhất.",
-        "description": "Một công ty có thể bị áp lực, bán đi, đóng cửa hoặc đơn giản là thay đổi ý kiến. Mọi thứ phụ thuộc vào nó đều thay đổi theo nó.",
+        "title": "Một công ty có thể dẹp hết mọi thứ.",
+        "description": "Công ty đó có thể bị gây áp lực, bị bán, bị đóng cửa, hoặc chỉ đơn giản là đổi ý.",
         "answer": "Không có máy chủ"
       },
       "one-rulebook": {
-        "title": "Một bộ quy tắc quản lý mọi người.",
-        "description": "Một bộ quy tắc duy nhất, được viết kín đáo và áp dụng toàn cầu, quyết định những gì hàng tỷ người có thể nói với nhau.",
+        "title": "Ai cũng phải theo cùng một bộ quy tắc.",
+        "description": "Một công ty tự soạn quy tắc sau cánh cửa đóng kín, rồi áp dụng cho hàng tỷ người.",
         "answer": "Không có lệnh cấm toàn cầu"
       }
     },
@@ -93,48 +93,55 @@
   },
   "features": {
     "sectionLabel": "Tính năng cốt lõi",
-    "title": "Nhiều ứng dụng. Một mạng duy nhất.",
-    "supporting": "Một vũ trụ không ngừng mở rộng của các ứng dụng phương tiện truyền thông xã hội, tất cả đều sử dụng cùng một mạng xã hội phi tập trung cơ bản — một mạng mà không công ty nào sở hữu, và không ai có thể lấy nó từ bạn.",
+    "title": "Mọi ứng dụng dùng chung một mạng.",
+    "supporting": "Mỗi ứng dụng có giao diện và cách hoạt động riêng. Bên dưới, chúng có thể dùng chung các cộng đồng, và không công ty nào sở hữu mạng này.",
     "items": {
       "open-source": {
         "description": "Bitsocial là phần mềm <strong>miễn phí và mã nguồn mở</strong>: giao thức và ứng dụng khách là công khai, có thể phân nhánh và mở cho sự đóng góp từ bên ngoài. <strong>Bất kỳ ai cũng có thể kiểm tra mã</strong>, đưa ra các cải tiến hoặc xây dựng ứng dụng tương thích mà không cần xin phép công ty.",
-        "cta": "Xem mã nguồn"
+        "cta": "Xem mã nguồn",
+        "summary": "Ai cũng có thể đọc mã, sửa mã hoặc làm một ứng dụng tương thích. Bạn không cần xin phép ai cả."
       },
       "peer-to-peer": {
-        "description": "Bitsocial <strong>không phải là liên bang cũng không phải on-chain</strong>. Mỗi cộng đồng là một đàn peer-to-peer sử dụng <ipfs>IPFS</ipfs>, <strong>gần hơn với BitTorrent</strong> so với một trang web được lưu trữ: người dùng chia sẻ một cách dễ dàng, các node chạy trên phần cứng rẻ, và mỗi cộng đồng hoàn toàn độc lập và có chủ quyền. Một tab trình duyệt có thể tham gia đàn như một peer, vì vậy ứng dụng web không phải là client của máy chủ của người khác.",
-        "cta": "Tìm hiểu cách p2p hoạt động"
+        "description": "Bitsocial <strong>không theo mô hình liên hợp, cũng không on-chain</strong>. Mỗi cộng đồng là một mạng peer-to-peer (swarm) sử dụng <ipfs>IPFS</ipfs>, <strong>gần với BitTorrent</strong> hơn là một trang web được lưu trữ: người dùng chia sẻ một cách dễ dàng, các nút chạy trên phần cứng rẻ, và mỗi cộng đồng hoàn toàn độc lập và có chủ quyền. Một tab trình duyệt có thể tham gia mạng đó như một peer, vì vậy ứng dụng web không phải là client của máy chủ người khác.",
+        "cta": "Tìm hiểu cách p2p hoạt động",
+        "summary": "Nó hoạt động giống BitTorrent hơn là một trang web. Thiết bị của mọi người kết nối trực tiếp và chuyển tiếp bài đăng cho nhau."
       },
       "social-apps": {
-        "description": "Bất kỳ ai cũng có thể xây dựng ứng dụng Bitsocial với giao diện, mô hình khám phá hoặc mặc định riêng. Các ứng dụng cạnh tranh về chất lượng sản phẩm thay vì khóa người dùng vào cơ sở dữ liệu riêng tư vì các máy khách tương thích có thể <strong>chia sẻ cùng cộng đồng, danh tính và mạng</strong>.",
-        "cta": "Khám phá ứng dụng"
+        "description": "Bất kỳ ai cũng có thể xây dựng ứng dụng Bitsocial với giao diện, mô hình khám phá hoặc thiết lập mặc định riêng. Các ứng dụng cạnh tranh về chất lượng sản phẩm thay vì khóa người dùng vào cơ sở dữ liệu riêng tư vì các client tương thích có thể <strong>chia sẻ cùng cộng đồng, danh tính và mạng</strong>.",
+        "cta": "Khám phá ứng dụng",
+        "summary": "Ai cũng có thể làm một ứng dụng với giao diện và thiết lập mặc định của riêng mình, rồi mở cùng những cộng đồng đó trong ứng dụng."
       },
       "no-servers": {
-        "description": "Bitsocial không yêu cầu mọi cộng đồng phải thuê hộp trung tâm dữ liệu, mua tên miền hoặc quản lý SSL chỉ để duy trì trực tuyến. Nút cộng đồng có thể chạy tại nhà trên phần cứng của người tiêu dùng và <strong>không có chương trình phụ trợ nào do công ty điều hành có thể khiến toàn bộ mạng ngừng hoạt động</strong>.",
-        "cta": "Kiểm tra trạng thái mạng"
+        "description": "Bitsocial không yêu cầu mọi cộng đồng phải thuê máy chủ ở trung tâm dữ liệu, mua tên miền hoặc quản lý SSL chỉ để duy trì trực tuyến. Nút cộng đồng có thể chạy tại nhà trên phần cứng phổ thông và <strong>không có backend nào do một công ty điều hành có thể khiến toàn bộ mạng ngừng hoạt động</strong>.",
+        "cta": "Kiểm tra trạng thái mạng",
+        "offline": "Nếu nút của một cộng đồng ngoại tuyến, cộng đồng đó không bị xóa. Nó chuyển sang trạng thái <offline>chỉ đọc và có thể khôi phục</offline>: các peer có thể tiếp tục cung cấp những bài đăng mới nhất trong một thời gian giới hạn, và chủ sở hữu có thể đưa cộng đồng hoạt động trở lại.",
+        "summary": "Một cộng đồng có thể chạy từ một máy tính bình thường ở nhà. Không có máy chủ công ty nào để đánh sập."
       },
       "no-global-bans": {
-        "description": "Sự kiểm duyệt vẫn tồn tại, nhưng nó vẫn mang tính cục bộ. Chủ sở hữu cộng đồng đặt ra quy tắc cho không gian riêng của họ và ứng dụng có thể chọn nội dung họ lập chỉ mục hoặc hiển thị, tuy nhiên <strong>không có siêu quản trị viên cấp giao thức nào</strong> có thể xóa hồ sơ hoặc chiếm giữ cộng đồng khỏi chính mạng đó.",
-        "cta": "Đọc ghi chú về kiểm duyệt"
+        "description": "Việc kiểm duyệt vẫn tồn tại, nhưng chỉ ở phạm vi cục bộ. Chủ sở hữu cộng đồng đặt ra quy tắc cho không gian riêng của họ và ứng dụng có thể chọn nội dung họ lập chỉ mục hoặc hiển thị, tuy nhiên <strong>không có siêu quản trị viên cấp giao thức nào</strong> có thể xóa hồ sơ hoặc tịch thu một cộng đồng khỏi chính mạng lưới.",
+        "cta": "Đọc ghi chú về kiểm duyệt",
+        "summary": "Mỗi cộng đồng tự đặt quy tắc của mình. Không ai có thể xóa bạn khỏi toàn bộ mạng."
       },
       "cryptographic-property": {
-        "description": "Hồ sơ và cộng đồng được kiểm soát bằng khóa riêng chứ không phải bằng tài khoản nền tảng có thể thu hồi. Bạn có thể ủy quyền lưu trữ mà không phải từ bỏ quyền sở hữu, vì vậy <strong>danh tính và cộng đồng của bạn hoạt động giống tài sản do ví kiểm soát hơn</strong> hơn là tên người dùng được thuê từ một công ty.",
-        "cta": "Đọc ghi chú về quyền sở hữu"
+        "description": "Hồ sơ và cộng đồng được kiểm soát bằng khóa riêng chứ không phải bằng tài khoản nền tảng có thể thu hồi. Bạn có thể ủy quyền lưu trữ mà không phải từ bỏ quyền sở hữu, vì vậy <strong>danh tính và cộng đồng của bạn hoạt động giống tài sản do ví kiểm soát</strong> hơn là một tên người dùng được thuê từ một công ty.",
+        "cta": "Đọc ghi chú về quyền sở hữu",
+        "summary": "Bạn giữ khóa riêng của hồ sơ và cộng đồng của mình, nên không công ty nào lấy lại được."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Phi tập trung",
-    "headline": "Không phải từ thời thượng.",
-    "supporting": "Nhiều mạng được gọi là phi tập trung, nhưng ai đó ở giữa vẫn có thể tắt một cộng đồng. Đó không phải là khả năng chống kiểm duyệt.",
+    "headline": "“Đủ phi tập trung” không phải là phi tập trung.",
+    "supporting": "Trên những mạng này, ai đó ở giữa vẫn có thể tắt một cộng đồng. Đó không phải là khả năng chống kiểm duyệt. Trên Bitsocial, chỉ chủ cộng đồng mới làm được việc đó, hoặc bên lưu trữ mà họ chọn.",
     "approaches": {
       "federated": {
         "label": "Máy chủ và relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Ba máy chủ liên kết với nhau. Mỗi máy chủ có một công tắc cho các cộng đồng của mình."
       },
       "blockchain": {
         "label": "Dựa trên blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Bốn nút liên kết với nhau, mỗi nút có một công tắc. Các cộng đồng chỉ kết nối qua các nút này."
       },
       "bitsocial": {
@@ -183,16 +190,16 @@
     "docsLinksLabel": "So sánh đầy đủ trong tài liệu:"
   },
   "masterPlan": {
-    "title": "Lời hiệu triệu tới những người kiến tạo.",
+    "title": "Chúng tôi cần thêm người cùng xây dựng.",
     "logoAlt": "biểu tượng",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "Trạng thái kết thúc không phải là một ứng dụng. Đó là thị trường của khách hàng, nút, dịch vụ và cộng đồng có thể thay thế quyền sở hữu nền tảng bằng sự cạnh tranh về giao thức.",
-    "epilogueFinal": "Phương tiện truyền thông xã hội cuối cùng đã tìm thấy trạng thái cân bằng: một mạng xã hội ngang hàng, phi tập trung hoàn toàn mà không ai sở hữu; Bitsocial.",
+    "epilogue": "Không ứng dụng nào phải thắng cả. Nhiều ứng dụng, nút và dịch vụ có thể do những người khác nhau vận hành, và bạn có thể rời bỏ bất kỳ cái nào mà không mất tài khoản.",
+    "epilogueFinal": "Đó là mục tiêu: một mạng xã hội không ai sở hữu.",
     "phases": {
       "phase1": {
         "phase": "Giai đoạn 1",
         "status": "Đang thực hiện",
-        "title": "Phân cấp bảng hình ảnh và diễn đàn",
+        "title": "Phi tập trung hóa bảng hình ảnh và diễn đàn",
         "description": "<strong>Bảng hình ảnh (imageboard) và diễn đàn là loại mạng xã hội dễ phi tập trung hóa nhất</strong>: chỉ có vài cộng đồng mặc định và không có đồ thị theo dõi. 5chan và Seedit hiện đang chạy trên web, Android và máy tính để bàn, không có máy chủ của công ty nào và không có quản trị viên toàn cầu. Chúng mang về cho mạng lưới những người dùng và cộng đồng đầu tiên.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> đang xây dựng <rpcLink>Forge RPC</rpcLink>, dịch vụ lưu trữ phi lưu ký (non-custodial) đầu tiên cho các ứng dụng Bitsocial: một nút luôn hoạt động cho mọi người dùng và cộng đồng, trong khi khóa vẫn nằm trong tay chủ sở hữu. <strong>Bất kỳ ai cũng sẽ có thể tạo và điều hành một cộng đồng không thể ngăn cản ngay từ điện thoại</strong>, và ai cũng vẫn có thể tự lưu trữ hoặc vận hành một RPC cạnh tranh.",
         "directoriesDescription": "Cả hai ứng dụng đều có sẵn <strong>danh mục</strong>: tên chủ đề là một vị trí mà các cộng đồng cạnh tranh để giành lấy, chứ không phải thứ mà người đầu tiên đăng ký sẽ giữ mãi mãi. Cộng đồng xếp hạng nhất sẽ giữ tên đó, và việc mất tên không xóa đi bất cứ thứ gì. Việc bỏ phiếu ngang hàng cho các vị trí này đã chạy trên testnet."
@@ -212,12 +219,12 @@
       },
       "phase4": {
         "phase": "Giai đoạn 4",
-        "title": "Quy mô nền kinh tế Bitsocial",
-        "description": "<strong>Bitsocial Forge không nên là doanh nghiệp thành công duy nhất trên Bitsocial.</strong> Các công ty, nhóm độc lập, nhà vận hành ẩn danh và cộng đồng nên cạnh tranh để vận hành RPC, dịch vụ lưu trữ, thuật toán bảng tin, kiểm duyệt bằng AI, phương tiện và khám phá. Mọi dịch vụ đều luôn có thể thay thế, nên các nhà cung cấp kiếm tiền nhờ hữu ích và không ai trong số họ trở thành nền tảng mới. Nguồn tài trợ nên thúc đẩy sự đa nguyên đó, giúp mạng lưới nhanh hơn, rẻ hơn, đáng tin cậy hơn và khó bị thâu tóm hơn."
+        "title": "Mở rộng các nền kinh tế Bitsocial",
+        "description": "<strong>Bitsocial Forge không nên là doanh nghiệp thành công duy nhất trên Bitsocial.</strong> Các công ty, nhóm độc lập, nhà vận hành ẩn danh và cộng đồng nên cạnh tranh để vận hành RPC, dịch vụ lưu trữ, thuật toán bảng tin, kiểm duyệt bằng AI, nội dung đa phương tiện và khám phá nội dung. Mọi dịch vụ đều luôn có thể thay thế, nên các nhà cung cấp kiếm tiền nhờ hữu ích và không ai trong số họ trở thành nền tảng mới. Nguồn tài trợ nên thúc đẩy sự đa nguyên đó, giúp mạng lưới nhanh hơn, rẻ hơn, đáng tin cậy hơn và khó bị thâu tóm hơn."
       },
       "phase5": {
         "phase": "Giai đoạn 5",
-        "title": "Phân cấp tất cả các phương tiện truyền thông xã hội",
+        "title": "Phi tập trung hóa mọi mạng xã hội",
         "description": "Khi các ứng dụng cốt lõi, dịch vụ lưu trữ, nhà cung cấp bảng tin và khả năng kiếm tiền đã sẵn sàng, <strong>Bitsocial có thể tài trợ và xây dựng cái đuôi dài (long tail) của các ứng dụng xã hội</strong>: video của nhà sáng tạo và một <wetubeLink>lựa chọn thay thế YouTube</wetubeLink> đáng tin cậy, wiki, lưu trữ mã nguồn, blog, gây quỹ cộng đồng và mọi định dạng còn quá sớm đối với bốn giai đoạn đầu. Bitsocial Forge có thể xây dựng một số trong đó, các ứng dụng khách tập trung cũng có thể cạnh tranh, không phải tất cả đều cần là FOSS, và các khoản tài trợ cộng đồng phi tập trung có thể cấp vốn cho càng nhiều nhà phát triển càng tốt."
       }
     },
@@ -225,15 +232,17 @@
       "learnMore": "Tìm hiểu thêm",
       "try5chan": "Hãy thử 5chan",
       "trySeedit": "Hãy thử Seedit",
-      "buildYourOwn": "Xây dựng của riêng bạn"
+      "buildYourOwn": "Xây dựng ứng dụng của riêng bạn"
     },
-    "subtitle": "Bitsocial là một mạng lưới, không phải một ứng dụng. Mỗi giai đoạn bổ sung một loại ứng dụng mới vào mạng lưới đó, nên mọi ứng dụng đều khởi đầu với những người dùng và cộng đồng mà các ứng dụng trước đã mang về. Hãy điều hành cộng đồng không thể ngăn cản của riêng bạn, xây dựng ứng dụng của riêng bạn hoặc khởi nghiệp trên nền Bitsocial.",
-    "sectionLabel": "Kế hoạch tổng thể",
-    "tide": "Mỗi người góp sức xây dựng lại khiến thủy triều dâng cao hơn."
+    "subtitle": "Mỗi giai đoạn thêm một loại ứng dụng mới, khởi đầu với những người dùng và cộng đồng mà các ứng dụng trước đã mang về. Bạn có thể điều hành một cộng đồng, làm một ứng dụng hoặc khởi nghiệp trên đó.",
+    "sectionLabel": "Kế hoạch tổng thể"
   },
   "home": {
     "dismissDevOnlyRouteNotice": "Đóng thông báo",
-    "devOnlyRouteNotice": "{{path}} vẫn đang trong quá trình xây dựng. Bạn đã được chuyển hướng về trang chủ."
+    "devOnlyRouteNotice": "{{path}} vẫn đang trong quá trình xây dựng. Bạn đã được chuyển hướng về trang chủ.",
+    "readMore": "Đọc thêm",
+    "previous": "Trước",
+    "next": "Tiếp"
   },
   "apps": {
     "allProjects": "Tất cả dự án",
@@ -756,70 +765,63 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Chống spam? Bền với tương lai.",
-    "supporting": "Mỗi nút chạy <antiSpamChallenge>thử thách chống spam</antiSpamChallenge> của riêng nó, được trao đổi thuần peer-to-peer với người dùng. Khi spam phát triển, các nút thích nghi mà không thay đổi giao thức.",
+    "title": "Mỗi cộng đồng có bài kiểm tra chống spam riêng.",
+    "supporting": "Trước khi một bài đăng được thông qua, nút của cộng đồng có thể yêu cầu bất kỳ <antiSpamChallenge>bài kiểm tra</antiSpamChallenge> nào. Khi kẻ spam thích nghi, nút đó có thể đổi sang bài khác.",
     "diagram": {
       "user": "Người dùng",
       "userHint": "đăng bài viết",
       "node": "Nút Bitsocial",
       "nodeHint": "chạy thử thách",
-      "module": "Mô-đun thách thức",
-      "moduleHint": "bất kỳ bài kiểm tra nào được hỗ trợ bởi mã",
+      "module": "Mô-đun thử thách",
+      "moduleHint": "bất kỳ bài kiểm tra nào chạy bằng mã",
       "request": "Yêu cầu",
       "challenge": "Xác minh"
     },
-    "optionsLabel": "Cắm bất kỳ thách thức nào",
+    "optionsLabel": "Cắm vào bất kỳ thử thách nào",
     "options": {
       "code": "bất kỳ mã nào",
-      "service": "Kiểm duyệt được cung cấp bởi AI",
+      "service": "Kiểm duyệt bằng AI",
       "proof": "SMS OTP",
-      "next": "bất cứ điều gì tiếp theo"
+      "next": "bất cứ thứ gì xuất hiện tiếp theo"
     },
-    "quote": "Chỉ có một sáng kiến duy nhất của Bitsocial là giải quyết spam và DDoS bằng cách sử dụng các thách thức tùy ý như captchas trên p2p.",
+    "quote": "Đổi mới duy nhất của Bitsocial là giải quyết spam và DDoS bằng các thử thách tùy ý như captcha trên p2p.",
     "quoteAttribution": "— Esteban Abaroa, nhà sáng lập Bitsocial"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Giao thức chỉ văn bản",
-    "title": "Tự do vẫn có kiểm duyệt.",
-    "supporting": "Giao thức chỉ truyền văn bản, và đây không phải là một mạng ngầm. Không có quản trị viên toàn cục và cũng không có máy chủ nào để tịch thu, nên không ai có thể cấm bạn khỏi toàn bộ mạng lưới. Việc kiểm duyệt chỉ đơn giản là đến gần bạn hơn.",
-    "carouselLabel": "Giải đáp những lo ngại thường gặp",
+    "title": "Cộng đồng và ứng dụng lo việc kiểm duyệt.",
+    "supporting": "Không ai điều hành toàn bộ mạng, nên không có quản trị viên nào đứng trên nó. Việc kiểm duyệt diễn ra gần bạn hơn.",
     "communities": {
-      "myth": "Không cấm đoán nghĩa là loạn lạc, ai muốn làm gì thì làm.",
-      "reality": "Các cộng đồng tự kiểm duyệt.",
-      "rules": "Mỗi cộng đồng tự đặt ra và thực thi quy tắc riêng, với cơ chế chống spam riêng.",
-      "noGlobalAdmin": "Chỉ là không có một quản trị viên duy nhất đứng trên mạng lưới để cấm bạn ở mọi nơi."
+      "title": "Cộng đồng đặt ra quy tắc.",
+      "description": "Mỗi cộng đồng có quy tắc riêng và bài kiểm tra chống spam riêng. Không cộng đồng nào có thể cấm bạn ở mọi nơi."
     },
     "apps": {
-      "myth": "Client mở nghĩa là không ai chịu trách nhiệm.",
-      "reality": "Ứng dụng cũng kiểm duyệt.",
-      "blacklist": "Nhà phát triển client có thể ẩn những cộng đồng đã biết là nguy hiểm.",
-      "reputation": "Nhà phát triển có thể vận hành các dịch vụ uy tín và chấm điểm theo hình thức tự nguyện để tăng độ an toàn."
+      "title": "Ứng dụng chọn những gì hiển thị.",
+      "description": "Nhà phát triển ứng dụng có thể ẩn những cộng đồng mà họ biết là nguy hiểm, hoặc cung cấp điểm uy tín để bạn bật nếu muốn."
     },
     "media": {
-      "myth": "Người ta sẽ phát tán nội dung bất hợp pháp.",
-      "reality": "Không phải là mạng lưới ẩn danh.",
-      "notPrivate": "Mạng ngang hàng không hoàn toàn ẩn danh: giống như BitTorrent, IP của bạn có thể bị các peer nhìn thấy.",
-      "textOnly": "Giao thức chỉ văn bản: hình ảnh và video được nhúng từ các trang web bên ngoài."
+      "title": "Mạng chỉ truyền văn bản.",
+      "description": "Hình ảnh và video được nhúng từ các trang web khác. Đây cũng không phải là mạng ngầm: giống như BitTorrent, các máy tính khác trong mạng có thể thấy địa chỉ IP của bạn."
     },
     "quote": "Không ai có thể buộc một cộng đồng kiểm duyệt bạn, và cũng không ai có thể buộc nó không làm vậy. Nếu một cộng đồng có những người kiểm duyệt tồi, bạn có thể dùng một cộng đồng khác.",
     "quoteAttribution": "— Esteban Abaroa, nhà sáng lập Bitsocial"
   },
   "adoptionThesis": {
     "sectionLabel": "Luận điểm về tiếp nhận",
-    "title": "Sở hữu tốt hơn đi thuê.",
-    "supporting": "Nó không thể bị kiểm duyệt, không bao giờ sập, và bạn giữ lại tất cả những gì mình kiếm được. Đây là những ai xuất hiện — và vì sao.",
+    "title": "Không ai có thể lấy nó khỏi tay bạn.",
+    "supporting": "Bạn không thể bị đuổi khỏi mạng, và bạn giữ những gì mình kiếm được trên đó. Mỗi người sẽ đến vì một lý do khác nhau.",
     "diagramLabel": "Đường cong chấp nhận cho thấy vì sao từng nhóm người dùng sử dụng Bitsocial.",
     "curve": {
       "chasm": "hố sâu",
-      "caption": "Tạo doanh thu là điều đưa Bitsocial vượt qua hố sâu, khoảng trống nơi phần lớn mạng lưới chết đi."
+      "caption": "Phần lớn các mạng chết ở hố sâu đó. Chúng tôi nghĩ việc mọi người kiếm được tiền sẽ giúp Bitsocial vượt qua nó."
     },
     "pillars": {
       "adminless": {
-        "label": "Không ai có thể đuổi bạn khỏi nền tảng",
+        "label": "Không ai có thể cấm bạn ở mọi nơi",
         "description": "Không có siêu quản trị viên của giao thức nào có thể xóa một hồ sơ hay chiếm lấy một cộng đồng."
       },
       "serverless": {
-        "label": "Nó không bao giờ sập",
+        "label": "Không công ty nào có thể đóng cửa nó",
         "description": "Không có backend của công ty hay instance được lưu trữ nào có thể làm sập toàn bộ mạng."
       },
       "economics": {
@@ -854,17 +856,19 @@
     "cards": {
       "node": {
         "description": "Trang này khởi động một nút <helia>Helia</helia> và nói cùng giao thức như các nút desktop và CLI, tiếp cận các nút ngang hàng qua cùng loại kết nối được mã hóa mà bất kỳ trang web nào sử dụng. Xuất bản từ trình duyệt trở nên đáng tin cậy vào <gossipsub>2026</gossipsub>, khi bản vá hạ lưu cuối cùng được phát hành.",
-        "title": "Tab chạy một nút"
+        "title": "Tab chạy một nút",
+        "summary": "Trang này tự kết nối với nút của những người khác, dùng cùng giao thức với một nút trên máy tính để bàn."
       },
       "unstoppable": {
         "description": "Trang này chỉ là một máy khách: bất kỳ bản sao nào của nó, trên bất kỳ tên miền nào hoặc như ứng dụng máy tính để bàn, đều truy cập cùng một mạng. <strong>Danh tính của bạn và cộng đồng của bạn là những khóa mà bạn nắm giữ</strong>, không phải những hàng trong cơ sở dữ liệu của công ty, vì vậy không có tài khoản nào để mất và không có máy chủ nào để chiếm.",
-        "title": "Không có gì để tắt"
+        "title": "Không có gì để tắt",
+        "summary": "Trang này chỉ là một lối vào. Bản sao nào của nó, ở địa chỉ nào, cũng vào cùng một mạng."
       }
     },
     "docsCta": "P2P hoạt động như thế nào trong trình duyệt",
     "sectionLabel": "Trình duyệt P2P",
-    "supporting": "Mở ứng dụng web Bitsocial trong một thẻ trình duyệt bình thường và nó tự tham gia mạng lưới: lấy bài đăng từ các peer khác và phát bài của bạn đi. Đó mới là phần khó — và là lý do mọi mạng xã hội phi tập trung khác vẫn phải đặt một máy chủ ở giữa.",
-    "title": "Chính trình duyệt là bước đột phá."
+    "supporting": "Một ứng dụng Bitsocial trong tab trình duyệt bình thường tự tham gia mạng. Nó lấy bài đăng trực tiếp từ những người khác và đăng bài của bạn, không có máy chủ nào ở giữa.",
+    "title": "Trước năm 2026, trình duyệt chưa sẵn sàng."
   },
   "faq": {
     "sectionLabel": "Câu hỏi thường gặp",
@@ -902,6 +906,12 @@
       },
       "mailing-list": {
         "question": "Làm sao để tôi luôn cập nhật?"
+      },
+      "live-apps": {
+        "question": "Tôi có thể dùng ngay hôm nay không?"
+      },
+      "economics": {
+        "question": "Dự án kiếm tiền bằng cách nào? Có token không?"
       }
     },
     "ask": {
@@ -929,6 +939,41 @@
     "privacy": {
       "title": "Bitsocial | Quyền riêng tư",
       "description": "Cách bitsocial.net xử lý đăng ký bản tin, phân tích tôn trọng quyền riêng tư, tùy chọn ngôn ngữ và dịch vụ bên thứ ba trên trang web, tài liệu và trang thống kê."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Ứng dụng đang hoạt động",
+    "title": "Bạn có thể mở những ứng dụng này ngay.",
+    "supporting": "Bitsocial là một mạng gồm nhiều ứng dụng, không phải một ứng dụng duy nhất để tải về. Các ứng dụng này chạy trong trình duyệt, và ứng dụng thử nghiệm có ghi rõ.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "Sắp có một ứng dụng tên là Bitsocial.",
+      "description": "Đây sẽ là lựa chọn của chúng tôi thay cho Twitter/X, trên cùng mạng với các ứng dụng ở trên. Chúng tôi dự định phát hành trước cuối năm 2027."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Kinh tế",
+    "title": "Không ai thu tiền bạn để dùng mạng.",
+    "supporting": "Doanh nghiệp có thể bán dịch vụ trên nền mạng này. Bạn luôn có thể đổi sang dịch vụ khác hoặc tự chạy dịch vụ của mình.",
+    "cards": {
+      "network": {
+        "title": "Mạng lưới miễn phí.",
+        "description": "Bitsocial là phần mềm mã nguồn mở. Giao thức không thu bất kỳ khoản phí nào khi bạn đăng bài, đọc hay điều hành cộng đồng, và bạn không cần token cho bất cứ việc nào trong số đó.",
+        "summary": "Mạng không thu phí khi bạn đăng bài, đọc hay điều hành một cộng đồng."
+      },
+      "services": {
+        "title": "Các dịch vụ cạnh tranh.",
+        "description": "Lưu trữ, bảng tin và kiểm duyệt đều có thể là dịch vụ trả phí. <forge>Bitsocial Forge</forge> là một công ty đang xây dựng một số dịch vụ đó. Công ty này không sở hữu mạng lưới, và <strong>bất kỳ ai cũng có thể cạnh tranh với họ</strong>.",
+        "summary": "Lưu trữ, bảng tin và kiểm duyệt có thể là dịch vụ trả phí, và ai cũng có thể cung cấp."
+      },
+      "token": {
+        "title": "Token là tùy chọn.",
+        "description": "<bso>BSO</bso> được phát miễn phí vào năm 2022, không bán trước (presale) và không phân bổ cho đội ngũ. <strong>Bạn không bao giờ cần nó để dùng Bitsocial.</strong> Nó sẽ được dùng để trả phí giao dịch trên <chain>Bitsocial Chain</chain> nếu chuỗi này ra đời, vì hiện nay đây vẫn chỉ là một đề xuất.",
+        "summary": "Bạn không bao giờ cần BSO để dùng Bitsocial. Nó được phát miễn phí vào năm 2022, không bán trước."
+      }
     }
   }
 }

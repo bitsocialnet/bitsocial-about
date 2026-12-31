@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial on avoimen lähdekoodin</openSource> <p2p>peer-to-peer-verkko</p2p> <socialApps>sosiaalisille sovelluksille</socialApps>, <noServers>ilman keskitettyjä palvelimia</noServers>, <noBans>ilman maailmanlaajuisia porttikieltoja</noBans>, <crypto>jossa käyttäjät ja yhteisöt ovat kryptografista omaisuutta.</crypto>",
-    "exploreApps": "Tutki Sovelluksia",
+    "exploreApps": "Tutki sovelluksia",
     "taglineSegments": {
       "openSource": "Bitsocial on avoimen lähdekoodin",
       "p2p": "peer-to-peer-verkko",
@@ -47,8 +47,8 @@
     "explore": "Tutki"
   },
   "mailingList": {
-    "title": "Pysy kärryillä",
-    "description": "Saat ilmoituksia protokollan virstanpylväistä, uusista Bitsocial-sovelluksista ja ekosysteemin päivityksistä. Vähän viestejä, paljon asiaa.",
+    "title": "Uutisia sähköpostiisi",
+    "description": "Kirjoitamme, kun uusi sovellus ilmestyy tai protokolla saavuttaa virstanpylvään, emmekä kovin usein.",
     "placeholder": "you@example.com",
     "inputLabel": "Sähköpostiosoite",
     "subscribe": "Tilaa",
@@ -67,74 +67,81 @@
   },
   "problem": {
     "sectionLabel": "Ongelma",
-    "title": "Webin sosiaalisella kerroksella on omistaja.",
+    "title": "Muutama yritys omistaa sosiaalisen median.",
     "supporting": "Useimmissa sosiaalisissa verkostoissa yksi yritys hallitsee tiliäsi, ylläpitää palvelimia ja määrää säännöt.",
     "items": {
       "rented-identity": {
-        "title": "Identiteettisi on vuokrattu.",
-        "description": "Tilisi, yleisösi ja yhteisösi ovat olemassa, koska yrityksen tietokanta sen sanoo. Mitään siitä, mitä rakensit siellä, ei ole sinun.",
+        "title": "Tilisi ei ole sinun.",
+        "description": "Se on olemassa, koska yrityksen tietokanta sanoo niin. Sama koskee seuraajiasi ja yhteisöäsi.",
         "answer": "Kryptografista omaisuutta"
       },
       "single-owner": {
-        "title": "Yksi omistaja on yksi vikapiste.",
-        "description": "Yritystä voidaan painostaa, myydä, sulkea tai se voi yksinkertaisesti muuttaa mieltään. Kaikki, mikä siitä riippuu, muuttuu sen mukaan.",
+        "title": "Yksi yritys voi sulkea kaiken.",
+        "description": "Sitä voidaan painostaa, se voidaan myydä tai lopettaa, tai se voi vain muuttaa mieltään.",
         "answer": "Ilman palvelimia"
       },
       "one-rulebook": {
-        "title": "Yksi säännöstö hallitsee kaikkia.",
-        "description": "Yksi sääntöjoukko, joka on kirjoitettu yksityisesti ja sovellettu globaalisti, päättää mitä miljardeja ihmisiä voi sanoa toisilleen.",
+        "title": "Kaikille annetaan samat säännöt.",
+        "description": "Yritys kirjoittaa ne suljettujen ovien takana ja soveltaa niitä sitten miljardeihin ihmisiin.",
         "answer": "Ilman maailmanlaajuisia porttikieltoja"
       }
     },
     "answerLabel": "Bitsocialin ratkaisu",
     "carouselLabel": "Yksityisessä omistuksessa olevan sosiaalisen kerroksen kolme seurausta",
     "quote": "Mitä järkeä on perustaa yritys tai tuote tekemään maailmasta parempi, jos keskitetyt sosiaalisen median sovellukset voivat vain estää sinut, etkä sen jälkeen enää tavoita asiakkaitasi?",
-    "quoteAttribution": "— Esteban Abaroa, perustaja Bitsocial"
+    "quoteAttribution": "— Esteban Abaroa, Bitsocialin perustaja"
   },
   "features": {
     "sectionLabel": "Ydintoiminnot",
-    "title": "Monta sovellusta. Yksi verkko.",
-    "supporting": "Jatkuvasti laajeneva universumi sosiaalisen median sovelluksia, jotka kaikki käyttävät samaa taustalla olevaa hajautettua sosiaalista verkostoa — sellaista, jota mikään yritys ei omista, eikä kukaan voi ottaa sinulta.",
+    "title": "Kaikki sovellukset jakavat saman verkon.",
+    "supporting": "Jokainen sovellus näyttää omanlaiseltaan ja toimii omalla tavallaan. Pohjalla niillä voi olla samat yhteisöt, eikä mikään yritys omista verkkoa.",
     "items": {
       "open-source": {
-        "description": "Bitsocial on <strong>ilmainen ja avoimen lähdekoodin</strong> ohjelmisto: protokolla ja asiakkaat ovat julkisia, forkoitavia ja avoimia ulkopuolisille lahjoituksille. <strong>Kuka tahansa voi tarkistaa koodin</strong>, toimittaa parannuksia tai rakentaa yhteensopivan sovelluksen ilman lupaa yritykseltä.",
-        "cta": "Selaa lähdekoodia"
+        "description": "Bitsocial on <strong>ilmainen ja avoimen lähdekoodin</strong> ohjelmisto: protokolla ja asiakasohjelmat ovat julkisia, kenen tahansa haarautettavissa ja avoimia ulkopuolisten kehitystyölle. <strong>Kuka tahansa voi tarkistaa koodin</strong>, tehdä parannuksia tai rakentaa yhteensopivan sovelluksen ilman minkään yrityksen lupaa.",
+        "cta": "Selaa lähdekoodia",
+        "summary": "Kuka tahansa voi lukea koodia, muuttaa sitä tai tehdä yhteensopivan sovelluksen. Lupaa ei tarvitse kysyä keneltäkään."
       },
       "peer-to-peer": {
-        "description": "Bitsocial ei ole <strong>liittoutunut eikä ketjussa</strong>. Jokainen yhteisö on vertaisverkko, joka käyttää <ipfs>IPFS</ipfs>-ohjelmistoa, <strong>lähempänä BitTorrenttia</strong> kuin isännöityä verkkosivustoa: käyttäjät jakavat vaivattomasti, solmut toimivat halvalla laitteistolla, ja jokainen yhteisö on täysin riippumaton ja suvereeni. Selaimen välilehti voi liittyä parveen vertaisena, joten verkkosovellus ei ole jonkun muun palvelimen asiakas.",
-        "cta": "Opi kuinka p2p toimii"
+        "description": "Bitsocial ei ole <strong>federoitu eikä on-chain</strong>. Jokainen yhteisö on vertaisparvi, joka käyttää <ipfs>IPFS</ipfs>-tekniikkaa, <strong>lähempänä BitTorrenttia</strong> kuin isännöityä verkkosivustoa: käyttäjät jakavat vaivattomasti, solmut toimivat halvalla laitteistolla, ja jokainen yhteisö on täysin riippumaton ja suvereeni. Selaimen välilehti voi liittyä parveen vertaisena, joten verkkosovellus ei ole jonkun muun palvelimen asiakasohjelma.",
+        "cta": "Opi kuinka p2p toimii",
+        "summary": "Se muistuttaa enemmän BitTorrentia kuin verkkosivustoa. Ihmisten laitteet ovat suoraan yhteydessä toisiinsa ja välittävät julkaisuja eteenpäin."
       },
       "social-apps": {
-        "description": "Kuka tahansa voi rakentaa Bitsocial-sovelluksen, jossa on oma käyttöliittymä, etsintämalli tai oletusasetukset. Sovellukset kilpailevat tuotteiden laadusta sen sijaan, että lukitsisivat käyttäjiä yksityiseen tietokantaan, koska yhteensopivat asiakkaat voivat <strong>jakaa samat yhteisöt, identiteetit ja verkon</strong>.",
-        "cta": "Tutustu sovelluksiin"
+        "description": "Kuka tahansa voi rakentaa Bitsocial-sovelluksen, jossa on oma käyttöliittymä, sisällön löytämisen malli tai oletusasetukset. Sovellukset kilpailevat tuotteen laadulla sen sijaan, että lukitsisivat käyttäjiä yksityiseen tietokantaan, koska yhteensopivat asiakasohjelmat voivat <strong>jakaa samat yhteisöt, identiteetit ja verkon</strong>.",
+        "cta": "Tutustu sovelluksiin",
+        "summary": "Kuka tahansa voi tehdä sovelluksen, jolla on oma ulkoasu ja omat oletusasetukset, ja avata siinä samat yhteisöt."
       },
       "no-servers": {
-        "description": "Bitsocial ei vaadi jokaista yhteisöä vuokraamaan datakeskuslaatikkoa, ostamaan verkkotunnusta tai hallitsemaan SSL:ää vain pysyäkseen verkossa. Yhteisösolmu voi toimia kotoa käsin kuluttajalaitteistolla, ja <strong>ei ole olemassa yhtä yrityksen ylläpitämää taustajärjestelmää, joka voisi kaataa koko verkon</strong>.",
-        "cta": "Tarkista verkon tila"
+        "description": "Bitsocial ei vaadi jokaista yhteisöä vuokraamaan palvelinta datakeskuksesta, ostamaan verkkotunnusta tai hallitsemaan SSL:ää vain pysyäkseen verkossa. Yhteisösolmu voi toimia kotoa käsin kuluttajalaitteistolla, eikä <strong>ole olemassa yhtä yrityksen ylläpitämää taustajärjestelmää, joka voisi kaataa koko verkon</strong>.",
+        "cta": "Tarkista verkon tila",
+        "offline": "Jos yhteisön solmu putoaa verkosta, yhteisöä ei poisteta. Siitä tulee <offline>vain luettava ja elvytettävissä oleva</offline>: vertaiset voivat jakaa sen uusimpia julkaisuja rajoitetun ajan, ja omistaja voi palauttaa sen toimintaan.",
+        "summary": "Yhteisöä voi pyörittää tavallisella kotitietokoneella. Mitään yrityksen palvelinta, jonka voisi sulkea, ei ole."
       },
       "no-global-bans": {
-        "description": "Maltillisuus on edelleen olemassa, mutta se pysyy paikallisena. Yhteisön omistajat asettavat sääntöjä omille tiloilleen, ja sovellukset voivat valita, mitä ne indeksoivat tai näyttävät, mutta <strong>ei ole protokollatason superjärjestelmänvalvojaa</strong>, joka voisi poistaa profiilin tai kaapata yhteisön verkosta.",
-        "cta": "Lue moderointihuomiot"
+        "description": "Moderointi on edelleen olemassa, mutta se pysyy paikallisena. Yhteisön omistajat asettavat sääntöjä omille tiloilleen, ja sovellukset voivat valita, mitä ne indeksoivat tai näyttävät, mutta <strong>ei ole protokollatason superylläpitäjää</strong>, joka voisi poistaa profiilin tai kaapata yhteisön itse verkosta.",
+        "cta": "Lue moderointihuomiot",
+        "summary": "Jokainen yhteisö päättää omista säännöistään. Kukaan ei voi poistaa sinua koko verkosta."
       },
       "cryptographic-property": {
-        "description": "Profiilit ja yhteisöt ovat yksityisten avainten hallinnassa, eivät peruutettavien alustatilien avulla. Voit delegoida isännöinnin luovuttamatta omistajuutta, joten <strong>identiteettisi ja yhteisösi käyttäytyvät enemmän kuin lompakko-ohjattu omaisuus</strong> kuin yritykseltä vuokrattu käyttäjätunnus.",
-        "cta": "Lue omistajuushuomiot"
+        "description": "Profiileja ja yhteisöjä hallitaan yksityisillä avaimilla, ei peruutettavissa olevilla alustatileillä. Voit delegoida isännöinnin luovuttamatta omistajuutta, joten <strong>identiteettisi ja yhteisösi muistuttavat enemmän lompakolla hallittua omaisuutta</strong> kuin yritykseltä vuokrattua käyttäjätunnusta.",
+        "cta": "Lue omistajuushuomiot",
+        "summary": "Profiilisi ja yhteisösi yksityiset avaimet ovat sinulla, joten mikään yritys ei voi ottaa niitä takaisin."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Hajautettu",
-    "headline": "Ei pelkkää muotisanaa.",
-    "supporting": "Monia verkkoja kutsutaan hajautetuiksi, mutta joku keskellä voi silti kytkeä yhteisön pois päältä. Se ei ole sensuurinkestävyyttä.",
+    "headline": "”Riittävän hajautettu” ei ole hajautettu.",
+    "supporting": "Näissä verkoissa joku keskellä voi yhä kytkeä yhteisön pois päältä. Se ei ole sensuurinkestävyyttä. Bitsocialissa sen voi tehdä vain omistaja tai hänen valitsemansa isännöijä.",
     "approaches": {
       "federated": {
         "label": "Palvelimet ja välityspalvelimet",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Kolme toisiinsa liitettyä palvelinta. Jokaisella on katkaisin omille yhteisöilleen."
       },
       "blockchain": {
         "label": "Blockchain-pohjainen",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Neljä toisiinsa liitettyä solmua, joilla kaikilla on katkaisin. Yhteisöt ovat yhteydessä vain solmujen kautta."
       },
       "bitsocial": {
@@ -183,16 +190,16 @@
     "docsLinksLabel": "Täydet vertailut dokumentaatiossa:"
   },
   "masterPlan": {
-    "title": "Kutsu rakentajille.",
+    "title": "Tarvitsemme lisää tekijöitä.",
     "logoAlt": "Logo",
     "easterEggAlt": "Paavo Pesusieni",
-    "epilogue": "Lopputila ei ole yksi sovellus. Se on asiakkaiden, solmujen, palveluiden ja yhteisöjen markkinat, jotka voivat korvata alustan omistamisen protokollakilpailulla.",
-    "epilogueFinal": "Sosiaalinen media löytää vihdoin tasapainonsa: täysin hajautettu, peer-to-peer sosiaalinen verkosto, jota kukaan ei omista; Bitsocial.",
+    "epilogue": "Minkään yksittäisen sovelluksen ei tarvitse voittaa. Eri ihmiset voivat pyörittää monia sovelluksia, solmuja ja palveluja, ja voit lähteä mistä tahansa niistä menettämättä tiliäsi.",
+    "epilogueFinal": "Se on tavoite: sosiaalinen verkosto, jota kukaan ei omista.",
     "phases": {
       "phase1": {
         "phase": "Vaihe 1",
         "status": "Meneillään",
-        "title": "Hajauttaa kuvataulut ja foorumit",
+        "title": "Kuvataulujen ja foorumien hajauttaminen",
         "description": "<strong>Kuvataulut ja foorumit ovat sosiaalisen median muodoista yksinkertaisimmat hajauttaa</strong>: muutama oletusyhteisö eikä seuraajaverkostoa. 5chan ja Seedit toimivat jo nyt webissä, Androidilla ja työpöydällä ilman yrityksen palvelinta ja ilman globaaleja ylläpitäjiä. Ne tuovat verkkoon sen ensimmäiset käyttäjät ja yhteisöt.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> rakentaa parhaillaan <rpcLink>Forge RPC</rpcLink> -palvelua, ensimmäistä ei-säilyttävää isännöintiä Bitsocial-sovelluksille: aina päällä oleva solmu jokaiselle käyttäjälle ja yhteisölle niin, että avaimet pysyvät omistajan käsissä. <strong>Kuka tahansa pystyy jatkossa luomaan pysäyttämättömän yhteisön ja pyörittämään sitä puhelimesta käsin</strong>, ja kuka tahansa voi edelleen isännöidä itse tai pyörittää kilpailevaa RPC:tä.",
         "directoriesDescription": "Molemmissa sovelluksissa on <strong>hakemistot</strong>: aiheen nimi on paikka, josta yhteisöt kilpailevat, ei jotain, minkä ensimmäinen varaaja pitää ikuisesti. Ensimmäiseksi sijoittunut yhteisö pitää nimeä hallussaan, eikä nimen menettäminen poista mitään. Peer-to-peer-äänestys näistä paikoista toimii jo testiverkossa."
@@ -217,23 +224,25 @@
       },
       "phase5": {
         "phase": "Vaihe 5",
-        "title": "Hajauttaa kaikki sosiaalinen media",
+        "title": "Kaiken sosiaalisen median hajauttaminen",
         "description": "Kun ydinsovellukset, isännöinti, syötepalveluntarjoajat ja ansainta ovat paikoillaan, <strong>Bitsocial voi rahoittaa ja rakentaa sosiaalisten sovellusten pitkän hännän</strong>: sisällöntekijöiden videot ja uskottavan <wetubeLink>YouTube-vaihtoehdon</wetubeLink>, wikit, koodin isännöinnin, bloggaamisen, joukkorahoituksen ja kaikki formaatit, joille neljä ensimmäistä vaihetta ovat liian aikaisia. Bitsocial Forge voi rakentaa osan niistä, myös keskitetyt asiakasohjelmat voivat kilpailla, kaikkien ei tarvitse olla FOSS-ohjelmistoja, ja hajautetut yhteisöapurahat voivat rahoittaa mahdollisimman monta kehittäjää."
       }
     },
     "cta": {
       "learnMore": "Lisätietoja",
-      "try5chan": "Kokeile 5chan:ta",
-      "trySeedit": "Kokeile Seedit:ta",
+      "try5chan": "Kokeile 5chania",
+      "trySeedit": "Kokeile Seeditiä",
       "buildYourOwn": "Rakenna omasi"
     },
-    "subtitle": "Bitsocial on yksi verkko, ei yksi sovellus. Jokainen vaihe tuo siihen uudenlaisen sovelluksen, joten jokainen sovellus aloittaa niillä käyttäjillä ja yhteisöillä, jotka aiemmat sovellukset toivat mukanaan. Pyöritä omaa pysäyttämätöntä yhteisöäsi, rakenna oma sovelluksesi tai perusta yritys Bitsocialin päälle.",
-    "sectionLabel": "Yleissuunnitelma",
-    "tide": "Jokainen uusi rakentaja nostaa vedenpintaa."
+    "subtitle": "Jokainen vaihe tuo uudenlaisen sovelluksen, joka saa alkuun ne käyttäjät ja yhteisöt, jotka aiemmat toivat. Voit pyörittää yhteisöä, tehdä sovelluksen tai perustaa yrityksen verkon päälle.",
+    "sectionLabel": "Yleissuunnitelma"
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} on vielä rakenteilla. Sinut on ohjattu etusivulle.",
-    "dismissDevOnlyRouteNotice": "Sulje ilmoitus"
+    "dismissDevOnlyRouteNotice": "Sulje ilmoitus",
+    "readMore": "Lue lisää",
+    "previous": "Edellinen",
+    "next": "Seuraava"
   },
   "apps": {
     "allProjects": "Kaikki projektit",
@@ -765,70 +774,63 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Tulevaisuusvarma.",
-    "supporting": "Jokainen solmu ajaa omaa <antiSpamChallenge>anti-spam-haastettaan</antiSpamChallenge>, vaihdettu puhtaasti vertaisverkon avulla käyttäjän kanssa. Kun roskapostia kehittyy, solmut mukautuvat ilman protokollan muuttamista.",
+    "title": "Jokaisella yhteisöllä on oma roskapostitesti.",
+    "supporting": "Ennen kuin julkaisu menee läpi, yhteisön solmu voi vaatia minkä tahansa haluamansa <antiSpamChallenge>testin</antiSpamChallenge>. Kun roskapostittajat keksivät keinot, testin voi vaihtaa toiseen.",
     "diagram": {
       "user": "Käyttäjä",
       "userHint": "julkaisee viestin",
       "node": "Bitsocial-solmu",
       "nodeHint": "suorittaa haasteen",
-      "module": "Haaste-moduuli",
-      "moduleHint": "mikä tahansa koodeilla tuettu testi",
+      "module": "Haastemoduuli",
+      "moduleHint": "mikä tahansa koodipohjainen testi",
       "request": "Pyyntö",
       "challenge": "Vahvistus"
     },
     "optionsLabel": "Liitä mikä tahansa haaste",
     "options": {
       "code": "mikä tahansa koodi",
-      "service": "Tekoäly-pohjainen moderaatio",
-      "proof": "SMS-kertakoodia",
-      "next": "mitä tulee seuraavaksi"
+      "service": "Tekoälypohjainen moderointi",
+      "proof": "SMS-kertakoodi",
+      "next": "mitä tahansa seuraavaksi tulee"
     },
-    "quote": "Bitsocialin ainoa innovaatio on roskapostin ja DDoS-hyökkäysten ratkaiseminen mielivaltaisilla haasteilla, kuten captchoilla p2p:n yli.",
+    "quote": "Bitsocialin ainoa innovaatio on roskapostin ja DDoS-hyökkäysten ratkaiseminen vapaavalintaisilla haasteilla, kuten captchoilla p2p:n yli.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocialin perustaja"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Pelkkä teksti -protokolla",
-    "title": "Vapaudella on moderointi.",
-    "supporting": "Protokolla välittää vain tekstiä, eikä kyseessä ole piilotettu verkko. Yleistä ylläpitäjää ei ole eikä palvelinta, jonka voisi takavarikoida, joten kukaan ei voi porttikieltää sinua koko verkosta. Moderointi vain siirtyy lähemmäs sinua.",
-    "carouselLabel": "Yleisiä huolia, vastattuina",
+    "title": "Yhteisöt ja sovellukset hoitavat moderoinnin.",
+    "supporting": "Kukaan ei pyöritä koko verkkoa, joten sen yläpuolella ei ole ylläpitäjää. Moderointi tapahtuu lähempänä sinua.",
     "communities": {
-      "myth": "Eston puute tarkoittaa, että kaikki on sallittua.",
-      "reality": "Yhteisöt moderoivat.",
-      "rules": "Jokainen yhteisö asettaa ja valvoo omat sääntönsä omalla roskapostisuojallaan.",
-      "noGlobalAdmin": "Verkon yläpuolella ei vain ole yhtä ylläpitäjää, joka voisi estää sinut kaikkialla."
+      "title": "Yhteisöt päättävät säännöistä.",
+      "description": "Jokaisella on omat sääntönsä ja oma roskapostitestinsä. Mikään niistä ei voi antaa sinulle porttikieltoa kaikkialle."
     },
     "apps": {
-      "myth": "Avoimet sovellukset tarkoittavat vastuuttomuutta.",
-      "reality": "Myös sovellukset moderoivat.",
-      "blacklist": "Sovelluskehittäjät voivat piilottaa tunnetusti vaaralliset yhteisöt.",
-      "reputation": "Kehittäjät voivat tarjota vapaaehtoisia maine- ja pisteytyspalveluita turvallisuuden lisäämiseksi."
+      "title": "Sovellukset valitsevat, mitä ne näyttävät.",
+      "description": "Sovellusten kehittäjät voivat piilottaa yhteisöjä, joiden he tietävät olevan vaarallisia, tai tarjota mainepisteitä, jotka voit ottaa käyttöön."
     },
     "media": {
-      "myth": "Ihmiset levittävät laitonta sisältöä.",
-      "reality": "Ei piilotettu verkko.",
-      "notPrivate": "Vertaisverkko ei ole täysin anonyymi: kuten BitTorrentissa, IP-osoitteesi voi näkyä vertaisille.",
-      "textOnly": "Pelkkä teksti -protokolla: kuvat ja videot upotetaan ulkoisilta verkkosivustoilta."
+      "title": "Verkossa kulkee vain tekstiä.",
+      "description": "Kuvat ja videot upotetaan muilta verkkosivustoilta. Verkko ei myöskään ole piilotettu: kuten BitTorrentissa, muut vertaiset näkevät IP-osoitteesi."
     },
     "quote": "Kukaan ei voi pakottaa yhteisöä sensuroimaan sinua, eikä kukaan voi pakottaa sitä olemaan tekemättä niin. Jos yhteisöllä on huonot moderaattorit, voit käyttää toista.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocialin perustaja"
   },
   "adoptionThesis": {
     "sectionLabel": "Adoptioteesi",
-    "title": "Omistaminen voittaa vuokraamisen.",
-    "supporting": "Sitä ei voi sensuroida, se ei koskaan kaadu, ja saat pitää kaiken mitä tienaat. Tässä on, ketkä ilmestyvät — ja miksi.",
+    "title": "Kukaan ei voi viedä sitä sinulta.",
+    "supporting": "Sinua ei voi heittää ulos verkosta, ja saat pitää sen, mitä siellä ansaitset. Ihmiset tulevat mukaan eri syistä.",
     "diagramLabel": "Käyttöönoton käyrä, joka näyttää, miksi kukin käyttäjäjoukko ottaa Bitsocialin käyttöön.",
     "curve": {
       "chasm": "kuilu",
-      "caption": "Monetisointi on se, joka kantaa Bitsocialin rotkon yli, sen kuilun, jossa useimmat verkostot kuolevat."
+      "caption": "Useimmat verkostot kuolevat tuohon kuiluun. Uskomme, että Bitsocial pääsee sen yli, koska ihmiset voivat ansaita sillä rahaa."
     },
     "pillars": {
       "adminless": {
-        "label": "Kukaan ei voi heittää sinua pois alustalta",
+        "label": "Kukaan ei voi antaa sinulle porttikieltoa kaikkialle",
         "description": "Mikään protokollan superadmin ei voi poistaa profiilia tai ottaa yhteisöä haltuunsa."
       },
       "serverless": {
-        "label": "Se ei koskaan kaadu",
+        "label": "Mikään yritys ei voi sulkea sitä",
         "description": "Mikään yrityksen backend tai isännöity instanssi ei voi kaataa koko verkkoa."
       },
       "economics": {
@@ -863,17 +865,19 @@
     "cards": {
       "node": {
         "description": "Sivu käynnistää <helia>Helia</helia>-solmun ja puhuu samaa protokollaa kuin työpöytä- ja CLI-solmut, saavuttaa vertaiset samanlaisen salatun yhteyden kautta, jota mikä tahansa verkkosivusto käyttää. Julkaiseminen selaimesta tuli luotettavaksi vuonna <gossipsub>2026</gossipsub>, kun viimeinen ylävirran korjaus saapui.",
-        "title": "Välilehti suorittaa solmun"
+        "title": "Välilehti suorittaa solmun",
+        "summary": "Sivu ottaa itse yhteyden muiden ihmisten solmuihin samalla protokollalla kuin työpöytäsolmu."
       },
       "unstoppable": {
         "description": "Sivu on vain asiakas: mikä tahansa sen kopio, millä tahansa verkkotunnuksella tai työpöytäsovelluksena, saavuttaa saman verkon. <strong>Henkilöllisyytesi ja yhteisösi ovat avaimet, joita sinulla on</strong>, eivät rivit yrityksen tietokannassa, joten ei ole tiliä menetettäväksi eikä palvelinta haltuunotettavaksi.",
-        "title": "Ei mitään sammutettavaa"
+        "title": "Ei mitään sammutettavaa",
+        "summary": "Sivu on vain yksi reitti sisään. Mikä tahansa sen kopio, missä tahansa osoitteessa, vie samaan verkkoon."
       }
     },
     "docsCta": "Kuinka P2P toimii selaimessa",
     "sectionLabel": "Selain P2P",
-    "supporting": "Avaa Bitsocialin verkkosovellus tavallisessa välilehdessä, niin se liittyy verkkoon itse: hakee julkaisuja muilta vertaisilta ja julkaisee sinun omasi. Juuri tämä on se vaikea osuus – ja syy siihen, miksi jokainen muu hajautettu sosiaalinen verkosto pitää edelleen palvelimen välissä.",
-    "title": "Selain on läpimurto."
+    "supporting": "Tavallisessa välilehdessä avattu Bitsocial-sovellus liittyy verkkoon itse. Se hakee julkaisut suoraan muilta ihmisiltä ja julkaisee sinun omasi, eikä välissä ole palvelinta.",
+    "title": "Selaimet eivät olleet valmiita ennen vuotta 2026."
   },
   "faq": {
     "sectionLabel": "UKK",
@@ -911,6 +915,12 @@
       },
       "mailing-list": {
         "question": "Miten pysyn ajan tasalla?"
+      },
+      "live-apps": {
+        "question": "Voinko käyttää sitä jo tänään?"
+      },
+      "economics": {
+        "question": "Miten se tuottaa rahaa? Onko sillä tokenia?"
       }
     },
     "ask": {
@@ -938,6 +948,41 @@
     "privacy": {
       "title": "Bitsocial | Tietosuoja",
       "description": "Miten bitsocial.net käsittelee uutiskirjetilaukset, yksityisyyttä kunnioittavan analytiikan, kieliasetukset ja ulkoiset palvelut sivustolla, dokumentaatiossa ja tilastoissa."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Sovellukset nyt",
+    "title": "Voit avata nämä heti.",
+    "supporting": "Bitsocial on monen sovelluksen verkko, ei yksi ladattava sovellus. Nämä toimivat selaimessa, ja kokeelliset on merkitty.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "Bitsocial-niminen sovellus on tulossa.",
+      "description": "Siitä tulee meidän vaihtoehtomme Twitterille/X:lle, samassa verkossa kuin yllä olevat sovellukset. Aiomme julkaista sen vuoden 2027 loppuun mennessä."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Talous",
+    "title": "Verkon käytöstä ei peritä maksua.",
+    "supporting": "Yritykset voivat myydä palveluja sen päälle. Voit aina vaihtaa toiseen palveluun tai pyörittää omaasi.",
+    "cards": {
+      "network": {
+        "title": "Verkko on ilmainen.",
+        "description": "Bitsocial on avoimen lähdekoodin ohjelmisto. Protokolla ei veloita mitään julkaisemisesta, lukemisesta tai yhteisön pyörittämisestä, etkä tarvitse mihinkään niistä tokenia.",
+        "summary": "Verkko ei veloita mitään julkaisemisesta, lukemisesta tai yhteisön pyörittämisestä."
+      },
+      "services": {
+        "title": "Palvelut kilpailevat.",
+        "description": "Isännöinti, syötteet ja moderointi voivat kaikki olla maksullisia palveluja. <forge>Bitsocial Forge</forge> on yritys, joka rakentaa osaa niistä. Se ei omista verkkoa, ja <strong>kuka tahansa voi kilpailla sen kanssa</strong>.",
+        "summary": "Isännöinti, syötteet ja moderointi voivat olla maksullisia palveluja, ja kuka tahansa voi tarjota niitä."
+      },
+      "token": {
+        "title": "Token on valinnainen.",
+        "description": "<bso>BSO</bso> jaettiin ilmaiseksi vuonna 2022 ilman ennakkomyyntiä ja ilman tiimille varattua osuutta. <strong>Et koskaan tarvitse sitä Bitsocialin käyttämiseen.</strong> Sillä maksettaisiin transaktiot <chain>Bitsocial Chainissa</chain>, joka on vasta ehdotus.",
+        "summary": "Et koskaan tarvitse BSO:ta Bitsocialin käyttämiseen. Se jaettiin ilmaiseksi vuonna 2022 ilman ennakkomyyntiä."
+      }
     }
   }
 }

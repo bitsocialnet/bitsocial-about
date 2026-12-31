@@ -47,18 +47,18 @@
     "explore": "Explora"
   },
   "mailingList": {
-    "title": "No et perdis res",
-    "description": "Rebeu notificacions sobre fites del protocol, noves aplicacions Bitsocial i actualitzacions de l'ecosistema. Baixa freqüència, alt senyal.",
+    "title": "Rep novetats per correu",
+    "description": "Escrivim quan surt una aplicació nova o el protocol assoleix una fita, i no gaire sovint.",
     "placeholder": "you@example.com",
     "inputLabel": "Adreça electrònica",
     "subscribe": "Subscriu-te",
     "subscribing": "S'està subscrivint…",
     "success": "Ja ets a la llista!",
     "privacy": "Mai spam. Pots donar-te de baixa quan vulguis.",
-    "error": "La subscripció ha fallat. Torneu-ho a provar.",
+    "error": "La subscripció ha fallat. Torna-ho a provar.",
     "unavailable": "La inscripció al butlletí no està disponible temporalment.",
     "confirmationSent": "Consulta el teu correu per confirmar la subscripció.",
-    "verificationFailed": "No hem pogut confirmar que aquesta subscripció vingui d'una persona. Torneu-ho a provar o feu servir un altre navegador."
+    "verificationFailed": "No hem pogut confirmar que aquesta subscripció vingui d'una persona. Torna-ho a provar o fes servir un altre navegador."
   },
   "languageSelector": {
     "title": "Selecciona l'idioma",
@@ -67,22 +67,22 @@
   },
   "problem": {
     "sectionLabel": "El Problema",
-    "title": "La capa social del web té dueño.",
+    "title": "Les xarxes socials són d'unes poques empreses.",
     "supporting": "A la majoria de xarxes socials, una sola empresa controla el teu compte, gestiona els servidors i fixa les normes.",
     "items": {
       "rented-identity": {
-        "title": "La teva identitat està de lloguer.",
-        "description": "El teu compte, la teva audiència i la teva comunitat existeixen perquè una base de dades d'una empresa ho diu. Res del que vas construir allà no és teu.",
+        "title": "El teu compte no és teu.",
+        "description": "Existeix perquè ho diu la base de dades d'una empresa. Passa el mateix amb els teus seguidors i la teva comunitat.",
         "answer": "Propietat criptogràfica"
       },
       "single-owner": {
-        "title": "Un propietari és un punt de falla.",
-        "description": "Una empresa pot ser pressjonada, venuda, clausurada o simplement canviar d'opinió. Tot el que en depèn canvia amb ella.",
+        "title": "Una sola empresa ho pot apagar tot.",
+        "description": "La poden pressionar, vendre o tancar, o pot simplement canviar d'opinió.",
         "answer": "Sense servidors"
       },
       "one-rulebook": {
-        "title": "Un únic codi de normes governa tots.",
-        "description": "Un únic conjunt de regles, escrit en privat i aplicat globalment, decideix què els miliards de persones es poden dir les unes a les altres.",
+        "title": "Les mateixes regles per a tothom.",
+        "description": "Una empresa les escriu en privat i després les aplica a milers de milions de persones.",
         "answer": "Sense vetos globals"
       }
     },
@@ -93,48 +93,55 @@
   },
   "features": {
     "sectionLabel": "Característiques principals",
-    "title": "Moltes aplicacions. Una sola xarxa.",
-    "supporting": "Un univers cada vegada més gran d'aplicacions de mitjans socials, que utilitzen la mateixa xarxa social descentralitzada subjacent — una que cap empresa és propietària, i cap pot arrebatar-te.",
+    "title": "Totes les aplicacions comparteixen la mateixa xarxa.",
+    "supporting": "Cada aplicació té el seu aspecte i funciona a la seva manera. Per sota poden compartir les mateixes comunitats, i cap empresa no és propietària de la xarxa.",
     "items": {
       "open-source": {
-        "description": "Bitsocial és programari <strong>gratuït i de codi obert</strong>: el protocol i els clients són públics, es poden fornir i estan oberts a contribucions externes. <strong>Qualsevol persona pot inspeccionar el codi</strong>, enviar millores o crear una aplicació compatible sense demanar permís a una empresa.",
-        "cta": "Explora el codi font"
+        "description": "Bitsocial és programari <strong>gratuït i de codi obert</strong>: el protocol i els clients són públics, es poden bifurcar i estan oberts a contribucions externes. <strong>Qualsevol persona pot inspeccionar el codi</strong>, enviar millores o crear una aplicació compatible sense demanar permís a una empresa.",
+        "cta": "Explora el codi font",
+        "summary": "Qualsevol pot llegir el codi, canviar-lo o crear una aplicació compatible. Ningú no t'ha de donar permís."
       },
       "peer-to-peer": {
-        "description": "Bitsocial no és <strong>ni federat ni en cadena</strong>. Cada comunitat és un eixam d'igual a igual que utilitza <ipfs>IPFS</ipfs>, <strong>més proper a BitTorrent</strong> que a un lloc web allotjat: els usuaris comparteixen sense esforç, els nodes s'executen en maquinari barato, i cada comunitat és completament independent i sobirà. Una pestanya del navegador pot unir-se a l'eixam com a igual, de manera que l'aplicació web no és un client del servidor de ningú més.",
-        "cta": "Apreneu com funciona p2p"
+        "description": "Bitsocial no és <strong>ni federat ni on-chain</strong>. Cada comunitat és un eixam d'igual a igual que utilitza <ipfs>IPFS</ipfs>, <strong>més proper a BitTorrent</strong> que a un lloc web allotjat: els usuaris comparteixen sense esforç, els nodes s'executen en maquinari barato, i cada comunitat és completament independent i sobirana. Una pestanya del navegador pot unir-se a l'eixam com a parell, de manera que l'aplicació web no és un client del servidor de ningú més.",
+        "cta": "Descobreix com funciona el p2p",
+        "summary": "S'assembla més a BitTorrent que a un lloc web. Els dispositius de la gent es connecten directament i es van passant les publicacions."
       },
       "social-apps": {
         "description": "Qualsevol pot crear una aplicació Bitsocial amb la seva pròpia interfície, model de descoberta o valors predeterminats. Les aplicacions competeixen per la qualitat del producte en lloc de bloquejar els usuaris a una base de dades privada, perquè els clients compatibles poden <strong>compartir les mateixes comunitats, identitats i xarxa</strong>.",
-        "cta": "Explora les aplicacions"
+        "cta": "Explora les aplicacions",
+        "summary": "Qualsevol pot crear una aplicació amb el seu propi aspecte i els seus propis valors predeterminats, i obrir-hi les mateixes comunitats."
       },
       "no-servers": {
-        "description": "Bitsocial no requereix que totes les comunitats lloguin una caixa de centre de dades, compren un domini o gestionen SSL només per mantenir-se en línia. Un node de comunitat es pot executar des de casa amb maquinari de consum, i <strong>no hi ha cap backend administrat per l'empresa que pugui desactivar tota la xarxa</strong>.",
-        "cta": "Consulta l'estat de la xarxa"
+        "description": "Bitsocial no requereix que totes les comunitats lloguin un servidor en un centre de dades, comprin un domini o gestionin SSL només per mantenir-se en línia. Un node de comunitat es pot executar des de casa amb maquinari de consum, i <strong>no hi ha cap backend únic gestionat per una empresa que pugui fer caure tota la xarxa</strong>.",
+        "cta": "Consulta l'estat de la xarxa",
+        "offline": "Si el node d'una comunitat es desconnecta, la comunitat no s'esborra. Passa a ser <offline>només de lectura i recuperable</offline>: els parells poden continuar servint les últimes publicacions durant un temps limitat, i el propietari la pot tornar a posar en marxa.",
+        "summary": "Una comunitat pot funcionar des d'un ordinador normal a casa. No hi ha cap servidor d'empresa que es pugui fer caure."
       },
       "no-global-bans": {
-        "description": "La moderació encara existeix, però es manté local. Els propietaris de comunitats estableixen regles per als seus propis espais i les aplicacions poden triar què indexen o mostren, però <strong>no hi ha cap superadministrador a nivell de protocol</strong> que pugui esborrar un perfil o capturar una comunitat de la pròpia xarxa.",
-        "cta": "Llegeix les notes de moderació"
+        "description": "La moderació encara existeix, però es manté local. Els propietaris de comunitats estableixen regles per als seus propis espais i les aplicacions poden triar què indexen o mostren, però <strong>no hi ha cap superadministrador a nivell de protocol</strong> que pugui esborrar un perfil o apropiar-se d'una comunitat des de la mateixa xarxa.",
+        "cta": "Llegeix les notes de moderació",
+        "summary": "Cada comunitat posa les seves pròpies regles. Ningú no et pot esborrar de tota la xarxa."
       },
       "cryptographic-property": {
-        "description": "Els perfils i les comunitats estan controlats per claus privades, no per comptes de plataforma revocables. Podeu delegar l'allotjament sense cedir la propietat, de manera que <strong>la vostra identitat i comunitat es comporten més com una propietat controlada per la cartera</strong> que com un nom d'usuari llogat a una empresa.",
-        "cta": "Llegeix les notes de propietat"
+        "description": "Els perfils i les comunitats estan controlats per claus privades, no per comptes de plataforma revocables. Pots delegar l'allotjament sense cedir la propietat, de manera que <strong>la teva identitat i la teva comunitat es comporten més com una propietat controlada per una cartera</strong> que com un nom d'usuari llogat a una empresa.",
+        "cta": "Llegeix les notes de propietat",
+        "summary": "Tu tens les claus privades del teu perfil i de la teva comunitat, així que cap empresa no te'ls pot prendre."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Descentralitzat",
-    "headline": "No és una paraula de moda.",
-    "supporting": "De moltes xarxes se’n diu descentralitzades, però algú al mig encara pot apagar una comunitat. Això no és resistència a la censura.",
+    "headline": "«Prou descentralitzada» no és descentralitzada.",
+    "supporting": "En aquestes xarxes, algú al mig encara pot apagar una comunitat. Això no és resistència a la censura. A Bitsocial només la pot apagar el seu propietari, o el servei d'allotjament que triï.",
     "approaches": {
       "federated": {
         "label": "Servidors i relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Tres servidors enllaçats. Cadascun té un interruptor per a les seves comunitats."
       },
       "blockchain": {
         "label": "Basat en blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Quatre nodes enllaçats, cadascun amb un interruptor. Les comunitats només es connecten a través dels nodes."
       },
       "bitsocial": {
@@ -183,11 +190,11 @@
     "docsLinksLabel": "Comparacions completes a la documentació:"
   },
   "masterPlan": {
-    "title": "Una crida als creadors.",
+    "title": "Necessitem més gent que construeixi això.",
     "logoAlt": "Logotip",
     "easterEggAlt": "Bob Esponja",
-    "epilogue": "L'estat final no és una aplicació. És un mercat de clients, nodes, serveis i comunitats que poden substituir la propietat de la plataforma per la competència de protocols.",
-    "epilogueFinal": "Les xarxes socials finalment troben el seu equilibri: una xarxa social totalment descentralitzada i d'igual a igual que ningú posseeix; Bitsocial.",
+    "epilogue": "No cal que guanyi una sola aplicació. Hi pot haver moltes aplicacions, nodes i serveis en mans de gent diferent, i pots deixar-ne qualsevol sense perdre el teu compte.",
+    "epilogueFinal": "Aquest és l'objectiu: una xarxa social sense amo.",
     "phases": {
       "phase1": {
         "phase": "Fase 1",
@@ -212,7 +219,7 @@
       },
       "phase4": {
         "phase": "Fase 4",
-        "title": "Economies d'escala Bitsocial",
+        "title": "Escalar les economies de Bitsocial",
         "description": "<strong>Bitsocial Forge no hauria de ser l'únic negoci d'èxit a Bitsocial.</strong> Empreses, equips independents, operadors anònims i comunitats haurien de competir per gestionar RPC, allotjament, algorismes de feed, moderació amb IA, mitjans i descobriment. Cada servei continua sent substituïble, de manera que els proveïdors obtenen ingressos sent útils i cap d'ells es converteix en la nova plataforma. El finançament hauria d'impulsar aquest pluralisme, fent que la xarxa sigui més ràpida, més barata, més fiable i més difícil de capturar."
       },
       "phase5": {
@@ -227,13 +234,15 @@
       "trySeedit": "Prova Seedit",
       "buildYourOwn": "Construeix el teu propi"
     },
-    "subtitle": "Bitsocial és una sola xarxa, no una sola aplicació. Cada fase hi afegeix un nou tipus d'aplicació, de manera que cada aplicació comença amb els usuaris i les comunitats que han portat les anteriors. Gestiona la teva pròpia comunitat imparable, crea la teva pròpia aplicació o munta un negoci sobre Bitsocial.",
-    "sectionLabel": "Pla director",
-    "tide": "Amb cada nou creador puja la marea."
+    "subtitle": "Cada fase afegeix un nou tipus d'aplicació, que comença amb els usuaris i les comunitats que han portat les anteriors. Pots gestionar una comunitat, crear una aplicació o muntar un negoci sobre la xarxa.",
+    "sectionLabel": "Pla director"
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} encara està en construcció. T'hem redirigit a la pàgina principal.",
-    "dismissDevOnlyRouteNotice": "Descarta l'avís"
+    "dismissDevOnlyRouteNotice": "Descarta l'avís",
+    "readMore": "Llegeix més",
+    "previous": "Anterior",
+    "next": "Següent"
   },
   "apps": {
     "allProjects": "Tots els projectes",
@@ -774,70 +783,63 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? A prova de futur.",
-    "supporting": "Cada node executa el seu propi <antiSpamChallenge>desafiament anti-spam</antiSpamChallenge>, intercanviat puament entre usuari i usuari. Quan el spam evoluciona, els nodes s'adapten sense canviar el protocol.",
+    "title": "Cada comunitat té la seva pròpia prova antispam.",
+    "supporting": "Abans d'acceptar una publicació, el node de la comunitat pot demanar la <antiSpamChallenge>prova</antiSpamChallenge> que vulgui. Quan els spammers s'hi adapten, pot canviar a una altra.",
     "diagram": {
       "user": "Usuari",
-      "userHint": "publica una publicació",
+      "userHint": "publica un missatge",
       "node": "Node Bitsocial",
       "nodeHint": "executa el desafiament",
       "module": "Mòdul de desafiament",
-      "moduleHint": "qualsevol prova recolzada per codi",
+      "moduleHint": "qualsevol prova basada en codi",
       "request": "Petició",
       "challenge": "Desafiament"
     },
-    "optionsLabel": "Conecta qualsevol desafiament",
+    "optionsLabel": "Connecta qualsevol desafiament",
     "options": {
       "code": "qualsevol codi",
       "service": "Moderació amb IA",
       "proof": "SMS OTP",
       "next": "el que vindrà"
     },
-    "quote": "L'única innovació de Bitsocial és resoldre spam i DDoS utilitzant desafiaments arbitraris com captchas en p2p.",
+    "quote": "L'única innovació de Bitsocial és resoldre l'spam i els DDoS utilitzant desafiaments arbitraris com els captchas sobre p2p.",
     "quoteAttribution": "— Esteban Abaroa, fundador de Bitsocial"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Protocol només de text",
-    "title": "La llibertat té moderació.",
-    "supporting": "El protocol només transporta text i no és una xarxa oculta. No hi ha cap administrador global ni cap servidor que es pugui confiscar, així que ningú no et pot expulsar de tota la xarxa. La moderació simplement s'acosta més a tu.",
-    "carouselLabel": "Dubtes habituals, resolts",
+    "title": "Moderen les comunitats i les aplicacions.",
+    "supporting": "Ningú no dirigeix tota la xarxa, així que no hi ha cap administrador per sobre. La moderació es fa més a prop teu.",
     "communities": {
-      "myth": "Sense expulsions, això és una selva.",
-      "reality": "Les comunitats moderen.",
-      "rules": "Cada comunitat estableix i aplica les seves pròpies normes, amb el seu propi anti-spam.",
-      "noGlobalAdmin": "Simplement no hi ha cap administrador únic per damunt de la xarxa que pugui expulsar-te d'arreu."
+      "title": "Les comunitats posen les regles.",
+      "description": "Cadascuna té les seves pròpies regles i la seva pròpia prova antispam. Cap no et pot expulsar de tot arreu."
     },
     "apps": {
-      "myth": "Els clients oberts volen dir que ningú no en respon.",
-      "reality": "Les apps també moderen.",
-      "blacklist": "Els desenvolupadors de clients poden amagar comunitats reconegudes com a perilloses.",
-      "reputation": "Els desenvolupadors poden oferir serveis opcionals de reputació i puntuació per augmentar la seguretat."
+      "title": "Les aplicacions trien què mostren.",
+      "description": "Els qui desenvolupen aplicacions poden amagar comunitats que saben que són perilloses, o oferir puntuacions de reputació que tu pots activar."
     },
     "media": {
-      "myth": "La gent difondrà contingut il·legal.",
-      "reality": "No és una xarxa oculta.",
-      "notPrivate": "El peer-to-peer no és del tot anònim: com a BitTorrent, la teva IP pot ser visible per a altres parells.",
-      "textOnly": "Protocol només de text: les imatges i els vídeos s'incrusten des de llocs web externs."
+      "title": "La xarxa només transporta text.",
+      "description": "Les imatges i els vídeos s'incrusten des d'altres llocs web. Tampoc no és una xarxa oculta: com amb BitTorrent, els altres parells poden veure la teva adreça IP."
     },
     "quote": "Ningú no pot obligar una comunitat a censurar-te, ni ningú no la pot obligar a no fer-ho. Si una comunitat té mals moderadors, en pots fer servir una altra.",
     "quoteAttribution": "— Esteban Abaroa, fundador de Bitsocial"
   },
   "adoptionThesis": {
     "sectionLabel": "Tesi d'adopció",
-    "title": "Millor ser propietari que llogater.",
-    "supporting": "No es pot censurar, mai no cau i et quedes amb tot el que guanyes. Aquí ve qui hi apareix — i per què.",
+    "title": "Ningú no te la pot prendre.",
+    "supporting": "No et poden fer fora de la xarxa, i el que hi guanyes és teu. Cadascú vindrà per les seves raons.",
     "diagramLabel": "Corba d'adopció que mostra per què cada cohort d'usuaris adopta Bitsocial.",
     "curve": {
       "chasm": "l'abisme",
-      "caption": "La monetització és el que porta Bitsocial més enllà de l'abisme, la bretxa on moren la majoria de xarxes."
+      "caption": "La majoria de xarxes moren en aquest abisme. Creiem que Bitsocial el travessarà si la gent hi guanya diners."
     },
     "pillars": {
       "adminless": {
-        "label": "Ningú no et pot fer fora de la plataforma",
+        "label": "Ningú no et pot expulsar de tot arreu",
         "description": "Cap superadministrador del protocol no pot esborrar un perfil ni apoderar-se d'una comunitat."
       },
       "serverless": {
-        "label": "Mai no cau",
+        "label": "Cap empresa no la pot tancar",
         "description": "Cap backend d'empresa ni cap instància allotjada no pot fer caure tota la xarxa."
       },
       "economics": {
@@ -872,17 +874,19 @@
     "cards": {
       "node": {
         "description": "La pàgina arrenca un node <helia>Helia</helia> i parla el mateix protocol que els nodes d'escriptori i CLI, arribant als peers a través del mateix tipus de connexió encriptada que utilitza qualsevol lloc web. La publicació des d'un navegador es va fer fiable en <gossipsub>2026</gossipsub>, quan es va llançar l'última correcció ascendent.",
-        "title": "La pestanya executa un node"
+        "title": "La pestanya executa un node",
+        "summary": "La pàgina es connecta tota sola als nodes d'altres persones, amb el mateix protocol que un node d'escriptori."
       },
       "unstoppable": {
         "description": "La pàgina és només un client: qualsevol còpia seva, en qualsevol domini o com a compilació d'escriptori, arriba a la mateixa xarxa. <strong>La teva identitat i la teva comunitat són claus que tu posseïxes</strong>, no files en la base de dades d'una empresa, per tant no hi ha cap compte a perdre ni cap servidor a apoderar-se.",
-        "title": "Res per apagar"
+        "title": "Res per apagar",
+        "summary": "La pàgina només és una porta d'entrada. Qualsevol còpia, a qualsevol adreça, arriba a la mateixa xarxa."
       }
     },
     "docsCta": "Com funciona P2P al navegador",
     "sectionLabel": "Navegador P2P",
-    "supporting": "Obre una aplicació web de Bitsocial en una pestanya normal i s'uneix a la xarxa pel seu compte: recupera publicacions d'altres parells i publica les teves. Aquesta és la part difícil, i el motiu pel qual qualsevol altra xarxa social descentralitzada encara manté un servidor pel mig.",
-    "title": "El navegador és la clau de tot."
+    "supporting": "Una aplicació de Bitsocial en una pestanya normal del navegador s'uneix a la xarxa tota sola. Rep les publicacions directament d'altres persones i publica les teves, sense cap servidor pel mig.",
+    "title": "Els navegadors no han estat a punt fins al 2026."
   },
   "faq": {
     "sectionLabel": "FAQ",
@@ -920,6 +924,12 @@
       },
       "mailing-list": {
         "question": "Com puc estar al dia?"
+      },
+      "live-apps": {
+        "question": "El puc fer servir avui?"
+      },
+      "economics": {
+        "question": "Com guanya diners? Hi ha un token?"
       }
     },
     "ask": {
@@ -947,6 +957,41 @@
     "privacy": {
       "title": "Bitsocial | Privacitat",
       "description": "Com gestiona bitsocial.net les altes al butlletí, l'analítica respectuosa amb la privadesa, l'idioma preferit i els serveis de tercers al web, la documentació i les estadístiques."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Aplicacions actives",
+    "title": "Aquestes ja les pots obrir ara mateix.",
+    "supporting": "Bitsocial és una xarxa de moltes aplicacions, no una sola aplicació per descarregar. Aquestes funcionen al navegador, i les experimentals estan marcades.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "Arriba una aplicació anomenada Bitsocial.",
+      "description": "Serà la nostra alternativa a Twitter/X, a la mateixa xarxa que les aplicacions de dalt. Tenim previst publicar-la abans que acabi el 2027."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Economia",
+    "title": "Ningú no et cobra per fer servir la xarxa.",
+    "supporting": "Les empreses poden vendre-hi serveis a sobre. Sempre pots canviar a un altre o muntar el teu.",
+    "cards": {
+      "network": {
+        "title": "La xarxa és gratuïta.",
+        "description": "Bitsocial és programari de codi obert. El protocol no cobra res per publicar, llegir o gestionar una comunitat, i no necessites cap token per fer-ho.",
+        "summary": "La xarxa no cobra res per publicar, llegir o gestionar una comunitat."
+      },
+      "services": {
+        "title": "Els serveis competeixen.",
+        "description": "L'allotjament, els feeds i la moderació poden ser serveis de pagament. <forge>Bitsocial Forge</forge> és una empresa que en construeix alguns. No és propietària de la xarxa, i <strong>qualsevol pot fer-li la competència</strong>.",
+        "summary": "L'allotjament, els feeds i la moderació poden ser serveis de pagament, i qualsevol els pot oferir."
+      },
+      "token": {
+        "title": "El token és opcional.",
+        "description": "<bso>BSO</bso> es va repartir gratuïtament el 2022, sense prevenda i sense cap assignació per a l'equip. <strong>No el necessites mai per fer servir Bitsocial.</strong> Serviria per pagar les transaccions a <chain>Bitsocial Chain</chain>, que encara és una proposta.",
+        "summary": "No necessites mai BSO per fer servir Bitsocial. Es va repartir gratuïtament el 2022, sense prevenda."
+      }
     }
   }
 }

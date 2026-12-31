@@ -320,7 +320,7 @@ export default function ArbitraryChallenges() {
 
   return (
     <section className="home-section" aria-labelledby="arbitrary-challenges-title">
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-6xl">
         <div
           id="arbitrary-challenges"
           data-home-section-label
@@ -331,13 +331,13 @@ export default function ArbitraryChallenges() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#arbitrary-challenges"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("arbitraryChallenges.sectionLabel")}
+              {t("faq.items.arbitrary-challenges.question")}
             </a>
           </m.div>
         </div>
@@ -392,7 +392,7 @@ export default function ArbitraryChallenges() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/90 md:text-sm"
+          className="mx-auto mt-14 block max-w-2xl text-balance text-center text-sm italic text-muted-foreground/90 md:text-base"
         >
           &ldquo;{t("arbitraryChallenges.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("arbitraryChallenges.quoteAttribution")}</span>

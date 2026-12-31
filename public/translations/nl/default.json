@@ -47,15 +47,15 @@
     "explore": "Ontdekken"
   },
   "mailingList": {
-    "title": "Blijf op de hoogte",
-    "description": "Ontvang meldingen over protocolmijlpalen, nieuwe Bitsocial-apps en ecosysteemupdates. Weinig berichten, veel waarde.",
+    "title": "Krijg updates per e-mail",
+    "description": "We schrijven als er een nieuwe app uitkomt of als het protocol een mijlpaal bereikt, en dat is niet vaak.",
     "placeholder": "you@example.com",
     "inputLabel": "E-mailadres",
     "subscribe": "Abonneren",
     "subscribing": "Bezig met abonneren…",
     "success": "Je staat op de lijst!",
-    "privacy": "Geen spam, nooit. U kunt zich op elk moment uitschrijven.",
-    "error": "Abonnement mislukt. Probeer het opnieuw.",
+    "privacy": "Geen spam, nooit. Je kunt je op elk moment uitschrijven.",
+    "error": "Aanmelding mislukt. Probeer het opnieuw.",
     "unavailable": "Aanmelden voor de nieuwsbrief is tijdelijk niet beschikbaar.",
     "confirmationSent": "Controleer je e-mail om je aanmelding te bevestigen.",
     "verificationFailed": "We konden niet bevestigen dat deze aanmelding van een persoon komt. Probeer het opnieuw of probeer een andere browser."
@@ -67,74 +67,81 @@
   },
   "problem": {
     "sectionLabel": "Probleem",
-    "title": "De sociale laag van het web heeft een eigenaar.",
+    "title": "Sociale media zijn van een paar bedrijven.",
     "supporting": "Op de meeste sociale netwerken beheert één bedrijf je account, draait het de servers en bepaalt het de regels.",
     "items": {
       "rented-identity": {
-        "title": "Je identiteit is gehuurd.",
-        "description": "Je account, je publiek en je community bestaan alleen omdat een bedrijfsdatabase het zegt. Niets van wat je daar hebt opgebouwd is van jou.",
+        "title": "Je account is niet van jou.",
+        "description": "Het bestaat omdat het in de database van een bedrijf staat. Hetzelfde geldt voor je volgers en je community.",
         "answer": "Cryptografisch eigendom"
       },
       "single-owner": {
-        "title": "Eén eigenaar is één foutpunt.",
-        "description": "Een bedrijf kan onder druk worden gezet, verkocht, gesloten of simpelweg van gedachten veranderen. Alles wat ervan afhangt, verandert mee.",
+        "title": "Eén bedrijf kan de stekker eruit trekken.",
+        "description": "Het kan onder druk worden gezet, verkocht of opgedoekt, of gewoon van gedachten veranderen.",
         "answer": "Zonder servers"
       },
       "one-rulebook": {
-        "title": "Eén regelboek beheerst iedereen.",
-        "description": "Een enkel regelset, privé geschreven en globaal toegepast, bepaalt wat miljarden mensen tegen elkaar kunnen zeggen.",
+        "title": "Voor iedereen gelden dezelfde regels.",
+        "description": "Een bedrijf schrijft ze achter gesloten deuren en legt ze daarna op aan miljarden mensen.",
         "answer": "Zonder wereldwijde bans"
       }
     },
     "answerLabel": "Bitsocials oplossing",
-    "carouselLabel": "De drie gevolgen van een privaat bezeten sociale laag",
+    "carouselLabel": "De drie gevolgen van een sociale laag in privébezit",
     "quote": "Wat heeft het voor zin om een bedrijf of product te creëren om de wereld beter te maken, als gecentraliseerde socialmedia-apps je gewoon kunnen verbannen en je daarna je klanten niet meer kunt bereiken?",
     "quoteAttribution": "— Esteban Abaroa, oprichter van Bitsocial"
   },
   "features": {
     "sectionLabel": "Kernfuncties",
-    "title": "Veel apps. Eén netwerk.",
-    "supporting": "Een voortdurend uitbreidend universum van social media-apps, die allemaal hetzelfde onderliggende gedecentraliseerde sociale netwerk gebruiken — er een dat geen bedrijf bezit, en niemand kan van je afnemen.",
+    "title": "Alle apps delen hetzelfde netwerk.",
+    "supporting": "Elke app ziet er anders uit en werkt op zijn eigen manier. Daaronder kunnen ze dezelfde communities delen, en het netwerk is van geen enkel bedrijf.",
     "items": {
       "open-source": {
-        "description": "Bitsocial is <strong>gratis en open source</strong> software: het protocol en de clients zijn openbaar, afsplitsbaar en staan ​​open voor bijdragen van buitenaf. <strong>Iedereen kan de code inspecteren</strong>, verbeteringen aandragen of een compatibele app bouwen zonder toestemming te vragen aan een bedrijf.",
-        "cta": "Broncode bekijken"
+        "description": "Bitsocial is <strong>gratis en open source</strong> software: het protocol en de clients zijn openbaar, vrij te forken en open voor bijdragen van buitenaf. <strong>Iedereen kan de code inspecteren</strong>, verbeteringen aandragen of een compatibele app bouwen zonder toestemming te vragen aan een bedrijf.",
+        "cta": "Broncode bekijken",
+        "summary": "Iedereen kan de code lezen, aanpassen of een compatibele app bouwen. Je hebt van niemand toestemming nodig."
       },
       "peer-to-peer": {
-        "description": "Bitsocial is <strong>noch gefedereerd noch on-chain</strong>. Elke gemeenschap is een peer-to-peer zwerm die <ipfs>IPFS</ipfs> gebruikt, <strong>dichter bij BitTorrent</strong> dan een gehoste website: gebruikers delen moeiteloos, knooppunten draaien op goedkope hardware, en elke gemeenschap is volledig onafhankelijk en soeverein. Een browsertabblad kan zich als peer bij de zwerm aansluiten, dus de web-app is geen client van iemand anders server.",
-        "cta": "Lees hoe p2p werkt"
+        "description": "Bitsocial is <strong>niet gefedereerd en niet on-chain</strong>. Elke community is een peer-to-peerzwerm die <ipfs>IPFS</ipfs> gebruikt, <strong>dichter bij BitTorrent</strong> dan bij een gehoste website: gebruikers delen moeiteloos, knooppunten draaien op goedkope hardware, en elke community is volledig onafhankelijk en soeverein. Een browsertabblad kan zich als peer bij de zwerm aansluiten, dus de webapp is geen client van de server van iemand anders.",
+        "cta": "Lees hoe p2p werkt",
+        "summary": "Het werkt meer zoals BitTorrent dan zoals een website. Apparaten van mensen maken direct verbinding en geven berichten aan elkaar door."
       },
       "social-apps": {
-        "description": "Iedereen kan een Bitsocial-app bouwen met zijn eigen interface, ontdekkingsmodel of standaardinstellingen. Apps concurreren op productkwaliteit in plaats van gebruikers op te sluiten in een privédatabase, omdat compatibele clients <strong>dezelfde communities, identiteiten en netwerken kunnen delen</strong>.",
-        "cta": "Apps verkennen"
+        "description": "Iedereen kan een Bitsocial-app bouwen met zijn eigen interface, ontdekkingsmodel of standaardinstellingen. Apps concurreren op productkwaliteit in plaats van gebruikers op te sluiten in een privédatabase, omdat compatibele clients <strong>dezelfde communities, dezelfde identiteiten en hetzelfde netwerk kunnen delen</strong>.",
+        "cta": "Apps verkennen",
+        "summary": "Iedereen kan een app bouwen met een eigen uiterlijk en eigen standaardinstellingen, en daarin dezelfde communities openen."
       },
       "no-servers": {
-        "description": "Bitsocial vereist niet dat elke community een datacenterbox huurt, een domein koopt of SSL beheert om online te blijven. Een communitynode kan vanuit huis op consumentenhardware draaien, en <strong>er is geen enkele door het bedrijf beheerde backend die het hele netwerk kan platleggen</strong>.",
-        "cta": "Netwerkstatus controleren"
+        "description": "Bitsocial vereist niet dat elke community een server in een datacenter huurt, een domein koopt of SSL beheert om online te blijven. Een communityknooppunt kan vanuit huis op consumentenhardware draaien, en <strong>er is geen enkele door één bedrijf beheerde backend die het hele netwerk kan platleggen</strong>.",
+        "cta": "Netwerkstatus controleren",
+        "offline": "Als het knooppunt van een community offline gaat, wordt de community niet verwijderd. Ze wordt <offline>alleen-lezen en kan weer tot leven worden gebracht</offline>: peers kunnen de nieuwste berichten nog een beperkte tijd blijven aanbieden, en de eigenaar kan de community terugbrengen.",
+        "summary": "Een community kan op een gewone computer thuis draaien. Er is geen bedrijfsserver die je uit de lucht kunt halen."
       },
       "no-global-bans": {
-        "description": "Moderatie bestaat nog steeds, maar het blijft lokaal. Community-eigenaren stellen regels op voor hun eigen ruimtes en apps kunnen kiezen wat ze indexeren of weergeven, maar <strong>er is geen superbeheerder op protocolniveau</strong> die een profiel kan wissen of een community van het netwerk zelf kan overnemen.",
-        "cta": "Moderatie-notities lezen"
+        "description": "Moderatie bestaat nog steeds, maar blijft lokaal. Community-eigenaren stellen regels op voor hun eigen ruimtes en apps kunnen kiezen wat ze indexeren of weergeven, maar <strong>er is geen superbeheerder op protocolniveau</strong> die een profiel kan wissen of een community op het netwerk zelf in beslag kan nemen.",
+        "cta": "Moderatie-notities lezen",
+        "summary": "Elke community bepaalt haar eigen regels. Niemand kan je van het hele netwerk wissen."
       },
       "cryptographic-property": {
-        "description": "Profielen en communities worden beheerd door privésleutels, niet door herroepbare platformaccounts. U kunt de hosting delegeren zonder het eigendom weg te geven, zodat <strong>uw identiteit en community zich meer gedragen als door een portemonnee beheerd eigendom</strong> dan als een gebruikersnaam die van een bedrijf wordt gehuurd.",
-        "cta": "Eigendomsnotities lezen"
+        "description": "Profielen en communities worden beheerd door privésleutels, niet door herroepbare platformaccounts. Je kunt de hosting delegeren zonder het eigendom weg te geven, zodat <strong>je identiteit en community zich meer gedragen als eigendom dat je met een wallet beheert</strong> dan als een gebruikersnaam die van een bedrijf wordt gehuurd.",
+        "cta": "Eigendomsnotities lezen",
+        "summary": "Jij hebt de privésleutels van je profiel en je community, dus geen enkel bedrijf kan ze terugpakken."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Gedecentraliseerd",
-    "headline": "Geen modewoord.",
-    "supporting": "Veel netwerken worden gedecentraliseerd genoemd, maar iemand in het midden kan een community nog steeds uitzetten. Dat is geen censuurbestendigheid.",
+    "headline": "“Voldoende gedecentraliseerd” is niet gedecentraliseerd.",
+    "supporting": "Op deze netwerken kan iemand in het midden een community nog steeds uitzetten. Dat is geen censuurbestendigheid. Op Bitsocial kan alleen de eigenaar dat, of een host die de eigenaar zelf kiest.",
     "approaches": {
       "federated": {
         "label": "Servers en relays",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Drie gekoppelde servers. Elke server heeft een schakelaar voor de eigen community’s."
       },
       "blockchain": {
         "label": "Op blockchain gebaseerd",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Vier gekoppelde knooppunten, elk met een schakelaar. Community’s zijn alleen via de knooppunten verbonden."
       },
       "bitsocial": {
@@ -183,11 +190,11 @@
     "docsLinksLabel": "Volledige vergelijkingen in de documentatie:"
   },
   "masterPlan": {
-    "title": "Een oproep aan bouwers.",
+    "title": "We hebben meer mensen nodig die meebouwen.",
     "logoAlt": "Logo",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "De eindstatus is niet één app. Het is een markt van klanten, knooppunten, diensten en gemeenschappen die platformeigendom kunnen vervangen door protocolconcurrentie.",
-    "epilogueFinal": "Sociale media vinden eindelijk hun evenwicht: een volledig gedecentraliseerd, peer-to-peer sociaal netwerk waarvan niemand de eigenaar is; Bitsocial.",
+    "epilogue": "Er hoeft niet één app te winnen. Allerlei apps, knooppunten en diensten kunnen door verschillende mensen worden beheerd, en je kunt bij elk ervan weg zonder je account te verliezen.",
+    "epilogueFinal": "Dat is het doel: een sociaal netwerk dat van niemand is.",
     "phases": {
       "phase1": {
         "phase": "Fase 1",
@@ -212,7 +219,7 @@
       },
       "phase4": {
         "phase": "Fase 4",
-        "title": "Schaal Bitsocial-economieën",
+        "title": "Bitsocial-economieën opschalen",
         "description": "<strong>Bitsocial Forge zou niet het enige succesvolle bedrijf op Bitsocial moeten zijn.</strong> Bedrijven, onafhankelijke teams, anonieme operators en community's zouden moeten concurreren om RPC's, hosting, feedalgoritmen, AI-moderatie, media en vindbaarheid te leveren. Elke dienst blijft vervangbaar, zodat aanbieders verdienen door nuttig te zijn en geen van hen het nieuwe platform wordt. Financiering zou dat pluralisme vooruit moeten helpen en het netwerk sneller, goedkoper, betrouwbaarder en moeilijker te veroveren moeten maken."
       },
       "phase5": {
@@ -227,13 +234,15 @@
       "trySeedit": "Probeer Seedit",
       "buildYourOwn": "Bouw je eigen"
     },
-    "subtitle": "Bitsocial is één netwerk, niet één app. Elke fase voegt er een nieuw soort app aan toe, zodat elke app begint met de gebruikers en community's die de eerdere apps hebben binnengebracht. Beheer je eigen onstuitbare community, bouw je eigen app of begin een bedrijf bovenop Bitsocial.",
-    "sectionLabel": "Masterplan",
-    "tide": "Met iedereen die meebouwt, stijgt het water."
+    "subtitle": "Elke fase voegt een nieuw soort app toe, die begint met de gebruikers en communities die de eerdere apps hebben binnengebracht. Je kunt een community beheren, een app bouwen of er een bedrijf op beginnen.",
+    "sectionLabel": "Masterplan"
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} is nog in aanbouw. Je bent doorgestuurd naar de startpagina.",
-    "dismissDevOnlyRouteNotice": "Melding sluiten"
+    "dismissDevOnlyRouteNotice": "Melding sluiten",
+    "readMore": "Lees meer",
+    "previous": "Vorige",
+    "next": "Volgende"
   },
   "apps": {
     "allProjects": "Alle projecten",
@@ -765,70 +774,63 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Toekomstbestendig.",
-    "supporting": "Elke node voert zijn eigen <antiSpamChallenge>anti-spam-uitdaging</antiSpamChallenge> uit, zuiver peer-to-peer uitgewisseld met de gebruiker. Wanneer spam zich ontwikkelt, passen nodes zich aan zonder het protocol te wijzigen.",
+    "title": "Elke community heeft haar eigen spamcheck.",
+    "supporting": "Voordat een bericht wordt geplaatst, kan het knooppunt van de community elke <antiSpamChallenge>test</antiSpamChallenge> vragen die het wil. Als spammers zich aanpassen, kan het overstappen op een andere.",
     "diagram": {
       "user": "Gebruiker",
       "userHint": "plaatst een bericht",
       "node": "Bitsocial-knooppunt",
       "nodeHint": "voert de uitdaging uit",
       "module": "Uitdagingsmodule",
-      "moduleHint": "elke door code ondersteunde test",
+      "moduleHint": "elke test op basis van code",
       "request": "Verzoek",
       "challenge": "Verificatie"
     },
-    "optionsLabel": "Voeg elke uitdaging in",
+    "optionsLabel": "Sluit elke uitdaging aan",
     "options": {
       "code": "willekeurige code",
       "service": "AI-aangedreven moderatie",
       "proof": "SMS OTP",
       "next": "wat nog komt"
     },
-    "quote": "De enige innovatie van Bitsocial is het oplossen van spam en DDoS-aanvallen met behulp van willekeurige uitdagingen zoals captchas over p2p.",
+    "quote": "De enige innovatie van Bitsocial is het oplossen van spam en DDoS-aanvallen met behulp van willekeurige uitdagingen zoals captcha's over p2p.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial-oprichter"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Alleen-tekstprotocol",
-    "title": "Vrijheid heeft moderatie.",
-    "supporting": "Het protocol vervoert alleen tekst en het is geen verborgen netwerk. Er is geen globale beheerder en geen server die in beslag genomen kan worden, dus niemand kan je van het hele netwerk verbannen. Moderatie komt gewoon dichter bij jou te liggen.",
-    "carouselLabel": "Veelvoorkomende zorgen, beantwoord",
+    "title": "Communities en apps doen de moderatie.",
+    "supporting": "Niemand beheert het hele netwerk, dus er staat geen beheerder boven. Moderatie gebeurt dichter bij jou.",
     "communities": {
-      "myth": "Geen verbanningen betekent dat het een vrijbrief is.",
-      "reality": "Communities modereren.",
-      "rules": "Elke community stelt eigen regels op en handhaaft die, met eigen anti-spam.",
-      "noGlobalAdmin": "Er is alleen geen enkele beheerder boven het netwerk die je overal kan verbannen."
+      "title": "Communities bepalen de regels.",
+      "description": "Elke community heeft eigen regels en een eigen spamcheck. Geen enkele kan je overal verbannen."
     },
     "apps": {
-      "myth": "Open clients betekenen geen verantwoording.",
-      "reality": "Apps modereren ook.",
-      "blacklist": "Clientontwikkelaars kunnen bekende gevaarlijke communities verbergen.",
-      "reputation": "Ontwikkelaars kunnen optionele reputatie- en scorediensten draaien om de veiligheid te vergroten."
+      "title": "Apps kiezen wat ze laten zien.",
+      "description": "App-ontwikkelaars kunnen communities verbergen waarvan ze weten dat ze gevaarlijk zijn, of reputatiescores aanbieden die je zelf kunt aanzetten."
     },
     "media": {
-      "myth": "Mensen zullen illegale content verspreiden.",
-      "reality": "Geen verborgen netwerk.",
-      "notPrivate": "Peer-to-peer is niet volledig anoniem: net als bij BitTorrent kan je IP zichtbaar zijn voor peers.",
-      "textOnly": "Alleen-tekstprotocol: afbeeldingen en video's worden ingesloten vanaf externe websites."
+      "title": "Het netwerk vervoert alleen tekst.",
+      "description": "Afbeeldingen en video's worden ingesloten vanaf andere websites. Het is ook geen verborgen netwerk: net als bij BitTorrent kunnen peers je IP-adres zien."
     },
     "quote": "Niemand kan een community dwingen om je te censureren, en niemand kan haar dwingen om dat niet te doen. Als een community slechte moderators heeft, kun je een andere gebruiken.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial-oprichter"
   },
   "adoptionThesis": {
     "sectionLabel": "Adoptiethese",
-    "title": "Bezitten is beter dan huren.",
-    "supporting": "Het kan niet worden gecensureerd, het valt nooit uit en je houdt alles wat je verdient. Hier is wie er opduikt — en waarom.",
+    "title": "Niemand kan het je afpakken.",
+    "supporting": "Je kunt niet van het netwerk worden gegooid, en wat je er verdient is van jou. Iedereen zal zijn eigen reden hebben om te komen.",
     "diagramLabel": "Adoptiecurve die laat zien waarom elke gebruikersgroep Bitsocial omarmt.",
     "curve": {
       "chasm": "de kloof",
-      "caption": "Monetisatie is wat Bitsocial over de kloof heen helpt, de kloof waar de meeste netwerken ten onder gaan."
+      "caption": "In die kloof gaan de meeste netwerken ten onder. Wij denken dat Bitsocial de overkant haalt doordat mensen er geld mee kunnen verdienen."
     },
     "pillars": {
       "adminless": {
-        "label": "Niemand kan je van het platform afzetten",
+        "label": "Niemand kan je overal verbannen",
         "description": "Geen enkele protocol-superadmin kan een profiel wissen of een community overnemen."
       },
       "serverless": {
-        "label": "Het valt nooit uit",
+        "label": "Geen enkel bedrijf kan het uitzetten",
         "description": "Geen enkele backend van een bedrijf of gehoste instantie kan het hele netwerk platleggen."
       },
       "economics": {
@@ -863,17 +865,19 @@
     "cards": {
       "node": {
         "description": "De pagina start een <helia>Helia</helia>-knooppunt op en spreekt hetzelfde protocol als desktop- en CLI-knooppunten, bereikt peers via hetzelfde soort versleutelde verbinding dat elke website gebruikt. Publiceren vanuit een browser werd betrouwbaar in <gossipsub>2026</gossipsub>, zodra de laatste upstream-fix was geïmplementeerd.",
-        "title": "Het tabblad voert een knooppunt uit"
+        "title": "Het tabblad voert een knooppunt uit",
+        "summary": "De pagina maakt zelf verbinding met de knooppunten van anderen, via hetzelfde protocol als een desktopknooppunt."
       },
       "unstoppable": {
         "description": "De pagina is slechts een client: elke kopie ervan, op elk domein of als desktoptoepassing, bereikt hetzelfde netwerk. <strong>Je identiteit en je gemeenschap zijn sleutels die jij bezit</strong>, geen rijen in een bedrijfsdatabase, dus er is geen account te verliezen en geen server in te nemen.",
-        "title": "Niets om uit te schakelen"
+        "title": "Niets om uit te schakelen",
+        "summary": "De pagina is alleen een ingang. Elke kopie ervan, op welk adres dan ook, komt uit bij hetzelfde netwerk."
       }
     },
     "docsCta": "Hoe P2P in de browser werkt",
     "sectionLabel": "Browser P2P",
-    "supporting": "Open een Bitsocial-webapp in een gewoon tabblad en hij sluit zichzelf aan op het netwerk: hij haalt berichten op bij andere peers en publiceert die van jou. Dat is het moeilijke deel — en de reden dat elk ander gedecentraliseerd sociaal netwerk nog altijd een server in het midden houdt.",
-    "title": "De browser is de doorbraak."
+    "supporting": "Een Bitsocial-app in een gewoon browsertabblad sluit zichzelf aan op het netwerk. Hij haalt berichten rechtstreeks bij andere mensen op en publiceert die van jou, zonder server ertussen.",
+    "title": "Browsers waren er pas in 2026 klaar voor."
   },
   "faq": {
     "sectionLabel": "FAQ",
@@ -911,6 +915,12 @@
       },
       "mailing-list": {
         "question": "Hoe blijf ik op de hoogte?"
+      },
+      "live-apps": {
+        "question": "Kan ik het nu al gebruiken?"
+      },
+      "economics": {
+        "question": "Hoe wordt er geld mee verdiend? Is er een token?"
       }
     },
     "ask": {
@@ -938,6 +948,41 @@
     "privacy": {
       "title": "Bitsocial | Privacy",
       "description": "Hoe bitsocial.net omgaat met nieuwsbriefaanmeldingen, privacyvriendelijke analytics, taalvoorkeuren en diensten van derden op de website, in de documentatie en de statistieken."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Live apps",
+    "title": "Deze kun je nu meteen openen.",
+    "supporting": "Bitsocial is een netwerk van veel apps, niet één app om te downloaden. Deze draaien in je browser, en de experimentele zijn gemarkeerd.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "Er komt een app die Bitsocial heet.",
+      "description": "Het wordt ons alternatief voor Twitter/X, op hetzelfde netwerk als de apps hierboven. We willen de app voor eind 2027 uitbrengen."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Economie",
+    "title": "Niemand laat je betalen om het netwerk te gebruiken.",
+    "supporting": "Bedrijven kunnen er diensten bovenop verkopen. Je kunt altijd overstappen naar een andere dienst of er zelf een draaien.",
+    "cards": {
+      "network": {
+        "title": "Het netwerk is gratis.",
+        "description": "Bitsocial is open-sourcesoftware. Het protocol rekent niets voor posten, lezen of het beheren van een community, en je hebt er geen token voor nodig.",
+        "summary": "Het netwerk vraagt niets om te posten, te lezen of een community te beheren."
+      },
+      "services": {
+        "title": "Diensten concurreren.",
+        "description": "Hosting, feeds en moderatie kunnen allemaal betaalde diensten zijn. <forge>Bitsocial Forge</forge> is een bedrijf dat er een aantal bouwt. Het is geen eigenaar van het netwerk, en <strong>iedereen kan ermee concurreren</strong>.",
+        "summary": "Hosting, feeds en moderatie kunnen betaalde diensten zijn, en iedereen kan ze aanbieden."
+      },
+      "token": {
+        "title": "De token is optioneel.",
+        "description": "<bso>BSO</bso> is in 2022 gratis weggegeven, zonder voorverkoop en zonder toewijzing aan het team. <strong>Je hebt de token nooit nodig om Bitsocial te gebruiken.</strong> Je zou er transacties mee betalen op <chain>Bitsocial Chain</chain>, dat nog steeds een voorstel is.",
+        "summary": "Je hebt BSO nooit nodig om Bitsocial te gebruiken. Het is in 2022 gratis weggegeven, zonder voorverkoop."
+      }
     }
   }
 }

@@ -1,13 +1,13 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial adalah jaringan sumber terbuka</openSource> <p2p>peer-to-peer</p2p> <socialApps>untuk aplikasi sosial</socialApps>, <noServers>tanpa server terpusat</noServers>, <noBans>tanpa larangan global dari satu pihak</noBans>, <crypto>di mana pengguna dan komunitas adalah properti kriptografis.</crypto>",
+    "tagline": "<openSource>Bitsocial adalah jaringan sumber terbuka</openSource> <p2p>peer-to-peer</p2p> <socialApps>untuk aplikasi sosial</socialApps>, <noServers>tanpa server terpusat</noServers>, <noBans>tanpa pemblokiran global dari satu pihak</noBans>, <crypto>di mana pengguna dan komunitas adalah properti kriptografis.</crypto>",
     "exploreApps": "Jelajahi Aplikasi",
     "taglineSegments": {
       "openSource": "Bitsocial adalah jaringan sumber terbuka",
       "p2p": "peer-to-peer",
       "socialApps": "untuk aplikasi sosial",
       "noServers": "tanpa server terpusat",
-      "noBans": "tanpa larangan global dari satu pihak",
+      "noBans": "tanpa pemblokiran global dari satu pihak",
       "crypto": "di mana pengguna dan komunitas adalah properti kriptografis."
     },
     "namesCta": "Nama .bso kini tersedia untuk dibeli",
@@ -47,13 +47,13 @@
     "explore": "Jelajahi"
   },
   "mailingList": {
-    "title": "Tetap ikuti perkembangan",
-    "description": "Dapatkan pemberitahuan tentang pencapaian protokol, aplikasi Bitsocial baru, dan pembaruan ekosistem. Jarang, tapi bermakna.",
+    "title": "Dapatkan kabar lewat email",
+    "description": "Kami menulis saat ada aplikasi baru atau saat protokol mencapai tonggak penting, dan tidak sering.",
     "placeholder": "you@example.com",
     "inputLabel": "Alamat email",
     "subscribe": "Berlangganan",
     "subscribing": "Sedang berlangganan…",
-    "success": "Kamu sudah masuk daftar!",
+    "success": "Anda sudah masuk daftar!",
     "privacy": "Tak ada spam, selamanya. Berhenti berlangganan kapan saja.",
     "error": "Langganan gagal. Silakan coba lagi.",
     "unavailable": "Pendaftaran newsletter sementara tidak tersedia.",
@@ -67,74 +67,81 @@
   },
   "problem": {
     "sectionLabel": "Masalah",
-    "title": "Lapisan sosial web memiliki pemilik.",
-    "supporting": "Di sebagian besar jejaring sosial, satu perusahaan mengendalikan akunmu, mengelola server, dan menetapkan aturan.",
+    "title": "Media sosial dimiliki segelintir perusahaan.",
+    "supporting": "Di sebagian besar jejaring sosial, satu perusahaan mengendalikan akun Anda, mengelola server, dan menetapkan aturan.",
     "items": {
       "rented-identity": {
-        "title": "Identitasmu disewa.",
-        "description": "Akun Anda, audiens Anda, dan komunitas Anda ada hanya karena database perusahaan mengatakannya. Tidak ada yang Anda bangun di sana yang milik Anda.",
+        "title": "Akun Anda bukan milik Anda.",
+        "description": "Akun itu ada karena database sebuah perusahaan bilang begitu. Pengikut dan komunitas Anda juga sama.",
         "answer": "Properti kriptografis"
       },
       "single-owner": {
-        "title": "Satu pemilik adalah satu titik kegagalan.",
-        "description": "Sebuah perusahaan dapat mendapat tekanan, dijual, ditutup, atau sekadar mengubah pikirannya. Segala yang bergantung padanya berubah bersama dengannya.",
+        "title": "Satu perusahaan bisa mematikan semuanya.",
+        "description": "Perusahaan itu bisa ditekan, dijual atau ditutup, atau sekadar berubah pikiran.",
         "answer": "Tanpa server"
       },
       "one-rulebook": {
-        "title": "Satu peraturan menguasai semua orang.",
-        "description": "Satu set aturan tunggal, ditulis secara pribadi dan diterapkan secara global, menentukan apa yang dapat dikatakan miliaran orang satu sama lain.",
-        "answer": "Tanpa larangan global"
+        "title": "Semua orang mendapat aturan yang sama.",
+        "description": "Sebuah perusahaan menulisnya secara tertutup, lalu menerapkannya pada miliaran orang.",
+        "answer": "Tanpa pemblokiran global"
       }
     },
     "answerLabel": "Solusi Bitsocial",
-    "carouselLabel": "Tiga konsekuensi dari lapisan sosial yang dimiliki secara pribadi",
-    "quote": "Apa gunanya membangun perusahaan atau produk untuk membuat dunia lebih baik, kalau aplikasi media sosial terpusat bisa begitu saja memblokirmu, lalu kamu tidak bisa lagi menjangkau pelangganmu?",
+    "carouselLabel": "Tiga konsekuensi dari lapisan sosial yang dimiliki pihak swasta",
+    "quote": "Apa gunanya membangun perusahaan atau produk untuk membuat dunia lebih baik, kalau aplikasi media sosial terpusat bisa begitu saja memblokir Anda, lalu Anda tidak bisa lagi menjangkau pelanggan Anda?",
     "quoteAttribution": "— Esteban Abaroa, pendiri Bitsocial"
   },
   "features": {
     "sectionLabel": "Fitur Inti",
-    "title": "Banyak aplikasi. Satu jaringan.",
-    "supporting": "Sebuah alam semesta aplikasi media sosial yang terus berkembang, semua menggunakan jaringan sosial terdesentralisasi yang sama — satu yang tidak dimiliki oleh perusahaan mana pun, dan tidak ada yang bisa mengambilnya dari Anda.",
+    "title": "Semua aplikasi berbagi jaringan yang sama.",
+    "supporting": "Setiap aplikasi punya tampilan dan cara kerjanya sendiri. Di baliknya, semuanya bisa berbagi komunitas yang sama, dan tidak ada perusahaan yang memiliki jaringannya.",
     "items": {
       "open-source": {
         "description": "Bitsocial adalah perangkat lunak <strong>gratis dan sumber terbuka</strong>: protokol dan kliennya bersifat publik, dapat di-fork, dan terbuka terhadap kontribusi dari luar. <strong>Siapa pun dapat memeriksa kode</strong>, mengirimkan penyempurnaan, atau membuat aplikasi yang kompatibel tanpa meminta izin dari perusahaan.",
-        "cta": "Jelajahi kode sumber"
+        "cta": "Jelajahi kode sumber",
+        "summary": "Siapa pun bisa membaca kodenya, mengubahnya, atau membuat aplikasi yang kompatibel. Anda tidak perlu minta izin kepada siapa pun."
       },
       "peer-to-peer": {
-        "description": "Bitsocial bukan <strong>federated maupun on-chain</strong>. Setiap komunitas adalah swarm peer-to-peer yang menggunakan <ipfs>IPFS</ipfs>, <strong>lebih dekat ke BitTorrent</strong> daripada situs web yang dihosting: pengguna berbagi dengan mudah, node berjalan pada hardware murah, dan setiap komunitas sepenuhnya independen dan berdaulat. Tab browser dapat bergabung dengan swarm sebagai peer, jadi aplikasi web bukan klien server orang lain.",
-        "cta": "Pelajari cara kerja p2p"
+        "description": "Bitsocial <strong>tidak terfederasi dan tidak on-chain</strong>. Setiap komunitas adalah swarm peer-to-peer yang menggunakan <ipfs>IPFS</ipfs>, <strong>lebih dekat ke BitTorrent</strong> daripada situs web yang dihosting: pengguna berbagi dengan mudah, node berjalan pada perangkat keras murah, dan setiap komunitas sepenuhnya independen dan berdaulat. Tab browser dapat bergabung dengan swarm sebagai peer, jadi aplikasi web bukan klien server orang lain.",
+        "cta": "Pelajari cara kerja p2p",
+        "summary": "Cara kerjanya lebih mirip BitTorrent daripada situs web. Perangkat orang-orang terhubung langsung dan saling meneruskan kiriman."
       },
       "social-apps": {
-        "description": "Siapa pun dapat membuat aplikasi Bitsocial dengan antarmuka, model penemuan, atau defaultnya sendiri. Aplikasi bersaing dalam hal kualitas produk dibandingkan mengunci pengguna ke database pribadi, karena klien yang kompatibel dapat <strong>berbagi komunitas, identitas, dan jaringan yang sama</strong>.",
-        "cta": "Jelajahi aplikasi"
+        "description": "Siapa pun dapat membuat aplikasi Bitsocial dengan antarmuka, model penemuan, atau pengaturan default sendiri. Aplikasi bersaing dalam hal kualitas produk alih-alih mengunci pengguna di database privat, karena klien yang kompatibel dapat <strong>berbagi komunitas, identitas, dan jaringan yang sama</strong>.",
+        "cta": "Jelajahi aplikasi",
+        "summary": "Siapa pun bisa membuat aplikasi dengan tampilan dan pengaturan default sendiri, lalu membuka komunitas yang sama di dalamnya."
       },
       "no-servers": {
-        "description": "Bitsocial tidak mengharuskan setiap komunitas untuk menyewa kotak pusat data, membeli domain, atau mengelola SSL hanya untuk tetap online. Node komunitas dapat dijalankan dari rumah pada perangkat keras konsumen, dan <strong>tidak ada satu pun backend yang dikelola perusahaan yang dapat mematikan seluruh jaringan</strong>.",
-        "cta": "Periksa status jaringan"
+        "description": "Bitsocial tidak mengharuskan setiap komunitas untuk menyewa server di pusat data, membeli domain, atau mengelola SSL hanya untuk tetap online. Node komunitas dapat dijalankan dari rumah pada perangkat keras konsumen, dan <strong>tidak ada satu pun backend yang dikelola perusahaan yang dapat mematikan seluruh jaringan</strong>.",
+        "cta": "Periksa status jaringan",
+        "offline": "Jika node sebuah komunitas offline, komunitasnya tidak terhapus. Komunitas itu menjadi <offline>hanya bisa dibaca dan dapat dihidupkan kembali</offline>: peer dapat terus menyajikan postingan terbarunya untuk waktu terbatas, dan pemiliknya dapat mengaktifkannya lagi.",
+        "summary": "Sebuah komunitas bisa berjalan dari komputer rumahan biasa. Tidak ada server perusahaan yang bisa dimatikan."
       },
       "no-global-bans": {
         "description": "Moderasi masih ada, namun tetap bersifat lokal. Pemilik komunitas menetapkan aturan untuk ruang mereka sendiri dan aplikasi dapat memilih apa yang mereka indeks atau tampilkan, namun <strong>tidak ada admin super tingkat protokol</strong> yang dapat menghapus profil atau mengambil komunitas dari jaringan itu sendiri.",
-        "cta": "Baca catatan moderasi"
+        "cta": "Baca catatan moderasi",
+        "summary": "Setiap komunitas menetapkan aturannya sendiri. Tidak ada yang bisa menghapus Anda dari seluruh jaringan."
       },
       "cryptographic-property": {
-        "description": "Profil dan komunitas dikendalikan oleh kunci pribadi, bukan oleh akun platform yang dapat dibatalkan. Anda dapat mendelegasikan hosting tanpa memberikan kepemilikan, sehingga <strong>identitas dan komunitas Anda lebih berperilaku seperti properti yang dikontrol dompet</strong> dibandingkan nama pengguna yang disewa dari perusahaan.",
-        "cta": "Baca catatan kepemilikan"
+        "description": "Profil dan komunitas dikendalikan oleh kunci pribadi, bukan oleh akun platform yang dapat dicabut. Anda dapat mendelegasikan hosting tanpa memberikan kepemilikan, sehingga <strong>identitas dan komunitas Anda berperilaku lebih seperti properti yang dikontrol dompet</strong> daripada nama pengguna yang disewa dari perusahaan.",
+        "cta": "Baca catatan kepemilikan",
+        "summary": "Anda memegang kunci pribadi untuk profil dan komunitas Anda, jadi tidak ada perusahaan yang bisa mengambilnya kembali."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Terdesentralisasi",
-    "headline": "Bukan sekadar istilah tren.",
-    "supporting": "Banyak jaringan disebut terdesentralisasi, tetapi pihak di tengah masih bisa mematikan sebuah komunitas. Itu bukan ketahanan terhadap sensor.",
+    "headline": "“Cukup terdesentralisasi” itu bukan terdesentralisasi.",
+    "supporting": "Di jaringan-jaringan ini, pihak di tengah masih bisa mematikan sebuah komunitas. Itu bukan ketahanan terhadap sensor. Di Bitsocial, hanya pemiliknya yang bisa, atau host yang ia pilih.",
     "approaches": {
       "federated": {
         "label": "Server dan relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Tiga server yang saling terhubung. Masing-masing punya saklar untuk komunitasnya sendiri."
       },
       "blockchain": {
         "label": "Berbasis blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Empat node yang saling terhubung, masing-masing punya saklar. Komunitas hanya terhubung melalui node-node itu."
       },
       "bitsocial": {
@@ -183,16 +190,16 @@
     "docsLinksLabel": "Perbandingan lengkap di dokumentasi:"
   },
   "masterPlan": {
-    "title": "Panggilan untuk para pembangun.",
-    "logoAlt": "logo",
+    "title": "Kami butuh lebih banyak orang untuk membangun ini.",
+    "logoAlt": "Logo",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "Status akhir bukanlah satu aplikasi. Ini adalah pasar klien, node, layanan, dan komunitas yang dapat menggantikan kepemilikan platform dengan kompetisi protokol.",
-    "epilogueFinal": "Media sosial akhirnya menemukan keseimbangannya: jaringan sosial peer-to-peer yang sepenuhnya terdesentralisasi dan tidak dimiliki oleh siapa pun; Bitsocial.",
+    "epilogue": "Tidak harus ada satu aplikasi yang menang. Banyak aplikasi, node, dan layanan bisa dijalankan oleh orang yang berbeda, dan Anda bisa meninggalkan yang mana pun tanpa kehilangan akun.",
+    "epilogueFinal": "Itulah tujuannya: jaringan sosial yang tidak dimiliki siapa pun.",
     "phases": {
       "phase1": {
         "phase": "Fase 1",
         "status": "Sedang berlangsung",
-        "title": "Desentralisasi papan gambar dan forum",
+        "title": "Desentralisasi imageboard dan forum",
         "description": "<strong>Imageboard dan forum adalah media sosial yang paling sederhana untuk didesentralisasi</strong>: hanya ada beberapa komunitas default dan tidak ada grafik pengikut. 5chan dan Seedit kini berjalan di web, Android, dan desktop, tanpa server perusahaan dan tanpa admin global. Keduanya membawa pengguna dan komunitas pertama ke jaringan.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> sedang membangun <rpcLink>Forge RPC</rpcLink>, hosting non-kustodial pertama untuk aplikasi Bitsocial: node yang selalu aktif untuk setiap pengguna dan komunitas, dengan kunci tetap berada di tangan pemiliknya. <strong>Siapa pun akan dapat membuat dan menjalankan komunitas yang tak terhentikan dari ponsel</strong>, dan siapa pun tetap dapat menghosting sendiri atau menjalankan RPC pesaing.",
         "directoriesDescription": "Kedua aplikasi dilengkapi <strong>direktori</strong>: nama topik adalah slot yang diperebutkan oleh komunitas, bukan sesuatu yang disimpan selamanya oleh orang pertama yang mengklaimnya. Komunitas dengan peringkat pertama memegang nama itu, dan kehilangan nama tidak menghapus apa pun. Pemungutan suara peer-to-peer untuk slot tersebut sudah berjalan di testnet."
@@ -212,7 +219,7 @@
       },
       "phase4": {
         "phase": "Fase 4",
-        "title": "Skala perekonomian Bitsocial",
+        "title": "Tingkatkan skala ekonomi Bitsocial",
         "description": "<strong>Bitsocial Forge tidak semestinya menjadi satu-satunya bisnis yang sukses di Bitsocial.</strong> Perusahaan, tim independen, operator anonim, dan komunitas semestinya bersaing menjalankan RPC, hosting, algoritma feed, moderasi AI, media, dan penemuan. Setiap layanan tetap dapat diganti, sehingga penyedia memperoleh pendapatan dengan menjadi berguna dan tidak satu pun dari mereka menjadi platform baru. Pendanaan semestinya mendorong pluralisme itu maju, membuat jaringan lebih cepat, lebih murah, lebih andal, dan lebih sulit dikuasai."
       },
       "phase5": {
@@ -227,13 +234,15 @@
       "trySeedit": "Coba Seedit",
       "buildYourOwn": "Bangun milik Anda sendiri"
     },
-    "subtitle": "Bitsocial adalah satu jaringan, bukan satu aplikasi. Setiap fase menambahkan jenis aplikasi baru ke dalamnya, sehingga setiap aplikasi dimulai dengan pengguna dan komunitas yang dibawa oleh aplikasi-aplikasi sebelumnya. Jalankan komunitas Anda sendiri yang tak terhentikan, bangun aplikasi Anda sendiri, atau mulai bisnis di atas Bitsocial.",
-    "sectionLabel": "Rencana Induk",
-    "tide": "Setiap kali ada yang ikut membangun, air pasang makin tinggi."
+    "subtitle": "Setiap fase menambahkan jenis aplikasi baru, yang dimulai dengan pengguna dan komunitas dari aplikasi sebelumnya. Anda bisa menjalankan komunitas, membuat aplikasi, atau memulai bisnis di atasnya.",
+    "sectionLabel": "Rencana Induk"
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} masih dalam pengembangan. Anda telah dialihkan ke halaman utama.",
-    "dismissDevOnlyRouteNotice": "Tutup pemberitahuan"
+    "dismissDevOnlyRouteNotice": "Tutup pemberitahuan",
+    "readMore": "Baca selengkapnya",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya"
   },
   "apps": {
     "allProjects": "Semua proyek",
@@ -756,70 +765,63 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Tahan masa depan.",
-    "supporting": "Setiap node menjalankan <antiSpamChallenge>tantangan anti-spam</antiSpamChallenge> miliknya sendiri, ditukar murni peer-to-peer dengan pengguna. Ketika spam berkembang, node beradaptasi tanpa mengubah protokol.",
+    "title": "Setiap komunitas punya tes spam sendiri.",
+    "supporting": "Sebelum sebuah kiriman lolos, node komunitas bisa meminta <antiSpamChallenge>tes</antiSpamChallenge> apa pun yang diinginkannya. Saat pelaku spam menyesuaikan diri, tesnya bisa diganti.",
     "diagram": {
       "user": "Pengguna",
-      "userHint": "menerbitkan sebuah posting",
+      "userHint": "menerbitkan postingan",
       "node": "Node Bitsocial",
       "nodeHint": "menjalankan tantangan",
       "module": "Modul tantangan",
-      "moduleHint": "segala tes yang didukung kode",
+      "moduleHint": "tes apa pun yang berbasis kode",
       "request": "Permintaan",
       "challenge": "Tantangan"
     },
-    "optionsLabel": "Colokkan tantangan apa saja",
+    "optionsLabel": "Pasang tantangan apa saja",
     "options": {
       "code": "kode apa pun",
       "service": "Moderasi bertenaga AI",
       "proof": "SMS OTP",
-      "next": "apa yang akan datang"
+      "next": "apa pun yang akan datang"
     },
-    "quote": "Satu-satunya inovasi Bitsocial adalah menyelesaikan spam dan serangan DDoS menggunakan tantangan arbitrer seperti captchas melalui p2p.",
+    "quote": "Satu-satunya inovasi Bitsocial adalah mengatasi spam dan serangan DDoS menggunakan tantangan apa pun, seperti captcha, melalui p2p.",
     "quoteAttribution": "— Esteban Abaroa, pendiri Bitsocial"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Protokol Teks Saja",
-    "title": "Kebebasan tetap ada moderasinya.",
-    "supporting": "Protokol ini hanya membawa teks, dan bukan jaringan tersembunyi. Tidak ada admin global dan tidak ada server yang bisa disita, jadi tidak ada yang bisa memblokir Anda dari seluruh jaringan. Moderasi hanya bergeser lebih dekat kepada Anda.",
-    "carouselLabel": "Kekhawatiran umum, terjawab",
+    "title": "Komunitas dan aplikasi yang memoderasi.",
+    "supporting": "Tidak ada yang menjalankan seluruh jaringan, jadi tidak ada admin di atasnya. Moderasi terjadi lebih dekat dengan Anda.",
     "communities": {
-      "myth": "Tanpa pemblokiran, semua jadi bebas tanpa aturan.",
-      "reality": "Komunitas melakukan moderasi.",
-      "rules": "Setiap komunitas menetapkan dan menegakkan aturannya sendiri, dengan anti-spamnya sendiri.",
-      "noGlobalAdmin": "Hanya saja tidak ada satu admin di atas jaringan yang bisa memblokir Anda di mana-mana."
+      "title": "Komunitas menetapkan aturan.",
+      "description": "Masing-masing punya aturan dan tes spam sendiri. Tidak satu pun bisa memblokir Anda di semua tempat."
     },
     "apps": {
-      "myth": "Klien terbuka berarti tidak ada pertanggungjawaban.",
-      "reality": "Aplikasi juga melakukan moderasi.",
-      "blacklist": "Pengembang klien dapat menyembunyikan komunitas yang diketahui berbahaya.",
-      "reputation": "Pengembang dapat menjalankan layanan reputasi dan penilaian yang bersifat sukarela untuk meningkatkan keamanan."
+      "title": "Aplikasi memilih apa yang ditampilkan.",
+      "description": "Pengembang aplikasi bisa menyembunyikan komunitas yang mereka tahu berbahaya, atau menawarkan skor reputasi yang bisa Anda aktifkan."
     },
     "media": {
-      "myth": "Orang-orang akan menyebarkan konten ilegal.",
-      "reality": "Bukan jaringan tersembunyi.",
-      "notPrivate": "Peer-to-peer tidak sepenuhnya anonim: seperti BitTorrent, IP Anda bisa terlihat oleh peer lain.",
-      "textOnly": "Protokol teks saja: gambar dan video disematkan dari situs web eksternal."
+      "title": "Jaringan ini hanya membawa teks.",
+      "description": "Gambar dan video disematkan dari situs web lain. Ini juga bukan jaringan tersembunyi: seperti di BitTorrent, peer lain bisa melihat alamat IP Anda."
     },
     "quote": "Tidak ada yang bisa memaksa sebuah komunitas untuk menyensor Anda, dan tidak ada pula yang bisa memaksanya untuk tidak melakukannya. Jika sebuah komunitas memiliki moderator yang buruk, Anda bisa menggunakan komunitas lain.",
     "quoteAttribution": "— Esteban Abaroa, pendiri Bitsocial"
   },
   "adoptionThesis": {
     "sectionLabel": "Tesis adopsi",
-    "title": "Memiliki lebih baik daripada menyewa.",
-    "supporting": "Ini tidak bisa disensor, tidak pernah down, dan kamu menyimpan semua yang kamu hasilkan. Inilah yang muncul — dan alasannya.",
+    "title": "Tidak ada yang bisa merebutnya dari Anda.",
+    "supporting": "Anda tidak bisa dikeluarkan dari jaringan, dan penghasilan Anda di sana tetap milik Anda. Setiap orang akan datang dengan alasan yang berbeda.",
     "diagramLabel": "Kurva adopsi yang menunjukkan mengapa setiap kelompok pengguna mengadopsi Bitsocial.",
     "curve": {
       "chasm": "jurang",
-      "caption": "Monetisasi adalah yang membawa Bitsocial menyeberangi jurang, celah tempat sebagian besar jaringan mati."
+      "caption": "Kebanyakan jaringan mati di jurang itu. Menurut kami, Bitsocial bisa menyeberanginya karena orang bisa mendapat uang di sana."
     },
     "pillars": {
       "adminless": {
-        "label": "Tidak ada yang bisa mengusirmu dari platform",
+        "label": "Tidak ada yang bisa memblokir Anda di semua tempat",
         "description": "Tidak ada superadmin protokol yang bisa menghapus profil atau merebut sebuah komunitas."
       },
       "serverless": {
-        "label": "Tidak pernah down",
+        "label": "Tidak ada perusahaan yang bisa menutupnya",
         "description": "Tidak ada backend perusahaan atau instans yang di-host yang bisa menjatuhkan seluruh jaringan."
       },
       "economics": {
@@ -854,17 +856,19 @@
     "cards": {
       "node": {
         "description": "Halaman mem-boot node <helia>Helia</helia> dan berbicara protokol yang sama seperti node desktop dan CLI, mencapai peer melalui jenis koneksi terenkripsi yang sama yang digunakan situs web mana pun. Penerbitan dari browser menjadi andal di <gossipsub>2026</gossipsub>, setelah perbaikan upstream terakhir mendarat.",
-        "title": "Tab menjalankan sebuah node"
+        "title": "Tab menjalankan sebuah node",
+        "summary": "Halamannya terhubung sendiri ke node orang lain, dengan protokol yang sama seperti node desktop."
       },
       "unstoppable": {
         "description": "Halaman ini hanya klien: salinan apa pun, di domain apa pun atau sebagai aplikasi desktop, mencapai jaringan yang sama. <strong>Identitas Anda dan komunitas Anda adalah kunci yang Anda pegang</strong>, bukan baris dalam database perusahaan, jadi tidak ada akun yang dapat Anda hilangkan dan tidak ada host yang dapat dirampas.",
-        "title": "Tidak ada yang bisa dimatikan"
+        "title": "Tidak ada yang bisa dimatikan",
+        "summary": "Halaman itu hanya pintu masuk. Salinan mana pun, di alamat mana pun, sampai ke jaringan yang sama."
       }
     },
     "docsCta": "Cara kerja P2P di browser",
     "sectionLabel": "Peramban P2P",
-    "supporting": "Buka aplikasi web Bitsocial di tab biasa dan aplikasinya langsung bergabung ke jaringan: mengambil kiriman dari peer lain dan menerbitkan kiriman Anda. Itulah bagian yang sulit — dan alasan semua jejaring sosial terdesentralisasi lainnya masih menaruh server di tengah.",
-    "title": "Terobosannya ada di peramban."
+    "supporting": "Aplikasi Bitsocial di tab browser biasa bergabung sendiri ke jaringan. Aplikasi itu mengambil kiriman langsung dari orang lain dan menerbitkan kiriman Anda, tanpa server di tengah.",
+    "title": "Browser belum siap sebelum 2026."
   },
   "faq": {
     "sectionLabel": "FAQ",
@@ -902,6 +906,12 @@
       },
       "mailing-list": {
         "question": "Bagaimana saya bisa mengikuti perkembangannya?"
+      },
+      "live-apps": {
+        "question": "Bisakah saya memakainya hari ini?"
+      },
+      "economics": {
+        "question": "Bagaimana cara menghasilkan uang? Apakah ada token?"
       }
     },
     "ask": {
@@ -929,6 +939,41 @@
     "privacy": {
       "title": "Bitsocial | Privasi",
       "description": "Cara bitsocial.net menangani pendaftaran buletin, analitik ramah privasi, preferensi bahasa, dan layanan pihak ketiga di situs utama, dokumentasi, dan halaman statistik."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Aplikasi Aktif",
+    "title": "Semua ini bisa Anda buka sekarang.",
+    "supporting": "Bitsocial adalah jaringan berisi banyak aplikasi, bukan satu aplikasi untuk diunduh. Semua ini berjalan di browser, dan yang masih eksperimental diberi tanda.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "Aplikasi bernama Bitsocial akan hadir.",
+      "description": "Ini akan menjadi alternatif kami untuk Twitter/X, di jaringan yang sama dengan aplikasi di atas. Kami berencana merilisnya sebelum akhir 2027."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomi",
+    "title": "Tidak ada yang menagih Anda untuk memakai jaringan ini.",
+    "supporting": "Bisnis bisa menjual layanan di atasnya. Anda selalu bisa pindah ke layanan lain atau menjalankan sendiri.",
+    "cards": {
+      "network": {
+        "title": "Jaringannya gratis.",
+        "description": "Bitsocial adalah perangkat lunak sumber terbuka. Protokolnya tidak memungut biaya apa pun untuk memposting, membaca, atau menjalankan komunitas, dan Anda tidak memerlukan token untuk semua itu.",
+        "summary": "Jaringan tidak memungut biaya untuk memposting, membaca, atau menjalankan komunitas."
+      },
+      "services": {
+        "title": "Layanan bersaing.",
+        "description": "Hosting, feed, dan moderasi semuanya bisa menjadi layanan berbayar. <forge>Bitsocial Forge</forge> adalah perusahaan yang membangun sebagian di antaranya. Perusahaan ini tidak memiliki jaringannya, dan <strong>siapa pun dapat bersaing dengannya</strong>.",
+        "summary": "Hosting, feed, dan moderasi bisa menjadi layanan berbayar, dan siapa pun bisa menawarkannya."
+      },
+      "token": {
+        "title": "Tokennya opsional.",
+        "description": "<bso>BSO</bso> dibagikan gratis pada 2022, tanpa prapenjualan dan tanpa alokasi untuk tim. <strong>Anda tidak pernah memerlukannya untuk menggunakan Bitsocial.</strong> Token ini nantinya akan dipakai untuk membayar transaksi di <chain>Bitsocial Chain</chain>, jika jadi dibangun, karena saat ini masih berupa usulan.",
+        "summary": "Anda tidak pernah memerlukan BSO untuk memakai Bitsocial. BSO dibagikan gratis pada 2022, tanpa prapenjualan."
+      }
     }
   }
 }

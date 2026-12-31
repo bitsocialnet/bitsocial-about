@@ -55,8 +55,7 @@ const namesCtaClassName = cn(
 const TAGLINE_LINK_COUNT = 6;
 const INTRO_START_DELAY = TAGLINE_INTRO_START_MS;
 const INTRO_STEP_MS = 1000;
-const HERO_FALLBACK_BOTTOM_MASK =
-  "linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.28) 9%, black 22%, black 100%)";
+
 class HeroGraphicErrorBoundary extends Component<
   { children: React.ReactNode; onError: () => void },
   { hasError: boolean }
@@ -180,16 +179,12 @@ function HeroFallbackPicture({
         src={desktopPng}
         alt=""
         aria-hidden="true"
-        className="mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-11 object-contain object-bottom sm:translate-y-0"
+        className="hero-still mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-11 object-contain object-bottom sm:translate-y-0"
         // The other theme's picture is display:none; lazy loading keeps the browser from
         // downloading it until a theme switch shows it.
         loading={isActiveTheme ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={isActiveTheme ? "high" : "auto"}
-        style={{
-          maskImage: HERO_FALLBACK_BOTTOM_MASK,
-          WebkitMaskImage: HERO_FALLBACK_BOTTOM_MASK,
-        }}
       />
     </picture>
   );
@@ -228,7 +223,7 @@ function HeroFallbackGraphic({ className, preferPng }: { className?: string; pre
 function NoScriptHeroFallbackGraphic() {
   return (
     <noscript>
-      <div className="hero-full-bleed nojs-flex mt-10 sm:mt-12 md:mt-10 relative justify-center">
+      <div className="hero-full-bleed nojs-flex mt-12 sm:mt-14 md:mt-16 relative justify-center">
         <HeroFallbackGraphic className="relative overflow-visible" preferPng />
       </div>
     </noscript>
@@ -352,7 +347,7 @@ export default function Hero() {
             />
           </a>
         </div>
-        <h1 className="hero-title mx-auto mb-4 text-balance font-display font-semibold text-headline">
+        <h1 className="hero-title mx-auto mb-5 md:mb-6 text-balance font-display font-semibold text-headline">
           {t("hero.title")}
         </h1>
         <p
@@ -428,10 +423,10 @@ export default function Hero() {
 
       {/* Planet and Mesh graphics */}
       {showGraphics ? (
-        <div className="hero-full-bleed mt-10 sm:mt-12 md:mt-6 relative pointer-events-none overscroll-none">
+        <div className="hero-full-bleed mt-12 sm:mt-14 md:mt-16 relative pointer-events-none overscroll-none">
           <HeroGraphicErrorBoundary onError={handleGraphicsInitError}>
             {/* P2P Mesh Network - behind the planet */}
-            <div className="absolute inset-0 z-0">
+            <div className="hero-mesh absolute inset-0 z-0">
               <Suspense fallback={null}>
                 <MeshGraphic onInitError={handleGraphicsInitError} />
               </Suspense>
@@ -446,7 +441,7 @@ export default function Hero() {
           </HeroGraphicErrorBoundary>
         </div>
       ) : showFallbackGraphic ? (
-        <div className="hero-full-bleed mt-10 sm:mt-12 md:mt-10 relative flex justify-center">
+        <div className="hero-full-bleed mt-12 sm:mt-14 md:mt-16 relative flex justify-center">
           <HeroFallbackGraphic
             className="relative overflow-visible"
             preferPng={preferPngFallback}
@@ -454,7 +449,7 @@ export default function Hero() {
         </div>
       ) : (
         <>
-          <div className="hero-full-bleed js-only mt-10 sm:mt-12 md:mt-6 relative pointer-events-none overscroll-none">
+          <div className="hero-full-bleed js-only mt-12 sm:mt-14 md:mt-16 relative pointer-events-none overscroll-none">
             <div className="relative z-30 pt-24 -mt-24 pointer-events-none">
               <HeroGraphicLoadSpace />
             </div>

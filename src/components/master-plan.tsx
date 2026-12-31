@@ -8,6 +8,7 @@ import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-c
 import EasterEggOverlay from "@/components/easter-egg-overlay";
 import { CHAIN_SITE_URL, DOCS_LINKS, HOOKS_SITE_URL } from "@/lib/docs-links";
 import { replaceUrlHash } from "@/lib/home-section-nav";
+import SwipeRow from "@/components/swipe-row";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 const EASTER_EGG_GIF = "/spongebob-easter-egg.gif";
@@ -267,13 +268,13 @@ function MasterPlanIntro({
       >
         <m.div
           {...reveal(0)}
-          className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+          className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
         >
           <a
             href="#master-plan"
             className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
           >
-            {t("masterPlan.sectionLabel")}
+            {t("faq.items.master-plan.question")}
           </a>
         </m.div>
       </div>
@@ -288,12 +289,6 @@ function MasterPlanIntro({
         className="home-section-lede mx-auto text-center text-balance text-muted-foreground"
       >
         {subtitle}
-      </m.p>
-      <m.p
-        {...reveal(0.3)}
-        className="mt-8 text-center font-display text-xl font-semibold text-balance text-blue-glow dark:text-[#7cb2ff] md:text-2xl"
-      >
-        {t("masterPlan.tide")}
       </m.p>
     </>
   );
@@ -338,19 +333,19 @@ function PhaseStep({
   return (
     <m.li
       {...stepReveal}
-      className="relative flex flex-col items-center gap-6 pb-14 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-10 md:py-9 md:[--plan-middle:min(11rem,(50cqi_-_4rem)/3)]"
+      className="relative md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-10 md:py-9 md:[--plan-middle:min(11rem,(50cqi_-_4rem)/3)]"
     >
       <m.span
         variants={{ hidden: { scaleY: 0 }, shown: { scaleY: 1 } }}
         transition={revealTransition(0.9)}
         aria-hidden="true"
-        className="absolute inset-y-0 left-1/2 -ml-px w-0.5 origin-top bg-gradient-to-b from-blue-core via-blue-glow to-blue-core"
+        className="absolute inset-y-0 left-1/2 -ml-px hidden w-0.5 md:block origin-top bg-gradient-to-b from-blue-core via-blue-glow to-blue-core"
       />
 
       {/* Align to the diagram, so expanding the panel never moves the header under the pointer. */}
       <span
         aria-hidden="true"
-        className={`relative grid size-10 place-items-center rounded-full border bg-background font-display text-sm font-semibold tabular-nums md:order-2 md:mt-[calc(var(--plan-middle)-1.25rem)] ${
+        className={`relative hidden size-10 place-items-center rounded-full border bg-background font-display text-sm font-semibold tabular-nums md:order-2 md:grid md:mt-[calc(var(--plan-middle)-1.25rem)] ${
           item.status
             ? "border-blue-core/60 text-blue-glow shadow-[0_0_20px_rgba(37,99,235,0.22)] dark:text-[#7cb2ff]"
             : "border-border text-muted-foreground"
@@ -381,7 +376,7 @@ function PhaseStep({
           >
             <summary className="surface-pad cursor-pointer list-none rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
               <h3 className="flex items-center justify-between gap-5">
-                <span>
+                <span className="min-w-0">
                   <span className="mb-2 block font-display text-xs font-medium uppercase tracking-widest text-blue-glow dark:text-[#7cb2ff]">
                     {item.phase}
                     {item.status ? ` — ${item.status}` : null}
@@ -424,19 +419,30 @@ function PhaseTimeline({
   epilogueFinal,
   phases,
   prefersReducedMotion,
+  sectionLabel,
 }: {
   epilogue: string;
   epilogueFinal: string;
   phases: PhaseItem[];
   prefersReducedMotion: boolean;
+  sectionLabel: string;
 }) {
   // Links from the docs and the FAQ point directly at individual phases.
   useEffect(() => {
     const openLinkedPhase = () => {
       const { hash } = window.location;
       if (!hash.startsWith(PHASE_HASH_PREFIX)) return;
-      const phase = document.getElementById(hash.slice(1))?.querySelector("details");
+      const card = document.getElementById(hash.slice(1));
+      const phase = card?.querySelector("details");
       if (phase) phase.open = true;
+
+      // On phones the phases sit in a sideways row, so bring the linked one into it.
+      const row = card?.closest<HTMLElement>(".swipe-row");
+      if (!card || !row) return;
+      const cardBounds = card.getBoundingClientRect();
+      const rowBounds = row.getBoundingClientRect();
+      row.scrollLeft +=
+        cardBounds.left + cardBounds.width / 2 - (rowBounds.left + rowBounds.width / 2);
     };
 
     openLinkedPhase();
@@ -446,7 +452,12 @@ function PhaseTimeline({
 
   return (
     <>
-      <ol className="mt-10 md:mt-6 md:[container-type:inline-size]">
+      <SwipeRow
+        as="ol"
+        className="mt-8 items-start md:mt-6 md:block md:[container-type:inline-size]"
+        itemLabels={phases.map(({ phase, title }) => `${phase}: ${title}`)}
+        label={sectionLabel}
+      >
         {phases.map((item, index) => (
           <PhaseStep
             key={item.id}
@@ -455,8 +466,8 @@ function PhaseTimeline({
             prefersReducedMotion={prefersReducedMotion}
           />
         ))}
-      </ol>
-      <div className="glass-card surface-pad mx-auto max-w-3xl text-center">
+      </SwipeRow>
+      <div className="glass-card surface-pad mx-auto mt-8 max-w-3xl text-center md:mt-0">
         <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{epilogue}</p>
         <p className="mt-4 font-display text-lg font-semibold leading-snug text-balance text-foreground/95 md:text-xl">
           {epilogueFinal}
@@ -514,7 +525,7 @@ export default function MasterPlan() {
 
   return (
     <section className="home-section overflow-x-clip">
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-6xl">
         <MasterPlanIntro
           prefersReducedMotion={prefersReducedMotion}
           subtitle={t("masterPlan.subtitle")}
@@ -525,6 +536,7 @@ export default function MasterPlan() {
           epilogueFinal={t("masterPlan.epilogueFinal")}
           phases={phases}
           prefersReducedMotion={prefersReducedMotion}
+          sectionLabel={t("masterPlan.sectionLabel")}
         />
         <EndLogo
           logoAlt={logoAlt}

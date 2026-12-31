@@ -1,6 +1,7 @@
 import {
   Avatar,
   Browser,
+  Community,
   edge,
   face,
   frame,
@@ -79,53 +80,39 @@ export function PeerToPeerFigure() {
   );
 }
 
+/** One community seen in two apps: the same highlighted post, laid out differently. */
 export function SocialAppsFigure() {
   return (
     <>
-      <path d="M69 110v46M190 110v46M311 110v46" stroke={signal} strokeWidth={1.8} />
-      <path d="M69 156L129 186H251L311 156Z" fill={tint} stroke={signal} strokeWidth={1.8} />
-      <path d="M129 186 190 156 251 186" stroke={signal} strokeWidth={1.8} />
-      {[69, 190, 311].map((x) => (
-        <Peer key={x} x={x} y={156} r={10} />
-      ))}
-      <Peer x={129} y={186} />
-      <Peer x={251} y={186} />
-      <Browser x={15} y={16} w={108} h={94}>
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <rect
-            key={i}
-            x={12 + (i % 3) * 30}
-            y={30 + Math.floor(i / 3) * 29}
-            width={24}
-            height={23}
-            rx={4}
-            fill={i === 1 || i === 3 ? signal : edge}
-            stroke="none"
-          />
-        ))}
+      <Browser x={8} y={34} w={134} h={142}>
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const shared = i === 3;
+          return (
+            <rect
+              key={i}
+              x={i % 2 ? 71 : 13}
+              y={29 + Math.floor(i / 2) * 36}
+              width={50}
+              height={28}
+              rx={5}
+              fill={shared ? tint : edge}
+              stroke={shared ? signal : "none"}
+            />
+          );
+        })}
       </Browser>
-      <Browser x={136} y={16} w={108} h={94}>
-        <path
-          d="M13 37q0-8 8-8h41q8 0 8 8v10q0 8-8 8H32L20 65V55q-7 0-7-8z"
-          fill={tint}
-          stroke={signal}
-        />
-        <path
-          d="M77 46h11q7 0 7 7v14q0 7-7 7v10L76 74H52q-7 0-7-7v-5"
-          stroke={line}
-          strokeWidth={2}
-        />
-        <path d="M27 42h.1m13 0h.1m13 0h.1" stroke={signal} strokeWidth={3} />
-      </Browser>
-      <Browser x={257} y={16} w={108} h={94}>
-        {[40, 72].map((y) => (
+      <Browser x={238} y={34} w={134} h={142}>
+        <rect x={9} y={62} width={116} height={34} rx={7} fill={tint} stroke={signal} />
+        {[43, 79, 115].map((y) => (
           <g key={y}>
-            <Avatar x={22} y={y} r={11} accent={y === 40} />
-            <path d={`M43 ${y - 5}h49`} strokeWidth={3} />
-            <path d={`M43 ${y + 5}h31`} stroke={line} strokeWidth={2.5} />
+            <Avatar x={26} y={y} r={10} accent={y === 79} />
+            <path d={`M46 ${y - 5}h66`} stroke={y === 79 ? signal : line} strokeWidth={3} />
+            <path d={`M46 ${y + 5}h42`} stroke={y === 79 ? signal : edge} strokeWidth={2.5} />
           </g>
         ))}
       </Browser>
+      <path d="M129 113H247" stroke={signal} strokeWidth={2} />
+      <Community x={190} y={113} r={30} accent />
     </>
   );
 }

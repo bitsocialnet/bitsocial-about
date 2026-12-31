@@ -14,7 +14,7 @@ import {
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import ConceptFigure from "@/components/concept-figure";
-import { COMPARISON_DOCS } from "@/lib/docs-links";
+import { COMPARISON_DOCS, RETIRED_COMPARISON_ANCHORS } from "@/lib/docs-links";
 import { useIsHydrated } from "@/lib/initial-render";
 import { loadGsap, type TweenLike } from "@/lib/motion-runtime";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
@@ -533,7 +533,9 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
             aria-controls={`panel-${approach.id}`}
             id={`tab-${approach.id}`}
             onClick={() => setPage(index)}
-            className={`touch-target min-w-0 [overflow-wrap:anywhere] rounded-full border border-transparent px-2 sm:px-4 py-2 text-xs font-display font-medium transition-colors duration-200 motion-reduce:transition-none ${
+            className={`touch-target rounded-full border border-transparent px-2 sm:px-4 py-2 text-xs font-display font-medium transition-colors duration-200 motion-reduce:transition-none ${
+              approach.id === "bitsocial" ? "shrink-0" : "min-w-0 [overflow-wrap:anywhere]"
+            } ${
               (pendingIndex ?? highlightedIndex) === index
                 ? approach.id === "bitsocial"
                   ? "bg-blue-core text-white shadow-[0_0_12px_rgba(37,99,235,0.4)]"
@@ -644,7 +646,7 @@ export default function SanctuaryCommunication() {
 
   return (
     <section className="home-section">
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-6xl">
         {/* Section label — reads last (smallest, muted) per visual hierarchy principle */}
         <div
           id="decentralized"
@@ -656,14 +658,14 @@ export default function SanctuaryCommunication() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               data-sanctuary-label
               href="#decentralized"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("sanctuary.sectionLabel")}
+              {t("faq.items.decentralized.question")}
             </a>
           </m.div>
         </div>
@@ -725,6 +727,9 @@ export default function SanctuaryCommunication() {
           transition={{ duration: 0.5, delay: 0.6 }}
           className="mx-auto mt-10 max-w-2xl text-balance text-center text-sm text-muted-foreground"
         >
+          {RETIRED_COMPARISON_ANCHORS.map((anchor) => (
+            <span key={anchor} id={anchor} className="scroll-mt-[60vh]" />
+          ))}
           {t("sanctuary.docsLinksLabel")}{" "}
           {COMPARISON_DOCS.map(({ anchor, href, name }, index) => (
             <Fragment key={anchor}>

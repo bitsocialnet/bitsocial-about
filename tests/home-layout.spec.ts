@@ -61,3 +61,105 @@ test("focusing a solution previews the destination diagram without moving the ca
     expect(await card.evaluate((el) => el.offsetHeight)).toBe(height);
   }
 });
+
+test("the FAQ lists the home sections in page order with the question each one shows", async ({
+  page,
+}) => {
+  await page.goto("/?lang=en");
+  const rows = await page
+    .locator('[aria-labelledby="faq-title"] nav a[href^="#"]:not([href="#mailing-list"])')
+    .evaluateAll((links) =>
+      links.map((link) => [
+        link.getAttribute("href"),
+        link.querySelector(".font-semibold.text-balance")?.textContent,
+      ]),
+    );
+  const sections = await page
+    .locator(".home-section-question a")
+    .evaluateAll((links) => links.map((link) => [link.getAttribute("href"), link.textContent]));
+  expect(sections).toHaveLength(10);
+  expect(rows).toEqual(sections);
+});
+
+test("the headline stays on one desktop line and is larger than every section title", async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/?lang=en");
+    const { lines, title, section } = await page.evaluate(() => {
+      const headline = document.querySelector<HTMLElement>(".hero-title")!;
+      const style = getComputedStyle(headline);
+      return {
+        lines: Math.round(headline.offsetHeight / Number.parseFloat(style.lineHeight)),
+        title: Number.parseFloat(style.fontSize),
+        section: Math.max(
+          ...[...document.querySelectorAll(".home-section-title")].map((element) =>
+            Number.parseFloat(getComputedStyle(element).fontSize),
+          ),
+        ),
+      };
+    });
+    expect(title).toBeGreaterThan(section);
+    if (width === 1440) expect(lines).toBe(1);
+  }
+});
+
+test("related cards sit in one sideways row on a phone and can be stepped through", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?lang=en#live-apps");
+  const rows = page.locator(".swipe-row");
+  await expect(rows).toHaveCount(7);
+  for (const row of await rows.all()) {
+    const tops = await row
+      .locator(":scope > li")
+      .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  const apps = page.locator('[aria-labelledby="live-apps-title"]');
+  // The dots are in the server markup; they respond once React has started this section.
+  await expect(async () => {
+    await apps.getByRole("button", { name: "WeTube" }).click();
+    await expect(apps.getByRole("heading", { name: "WeTube" })).toBeInViewport({
+      ratio: 1,
+      timeout: 500,
+    });
+  }).toPass();
+});
+
+test("the live apps arrows reach the last app and stop there", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/?lang=en#live-apps");
+  const apps = page.locator('[aria-labelledby="live-apps-title"]');
+  const next = apps.getByRole("button", { name: "Next" });
+  const last = apps.getByRole("heading", { name: "bitbones" });
+  await expect(last).not.toBeInViewport();
+  // The arrows respond only once React has attached to the server-rendered page.
+  await expect(async () => {
+    await next.click();
+    await expect(apps.getByRole("button", { name: "Previous" })).toBeEnabled({ timeout: 1500 });
+  }).toPass();
+  await next.click();
+  await expect(next).toBeDisabled();
+  await expect(last).toBeInViewport({ ratio: 1 });
+});
+
+test("the live apps section says Bitsocial is not one app and when its own app is due", async ({
+  page,
+}) => {
+  await page.goto("/?lang=en#live-apps");
+  const section = page.locator("section", { has: page.locator("#live-apps-title") });
+  await expect(section.getByText("not one app to download")).toBeVisible();
+  await expect(
+    section.getByRole("heading", { name: "An app called Bitsocial is coming." }),
+  ).toBeVisible();
+  await expect(section.getByText("by the end of 2027")).toBeVisible();
+  await expect(section.getByRole("link", { name: "Learn More" })).toHaveAttribute(
+    "href",
+    "https://docs.bitsocial.net/flagship-bitsocial-app/",
+  );
+});

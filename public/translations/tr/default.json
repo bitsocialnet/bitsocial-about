@@ -1,13 +1,13 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial, açık kaynaklı bir</openSource> <p2p>peer-to-peer ağdır</p2p> <socialApps>sosyal uygulamalar için</socialApps>; <noServers>merkezi sunucuları yoktur</noServers>, <noBans>herkesi susturacak küresel yasaklar da yoktur</noBans>; <crypto>kullanıcılar ve topluluklar kriptografik mülkiyettir.</crypto>",
+    "tagline": "<openSource>Bitsocial, açık kaynaklı bir</openSource> <p2p>peer-to-peer ağdır</p2p> <socialApps>sosyal uygulamalar için</socialApps>; <noServers>merkezi sunucuları yoktur</noServers>, <noBans>küresel yasaklar da yoktur</noBans>; <crypto>kullanıcılar ve topluluklar kriptografik mülkiyettir.</crypto>",
     "exploreApps": "Uygulamaları Keşfet",
     "taglineSegments": {
       "openSource": "Bitsocial, açık kaynaklı bir",
       "p2p": "peer-to-peer ağdır",
       "socialApps": "sosyal uygulamalar için",
       "noServers": "merkezi sunucuları yoktur",
-      "noBans": "herkesi susturacak küresel yasaklar da yoktur",
+      "noBans": "küresel yasaklar da yoktur",
       "crypto": "kullanıcılar ve topluluklar kriptografik mülkiyettir."
     },
     "namesCta": ".bso adları artık satın alınabilir",
@@ -47,8 +47,8 @@
     "explore": "Keşfet"
   },
   "mailingList": {
-    "title": "Haberdar olun",
-    "description": "Protokol kilometre taşları, yeni Bitsocial uygulamaları ve ekosistem güncellemeleri hakkında haberdar olun. Az sıklık, yüksek sinyal.",
+    "title": "Haberleri e-postayla alın",
+    "description": "Yeni bir uygulama çıktığında veya protokol önemli bir aşamaya geldiğinde yazıyoruz, sık sık değil.",
     "placeholder": "you@example.com",
     "inputLabel": "E-posta adresi",
     "subscribe": "Abone ol",
@@ -67,74 +67,81 @@
   },
   "problem": {
     "sectionLabel": "Sorun",
-    "title": "Web'in sosyal katmanının bir sahibi var.",
+    "title": "Sosyal medya birkaç şirketin elinde.",
     "supporting": "Çoğu sosyal ağda tek bir şirket hesabınızı kontrol eder, sunucuları işletir ve kuralları belirler.",
     "items": {
       "rented-identity": {
-        "title": "Kimliğin kiraya verilmiş.",
-        "description": "Hesabınız, izleyicileriniz ve topluluğunuz yalnızca bir şirketin veritabanı öyle dediği için var. Orada inşa ettiğiniz hiçbir şey sizin değildir.",
+        "title": "Hesabınız sizin değil.",
+        "description": "Bir şirketin veritabanı öyle dediği için var. Takipçileriniz ve topluluğunuz için de aynısı geçerli.",
         "answer": "Kriptografik mülkiyet"
       },
       "single-owner": {
-        "title": "Bir sahip bir hata noktasıdır.",
-        "description": "Bir şirket baskı altında olabilir, satılabilir, kapatılabilir veya basitçe fikrini değiştirebilir. Buna bağlı her şey onunla birlikte değişir.",
+        "title": "Tek bir şirket fişi çekebilir.",
+        "description": "Baskı görebilir, satılabilir, kapatılabilir ya da sadece fikrini değiştirebilir.",
         "answer": "Sunucusu yok"
       },
       "one-rulebook": {
-        "title": "Bir kurallar kitabı herkesi yönetir.",
-        "description": "Özel olarak yazılmış ve dünya çapında uygulanmış tek bir kural seti, milyarlarca insanın birbirlerine neler söyleyebileceğini belirler.",
+        "title": "Herkese aynı kurallar uygulanıyor.",
+        "description": "Bir şirket kuralları kapalı kapılar ardında yazıyor, sonra milyarlarca insana uyguluyor.",
         "answer": "Küresel yasak yok"
       }
     },
     "answerLabel": "Bitsocial'ın çözümü",
-    "carouselLabel": "Özel olarak sahip olunan sosyal katmanın üç sonucu",
-    "quote": "Dünyayı daha iyi hale getirmek için bir şirket ya da ürün yaratmanın ne anlamı var, merkezi sosyal medya uygulamaları sizi kolayca banlayabiliyorsa ve sonra müşterilerinize artık ulaşamıyorsanız?",
+    "carouselLabel": "Özel mülkiyetteki bir sosyal katmanın üç sonucu",
+    "quote": "Merkezi sosyal medya uygulamaları sizi kolayca banlayabiliyorsa ve sonra müşterilerinize artık ulaşamıyorsanız, dünyayı daha iyi hale getirmek için bir şirket ya da ürün yaratmanın ne anlamı var?",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial kurucusu"
   },
   "features": {
     "sectionLabel": "Temel Özellikler",
-    "title": "Birçok uygulama. Tek ağ.",
-    "supporting": "Sosyal medya uygulamalarının sürekli genişleyen bir evreni, hepsi aynı temel merkezi olmayan sosyal ağı kullanıyor — hiçbir şirketin sahip olmadığı ve hiç kimse size alıp götüremeyeceği bir ağ.",
+    "title": "Bütün uygulamalar aynı ağı paylaşıyor.",
+    "supporting": "Her uygulamanın görünüşü ve işleyişi kendine göre. Altta ise aynı toplulukları paylaşabiliyorlar ve ağ hiçbir şirkete ait değil.",
     "items": {
       "open-source": {
         "description": "Bitsocial <strong>ücretsiz ve açık kaynaklı</strong> bir yazılımdır: protokol ve istemciler halka açıktır, çatallanabilir ve dış katkılara açıktır. <strong>Herkes, bir şirketten izin istemeden kodu inceleyebilir</strong>, iyileştirmeler gönderebilir veya uyumlu bir uygulama geliştirebilir.",
-        "cta": "Kaynak koduna göz at"
+        "cta": "Kaynak koduna göz at",
+        "summary": "Herkes kodu okuyabilir, değiştirebilir veya uyumlu bir uygulama geliştirebilir. Kimseden izin almanız gerekmez."
       },
       "peer-to-peer": {
-        "description": "Bitsocial <strong>ne federe edilmiş ne de on-chain</strong>'dir. Her topluluk <ipfs>IPFS</ipfs> kullanan bir peer-to-peer sürüsüdür, <strong>barındırılan bir web sitesinden ziyade BitTorrent'e daha yakın</strong>: kullanıcılar zahmetsizce paylaşırlar, düğümler ucuz donanımda çalışır ve her topluluk tamamen bağımsız ve egemendir. Bir tarayıcı sekmesi sürüye eşit olarak katılabilir, bu nedenle web uygulaması başka birinin sunucusunun istemcisi değildir.",
-        "cta": "p2p'nin nasıl çalıştığını öğrenin"
+        "description": "Bitsocial <strong>ne federe ne de on-chain</strong>'dir. Her topluluk <ipfs>IPFS</ipfs> kullanan bir peer-to-peer ağıdır, <strong>barındırılan bir web sitesinden ziyade BitTorrent'e daha yakın</strong>: kullanıcılar zahmetsizce paylaşırlar, düğümler ucuz donanımda çalışır ve her topluluk tamamen bağımsız ve egemendir. Bir tarayıcı sekmesi bu ağa eş olarak katılabilir, bu nedenle web uygulaması başka birinin sunucusunun istemcisi değildir.",
+        "cta": "p2p'nin nasıl çalıştığını öğrenin",
+        "summary": "Bir web sitesinden çok BitTorrent gibi çalışır. İnsanların cihazları doğrudan bağlanır ve gönderileri birbirine aktarır."
       },
       "social-apps": {
         "description": "Herkes kendi arayüzü, keşif modeli veya varsayılanları olan bir Bitsocial uygulaması oluşturabilir. Uyumlu istemciler <strong>aynı toplulukları, kimlikleri ve ağı paylaşabildiğinden</strong>, uygulamalar kullanıcıları özel bir veritabanına kilitlemek yerine ürün kalitesi konusunda rekabet eder.",
-        "cta": "Uygulamaları keşfet"
+        "cta": "Uygulamaları keşfet",
+        "summary": "Herkes kendi görünümü ve kendi varsayılan ayarları olan bir uygulama geliştirip aynı toplulukları orada açabilir."
       },
       "no-servers": {
-        "description": "Bitsocial, her topluluğun yalnızca çevrimiçi kalabilmek için bir veri merkezi kutusu kiralamasını, alan adı satın almasını veya SSL'yi yönetmesini gerektirmez. Bir topluluk düğümü evden tüketici donanımı üzerinde çalıştırılabilir ve <strong>tüm ağı çökertebilecek, şirket tarafından işletilen tek bir arka uç yoktur</strong>.",
-        "cta": "Ağ durumunu kontrol et"
+        "description": "Bitsocial, her topluluğun yalnızca çevrimiçi kalabilmek için veri merkezinde bir sunucu kiralamasını, alan adı satın almasını veya SSL'yi yönetmesini gerektirmez. Bir topluluk düğümü evde, sıradan donanım üzerinde çalışabilir ve <strong>tüm ağı çökertebilecek, şirket tarafından işletilen tek bir arka uç yoktur</strong>.",
+        "cta": "Ağ durumunu kontrol et",
+        "offline": "Bir topluluğun düğümü çevrimdışı olursa topluluk silinmez. <offline>Salt okunur ve yeniden canlandırılabilir</offline> hâle gelir: eşler son gönderilerini sınırlı bir süre sunmaya devam edebilir, sahibi de topluluğu geri getirebilir.",
+        "summary": "Bir topluluk sıradan bir ev bilgisayarından çalışabilir. Kapatılacak bir şirket sunucusu yok."
       },
       "no-global-bans": {
-        "description": "Moderasyon hala mevcut ancak yerel kalıyor. Topluluk sahipleri kendi alanları için kurallar koyar ve uygulamalar neyi indeksleyeceklerini veya göstereceklerini seçebilirler, ancak bir profili silebilecek veya bir topluluğu ağdan ele geçirebilecek <strong>protokol düzeyinde bir süper yönetici yoktur</strong>.",
-        "cta": "Moderasyon notlarını oku"
+        "description": "Moderasyon hala mevcut ancak yerel kalıyor. Topluluk sahipleri kendi alanları için kurallar koyar ve uygulamalar neyi indeksleyeceklerini veya göstereceklerini seçebilirler, ancak bir profili silebilecek veya bir topluluğa ağın kendisinde el koyabilecek <strong>protokol düzeyinde bir süper yönetici yoktur</strong>.",
+        "cta": "Moderasyon notlarını oku",
+        "summary": "Her topluluk kendi kurallarını koyar. Kimse sizi ağın tamamından silemez."
       },
       "cryptographic-property": {
         "description": "Profiller ve topluluklar, iptal edilebilir platform hesapları tarafından değil, özel anahtarlar tarafından kontrol edilir. Sahipliği vermeden barındırma yetkisini devredebilirsiniz; böylece <strong>kimliğiniz ve topluluğunuz, bir şirketten kiralanan bir kullanıcı adından çok, cüzdan tarafından kontrol edilen bir mülk gibi davranır</strong>.",
-        "cta": "Sahiplik notlarını oku"
+        "cta": "Sahiplik notlarını oku",
+        "summary": "Profilinizin ve topluluğunuzun özel anahtarları sizdedir, bu yüzden hiçbir şirket onları geri alamaz."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Merkeziyetsiz",
-    "headline": "Sadece moda bir sözcük değil.",
-    "supporting": "Birçok ağa merkeziyetsiz deniyor, ama ortadaki biri hâlâ bir topluluğu kapatabiliyor. Bu, sansüre dayanıklılık değildir.",
+    "headline": "“Yeterince merkeziyetsiz”, merkeziyetsiz değildir.",
+    "supporting": "Bu ağlarda ortadaki biri hâlâ bir topluluğu kapatabiliyor. Bu, sansüre dayanıklılık değildir. Bitsocial'da bunu yalnızca topluluğun sahibi veya onun seçtiği barındırıcı yapabilir.",
     "approaches": {
       "federated": {
         "label": "Sunucular ve aktarıcılar",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Birbirine bağlı üç sunucu. Her birinin kendi toplulukları için bir şalteri var."
       },
       "blockchain": {
         "label": "Blockchain tabanlı",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Birbirine bağlı dört düğüm, her birinin şalteri var. Topluluklar yalnızca düğümler üzerinden bağlanıyor."
       },
       "bitsocial": {
@@ -183,15 +190,15 @@
     "docsLinksLabel": "Belgelerdeki tam karşılaştırmalar:"
   },
   "masterPlan": {
-    "title": "İnşa edenlere bir çağrı.",
+    "title": "Bunu inşa edecek daha çok insana ihtiyacımız var.",
     "logoAlt": "logo",
     "easterEggAlt": "Sünger Bob",
-    "epilogue": "Son durum tek bir uygulama değil. Platform mülkiyetini protokol rekabetiyle değiştirebilecek müşteriler, düğümler, hizmetler ve topluluklardan oluşan bir pazardır.",
-    "epilogueFinal": "Sosyal medya nihayet dengesini buluyor: kimsenin sahip olmadığı tamamen merkezi olmayan, eşler arası bir sosyal ağ; Bitsocial.",
+    "epilogue": "Tek bir uygulamanın kazanması gerekmiyor. Birçok uygulamayı, düğümü ve hizmeti farklı insanlar işletebilir ve siz hesabınızı kaybetmeden bunların herhangi birinden ayrılabilirsiniz.",
+    "epilogueFinal": "Hedefimiz bu: kimsenin sahibi olmadığı bir sosyal ağ.",
     "phases": {
       "phase1": {
         "phase": "Aşama 1",
-        "status": "devam ediyor",
+        "status": "Devam ediyor",
         "title": "Resim panolarını ve forumları merkezi olmayan hale getirin",
         "description": "<strong>Resim panoları ve forumlar, merkeziyetsizleştirilmesi en basit sosyal medya türüdür</strong>: az sayıda varsayılan topluluk vardır ve takip grafiği yoktur. 5chan ve Seedit bugün web, Android ve masaüstünde çalışıyor; şirket sunucusu da küresel yöneticiler de yok. Ağa ilk kullanıcılarını ve topluluklarını onlar getiriyor.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink>, <rpcLink>Forge RPC</rpcLink> adlı hizmeti geliştiriyor: Bitsocial uygulamaları için ilk gözetimsiz (non-custodial) barındırma. Her kullanıcı ve topluluk için her zaman açık bir düğüm sunuyor, anahtarlar ise sahibinin elinde kalıyor. <strong>Herkes telefonundan durdurulamaz bir topluluk oluşturup yönetebilecek</strong>; ayrıca herkes yine de kendi kendine barındırabilir veya rakip bir RPC işletebilir.",
@@ -202,7 +209,7 @@
         "title": "Twitter/X platformunu merkeziyetsiz hâle getirin",
         "description": "Bitsocial uygulaması, Twitter/X için odaklı bir alternatiftir: gönderiler, yanıtlar, yeniden paylaşımlar, takipler ve gerçek zamanlı herkese açık sohbet. 2027'nin ana hedefi budur ve <strong>halihazırda kullanıcıları ve toplulukları olan bir ağda yayına giriyor</strong>, çünkü tüm Bitsocial uygulamaları aynı kullanıcıları ve toplulukları paylaşır.",
         "rpcNodes": "Her profil kendi başına bir düğümdür; dolayısıyla kendi alanınızın kurallarını ve moderasyonunu siz belirlersiniz. Gözetimsiz bir RPC, profilinize sahip olmadan onu çevrimiçi tutar ve profilinizi istediğiniz zaman kendi düşük özellikli makinenize, hatta bir Raspberry Pi'ye taşıyabilirsiniz.",
-        "status": "başladı",
+        "status": "Başladı",
         "feedMarket": "<strong>Akış algoritması bir düğmeye dönüşüyor.</strong> Uygulama, arkasında şirket sunucusu bulunmayan açık kaynak koddur; bu yüzden kimse tek bir sıralamayı herkese dayatamaz. Sağlayıcılar akışınızı sıralamak için yarışır; siz de birini seçer, değiştirir, kendinizinkini çalıştırır veya sıralamayı kapatırsınız."
       },
       "phase3": {
@@ -223,17 +230,19 @@
     },
     "cta": {
       "learnMore": "Daha Fazla Bilgi Edinin",
-      "try5chan": "5chan'yu deneyin",
-      "trySeedit": "Seedit'yu deneyin",
+      "try5chan": "5chan'ı deneyin",
+      "trySeedit": "Seedit'i deneyin",
       "buildYourOwn": "Kendinizinkini oluşturun"
     },
-    "subtitle": "Bitsocial tek bir uygulama değil, tek bir ağdır. Her aşama ağa yeni bir uygulama türü ekler; böylece her uygulama, öncekilerin getirdiği kullanıcılar ve topluluklarla başlar. Kendi durdurulamaz topluluğunuzu yönetin, kendi uygulamanızı geliştirin veya Bitsocial üzerinde bir iş kurun.",
-    "sectionLabel": "Master Planı",
-    "tide": "Aramıza katılan her yeni geliştiriciyle sular biraz daha yükseliyor."
+    "subtitle": "Her aşama yeni bir uygulama türü ekler ve bu uygulama, öncekilerin getirdiği kullanıcılar ve topluluklarla başlar. Bir topluluk yönetebilir, bir uygulama geliştirebilir veya ağın üzerinde bir iş kurabilirsiniz.",
+    "sectionLabel": "Master Planı"
   },
   "home": {
     "dismissDevOnlyRouteNotice": "Bildirimi kapat",
-    "devOnlyRouteNotice": "{{path}} hala yapım aşamasında. Ana sayfaya yönlendirildiniz."
+    "devOnlyRouteNotice": "{{path}} hala yapım aşamasında. Ana sayfaya yönlendirildiniz.",
+    "readMore": "Devamını oku",
+    "previous": "Önceki",
+    "next": "Sonraki"
   },
   "apps": {
     "allProjects": "Tüm projeler",
@@ -765,70 +774,63 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Geleceğe dayanıklı.",
-    "supporting": "Her düğüm kendi <antiSpamChallenge>spam-karşıtı meydan okumasını</antiSpamChallenge> çalıştırır ve tamamen peer-to-peer olarak kullanıcıyla değiştirilir. Spam geliştiğinde, düğümler protokolü değiştirmeden uyum sağlar.",
+    "title": "Her topluluğun kendi spam kontrolü var.",
+    "supporting": "Bir gönderi yayımlanmadan önce topluluğun düğümü dilediği <antiSpamChallenge>doğrulamayı</antiSpamChallenge> isteyebilir. Spamciler buna alışınca başka birine geçebilir.",
     "diagram": {
       "user": "Kullanıcı",
       "userHint": "bir gönderi yayınlar",
       "node": "Bitsocial düğümü",
-      "nodeHint": "zorluğu çalıştırır",
-      "module": "Challenge Modülü",
-      "moduleHint": "kod tarafından desteklenen herhangi bir test",
+      "nodeHint": "doğrulamayı çalıştırır",
+      "module": "Doğrulama modülü",
+      "moduleHint": "kod tabanlı herhangi bir test",
       "request": "İstek",
       "challenge": "Doğrulama"
     },
-    "optionsLabel": "Herhangi bir zorluk ekle",
+    "optionsLabel": "Herhangi bir doğrulama ekleyin",
     "options": {
       "code": "herhangi bir kod",
-      "service": "Yapay Zeka Destekli İtidal",
+      "service": "Yapay zeka destekli moderasyon",
       "proof": "SMS OTP",
       "next": "sırada ne varsa"
     },
-    "quote": "Bitsocial'ın tek yeniliği, p2p üzerinden captchalar gibi keyfi zorlukları kullanarak spam ve DDoS saldırılarını çözmektir.",
+    "quote": "Bitsocial'ın tek yeniliği, p2p üzerinden captcha gibi her türlü doğrulamayı kullanarak spam ve DDoS sorununu çözmektir.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial kurucusu"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Yalnızca Metin Protokolü",
-    "title": "Özgürlüğün de bir denetimi var.",
-    "supporting": "Protokol yalnızca metin taşır ve bu gizli bir ağ değildir. Ne genel bir yönetici ne de el konulabilecek bir sunucu var; bu yüzden kimse seni ağın tamamından yasaklayamaz. Moderasyon yalnızca sana daha yakın bir yere taşınır.",
-    "carouselLabel": "Sık duyulan kaygılar, yanıtlarıyla",
+    "title": "Moderasyonu topluluklar ve uygulamalar yapar.",
+    "supporting": "Ağın tamamını yöneten kimse yok, dolayısıyla tepesinde bir yönetici de yok. Moderasyon size daha yakın bir yerde yapılır.",
     "communities": {
-      "myth": "Yasak yoksa her şey serbesttir.",
-      "reality": "Topluluklar denetler.",
-      "rules": "Her topluluk kendi kurallarını belirler ve uygular, kendi anti-spam'iyle birlikte.",
-      "noGlobalAdmin": "Sadece ağın üzerinde seni her yerden yasaklayabilecek tek bir yönetici yoktur."
+      "title": "Kuralları topluluklar koyar.",
+      "description": "Her birinin kendi kuralları ve kendi spam kontrolü var. Hiçbiri sizi her yerden yasaklayamaz."
     },
     "apps": {
-      "myth": "Açık istemciler hesap verebilirlik yok demektir.",
-      "reality": "Uygulamalar da denetler.",
-      "blacklist": "İstemci geliştiricileri tehlikeli olduğu bilinen toplulukları gizleyebilir.",
-      "reputation": "Geliştiriciler güvenliği artırmak için isteğe bağlı itibar ve puanlama hizmetleri çalıştırabilir."
+      "title": "Ne göstereceğini uygulamalar seçer.",
+      "description": "Uygulama geliştiricileri tehlikeli olduğunu bildikleri toplulukları gizleyebilir veya isterseniz açabileceğiniz itibar puanları sunabilir."
     },
     "media": {
-      "myth": "İnsanlar yasa dışı içerik yayacak.",
-      "reality": "Gizli bir ağ değil.",
-      "notPrivate": "Eşler arası tümüyle anonim değildir: BitTorrent gibi, IP adresin eşlere görünebilir.",
-      "textOnly": "Yalnızca metin protokolü: görseller ve videolar dış web sitelerinden gömülür."
+      "title": "Ağ yalnızca metin taşır.",
+      "description": "Görseller ve videolar başka web sitelerinden gömülür. Bu gizli bir ağ da değil: BitTorrent'te olduğu gibi, ağdaki diğer bilgisayarlar IP adresinizi görebilir."
     },
     "quote": "Hiç kimse bir topluluğu sizi sansürlemeye zorlayamaz, hiç kimse de sansürlememeye zorlayamaz. Bir topluluğun moderatörleri kötüyse, başka bir topluluğu kullanabilirsiniz.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial kurucusu"
   },
   "adoptionThesis": {
     "sectionLabel": "Benimsenme Tezi",
-    "title": "Kiralamak yerine sahip olmak.",
-    "supporting": "Sansürlenemez, asla çökmez ve kazandığınız her şey sizde kalır. İşte kimlerin ortaya çıktığı — ve neden.",
+    "title": "Kimse onu elinizden alamaz.",
+    "supporting": "Ağdan atılamazsınız ve orada kazandığınız sizde kalır. Farklı insanlar farklı nedenlerle gelecek.",
     "diagramLabel": "Her kullanıcı kohortunun Bitsocial'ı neden benimsediğini gösteren benimseme eğrisi.",
     "curve": {
       "chasm": "uçurum",
-      "caption": "Gelir elde etmek, Bitsocial'ı uçurumun ötesine taşıyan şeydir; çoğu ağın öldüğü o boşluk."
+      "caption": "Çoğu ağ o uçurumda ölüyor. Bize göre Bitsocial'ı karşıya geçirecek şey, insanların para kazanması."
     },
     "pillars": {
       "adminless": {
-        "label": "Kimse seni platformdan atamaz",
+        "label": "Kimse sizi her yerden yasaklayamaz",
         "description": "Hiçbir protokol süper yöneticisi bir profili silemez veya bir topluluğa el koyamaz."
       },
       "serverless": {
-        "label": "Asla çökmez",
+        "label": "Hiçbir şirket onu kapatamaz",
         "description": "Ne bir şirket arka ucu ne de barındırılan bir instance tüm ağı çökertemez."
       },
       "economics": {
@@ -863,17 +865,19 @@
     "cards": {
       "node": {
         "description": "Sayfa bir <helia>Helia</helia> düğümü önyükler ve masaüstü ve CLI düğümleriyle aynı protokolü konuşur, herhangi bir web sitesinin kullandığı aynı türden şifreli bağlantı üzerinden eşlere ulaşır. Tarayıcıdan yayınlama <gossipsub>2026</gossipsub> yılında güvenilir hale geldi, son yukarı akış düzeltmesi geliştiğinde.",
-        "title": "Sekme bir düğüm çalıştırır"
+        "title": "Sekme bir düğüm çalıştırır",
+        "summary": "Sayfa, masaüstü düğümüyle aynı protokolü kullanarak başkalarının düğümlerine kendi başına bağlanır."
       },
       "unstoppable": {
         "description": "Sayfa sadece bir istemcidir: herhangi bir kopyası, herhangi bir alan adında veya masaüstü uygulaması olarak, aynı ağa ulaşır. <strong>Kimliğiniz ve topluluğunuz sizin tuttuğunuz anahtarlardır</strong>, bir şirket veritabanındaki satırlar değildir, bu nedenle kaybedeceğiniz hesap yok ve ele geçirilebilecek ana bilgisayar yok.",
-        "title": "Kapatacak bir şey yok"
+        "title": "Kapatacak bir şey yok",
+        "summary": "Sayfa yalnızca bir giriş kapısı. Hangi kopyası olursa olsun, hangi adreste olursa olsun, aynı ağa ulaşır."
       }
     },
     "docsCta": "Tarayıcıda P2P nasıl çalışır",
     "sectionLabel": "Tarayıcı P2P",
-    "supporting": "Bitsocial web uygulamasını sıradan bir sekmede açın; sekme ağa kendi başına katılır, diğer eşlerden gönderileri çeker ve sizinkileri yayımlar. İşin zor kısmı tam olarak budur; diğer bütün merkeziyetsiz sosyal ağların hâlâ ortada bir sunucu tutmasının nedeni de budur.",
-    "title": "Asıl atılım tarayıcının kendisi."
+    "supporting": "Sıradan bir tarayıcı sekmesindeki Bitsocial uygulaması ağa kendi başına katılır. Gönderileri doğrudan diğer insanlardan alır ve sizinkileri yayımlar, arada bir sunucu olmaz.",
+    "title": "Tarayıcılar 2026'ya kadar hazır değildi."
   },
   "faq": {
     "sectionLabel": "SSS",
@@ -911,6 +915,12 @@
       },
       "mailing-list": {
         "question": "Nasıl haberdar olabilirim?"
+      },
+      "live-apps": {
+        "question": "Bugün kullanabilir miyim?"
+      },
+      "economics": {
+        "question": "Nasıl para kazanıyor? Token'ı var mı?"
       }
     },
     "ask": {
@@ -938,6 +948,41 @@
     "privacy": {
       "title": "Bitsocial | Gizlilik",
       "description": "bitsocial.net'in bülten kayıtlarını, gizlilik dostu analitiği, dil tercihlerini ve üçüncü taraf hizmetleri site, dokümantasyon ve istatistik sayfalarında nasıl ele aldığı."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Yayındaki Uygulamalar",
+    "title": "Bunları hemen şimdi açabilirsiniz.",
+    "supporting": "Bitsocial, indirilecek tek bir uygulama değil, birçok uygulamadan oluşan bir ağdır. Bunlar tarayıcınızda çalışır, deneysel olanlar işaretlidir.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "Bitsocial adında bir uygulama geliyor.",
+      "description": "Yukarıdaki uygulamalarla aynı ağda, Twitter/X'e alternatifimiz olacak. 2027 sonuna kadar yayınlamayı planlıyoruz."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Ekonomi",
+    "title": "Ağı kullanmak için kimse sizden para almaz.",
+    "supporting": "İşletmeler ağın üzerinde hizmet satabilir. Siz de istediğiniz zaman başka bir hizmete geçebilir veya kendinizinkini çalıştırabilirsiniz.",
+    "cards": {
+      "network": {
+        "title": "Ağ ücretsizdir.",
+        "description": "Bitsocial açık kaynak yazılımdır. Protokol; gönderi paylaşmak, okumak veya topluluk yönetmek için hiçbir ücret almaz ve bunların hiçbiri için token'a ihtiyacınız yoktur.",
+        "summary": "Ağ, gönderi paylaşmak, okumak veya topluluk yönetmek için ücret almaz."
+      },
+      "services": {
+        "title": "Hizmetler rekabet eder.",
+        "description": "Barındırma, akışlar ve moderasyon ücretli hizmetler olabilir. <forge>Bitsocial Forge</forge> bunların bazılarını geliştiren bir şirkettir. Ağın sahibi değildir ve <strong>herkes onunla rekabet edebilir</strong>.",
+        "summary": "Barındırma, akışlar ve moderasyon ücretli hizmetler olabilir ve bunları herkes sunabilir."
+      },
+      "token": {
+        "title": "Token isteğe bağlıdır.",
+        "description": "<bso>BSO</bso> 2022'de ön satış ve ekip tahsisi olmadan ücretsiz dağıtıldı. <strong>Bitsocial'ı kullanmak için ona asla ihtiyacınız olmaz.</strong> Hâlâ bir öneri olan <chain>Bitsocial Chain</chain> hayata geçerse oradaki işlem ücretleri onunla ödenir.",
+        "summary": "Bitsocial'ı kullanmak için BSO'ya asla ihtiyacınız olmaz. 2022'de ücretsiz dağıtıldı, ön satış yapılmadı."
+      }
     }
   }
 }

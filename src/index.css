@@ -289,13 +289,14 @@
     --space-page-bottom: clamp(4rem, 3.6667rem + 1.4815vw, 5rem);
     --space-hero-stack-gap: clamp(1.75rem, 2.5vw, 2rem);
     --space-hero-top: clamp(calc(max(0.75rem, env(safe-area-inset-top)) + 7rem), 11vh, 9.5rem);
-    --space-section-block: clamp(4rem, 3.1667rem + 3.7037vw, 6.5rem);
+    --space-section-block: clamp(3.25rem, 2.1667rem + 4.8148vw, 6.5rem);
     --space-surface: clamp(1.25rem, 1rem + 1.1111vw, 2rem);
     --text-route-title: clamp(2.5rem, 2rem + 2.2222vw, 4rem);
-    --text-section-title: clamp(2.5rem, 1.9167rem + 2.5926vw, 4.25rem);
+    /* Stays below .hero-title at every width so the headline remains the largest text. */
+    --text-section-title: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
     --text-hero: clamp(1.125rem, 1rem + 0.556vw, 1.5rem);
-    --text-lede: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);
-    --text-card-title: clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem);
+    --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    --text-card-title: clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem);
     --text-compact: clamp(0.8125rem, 0.7917rem + 0.0926vw, 0.875rem);
     --text-micro: clamp(0.6875rem, 0.6667rem + 0.0926vw, 0.75rem);
     /* About page area colors, one per chart series, validated as a categorical palette on each
@@ -451,6 +452,79 @@
     padding-inline: var(--space-page-inline);
   }
 
+  /* Phones move sideways through related cards instead of stacking them. See SwipeRow. */
+  @media (max-width: 767.98px) {
+    .swipe-row {
+      --swipe-peek: 2.25rem;
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: calc(0px - var(--space-page-inline));
+      padding: 0.5rem var(--swipe-peek);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .swipe-row > li {
+      width: calc(100vw - 2 * var(--swipe-peek));
+      flex-shrink: 0;
+      scroll-snap-align: center;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .swipe-row-wide {
+      --swipe-columns: 2;
+      --swipe-gap: 1.25rem;
+      display: flex;
+      gap: var(--swipe-gap);
+      padding-block: 0.5rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .swipe-row-wide > li {
+      width: calc((100% - (var(--swipe-columns) - 1) * var(--swipe-gap)) / var(--swipe-columns));
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .swipe-row-wide {
+      --swipe-columns: 3;
+    }
+  }
+
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The network fades in below the buttons instead of starting on a hard edge. */
+  .hero-mesh {
+    mask-image: linear-gradient(to bottom, transparent, black 6rem);
+  }
+
+  /* The still image ends mid-network, so every side fades out. */
+  .hero-still {
+    --fade-base: linear-gradient(
+      to top,
+      transparent 0%,
+      rgb(0 0 0 / 0.28) 9%,
+      black 22%,
+      black 92%,
+      transparent
+    );
+    --fade-sides: linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+    -webkit-mask-image: var(--fade-base), var(--fade-sides);
+    mask-image: var(--fade-base), var(--fade-sides);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
   .hero-full-bleed {
     width: calc(100% + var(--space-page-inline) + var(--space-page-inline));
     margin-inline: calc(0px - var(--space-page-inline));
@@ -461,7 +535,13 @@
     font-size: clamp(0.75rem, 0.7083rem + 0.1852vw, 0.875rem);
   }
 
-  .home-section-eyebrow > a {
+  .home-section-question {
+    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  .home-section-eyebrow > a,
+  .home-section-question > a {
     display: inline-flex;
     align-items: center;
   }
@@ -488,7 +568,7 @@
   }
 
   .hero-copy {
-    max-width: 26em;
+    max-width: 38em;
     font-size: var(--text-hero);
     line-height: 1.45;
   }
@@ -502,6 +582,17 @@
 
   .card-title-fluid {
     font-size: var(--text-card-title);
+  }
+
+  /* Long German, Russian and Hungarian words break with a hyphen instead of leaving the card. */
+  main :is(h2, h3, h4, p, li) {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 5 5;
+  }
+
+  main :is(p, li) {
+    text-wrap: pretty;
   }
 
   .surface-pad {
@@ -542,7 +633,8 @@
       margin-block: calc((1lh - 2.75rem) / 2);
     }
 
-    .home-section-eyebrow > a {
+    .home-section-eyebrow > a,
+    .home-section-question > a {
       min-width: 2.75rem;
       min-height: 2.75rem;
       justify-content: center;
@@ -634,7 +726,7 @@
   }
 
   .dark .apps-page[data-surface-mode="simplified"] .glass-card {
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(19, 21, 23, 0.94);
   }
 
   .dark .apps-page[data-surface-mode="simplified"] .apps-frosted-cta {

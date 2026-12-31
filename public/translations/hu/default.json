@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "<openSource>A Bitsocial nyílt forráskódú</openSource> <p2p>peer-to-peer hálózat</p2p> <socialApps>közösségi alkalmazásokhoz</socialApps>, <noServers>központi szerverek nélkül</noServers>, <noBans>globális kitiltások nélkül</noBans>, <crypto>ahol a felhasználók és közösségek kriptográfiai tulajdon.</crypto>",
-    "exploreApps": "Alkalmazások Felfedezése",
+    "exploreApps": "Alkalmazások felfedezése",
     "taglineSegments": {
       "openSource": "A Bitsocial nyílt forráskódú",
       "p2p": "peer-to-peer hálózat",
@@ -47,18 +47,18 @@
     "explore": "Felfedezés"
   },
   "mailingList": {
-    "title": "Maradjon naprakész",
-    "description": "Értesítést kapsz a protokoll mérföldköveiről, az új Bitsocial alkalmazásokról és az ökoszisztéma frissítéseiről. Ritka üzenetek, sok tartalom.",
+    "title": "Hírek e-mailben",
+    "description": "Akkor írunk, ha megjelenik egy új alkalmazás, vagy a protokoll mérföldkőhöz ér, és nem túl gyakran.",
     "placeholder": "you@example.com",
     "inputLabel": "E-mail cím",
     "subscribe": "Feliratkozás",
     "subscribing": "Feliratkozás folyamatban…",
     "success": "Rajta vagy a listán!",
     "privacy": "Soha nem küldünk kéretlen leveleket. Bármikor leiratkozhatsz.",
-    "error": "A feliratkozás nem sikerült. Kérjük, próbálja újra.",
+    "error": "A feliratkozás nem sikerült. Kérjük, próbáld újra.",
     "unavailable": "A hírlevél feliratkozás átmenetileg nem érhető el.",
-    "confirmationSent": "Nézd meg az e-mailedet az előfizetés megerősítéséhez.",
-    "verificationFailed": "Nem sikerült megerősítenünk, hogy ez a feliratkozás embertől származik. Kérjük, próbálja újra, vagy próbáljon ki egy másik böngészőt."
+    "confirmationSent": "Nézd meg az e-mailjeidet a feliratkozás megerősítéséhez.",
+    "verificationFailed": "Nem sikerült megerősítenünk, hogy ez a feliratkozás embertől származik. Kérjük, próbáld újra, vagy próbálj ki egy másik böngészőt."
   },
   "languageSelector": {
     "title": "Nyelv kiválasztása",
@@ -67,74 +67,81 @@
   },
   "problem": {
     "sectionLabel": "Probléma",
-    "title": "Az internetes szociális rétegnek van tulajdonosa.",
+    "title": "Pár cégé a közösségi média.",
     "supporting": "A legtöbb közösségi hálózaton egyetlen cég kezeli a fiókodat, üzemelteti a szervereket és határozza meg a szabályokat.",
     "items": {
       "rented-identity": {
-        "title": "Az identitásod bérelt.",
-        "description": "Az ön fiókja, közönsége és közössége azért létezik, mert egy vállalat adatbázisa azt mondja. Semmi sem az öné abból, amit ott felépített.",
+        "title": "A fiókod nem a tiéd.",
+        "description": "Azért létezik, mert egy cég adatbázisa ezt mondja. Ugyanez igaz a követőidre és a közösségedre is.",
         "answer": "Kriptográfiai tulajdon"
       },
       "single-owner": {
-        "title": "Egy tulajdonos egy hibapontot jelent.",
-        "description": "Egy vállalat alatt nyomás lehet, eladható, bezárható, vagy egyszerűen megváltoztathatja véleményét. Minden, ami tőle függ, vele együtt változik.",
+        "title": "Egyetlen cég bármikor lekapcsolhat mindent.",
+        "description": "Nyomást gyakorolhatnak rá, eladhatják, bezárhatják, vagy egyszerűen meggondolhatja magát.",
         "answer": "Szerverek nélkül"
       },
       "one-rulebook": {
-        "title": "Egy szabályrendszer irányít mindenkit.",
-        "description": "Egy egyetlen szabálykészlet, amely magánul van megírva és globálisan alkalmazva, eldönti, hogy milliárd ember mit mondhat egymásnak.",
+        "title": "Mindenkire ugyanazok a szabályok vonatkoznak.",
+        "description": "Egy cég zárt ajtók mögött megírja őket, aztán több milliárd emberre alkalmazza.",
         "answer": "Globális kitiltások nélkül"
       }
     },
-    "answerLabel": "Bitsocial megoldása",
-    "carouselLabel": "A magántulajdonban lévő szociális réteg három következménye",
+    "answerLabel": "A Bitsocial megoldása",
+    "carouselLabel": "A magántulajdonban lévő közösségi réteg három következménye",
     "quote": "Mi értelme céget vagy terméket létrehozni azért, hogy jobbá tegyük a világot, ha a centralizált közösségimédia-alkalmazások egyszerűen kitilthatnak, és utána már nem éred el az ügyfeleidet?",
     "quoteAttribution": "— Esteban Abaroa, a Bitsocial alapítója"
   },
   "features": {
     "sectionLabel": "Alapfunkciók",
-    "title": "Sok alkalmazás. Egyetlen hálózat.",
-    "supporting": "Egy folyamatosan bővülő szociális médiaapplikációk univerzuma, amely mind ugyanazt az alapul szolgáló decentralizált közösségi hálózatot használja — egy olyan hálózatot, amelyet nem birtokol semmilyen vállalat, és senki nem veheti el tőled.",
+    "title": "Minden alkalmazás ugyanazt a hálózatot használja.",
+    "supporting": "Minden alkalmazás másképp néz ki és másképp működik. Alattuk viszont lehetnek ugyanazok a közösségek, és a hálózat egyetlen cégé sem.",
     "items": {
       "open-source": {
-        "description": "A Bitsocial egy <strong>ingyenes és nyílt forráskódú</strong> szoftver: a protokoll és a kliensek nyilvánosak, forkerhetőek, és nyitottak a külső hozzájárulásokra. <strong>Bárki ellenőrizheti a kódot</strong>, fejlesztéseket szállíthat, vagy kompatibilis alkalmazást készíthet anélkül, hogy engedélyt kérne egy vállalattól.",
-        "cta": "Forráskód böngészése"
+        "description": "A Bitsocial egy <strong>szabad és nyílt forráskódú</strong> szoftver: a protokoll és a kliensek nyilvánosak, bárki által forkolhatók, és nyitottak a külső hozzájárulásokra. <strong>Bárki ellenőrizheti a kódot</strong>, fejlesztéseket küldhet be, vagy kompatibilis alkalmazást készíthet anélkül, hogy engedélyt kérne egy vállalattól.",
+        "cta": "Forráskód böngészése",
+        "summary": "Bárki elolvashatja a kódot, módosíthatja, vagy készíthet egy kompatibilis alkalmazást. Senkitől sem kell engedélyt kérned."
       },
       "peer-to-peer": {
-        "description": "A Bitsocial <strong>sem föderatív, sem on-chain</strong>. Minden közösség egy olyan peer-to-peer raj, amely <ipfs>IPFS</ipfs>-t használ, <strong>közelebb a BitTorrenthez</strong>, mint egy üzemeltetett webhelyhez: a felhasználók erőfeszítés nélkül osztanak meg, a csomópontok olcsó hardveren futnak, és minden közösség teljesen független és szuvereén. Egy böngészőlap peer-ként csatlakozhat a rajhoz, így a webalkalmazás nem más szervere kliense.",
-        "cta": "Tudjon meg többet a p2p működéséről"
+        "description": "A Bitsocial <strong>sem föderatív, sem on-chain</strong>. Minden közösség egy olyan peer-to-peer raj, amely <ipfs>IPFS</ipfs>-t használ, <strong>közelebb a BitTorrenthez</strong>, mint egy hagyományosan üzemeltetett webhelyhez: a felhasználók erőfeszítés nélkül osztják meg az adatokat, a csomópontok olcsó hardveren futnak, és minden közösség teljesen független és szuverén. Egy böngészőlap peerként csatlakozhat a rajhoz, így a webalkalmazás nem valaki más szerverének a kliense.",
+        "cta": "Tudj meg többet a p2p működéséről",
+        "summary": "Inkább úgy működik, mint a BitTorrent, nem úgy, mint egy weboldal. Az emberek eszközei közvetlenül kapcsolódnak egymáshoz, és továbbadják a bejegyzéseket."
       },
       "social-apps": {
-        "description": "Bárki készíthet Bitsocial alkalmazást saját felülettel, felfedezési modellel vagy alapértelmezett beállításokkal. Az alkalmazások a termékek minőségén versenyeznek ahelyett, hogy privát adatbázisba zárnák a felhasználókat, mivel a kompatibilis kliensek <strong>megoszthatják ugyanazt a közösséget, azonosságot és hálózatot</strong>.",
-        "cta": "Alkalmazások felfedezése"
+        "description": "Bárki készíthet Bitsocial alkalmazást saját felülettel, felfedezési modellel vagy alapértelmezett beállításokkal. Az alkalmazások a termék minőségében versenyeznek ahelyett, hogy privát adatbázisba zárnák a felhasználókat, mivel a kompatibilis kliensek <strong>ugyanazokon a közösségeken, identitásokon és hálózaton osztozhatnak</strong>.",
+        "cta": "Alkalmazások felfedezése",
+        "summary": "Bárki készíthet alkalmazást saját kinézettel és saját alapbeállításokkal, és megnyithatja benne ugyanazokat a közösségeket."
       },
       "no-servers": {
-        "description": "A Bitsocial nem követeli meg minden közösségtől, hogy béreljen adatközpontot, vásároljon domaint vagy kezelje az SSL-t, csak az online maradás érdekében. Egy közösségi csomópont otthonról is futhat fogyasztói hardveren, és <strong>nincs egyetlen vállalati háttérrendszer, amely az egész hálózatot tönkretenné</strong>.",
-        "cta": "Hálózati állapot ellenőrzése"
+        "description": "A Bitsocial nem követeli meg minden közösségtől, hogy szervert béreljen egy adatközpontban, domaint vásároljon vagy SSL-t kezeljen csak azért, hogy online maradjon. Egy közösségi csomópont otthonról is futhat fogyasztói hardveren, és <strong>nincs egyetlen, egy vállalat által üzemeltetett háttérrendszer, amely az egész hálózatot leállíthatná</strong>.",
+        "cta": "Hálózati állapot ellenőrzése",
+        "offline": "Ha egy közösség csomópontja lekapcsolódik, a közösség nem törlődik. <offline>Csak olvasható lesz, de újraéleszthető</offline>: a peerek korlátozott ideig továbbra is megoszthatják a legfrissebb bejegyzéseit, a tulajdonos pedig visszahozhatja.",
+        "summary": "Egy közösség egy átlagos otthoni gépről is futhat. Nincs céges szerver, amit le lehetne állítani."
       },
       "no-global-bans": {
-        "description": "A mértéktartás továbbra is létezik, de marad a helyben. A közösségtulajdonosok szabályokat állítanak fel saját tereikhez, és az alkalmazások kiválaszthatják, hogy mit indexeljenek vagy mutassanak, de <strong>nincs protokollszintű szuperadminisztrátor</strong>, aki törölhetne egy profilt vagy lefoglalhatna egy közösséget magáról a hálózatról.",
-        "cta": "Moderálási jegyzetek elolvasása"
+        "description": "Moderálás továbbra is létezik, de helyi szinten marad. A közösségtulajdonosok szabályokat állítanak fel saját tereikhez, és az alkalmazások kiválaszthatják, hogy mit indexeljenek vagy mutassanak, de <strong>nincs protokollszintű szuperadminisztrátor</strong>, aki törölhetne egy profilt vagy elvehetne egy közösséget magán a hálózaton.",
+        "cta": "Moderálási jegyzetek elolvasása",
+        "summary": "Minden közösség maga hozza a szabályait. Senki sem törölhet ki az egész hálózatból."
       },
       "cryptographic-property": {
-        "description": "A profilokat és közösségeket privát kulcsok vezérlik, nem pedig visszavonható platformfiókok. A tárhelyet anélkül ruházhatja át, hogy átadná a tulajdonjogát, így <strong>az Ön személyazonossága és közössége inkább pénztárca által ellenőrzött tulajdonként viselkedik</strong>, mint egy cégtől bérelt felhasználónévként.",
-        "cta": "Tulajdonlási jegyzetek elolvasása"
+        "description": "A profilokat és közösségeket privát kulcsok vezérlik, nem pedig visszavonható platformfiókok. A tárhelyszolgáltatást úgy is másra bízhatod, hogy a tulajdonjogot nem adod át, így <strong>az identitásod és a közösséged inkább tárcával kezelt tulajdonként viselkedik</strong>, mint egy cégtől bérelt felhasználónévként.",
+        "cta": "Tulajdonlási jegyzetek elolvasása",
+        "summary": "A profilod és a közösséged privát kulcsai nálad vannak, így egyetlen cég sem veheti vissza őket."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Decentralizált",
-    "headline": "Nem csak divatos szó.",
-    "supporting": "Sok hálózatot neveznek decentralizáltnak, de középen valaki még mindig le tud kapcsolni egy közösséget. Ez nem cenzúraállóság.",
+    "headline": "Az „eléggé decentralizált” nem decentralizált.",
+    "supporting": "Ezeken a hálózatokon középen valaki még mindig le tud kapcsolni egy közösséget. Ez nem cenzúraállóság. A Bitsocialon ezt csak a tulajdonos teheti meg, vagy az a szolgáltató, akit ő választott.",
     "approaches": {
       "federated": {
         "label": "Szerverek és relayek",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Három összekapcsolt szerver. Mindegyiknek van kapcsolója a saját közösségeihez."
       },
       "blockchain": {
         "label": "Blockchain-alapú",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Négy összekapcsolt csomópont, mindegyiknek van kapcsolója. A közösségek csak a csomópontokon keresztül kapcsolódnak."
       },
       "bitsocial": {
@@ -183,17 +190,17 @@
     "docsLinksLabel": "Teljes összehasonlítások a dokumentációban:"
   },
   "masterPlan": {
-    "title": "Felhívás az építőkhöz.",
+    "title": "Több ember kell, aki ezt építi.",
     "logoAlt": "Logó",
     "easterEggAlt": "Spongyabob",
-    "epilogue": "A végállapot nem egy alkalmazás. Ez egy olyan ügyfelek, csomópontok, szolgáltatások és közösségek piaca, amelyek a platform tulajdonjogát protokollversenyre cserélhetik.",
-    "epilogueFinal": "A közösségi média végre megtalálja egyensúlyát: egy teljesen decentralizált, peer-to-peer közösségi hálózat, amely senkinek sem a tulajdonosa; Bitsocial.",
+    "epilogue": "Egyetlen alkalmazásnak sem kell győznie. Sok alkalmazást, csomópontot és szolgáltatást működtethetnek különböző emberek, és bármelyiket otthagyhatod anélkül, hogy elveszítenéd a fiókodat.",
+    "epilogueFinal": "Ez a cél: egy közösségi hálózat, ami senkié.",
     "phases": {
       "phase1": {
         "phase": "1. fázis",
         "status": "Folyamatban",
-        "title": "Decentralizálja a képtáblákat és a fórumokat",
-        "description": "<strong>A képtáblák és a fórumok a közösségi média legegyszerűbben decentralizálható formái</strong>: néhány alapértelmezett közösség, követési gráf nélkül. Az 5chan és a Seedit már ma is fut weben, Androidon és asztali gépen, céges szerver és globális adminisztrátorok nélkül. Ezek hozzák a hálózat első felhasználóit és közösségeit.",
+        "title": "Az imageboardok és fórumok decentralizálása",
+        "description": "<strong>Az imageboardok és a fórumok a közösségi média legegyszerűbben decentralizálható formái</strong>: néhány alapértelmezett közösség, követési gráf nélkül. Az 5chan és a Seedit már ma is fut weben, Androidon és asztali gépen, céges szerver és globális adminisztrátorok nélkül. Ezek hozzák a hálózat első felhasználóit és közösségeit.",
         "rpcDescription": "A <forgeLink>Bitsocial Forge</forgeLink> most építi a <rpcLink>Forge RPC</rpcLink> szolgáltatást, az első nem letétkezelő tárhelyet a Bitsocial-alkalmazásokhoz: folyamatosan működő csomópont minden felhasználónak és közösségnek, miközben a kulcsok a tulajdonos kezében maradnak. <strong>Bárki létrehozhat és működtethet majd megállíthatatlan közösséget egy telefonról</strong>, és továbbra is bárki választhatja a saját üzemeltetést, vagy futtathat versengő RPC-t.",
         "directoriesDescription": "Mindkét alkalmazásban vannak <strong>címtárak</strong>: egy témanév olyan hely, amelyért a közösségek versengenek, nem pedig olyasmi, amit örökre megtart az, aki elsőként lefoglalja. A nevet az első helyre rangsorolt közösség birtokolja, és az elvesztése semmit sem töröl. Az ezekért a helyekért folyó peer-to-peer szavazás már fut egy teszthálózaton."
       },
@@ -212,28 +219,30 @@
       },
       "phase4": {
         "phase": "4. fázis",
-        "title": "Bitsocial méretgazdaságosság",
+        "title": "A Bitsocial-gazdaságok skálázása",
         "description": "<strong>A Bitsocial Forge ne legyen az egyetlen sikeres vállalkozás a Bitsocialon.</strong> Cégek, független csapatok, névtelen üzemeltetők és közösségek versengjenek azért, hogy RPC-ket, tárhelyet, hírfolyam-algoritmusokat, MI-moderálást, médiát és tartalomfelfedezést üzemeltessenek. Minden szolgáltatás lecserélhető marad, így a szolgáltatók azzal keresnek, hogy hasznosak, és egyikük sem válik az új platformmá. A finanszírozásnak ezt a pluralizmust kell előrevinnie, hogy a hálózat gyorsabb, olcsóbb, megbízhatóbb és nehezebben kisajátítható legyen."
       },
       "phase5": {
         "phase": "5. fázis",
-        "title": "Decentralizálja az összes közösségi médiát",
+        "title": "Az összes közösségi média decentralizálása",
         "description": "Ha az alapalkalmazások, a tárhely, a hírfolyam-szolgáltatók és a monetizáció a helyükön vannak, <strong>a Bitsocial finanszírozhatja és megépítheti a közösségi alkalmazások hosszú farkát</strong>: alkotói videó és egy hiteles <wetubeLink>YouTube-alternatíva</wetubeLink>, wikik, kódtárhely, blogolás, közösségi finanszírozás és minden olyan formátum, amelyhez az első négy fázis még túl korai. Néhányat a Bitsocial Forge is megépíthet, központosított kliensek is versenyezhetnek, nem kell mindegyiknek FOSS-nak lennie, a decentralizált közösségi támogatások pedig a lehető legtöbb fejlesztőt finanszírozhatják."
       }
     },
     "cta": {
       "learnMore": "További információ",
-      "try5chan": "Próbáld ki a 5chan-t",
-      "trySeedit": "Próbáld ki a Seedit-t",
+      "try5chan": "Próbáld ki az 5chant",
+      "trySeedit": "Próbáld ki a Seeditet",
       "buildYourOwn": "Építsd meg a sajátodat"
     },
-    "subtitle": "A Bitsocial egyetlen hálózat, nem egyetlen alkalmazás. Minden fázis újfajta alkalmazással bővíti, így minden alkalmazás azokkal a felhasználókkal és közösségekkel indul, amelyeket a korábbiak hoztak. Működtesd a saját megállíthatatlan közösségedet, építsd meg a saját alkalmazásodat, vagy indíts vállalkozást a Bitsocialra építve.",
-    "sectionLabel": "Főterv",
-    "tide": "Minden új építővel magasabbra emelkedik a víz."
+    "subtitle": "Minden fázis egy újfajta alkalmazást hoz, amely a korábbiakkal érkezett felhasználókkal és közösségekkel indul. Működtethetsz közösséget, készíthetsz alkalmazást, vagy indíthatsz rá épülő vállalkozást.",
+    "sectionLabel": "Főterv"
   },
   "home": {
     "devOnlyRouteNotice": "A(z) {{path}} még fejlesztés alatt áll. Át lettél irányítva a főoldalra.",
-    "dismissDevOnlyRouteNotice": "Értesítés bezárása"
+    "dismissDevOnlyRouteNotice": "Értesítés bezárása",
+    "readMore": "Tovább olvasom",
+    "previous": "Előző",
+    "next": "Következő"
   },
   "apps": {
     "allProjects": "Összes projekt",
@@ -765,15 +774,15 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Jövőbiztos.",
-    "supporting": "Minden csomópont saját <antiSpamChallenge>spam elleni kihívást</antiSpamChallenge> futtat, tisztán peer-to-peer módon cserélve a felhasználóval. Amikor a spam fejlődik, a csomópontok alkalmazkodnak anélkül, hogy megváltoztatnák a protokollt.",
+    "title": "Minden közösségnek saját spamszűrő tesztje van.",
+    "supporting": "Mielőtt egy bejegyzés átmegy, a közösség csomópontja bármilyen <antiSpamChallenge>tesztet</antiSpamChallenge> kérhet. Ha a spammerek kiismerik, átválthat egy másikra.",
     "diagram": {
       "user": "Felhasználó",
       "userHint": "közzétesz egy bejegyzést",
       "node": "Bitsocial-csomópont",
       "nodeHint": "futtatja a kihívást",
-      "module": "Kihívás modul",
-      "moduleHint": "bármilyen kóddal támogatott teszt",
+      "module": "Kihívásmodul",
+      "moduleHint": "bármilyen kódalapú teszt",
       "request": "Kérelem",
       "challenge": "Ellenőrzés"
     },
@@ -782,53 +791,46 @@
       "code": "bármilyen kód",
       "service": "MI-alapú moderálás",
       "proof": "SMS OTP",
-      "next": "ami később jön"
+      "next": "bármi, ami ezután jön"
     },
-    "quote": "A Bitsocial egyetlen innovációja a spam és a DDoS-támadások megoldása tetszőleges kihívásokkal, mint a captchas a p2p-n keresztül.",
+    "quote": "A Bitsocial egyetlen innovációja, hogy a spam és a DDoS-támadások problémáját tetszőleges kihívásokkal, például captchákkal oldja meg p2p-n keresztül.",
     "quoteAttribution": "— Esteban Abaroa, a Bitsocial alapítója"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Csak szöveges protokoll",
-    "title": "A szabadságnak van moderációja.",
-    "supporting": "A protokoll csak szöveget továbbít, és nem rejtett hálózat. Nincs globális adminisztrátor, és nincs lefoglalható szerver sem, így senki sem tilthat ki a teljes hálózatból. A moderálás egyszerűen közelebb kerül hozzád.",
-    "carouselLabel": "Válaszok a gyakori aggályokra",
+    "title": "A közösségek és az alkalmazások moderálnak.",
+    "supporting": "Senki sem irányítja az egész hálózatot, így nincs fölötte adminisztrátor. A moderálás közelebb történik hozzád.",
     "communities": {
-      "myth": "Ha nincs tiltás, akkor itt bármit szabad.",
-      "reality": "A közösségek moderálnak.",
-      "rules": "Minden közösség saját szabályokat állít fel és tart be, saját spamszűréssel.",
-      "noGlobalAdmin": "Egyszerűen nincs egyetlen adminisztrátor a hálózat felett, aki mindenhonnan kitilthatna."
+      "title": "A szabályokat a közösségek hozzák.",
+      "description": "Mindegyiknek saját szabályai és saját spamszűrő tesztje van. Egyikük sem tilthat ki mindenhonnan."
     },
     "apps": {
-      "myth": "A nyílt kliensek azt jelentik, hogy nincs felelősségre vonás.",
-      "reality": "Az alkalmazások is moderálnak.",
-      "blacklist": "A kliensek fejlesztői elrejthetik az ismerten veszélyes közösségeket.",
-      "reputation": "A fejlesztők önkéntes reputációs és pontozó szolgáltatásokat üzemeltethetnek a biztonság növelésére."
+      "title": "Az alkalmazások döntik el, mit mutatnak.",
+      "description": "Az alkalmazások fejlesztői elrejthetik azokat a közösségeket, amelyekről tudják, hogy veszélyesek, vagy kínálhatnak hírnévpontszámokat, amelyeket te kapcsolhatsz be."
     },
     "media": {
-      "myth": "Az emberek illegális tartalmat fognak terjeszteni.",
-      "reality": "Nem rejtett hálózat.",
-      "notPrivate": "A peer-to-peer nem teljesen névtelen: a BitTorrenthez hasonlóan az IP-címed látható lehet a többi résztvevő számára.",
-      "textOnly": "Csak szöveges protokoll: a képek és videók külső webhelyekről vannak beágyazva."
+      "title": "A hálózat csak szöveget továbbít.",
+      "description": "A képek és videók más weboldalakról vannak beágyazva. És nem is rejtett hálózat: ahogy a BitTorrentnél, a többi peer itt is láthatja az IP-címedet."
     },
     "quote": "Senki sem kényszeríthet egy közösséget arra, hogy cenzúrázzon téged, és senki sem kényszerítheti arra, hogy ne tegye. Ha egy közösségnek rossz moderátorai vannak, használhatsz egy másikat.",
     "quoteAttribution": "— Esteban Abaroa, a Bitsocial alapítója"
   },
   "adoptionThesis": {
     "sectionLabel": "Elfogadási tézis",
-    "title": "Birtokolni jobb, mint bérelni.",
-    "supporting": "Nem lehet cenzúrázni, soha nem áll le, és megtarthatod, amit megkeresel. Íme, kik jelennek meg — és miért.",
+    "title": "Senki sem veheti el tőled.",
+    "supporting": "Nem dobhatnak ki a hálózatból, és amit itt keresel, az a tiéd marad. Mindenki más okból fog jönni.",
     "diagramLabel": "Elterjedési görbe, amely megmutatja, miért használja a Bitsocialt minden felhasználói csoport.",
     "curve": {
       "chasm": "a szakadék",
-      "caption": "A monetizáció az, ami átviszi a Bitsocialt a szakadékon, azon a résen, ahol a legtöbb hálózat elbukik."
+      "caption": "A legtöbb hálózat abban a szakadékban vész el. Szerintünk a Bitsocial azért jut át rajta, mert az emberek pénzt keresnek vele."
     },
     "pillars": {
       "adminless": {
-        "label": "Senki sem tud leszedni a platformról",
+        "label": "Senki sem tilthat ki mindenhonnan",
         "description": "Egyetlen protokoll-szuperadmin sem törölhet le egy profilt, és nem foglalhat el egy közösséget sem."
       },
       "serverless": {
-        "label": "Soha nem áll le",
+        "label": "Egyetlen cég sem állíthatja le",
         "description": "Egyetlen vállalati backend vagy hosztolt példány sem tudja leállítani az egész hálózatot."
       },
       "economics": {
@@ -863,17 +865,19 @@
     "cards": {
       "node": {
         "description": "Az oldal elindít egy <helia>Helia</helia> csomópontot és ugyanazt a protokollt beszéli, mint az asztali és CLI csomópontok, az azonos típusú titkosított kapcsolaton keresztül éri el a társakat, amelyet bármely weboldal használ. A böngészőből történő közzététel <gossipsub>2026</gossipsub>-ben vált megbízhatóvá, amikor az utolsó upstream javítás megérkezett.",
-        "title": "A fül egy csomópontot futtat"
+        "title": "A fül egy csomópontot futtat",
+        "summary": "Az oldal magától kapcsolódik mások csomópontjaihoz, ugyanazzal a protokollal, mint egy asztali csomópont."
       },
       "unstoppable": {
         "description": "Az oldal csak egy kliens: bármely másolata, bármely doménen vagy asztali alkalmazásként, ugyanahhoz a hálózathoz fér hozzá. <strong>Az identitásod és közösséged olyan kulcsok, amelyeket te tartasz</strong>, nem sorok egy vállalati adatbázisban, ezért nincs elvesztendő fiók és nincs átvehető kiszolgáló.",
-        "title": "Semmi bezárni való"
+        "title": "Semmi bezárni való",
+        "summary": "Az oldal csak egy bejárat. Bármelyik másolata, bármilyen címen, ugyanahhoz a hálózathoz vezet."
       }
     },
     "docsCta": "Hogyan működik a P2P a böngészőben",
     "sectionLabel": "Böngésző P2P",
-    "supporting": "Nyiss meg egy Bitsocial webalkalmazást egy hétköznapi lapon, és magától csatlakozik a hálózathoz: bejegyzéseket tölt le a többi peertől, a tieidet pedig közzéteszi. Pontosan ez a nehéz rész – és ezért tart még mindig szervert középen az összes többi decentralizált közösségi hálózat.",
-    "title": "Maga a böngésző az áttörés."
+    "supporting": "Egy Bitsocial alkalmazás egy sima böngészőlapon magától csatlakozik a hálózathoz. Közvetlenül más emberektől kapja a bejegyzéseket, és közzéteszi a tieidet, közbeiktatott szerver nélkül.",
+    "title": "A böngészők 2026-ig nem álltak készen."
   },
   "faq": {
     "sectionLabel": "GYIK",
@@ -911,6 +915,12 @@
       },
       "mailing-list": {
         "question": "Hogyan maradok naprakész?"
+      },
+      "live-apps": {
+        "question": "Használhatom már ma?"
+      },
+      "economics": {
+        "question": "Hogyan termel bevételt? Van tokenje?"
       }
     },
     "ask": {
@@ -938,6 +948,41 @@
     "privacy": {
       "title": "Bitsocial | Adatvédelem",
       "description": "Hogyan kezeli a bitsocial.net a hírlevél-feliratkozást, az adatvédelembarát analitikát, a nyelvválasztást és a külső szolgáltatásokat az oldalon, a dokumentációban és a statisztikákban."
+    }
+  },
+  "liveApps": {
+    "sectionLabel": "Élő alkalmazások",
+    "title": "Ezeket már most megnyithatod.",
+    "supporting": "A Bitsocial sok alkalmazás hálózata, nem egyetlen letölthető alkalmazás. Ezek a böngészőben futnak, a kísérletieket pedig megjelöltük.",
+    "items": {
+      "5chan": {},
+      "seedit": {}
+    },
+    "flagship": {
+      "title": "Készül egy Bitsocial nevű alkalmazás.",
+      "description": "Ez lesz a mi alternatívánk a Twitter/X helyett, ugyanazon a hálózaton, mint a fenti alkalmazások. A tervek szerint 2027 végéig jelenik meg."
+    }
+  },
+  "economics": {
+    "sectionLabel": "Gazdaság",
+    "title": "A hálózat használatáért senki sem kér pénzt.",
+    "supporting": "A vállalkozások szolgáltatásokat árulhatnak rá építve. Bármikor átválthatsz egy másikra, vagy futtathatsz sajátot.",
+    "cards": {
+      "network": {
+        "title": "A hálózat ingyenes.",
+        "description": "A Bitsocial nyílt forráskódú szoftver. A protokoll semmit sem kér a posztolásért, az olvasásért vagy egy közösség működtetéséért, és egyikhez sincs szükséged tokenre.",
+        "summary": "A hálózat semmit nem kér a posztolásért, az olvasásért vagy egy közösség működtetéséért."
+      },
+      "services": {
+        "title": "A szolgáltatások versengenek.",
+        "description": "A tárhely, a hírfolyamok és a moderálás mind lehetnek fizetős szolgáltatások. A <forge>Bitsocial Forge</forge> egy cég, amely ezek közül épít néhányat. A hálózat nem az övé, és <strong>bárki versenyezhet vele</strong>.",
+        "summary": "A tárhely, a hírfolyamok és a moderálás lehetnek fizetős szolgáltatások, és bárki kínálhat ilyet."
+      },
+      "token": {
+        "title": "A token nem kötelező.",
+        "description": "A <bso>BSO</bso> tokent 2022-ben ingyen osztották szét, előértékesítés és a csapatnak félretett rész nélkül. <strong>A Bitsocial használatához soha nincs rá szükséged.</strong> A <chain>Bitsocial Chain</chain> tranzakcióiért lehetne vele fizetni, de az egyelőre csak javaslat.",
+        "summary": "A Bitsocial használatához soha nincs szükséged BSO-ra. 2022-ben ingyen osztották szét, előértékesítés nélkül."
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 import type { NavigateFunction } from "react-router-dom";
-import { COMPARISON_DOCS } from "@/lib/docs-links";
+import { COMPARISON_DOCS, RETIRED_COMPARISON_ANCHORS } from "@/lib/docs-links";
 import { getScrollBehavior } from "@/lib/utils";
 
 export const FAQ_HASH = "#faq";
@@ -12,14 +12,17 @@ export const FAQ_HASH = "#faq";
 export const HOME_SECTION_HASHES = new Set<string>([
   "#problem",
   "#core-features",
-  "#browser-peer",
+  "#live-apps",
   "#decentralized",
+  "#browser-peer",
   "#arbitrary-challenges",
   "#text-only-protocol",
   "#adoption-thesis",
+  "#economics",
   "#master-plan",
   FAQ_HASH,
   ...COMPARISON_DOCS.map(({ anchor }) => `#${anchor}`),
+  ...RETIRED_COMPARISON_ANCHORS.map((anchor) => `#${anchor}`),
 ]);
 
 export function scrollToHomeSectionHash(hash: string) {

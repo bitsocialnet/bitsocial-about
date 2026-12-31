@@ -1,21 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 test("an old comparison link lands beside the matching docs link", async ({ page }) => {
-  for (const name of [
-    "Nostr",
-    "Bluesky",
-    "Mastodon",
-    "Lemmy",
-    "Farcaster",
-    "Lens",
-    "DeSo",
-    "Steemit",
-  ]) {
+  for (const name of ["Nostr", "Bluesky", "Mastodon", "Farcaster", "Freenet"]) {
     await page.goto(`/?lang=en#${name.toLowerCase()}-comparison`);
     const link = page.getByRole("link", { name, exact: true }).and(page.locator(":target"));
     await expect(link).toHaveAttribute("href", /^https:\/\/docs\.bitsocial\.net\/comparisons\//);
     await expect(link).toBeInViewport();
   }
+
+  // Lemmy is no longer named on the page, but links to its old table still reach the section.
+  await page.goto("/?lang=en#lemmy-comparison");
+  await expect(page.getByRole("link", { name: "Freenet", exact: true })).toBeInViewport();
 });
 
 test.describe("with touch input", () => {

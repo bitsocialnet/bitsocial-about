@@ -1,9 +1,11 @@
 import AdoptionThesis from "@/components/adoption-thesis";
 import ArbitraryChallenges from "@/components/arbitrary-challenges";
 import BrowserPeer from "@/components/browser-peer";
+import Economics from "@/components/economics";
 import Faq from "@/components/faq";
 import Features from "@/components/features";
 import Footer from "@/components/footer";
+import LiveApps from "@/components/live-apps";
 import MailingList from "@/components/mailing-list";
 import MasterPlan from "@/components/master-plan";
 import ProblemSection from "@/components/problem";
@@ -16,11 +18,13 @@ export default function HomeBelowFold() {
     <>
       <ProblemSection />
       <Features />
-      <BrowserPeer />
+      <LiveApps />
       <SanctuaryCommunication />
+      <BrowserPeer />
       <ArbitraryChallenges />
       <TextOnlyProtocol />
       <AdoptionThesis />
+      <Economics />
       <MasterPlan />
       <MailingList />
       <Faq />

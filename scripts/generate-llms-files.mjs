@@ -39,6 +39,7 @@ const chainEnglishTranslationsPath = path.join(
   "default.json",
 );
 const docsStaticDir = path.join(docsRoot, "static");
+const liveAppsPath = path.join(repoRoot, "src", "components", "live-apps.tsx");
 const appsDataPath = path.join(repoRoot, "src", "lib", "apps-data.ts");
 const aboutEnglishTranslationsPath = path.join(
   repoRoot,
@@ -149,10 +150,8 @@ function rewriteMarkdownLinks(value, resolveTarget) {
   // absolute, and stay as they are.
   return value
     .replace(/(!?\[[^\]]*\]\()([^)]+)(\))/gu, rewrite)
-    .replace(
-      /(\[(?:[^[\]]|\[[^\]]*\])*\[[^\]]*\](?:[^[\]]|\[[^\]]*\])*\]\()([^)]+)(\))/gu,
-      rewrite,
-    );
+    .replace(/(\[(?:[^[\]]|\[[^\]]*\])*\[[^\]]*\](?:[^[\]]|\[[^\]]*\])*\]\()([^)]+)(\))/gu, rewrite)
+    .replace(/^( {0,3}\[[^\]]+\]:\s+)(\S+)([^\n]*)$/gmu, rewrite);
 }
 
 function resolveDocsLink(rawTarget, relativePath) {
@@ -398,6 +397,28 @@ function parseAppsFromAppsData(source, translations) {
   }
 
   return apps;
+}
+
+/** The apps shown on the home page, with the launch link and status each card shows. */
+function parseLiveApps(liveAppsSource, appsSource, apps) {
+  const slugs = [...liveAppsSource.matchAll(/\{ slug: "([^"]+)", screenshot:/gu)].map(
+    ([, slug]) => slug,
+  );
+  if (slugs.length === 0) {
+    throw new Error("could not find the live apps in src/components/live-apps.tsx");
+  }
+
+  return slugs.map((slug) => {
+    const start = appsSource.indexOf(`\n    slug: "${slug}",`);
+    const record = appsSource.slice(start, appsSource.indexOf("\n  },", start));
+    const url = record.match(/url:\s*"([^"]+)",\s*kind:\s*"launch"/u)?.[1];
+    const status = record.match(/^ {4}status:\s*"([^"]+)"/mu)?.[1];
+    const app = apps.find((candidate) => candidate.slug === slug);
+    if (start === -1 || !app || !url || !status) {
+      throw new Error(`could not read the live app ${slug} from src/lib/apps-data.ts`);
+    }
+    return { ...app, status: status === "ready" ? "ready to use" : status, url };
+  });
 }
 
 // A Markdown link, inline or reference-style. Its label may hold one level of brackets.
@@ -851,6 +872,8 @@ function buildLandingData(translations) {
   const problem = translations.problem ?? {};
   const features = translations.features?.items ?? {};
   const browserPeer = translations.browserPeer ?? {};
+  const liveApps = translations.liveApps ?? {};
+  const economics = translations.economics ?? {};
   const sanctuary = translations.sanctuary ?? {};
   const arbitraryChallenges = translations.arbitraryChallenges ?? {};
   const textOnlyProtocol = translations.textOnlyProtocol ?? {};
@@ -873,6 +896,21 @@ function buildLandingData(translations) {
       quote: translationToSingleLine(problem.quote),
       quoteAttribution: translationToSingleLine(problem.quoteAttribution),
     },
+    liveApps: {
+      title: translationToSingleLine(liveApps.title),
+      supporting: translationToSingleLine(liveApps.supporting),
+      flagship: `${translationToSingleLine(liveApps.flagship?.title)} ${translationToSingleLine(liveApps.flagship?.description)}`,
+    },
+    economics: {
+      title: translationToSingleLine(economics.title),
+      supporting: translationToSingleLine(economics.supporting),
+      cards: Object.values(economics.cards ?? {})
+        .map((card) => ({
+          description: translationToSingleLine(card.description),
+          title: translationToSingleLine(card.title),
+        }))
+        .filter((card) => card.title),
+    },
     browserPeer: {
       title: translationToSingleLine(browserPeer.title),
       supporting: translationToSingleLine(browserPeer.supporting),
@@ -894,14 +932,13 @@ function buildLandingData(translations) {
     textOnlyProtocol: {
       cards: ["communities", "apps", "media"]
         .map((id) => {
-          const { myth, reality, ...points } = textOnlyProtocol[id] ?? {};
+          const card = textOnlyProtocol[id] ?? {};
           return {
-            myth: translationToSingleLine(myth),
-            reality: translationToSingleLine(reality),
-            points: Object.values(points).map(translationToSingleLine).filter(Boolean),
+            description: translationToSingleLine(card.description),
+            title: translationToSingleLine(card.title),
           };
         })
-        .filter((card) => card.reality || card.points.length),
+        .filter((card) => card.title),
       supporting: translationToSingleLine(textOnlyProtocol.supporting),
       title: translationToSingleLine(textOnlyProtocol.title),
       quote: translationToSingleLine(textOnlyProtocol.quote),
@@ -933,7 +970,10 @@ function buildLandingData(translations) {
     features: Object.entries(features)
       .map(([id, feature]) => ({
         title: titleFromId(id),
-        description: translationToSingleLine(feature.description),
+        description: [feature.description, feature.offline]
+          .filter(Boolean)
+          .map(translationToSingleLine)
+          .join(" "),
       }))
       .filter((feature) => feature.description),
     hero:
@@ -992,11 +1032,13 @@ function renderLandingShortIndex(landing, heading = "Landing page highlights") {
 - [Home](${siteOrigin}/): ${landing.hero}
 - [The problem](${siteOrigin}/#problem): ${landing.problem.supporting}
 - [Core features](${siteOrigin}/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
+- [Live apps](${siteOrigin}/#live-apps): ${landing.liveApps.supporting}
 - [Browser P2P](${siteOrigin}/#browser-peer): ${landing.browserPeer.supporting}
 - [Sanctuary comparison](${siteOrigin}/#decentralized): Compares ${landing.comparison.approaches.join("; ")} on who can turn a community off, hosting, who pays when readers grow, spam protection and posting costs.
 - [Arbitrary Challenges](${siteOrigin}/#arbitrary-challenges): ${landing.arbitraryChallenges.supporting} Example modules include ${challengeOptions}.
 - [Text-only Protocol](${siteOrigin}/#text-only-protocol): ${landing.textOnlyProtocol.supporting}
 - [Adoption thesis](${siteOrigin}/#adoption-thesis): ${landing.adoptionThesis.supporting}
+- [Economics](${siteOrigin}/#economics): ${landing.economics.supporting}
 - [Master Plan](${siteOrigin}/#master-plan): ${landing.masterPlan.subtitle}
 - [Newsletter](${siteOrigin}/#mailing-list): ${landing.mailingList.description}
 - [FAQ](${siteOrigin}/#faq): ${landing.faq.supporting}
@@ -1040,8 +1082,11 @@ function renderLandingFullCorpus(landing) {
   const browserPeerRows = landing.browserPeer.cards
     .map((card) => `- ${card.title}: ${card.description}`)
     .join("\n");
+  const economicsRows = landing.economics.cards
+    .map((card) => `- ${card.title}: ${card.description}`)
+    .join("\n");
   const textOnlyCardRows = landing.textOnlyProtocol.cards
-    .map((card) => `- ${card.reality} ${card.points.join(" ")}`.trim())
+    .map((card) => `- ${card.title} ${card.description}`)
     .join("\n");
   const adoptionPillarRows = landing.adoptionThesis.pillars
     .map((pillar) => `- ${pillar.label}: ${pillar.description}`)
@@ -1078,6 +1123,18 @@ Founder note: ${landing.problem.quote} ${landing.problem.quoteAttribution}
 ### Core features
 
 ${featureRows}
+
+### Live apps
+
+Source: ${siteOrigin}/#live-apps
+
+${landing.liveApps.title}
+
+${landing.liveApps.supporting}
+
+${landing.liveApps.apps.map((app) => `- [${app.name}](${app.url}) (${app.status}): ${app.description}`).join("\n")}
+
+${landing.liveApps.flagship}
 
 ### Browser P2P
 
@@ -1130,6 +1187,16 @@ ${adoptionPillarRows}
 Adoption cohorts:
 
 ${adoptionCohortRows}
+
+### Economics
+
+Source: ${siteOrigin}/#economics
+
+${landing.economics.title}
+
+${landing.economics.supporting}
+
+${economicsRows}
 
 ### Master Plan
 
@@ -1431,6 +1498,7 @@ async function main() {
   const appsData = await readFile(appsDataPath, "utf8");
   const apps = parseAppsFromAppsData(appsData, aboutTranslations);
   const landing = buildLandingData(aboutTranslations);
+  landing.liveApps.apps = parseLiveApps(await readFile(liveAppsPath, "utf8"), appsData, apps);
   const chain = await readChainLandingData();
   const docs = (await collectDocs()).sort((left, right) =>
     left.sortKey.localeCompare(right.sortKey),
