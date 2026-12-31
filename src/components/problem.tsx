@@ -239,13 +239,13 @@ export default function ProblemSection() {
         <div id="problem" data-home-section-label className="scroll-mt-[99px] md:scroll-mt-[103px]">
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#problem"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("problem.sectionLabel")}
+              {t("faq.items.problem.question")}
             </a>
           </m.div>
         </div>

@@ -461,7 +461,13 @@
     font-size: clamp(0.75rem, 0.7083rem + 0.1852vw, 0.875rem);
   }
 
-  .home-section-eyebrow > a {
+  .home-section-question {
+    font-size: clamp(1rem, 0.9167rem + 0.3704vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .home-section-eyebrow > a,
+  .home-section-question > a {
     display: inline-flex;
     align-items: center;
   }
@@ -542,7 +548,8 @@
       margin-block: calc((1lh - 2.75rem) / 2);
     }
 
-    .home-section-eyebrow > a {
+    .home-section-eyebrow > a,
+    .home-section-question > a {
       min-width: 2.75rem;
       min-height: 2.75rem;
       justify-content: center;

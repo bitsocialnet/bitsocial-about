@@ -267,13 +267,13 @@ function MasterPlanIntro({
       >
         <m.div
           {...reveal(0)}
-          className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+          className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
         >
           <a
             href="#master-plan"
             className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
           >
-            {t("masterPlan.sectionLabel")}
+            {t("faq.items.master-plan.question")}
           </a>
         </m.div>
       </div>

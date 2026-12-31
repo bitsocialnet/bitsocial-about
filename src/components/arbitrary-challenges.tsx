@@ -331,13 +331,13 @@ export default function ArbitraryChallenges() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#arbitrary-challenges"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("arbitraryChallenges.sectionLabel")}
+              {t("faq.items.arbitrary-challenges.question")}
             </a>
           </m.div>
         </div>

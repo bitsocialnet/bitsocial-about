@@ -107,13 +107,13 @@ export default function BrowserPeer() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#browser-peer"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("browserPeer.sectionLabel")}
+              {t("faq.items.browser-peer.question")}
             </a>
           </m.div>
         </div>

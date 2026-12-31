@@ -243,13 +243,13 @@ export default function AdoptionThesis() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#adoption-thesis"
               className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
             >
-              {t("adoptionThesis.sectionLabel")}
+              {t("faq.items.adoption-thesis.question")}
             </a>
           </m.div>
         </div>
