@@ -331,7 +331,7 @@ export default function ArbitraryChallenges() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="home-section-question mb-4 block text-start font-display text-balance text-muted-foreground"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#arbitrary-challenges"
@@ -348,7 +348,7 @@ export default function ArbitraryChallenges() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("arbitraryChallenges.title")}
         </m.h2>
@@ -358,7 +358,7 @@ export default function ArbitraryChallenges() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="home-section-lede mb-12 text-balance text-start text-muted-foreground"
+          className="home-section-lede mx-auto mb-12 text-balance text-center text-muted-foreground"
         >
           <Trans
             i18nKey="arbitraryChallenges.supporting"
@@ -378,7 +378,7 @@ export default function ArbitraryChallenges() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="glass-card surface-pad"
+          className="glass-card surface-pad mx-auto max-w-3xl"
         >
           <ProtocolDiagram t={t} prefersReducedMotion={prefersReducedMotion} />
 
@@ -392,7 +392,7 @@ export default function ArbitraryChallenges() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-12 block max-w-2xl text-start text-sm italic text-muted-foreground/90 md:text-base"
+          className="mx-auto mt-14 block max-w-2xl text-balance text-center text-sm italic text-muted-foreground/90 md:text-base"
         >
           &ldquo;{t("arbitraryChallenges.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("arbitraryChallenges.quoteAttribution")}</span>

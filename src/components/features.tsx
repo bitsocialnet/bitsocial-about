@@ -434,7 +434,7 @@ export default function Features() {
         >
           <m.div
             {...sectionReveal(14, 0, 0.5)}
-            className="home-section-question mb-4 block text-start font-display text-balance text-muted-foreground"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#core-features"
@@ -448,14 +448,14 @@ export default function Features() {
         <m.h2
           id="core-features-title"
           {...sectionReveal(20, 0.1)}
-          className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("features.title")}
         </m.h2>
 
         <m.p
           {...sectionReveal(20, 0.2)}
-          className="home-section-lede mb-8 text-start text-balance text-muted-foreground"
+          className="home-section-lede mx-auto mb-8 text-center text-balance text-muted-foreground"
         >
           {t("features.supporting")}
         </m.p>

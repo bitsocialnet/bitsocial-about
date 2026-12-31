@@ -451,24 +451,9 @@
     padding-inline: var(--space-page-inline);
   }
 
-  /* On wide screens the headline shares the row with the planet, so the network starts beside it. */
-  @media (min-width: 1280px) {
-    .hero-mesh,
-    .hero-still {
-      --hero-fade-to: right;
-      mask-image:
-        linear-gradient(to var(--hero-fade-to), transparent 48%, black 72%),
-        linear-gradient(to bottom, transparent, black 6rem);
-      mask-composite: intersect;
-    }
-
-    .hero-still {
-      mask-image: linear-gradient(to var(--hero-fade-to), transparent 44%, black 54%);
-    }
-
-    [dir="rtl"] :is(.hero-mesh, .hero-still) {
-      --hero-fade-to: left;
-    }
+  /* The network fades in below the buttons instead of starting on a hard edge. */
+  .hero-mesh {
+    mask-image: linear-gradient(to bottom, transparent, black 6rem);
   }
 
   .hero-full-bleed {
@@ -508,13 +493,13 @@
   }
 
   .hero-title {
-    max-width: 10em;
+    max-width: 12em;
     font-size: clamp(2.5rem, 1.25rem + 4.6vw, 5.5rem);
     line-height: 1.02;
   }
 
   .hero-copy {
-    max-width: 23em;
+    max-width: 32em;
     font-size: var(--text-hero);
     line-height: 1.45;
   }

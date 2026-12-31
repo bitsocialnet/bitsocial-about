@@ -180,7 +180,7 @@ function HeroFallbackPicture({
         src={desktopPng}
         alt=""
         aria-hidden="true"
-        className="xl:translate-x-[27%] rtl:xl:-translate-x-[27%] mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-11 object-contain object-bottom sm:translate-y-0"
+        className="mx-auto h-auto w-auto max-h-[clamp(19rem,34vh,23rem)] md:max-h-[min(36vh,24rem)] lg:max-h-[min(38vh,28rem)] xl:max-h-[min(42vh,32rem)] max-w-[min(100rem,100%)] -translate-y-11 object-contain object-bottom sm:translate-y-0"
         // The other theme's picture is display:none; lazy loading keeps the browser from
         // downloading it until a theme switch shows it.
         loading={isActiveTheme ? "eager" : "lazy"}
@@ -216,7 +216,7 @@ function HeroFallbackGraphic({ className, preferPng }: { className?: string; pre
   return (
     <div
       className={cn(
-        "hero-still left-0 right-0 flex w-full justify-center pointer-events-none overscroll-none",
+        "left-0 right-0 flex w-full justify-center pointer-events-none overscroll-none",
         className,
       )}
     >
@@ -228,7 +228,7 @@ function HeroFallbackGraphic({ className, preferPng }: { className?: string; pre
 function NoScriptHeroFallbackGraphic() {
   return (
     <noscript>
-      <div className="hero-full-bleed nojs-flex mt-10 sm:mt-12 md:mt-10 xl:-mt-[15rem] relative justify-center">
+      <div className="hero-full-bleed nojs-flex mt-12 sm:mt-14 md:mt-16 relative justify-center">
         <HeroFallbackGraphic className="relative overflow-visible" preferPng />
       </div>
     </noscript>
@@ -332,9 +332,9 @@ export default function Hero() {
         initial={copyEntranceInitial}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.6 }}
-        className="relative z-40 mx-auto mb-[var(--space-hero-stack-gap)] w-full max-w-6xl text-start [overflow-wrap:anywhere]"
+        className="relative z-10 mb-[var(--space-hero-stack-gap)] max-w-full text-center [overflow-wrap:anywhere]"
       >
-        <div className="mb-5 flex sm:mb-6">
+        <div className="mb-5 flex justify-center sm:mb-6">
           <a
             href={CHAIN_NAMES_URL}
             target="_blank"
@@ -352,13 +352,13 @@ export default function Hero() {
             />
           </a>
         </div>
-        <h1 className="hero-title mb-6 text-balance font-display font-semibold text-headline">
+        <h1 className="hero-title mx-auto mb-5 md:mb-6 text-balance font-display font-semibold text-headline">
           {t("hero.title")}
         </h1>
         <p
           id="hero-tagline"
           data-hero-tagline
-          className="hero-copy text-pretty font-display font-normal text-headline"
+          className="hero-copy mx-auto text-balance font-display font-normal text-headline"
         >
           <HighlightIndexCtx.Provider value={highlightedIndex}>
             <Trans
@@ -416,7 +416,7 @@ export default function Hero() {
         initial={copyEntranceInitial}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.6 }}
-        className="relative z-40 mx-auto flex w-full max-w-6xl flex-wrap gap-3 [overflow-wrap:anywhere] sm:gap-4 max-sm:[&>a]:px-5"
+        className="relative z-40 flex max-w-full flex-wrap justify-center gap-3 [overflow-wrap:anywhere] sm:gap-4 max-sm:[&>a]:px-5"
       >
         <a href="/#mailing-list" onClick={handleNewsletterClick} className={prominentCtaClassName}>
           {t("nav.newsletter")}
@@ -428,7 +428,7 @@ export default function Hero() {
 
       {/* Planet and Mesh graphics */}
       {showGraphics ? (
-        <div className="hero-full-bleed mt-10 sm:mt-12 md:mt-6 xl:-mt-[15rem] relative pointer-events-none overscroll-none">
+        <div className="hero-full-bleed mt-12 sm:mt-14 md:mt-16 relative pointer-events-none overscroll-none">
           <HeroGraphicErrorBoundary onError={handleGraphicsInitError}>
             {/* P2P Mesh Network - behind the planet */}
             <div className="hero-mesh absolute inset-0 z-0">
@@ -438,7 +438,7 @@ export default function Hero() {
             </div>
 
             {/* Planet animation with parallax scroll */}
-            <div className="relative z-30 pt-24 -mt-24 pointer-events-none xl:translate-x-[27%] rtl:xl:-translate-x-[27%]">
+            <div className="relative z-30 pt-24 -mt-24 pointer-events-none">
               <Suspense fallback={<HeroGraphicLoadSpace />}>
                 <PlanetGraphic onInitError={handleGraphicsInitError} />
               </Suspense>
@@ -446,7 +446,7 @@ export default function Hero() {
           </HeroGraphicErrorBoundary>
         </div>
       ) : showFallbackGraphic ? (
-        <div className="hero-full-bleed mt-10 sm:mt-12 md:mt-10 xl:-mt-[15rem] relative flex justify-center">
+        <div className="hero-full-bleed mt-12 sm:mt-14 md:mt-16 relative flex justify-center">
           <HeroFallbackGraphic
             className="relative overflow-visible"
             preferPng={preferPngFallback}
@@ -454,7 +454,7 @@ export default function Hero() {
         </div>
       ) : (
         <>
-          <div className="hero-full-bleed js-only mt-10 sm:mt-12 md:mt-6 xl:-mt-[15rem] relative pointer-events-none overscroll-none">
+          <div className="hero-full-bleed js-only mt-12 sm:mt-14 md:mt-16 relative pointer-events-none overscroll-none">
             <div className="relative z-30 pt-24 -mt-24 pointer-events-none">
               <HeroGraphicLoadSpace />
             </div>

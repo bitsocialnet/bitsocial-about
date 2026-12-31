@@ -656,7 +656,7 @@ export default function SanctuaryCommunication() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="home-section-question mb-4 block text-start font-display text-balance text-muted-foreground"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               data-sanctuary-label
@@ -674,7 +674,7 @@ export default function SanctuaryCommunication() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("sanctuary.headline")}
         </m.h2>
@@ -685,7 +685,7 @@ export default function SanctuaryCommunication() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="home-section-lede mb-10 text-start text-balance text-muted-foreground"
+          className="home-section-lede mx-auto mb-10 text-center text-balance text-muted-foreground"
         >
           {t("sanctuary.supporting")}
         </m.p>
@@ -723,7 +723,7 @@ export default function SanctuaryCommunication() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-8 max-w-2xl text-sm text-muted-foreground"
+          className="mx-auto mt-10 max-w-2xl text-balance text-center text-sm text-muted-foreground"
         >
           {t("sanctuary.docsLinksLabel")}{" "}
           {COMPARISON_DOCS.map(({ anchor, href, name }, index) => (

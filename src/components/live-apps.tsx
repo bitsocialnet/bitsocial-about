@@ -100,7 +100,7 @@ export default function LiveApps() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-question mb-4 block text-start font-display text-balance text-muted-foreground"
+            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
               href="#live-apps"
@@ -114,14 +114,14 @@ export default function LiveApps() {
         <m.h2
           id="live-apps-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
+          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("liveApps.title")}
         </m.h2>
 
         <m.p
           {...reveal(20, 0.2)}
-          className="home-section-lede mb-12 text-start text-balance text-muted-foreground"
+          className="home-section-lede mx-auto mb-12 text-center text-balance text-muted-foreground"
         >
           {t("liveApps.supporting")}
         </m.p>
