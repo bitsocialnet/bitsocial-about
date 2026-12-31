@@ -239,7 +239,7 @@ export default function ProblemSection() {
         <div id="problem" data-home-section-label className="scroll-mt-[99px] md:scroll-mt-[103px]">
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
+            className="home-section-question mb-4 block text-start font-display text-balance text-muted-foreground"
           >
             <a
               href="#problem"
@@ -253,14 +253,14 @@ export default function ProblemSection() {
         <m.h2
           id="problem-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
+          className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
         >
           {t("problem.title")}
         </m.h2>
 
         <m.p
           {...reveal(20, 0.2)}
-          className="home-section-lede mx-auto mb-12 text-center text-balance text-muted-foreground"
+          className="home-section-lede mb-12 text-start text-balance text-muted-foreground"
         >
           {t("problem.supporting")}
         </m.p>
@@ -293,7 +293,7 @@ export default function ProblemSection() {
 
         <m.blockquote
           {...reveal(0, 0.55, 0.8)}
-          className="mx-auto mt-14 block max-w-lg text-center text-xs italic text-muted-foreground/90 md:text-sm"
+          className="mt-12 block max-w-2xl text-start text-sm italic text-muted-foreground/90 md:text-base"
         >
           &ldquo;{t("problem.quote")}&rdquo;
           <span className="mt-1 block not-italic">{t("problem.quoteAttribution")}</span>

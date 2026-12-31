@@ -267,7 +267,7 @@ function MasterPlanIntro({
       >
         <m.div
           {...reveal(0)}
-          className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
+          className="home-section-question mb-4 block text-start font-display text-balance text-muted-foreground"
         >
           <a
             href="#master-plan"
@@ -279,19 +279,19 @@ function MasterPlanIntro({
       </div>
       <m.h2
         {...reveal(0.1)}
-        className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
+        className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
       >
         {t("masterPlan.title")}
       </m.h2>
       <m.p
         {...reveal(0.2)}
-        className="home-section-lede mx-auto text-center text-balance text-muted-foreground"
+        className="home-section-lede text-start text-balance text-muted-foreground"
       >
         {subtitle}
       </m.p>
       <m.p
         {...reveal(0.3)}
-        className="mt-8 text-center font-display text-xl font-semibold text-balance text-blue-glow dark:text-[#7cb2ff] md:text-2xl"
+        className="mt-8 text-start font-display text-xl font-semibold text-balance text-blue-glow dark:text-[#7cb2ff] md:text-2xl"
       >
         {t("masterPlan.tide")}
       </m.p>
@@ -514,7 +514,7 @@ export default function MasterPlan() {
 
   return (
     <section className="home-section overflow-x-clip">
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-6xl">
         <MasterPlanIntro
           prefersReducedMotion={prefersReducedMotion}
           subtitle={t("masterPlan.subtitle")}

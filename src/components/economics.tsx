@@ -73,7 +73,7 @@ export default function Economics() {
         >
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
+            className="home-section-question mb-4 block text-start font-display text-balance text-muted-foreground"
           >
             <a
               href="#economics"
@@ -87,19 +87,19 @@ export default function Economics() {
         <m.h2
           id="economics-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
+          className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
         >
           {t("economics.title")}
         </m.h2>
 
         <m.p
           {...reveal(20, 0.2)}
-          className="home-section-lede mx-auto mb-12 text-center text-balance text-muted-foreground"
+          className="home-section-lede mb-12 text-start text-balance text-muted-foreground"
         >
           {t("economics.supporting")}
         </m.p>
 
-        <div className="mx-auto grid max-w-5xl gap-4 lg:grid-cols-3 lg:gap-5">
+        <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
           {CARDS.map((card, index) => (
             <m.div key={card.id} {...revealCard(20, 0.3 + index * 0.08)}>
               <article className="glass-card surface-pad h-full">

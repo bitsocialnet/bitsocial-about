@@ -173,7 +173,7 @@ export default function Faq() {
         <div id="faq" data-home-section-label className="scroll-mt-[99px] md:scroll-mt-[103px]">
           <m.div
             {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+            className="home-section-eyebrow mb-6 block text-start font-display uppercase tracking-[0.2em] text-muted-foreground/90"
           >
             <a
               href="#faq"
@@ -187,23 +187,20 @@ export default function Faq() {
         <m.h2
           id="faq-title"
           {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
+          className="home-section-title mb-6 text-start font-display font-semibold text-balance text-headline"
         >
           {t("faq.title")}
         </m.h2>
 
         <m.p
           {...reveal(20, 0.2)}
-          className="home-section-lede mx-auto mb-12 text-center text-balance text-muted-foreground"
+          className="home-section-lede mb-12 text-start text-balance text-muted-foreground"
         >
           {t("faq.supporting")}
         </m.p>
 
         {/* No `overflow-hidden`: the focus ring is an outset box-shadow and would be clipped. */}
-        <m.div
-          {...revealCard(20, 0.25)}
-          className="glass-card mx-auto max-w-3xl px-2 py-1 md:px-3 md:py-2"
-        >
+        <m.div {...revealCard(20, 0.25)} className="glass-card px-2 py-1 md:px-3 md:py-2">
           <nav aria-label={t("faq.navLabel")}>
             <ol className="divide-y divide-border/50">
               {FAQ_IDS.map((id, index) => {
