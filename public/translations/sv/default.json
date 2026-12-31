@@ -1,10 +1,10 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial är ett öppen källkods-</openSource> <p2p>peer-to-peer-nätverk</p2p> <socialApps>för sociala appar</socialApps>, <noServers>utan centrala servrar</noServers>, <noBans>utan globala avstängningar</noBans>, <crypto>där användare och gemenskaper är kryptografisk egendom.</crypto>",
-    "exploreApps": "Utforska Appar",
+    "tagline": "<openSource>Bitsocial är öppen källkod:</openSource> <p2p>ett peer-to-peer-nätverk</p2p> <socialApps>för sociala appar</socialApps>, <noServers>utan centrala servrar</noServers>, <noBans>utan globala avstängningar</noBans>, <crypto>där användare och gemenskaper är kryptografisk egendom.</crypto>",
+    "exploreApps": "Utforska appar",
     "taglineSegments": {
-      "openSource": "Bitsocial är ett öppen källkods-",
-      "p2p": "peer-to-peer-nätverk",
+      "openSource": "Bitsocial är öppen källkod:",
+      "p2p": "ett peer-to-peer-nätverk",
       "socialApps": "för sociala appar",
       "noServers": "utan centrala servrar",
       "noBans": "utan globala avstängningar",
@@ -48,7 +48,7 @@
   },
   "mailingList": {
     "title": "Håll dig uppdaterad",
-    "description": "Få aviseringar om protokollmilstolpar, nya Bitsocial-appar och ekosystemuppdateringar. Låg frekvens, hög signal.",
+    "description": "Få aviseringar om protokollmilstolpar, nya Bitsocial-appar och ekosystemuppdateringar. Sällan, men relevant.",
     "placeholder": "you@example.com",
     "inputLabel": "E-postadress",
     "subscribe": "Prenumerera",
@@ -66,23 +66,23 @@
     "noResults": "Inga språk matchar din sökning."
   },
   "problem": {
-    "sectionLabel": "Problem",
-    "title": "Webs sociala lager har en ägare.",
+    "sectionLabel": "Problemet",
+    "title": "Webbens sociala lager har en ägare.",
     "supporting": "På de flesta sociala nätverk styr ett enda företag ditt konto, driver servrarna och bestämmer reglerna.",
     "items": {
       "rented-identity": {
         "title": "Din identitet är hyrd.",
-        "description": "Ditt konto, din publik och din community existerar bara för att en företagsdatabas säger det. Inget av det du byggde där är ditt.",
+        "description": "Ditt konto, din publik och din gemenskap existerar bara för att ett företags databas säger det. Inget av det du byggde där är ditt.",
         "answer": "Kryptografisk egendom"
       },
       "single-owner": {
-        "title": "En ägare är en enda felkälla.",
-        "description": "Ett företag kan pressas, säljas, stängas eller helt enkelt ändra åsikt. Allt som beror på det förändras med det.",
+        "title": "En enda ägare är en enda felpunkt.",
+        "description": "Ett företag kan pressas, säljas, läggas ner eller helt enkelt ändra sig. Allt som beror på det förändras med det.",
         "answer": "Utan servrar"
       },
       "one-rulebook": {
         "title": "En regelbok styr alla.",
-        "description": "En enda regeluppsättning, skriven privat och tillämpas globalt, avgör vad miljarder människor kan säga till varandra.",
+        "description": "En enda regeluppsättning, privat skriven och globalt tillämpad, avgör vad miljarder människor kan säga till varandra.",
         "answer": "Utan globala avstängningar"
       }
     },
@@ -94,32 +94,32 @@
   "features": {
     "sectionLabel": "Kärnfunktioner",
     "title": "Många appar. Ett nätverk.",
-    "supporting": "Ett ständigt växande universum av sociala medieappar, som alla använder samma underliggande decentraliserade sociala nätverk — ett som ingen företag äger, och ingen kan ta ifrån dig.",
+    "supporting": "Ett ständigt växande universum av sociala medieappar, som alla använder samma underliggande decentraliserade sociala nätverk — ett som inget företag äger och som ingen kan ta ifrån dig.",
     "items": {
       "open-source": {
-        "description": "Bitsocial är en <strong>fri och öppen källkod</strong>-programvara: protokollet och klienterna är offentliga, förklädda och öppna för externa bidrag. <strong>Vem som helst kan inspektera koden</strong>, skicka förbättringar eller bygga en kompatibel app utan att fråga om tillstånd från ett företag.",
+        "description": "Bitsocial är <strong>fri programvara med öppen källkod</strong>: protokollet och klienterna är offentliga, kan forkas av vem som helst och är öppna för externa bidrag. <strong>Vem som helst kan inspektera koden</strong>, skicka förbättringar eller bygga en kompatibel app utan att fråga om tillstånd från ett företag.",
         "cta": "Bläddra i källkoden"
       },
       "peer-to-peer": {
-        "description": "Bitsocial är <strong>varken federerat eller on-chain</strong>. Varje community är ett peer-to-peer-nätverk som använder <ipfs>IPFS</ipfs>, <strong>närmare BitTorrent</strong> än en hostad webbplats: användare seedar utan ansträngning, noder körs på billig hårdvara, och varje community är helt oberoende och suverän. En webbläsarflik kan ansluta sig till nätet som peer, så webbappen är inte en klient på någon annans server.",
+        "description": "Bitsocial är <strong>varken federerat eller on-chain</strong>. Varje gemenskap är ett peer-to-peer-nätverk som använder <ipfs>IPFS</ipfs>, <strong>närmare BitTorrent</strong> än en hostad webbplats: användare seedar utan ansträngning, noder körs på billig hårdvara, och varje gemenskap är helt oberoende och suverän. En webbläsarflik kan ansluta sig till nätet som peer, så webbappen är inte en klient på någon annans server.",
         "cta": "Läs hur p2p fungerar"
       },
       "social-apps": {
-        "description": "Vem som helst kan bygga en Bitsocial-app med sitt eget gränssnitt, upptäcktsmodell eller standardinställningar. Appar konkurrerar om produktkvalitet istället för att låsa in användare i en privat databas, eftersom kompatibla klienter kan <strong>dela samma gemenskaper, identiteter och nätverk</strong>.",
+        "description": "Vem som helst kan bygga en Bitsocial-app med eget gränssnitt, egen upptäcktsmodell eller egna standardinställningar. Appar konkurrerar om produktkvalitet istället för att låsa in användare i en privat databas, eftersom kompatibla klienter kan <strong>dela samma gemenskaper, identiteter och nätverk</strong>.",
         "cta": "Utforska appar"
       },
       "no-servers": {
-        "description": "Bitsocial kräver inte att varje community hyr en datacenterbox, köper en domän eller hanterar SSL bara för att vara online. En communitynod kan köras hemifrån på konsumenthårdvara, och <strong>det finns ingen enskild företagsdriven backend som kan ta ner hela nätverket</strong>.",
+        "description": "Bitsocial kräver inte att varje gemenskap hyr en server i ett datacenter, köper en domän eller hanterar SSL bara för att vara online. En gemenskaps nod kan köras hemifrån på vanlig hårdvara, och <strong>det finns ingen enskild företagsdriven backend som kan ta ner hela nätverket</strong>.",
         "cta": "Kontrollera nätverksstatus",
         "offline": "Om en gemenskaps nod går offline raderas inte gemenskapen. Den blir <offline>skrivskyddad men går att återuppliva</offline>: peers kan fortsätta dela dess senaste inlägg under en begränsad tid, och ägaren kan få igång den igen."
       },
       "no-global-bans": {
-        "description": "Måttlighet finns fortfarande, men den förblir lokal. Gemenskapsägare sätter regler för sina egna utrymmen och appar kan välja vad de indexerar eller visar, men <strong>det finns ingen superadmin på protokollnivå</strong> som kan radera en profil eller ta en gemenskap från själva nätverket.",
-        "cta": "Läs modereringsnoter"
+        "description": "Moderering finns fortfarande, men den förblir lokal. Gemenskapsägare sätter regler för sina egna utrymmen och appar kan välja vad de indexerar eller visar, men <strong>det finns ingen superadmin på protokollnivå</strong> som kan radera en profil eller beslagta en gemenskap från själva nätverket.",
+        "cta": "Läs anteckningar om moderering"
       },
       "cryptographic-property": {
         "description": "Profiler och gemenskaper kontrolleras av privata nycklar, inte av återkallbara plattformskonton. Du kan delegera hosting utan att ge bort ägande, så <strong>din identitet och gemenskap beter sig mer som plånbokskontrollerad egendom</strong> än ett användarnamn som hyrs av ett företag.",
-        "cta": "Läs ägandenoter"
+        "cta": "Läs anteckningar om ägande"
       }
     }
   },
@@ -187,8 +187,8 @@
     "title": "En uppmaning till byggarna.",
     "logoAlt": "Logotyp",
     "easterEggAlt": "Svampbob",
-    "epilogue": "Sluttillståndet är inte en app. Det är en marknad av kunder, noder, tjänster och gemenskaper som kan ersätta plattformsägande med protokollkonkurrens.",
-    "epilogueFinal": "Sociala medier finner äntligen sin jämvikt: ett helt decentraliserat, peer-to-peer socialt nätverk som ingen äger; Bitsocial.",
+    "epilogue": "Sluttillståndet är inte en app. Det är en marknad av klienter, noder, tjänster och gemenskaper som kan ersätta plattformsägande med protokollkonkurrens.",
+    "epilogueFinal": "Sociala medier finner äntligen sin jämvikt: ett helt decentraliserat socialt peer-to-peer-nätverk som ingen äger; Bitsocial.",
     "phases": {
       "phase1": {
         "phase": "Fas 1",
@@ -213,7 +213,7 @@
       },
       "phase4": {
         "phase": "Fas 4",
-        "title": "Skala Bitsocial ekonomier",
+        "title": "Skala upp Bitsocials ekonomier",
         "description": "<strong>Bitsocial Forge bör inte vara det enda framgångsrika företaget på Bitsocial.</strong> Företag, oberoende team, anonyma operatörer och gemenskaper bör konkurrera om att driva RPC:er, hosting, flödesalgoritmer, AI-moderering, media och upptäckt. Varje tjänst förblir utbytbar, så leverantörer tjänar pengar på att vara användbara och ingen av dem blir den nya plattformen. Finansiering bör driva den pluralismen framåt och göra nätverket snabbare, billigare, mer pålitligt och svårare att kapa."
       },
       "phase5": {
@@ -229,7 +229,7 @@
       "buildYourOwn": "Bygg din egen"
     },
     "subtitle": "Bitsocial är ett enda nätverk, inte en enskild app. Varje fas tillför en ny sorts app till det, så varje app börjar med de användare och gemenskaper som de tidigare har fört dit. Driv din egen ostoppbara gemenskap, bygg din egen app eller starta ett företag ovanpå Bitsocial.",
-    "sectionLabel": "Översiktsplan",
+    "sectionLabel": "Masterplan",
     "tide": "Vattnet stiger för varje ny person som är med och bygger."
   },
   "home": {
@@ -767,14 +767,14 @@
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
     "title": "Anti-spam? Framtidssäker.",
-    "supporting": "Varje nod kör sin egen <antiSpamChallenge>anti-spam-utmaning</antiSpamChallenge>, utbytt rent peer-to-peer med användaren. När spam utvecklas anpassar noderna sig utan att ändra protokollet.",
+    "supporting": "Varje nod kör sin egen <antiSpamChallenge>anti-spam-utmaning</antiSpamChallenge>, som utbyts helt peer-to-peer med användaren. När spam utvecklas anpassar sig noderna utan att protokollet ändras.",
     "diagram": {
       "user": "Användare",
       "userHint": "publicerar ett inlägg",
       "node": "Bitsocial-nod",
       "nodeHint": "kör utmaningen",
       "module": "Utmaningsmodul",
-      "moduleHint": "alla kodbaserade tester",
+      "moduleHint": "vilket kodbaserat test som helst",
       "request": "Begäran",
       "challenge": "Verifiering"
     },
@@ -783,9 +783,9 @@
       "code": "godtycklig kod",
       "service": "AI-driven moderering",
       "proof": "SMS OTP",
-      "next": "vad som kommer härnäst"
+      "next": "vad som än kommer härnäst"
     },
-    "quote": "Bitsocials enda innovation är att lösa spam och DDoS-attacker genom hjälp av godtyckliga utmaningar som captchas över p2p.",
+    "quote": "Bitsocials enda innovation är att lösa spam och DDoS-attacker med hjälp av godtyckliga utmaningar som captchas över p2p.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocials grundare"
   },
   "textOnlyProtocol": {
@@ -797,13 +797,13 @@
       "myth": "Inga avstängningar betyder att allt är tillåtet.",
       "reality": "Gemenskaper modererar.",
       "rules": "Varje gemenskap sätter och upprätthåller sina egna regler, med egen anti-spam.",
-      "noGlobalAdmin": "Det finns bara ingen enskild admin ovanför nätverket som kan stänga av dig överallt."
+      "noGlobalAdmin": "Det finns helt enkelt ingen enskild admin ovanför nätverket som kan stänga av dig överallt."
     },
     "apps": {
       "myth": "Öppna klienter betyder ingen ansvarsskyldighet.",
       "reality": "Appar modererar också.",
       "blacklist": "Klientutvecklare kan dölja kända farliga gemenskaper.",
-      "reputation": "Utvecklare kan köra frivilliga rykte- och poängtjänster för att öka säkerheten."
+      "reputation": "Utvecklare kan köra frivilliga ryktes- och poängtjänster för att öka säkerheten."
     },
     "media": {
       "myth": "Folk kommer att sprida olagligt innehåll.",

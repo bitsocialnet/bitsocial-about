@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial è una rete open source</openSource> <p2p>peer-to-peer</p2p> <socialApps>per le app social</socialApps>, <noServers>senza server centrali</noServers>, <noBans>senza ban globali</noBans>, <crypto>dove utenti e comunità sono proprietà crittografica.</crypto>",
-    "exploreApps": "Esplora App",
+    "exploreApps": "Esplora le app",
     "taglineSegments": {
       "openSource": "Bitsocial è una rete open source",
       "p2p": "peer-to-peer",
@@ -76,12 +76,12 @@
         "answer": "Proprietà crittografica"
       },
       "single-owner": {
-        "title": "Un proprietario è un punto di guasto.",
+        "title": "Un solo proprietario è un singolo punto di guasto.",
         "description": "Un'azienda può essere messa sotto pressione, venduta, chiusa o semplicemente cambiare idea. Tutto ciò che dipende da essa cambia con essa.",
         "answer": "Senza server"
       },
       "one-rulebook": {
-        "title": "Un codice di regole governa tutti.",
+        "title": "Un solo regolamento governa tutti.",
         "description": "Un unico insieme di regole, scritto privatamente e applicato globalmente, decide cosa miliardi di persone possono dirsi l'una con l'altra.",
         "answer": "Senza ban globali"
       }
@@ -94,31 +94,31 @@
   "features": {
     "sectionLabel": "Funzionalità principali",
     "title": "Tante app. Un’unica rete.",
-    "supporting": "Un universo in continua espansione di app di social media, che utilizzano tutti la stessa rete sociale decentralizzata sottostante — una che nessuna azienda possiede, e nessuna può portarti via.",
+    "supporting": "Un universo in continua espansione di app di social media, che utilizzano tutte la stessa rete sociale decentralizzata sottostante — una rete che nessuna azienda possiede e che nessuna può portarti via.",
     "items": {
       "open-source": {
-        "description": "Bitsocial è un software <strong>gratuito e open source</strong>: il protocollo e i client sono pubblici, diramabili e aperti a contributi esterni. <strong>Chiunque può controllare il codice</strong>, fornire miglioramenti o creare un'app compatibile senza chiedere l'autorizzazione a un'azienda.",
+        "description": "Bitsocial è un software <strong>libero e open source</strong>: il protocollo e i client sono pubblici, aperti ai fork e ai contributi esterni. <strong>Chiunque può controllare il codice</strong>, proporre miglioramenti o creare un'app compatibile senza chiedere l'autorizzazione a un'azienda.",
         "cta": "Sfoglia il codice sorgente"
       },
       "peer-to-peer": {
         "description": "Bitsocial non è <strong>né federato né on-chain</strong>. Ogni comunità è uno sciame peer-to-peer che utilizza <ipfs>IPFS</ipfs>, <strong>più simile a BitTorrent</strong> che a un sito web ospitato: gli utenti condividono senza sforzo, i nodi funzionano su hardware economico, e ogni comunità è completamente indipendente e sovrana. Una scheda del browser può unirsi allo sciame come peer, quindi l'app web non è un client del server di qualcun altro.",
-        "cta": "Scopri come funziona p2p"
+        "cta": "Scopri come funziona il p2p"
       },
       "social-apps": {
-        "description": "Chiunque può creare un'app Bitsocial con la propria interfaccia, modello di rilevamento o impostazioni predefinite. Le app competono sulla qualità del prodotto invece di rinchiudere gli utenti in un database privato, perché i client compatibili possono <strong>condividere le stesse comunità, identità e rete</strong>.",
+        "description": "Chiunque può creare un'app Bitsocial con la propria interfaccia, modello di scoperta o impostazioni predefinite. Le app competono sulla qualità del prodotto invece di rinchiudere gli utenti in un database privato, perché i client compatibili possono <strong>condividere le stesse comunità, identità e rete</strong>.",
         "cta": "Esplora le app"
       },
       "no-servers": {
-        "description": "Bitsocial non richiede a ogni comunità di affittare un datacenter, acquistare un dominio o gestire SSL solo per rimanere online. Un nodo della community può essere eseguito da casa su hardware consumer e <strong>non esiste un singolo backend gestito dall'azienda che possa mettere fuori uso l'intera rete</strong>.",
+        "description": "Bitsocial non richiede a ogni comunità di affittare un server in un datacenter, acquistare un dominio o gestire SSL solo per rimanere online. Il nodo di una comunità può funzionare da casa su hardware consumer e <strong>non esiste un singolo backend gestito da un'azienda che possa mettere fuori uso l'intera rete</strong>.",
         "cta": "Controlla lo stato della rete",
         "offline": "Se il nodo di una comunità va offline, la comunità non viene cancellata. Diventa <offline>di sola lettura e riattivabile</offline>: i peer possono continuare a distribuire i suoi ultimi post per un periodo limitato, e il proprietario può riportarla online."
       },
       "no-global-bans": {
-        "description": "La moderazione esiste ancora, ma rimane locale. I proprietari della comunità stabiliscono le regole per i propri spazi e le app possono scegliere cosa indicizzare o mostrare, ma <strong>non esiste un super amministratore a livello di protocollo</strong> che possa cancellare un profilo o sequestrare una comunità dalla rete stessa.",
+        "description": "La moderazione esiste ancora, ma rimane locale. I proprietari delle comunità stabiliscono le regole per i propri spazi e le app possono scegliere cosa indicizzare o mostrare, ma <strong>non esiste un super amministratore a livello di protocollo</strong> che possa cancellare un profilo o sottrarre una comunità alla rete stessa.",
         "cta": "Leggi le note di moderazione"
       },
       "cryptographic-property": {
-        "description": "I profili e le comunità sono controllati da chiavi private, non da account di piattaforma revocabili. Puoi delegare l'hosting senza rivelare la proprietà, quindi <strong>la tua identità e la tua comunità si comportano più come una proprietà controllata dal portafoglio</strong> che come un nome utente affittato da un'azienda.",
+        "description": "I profili e le comunità sono controllati da chiavi private, non da account di piattaforma revocabili. Puoi delegare l'hosting senza cedere la proprietà, quindi <strong>la tua identità e la tua comunità si comportano più come una proprietà controllata da un wallet</strong> che come un nome utente affittato da un'azienda.",
         "cta": "Leggi le note sulla proprietà"
       }
     }
@@ -184,10 +184,10 @@
     "docsLinksLabel": "Confronti completi nella documentazione:"
   },
   "masterPlan": {
-    "title": "Un appello ai costruttori.",
+    "title": "Un appello a chi costruisce.",
     "logoAlt": "Logo",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "Lo stato finale non è un'app. È un mercato di clienti, nodi, servizi e comunità che può sostituire la proprietà della piattaforma con la competizione sui protocolli.",
+    "epilogue": "Lo stato finale non è un'app. È un mercato di client, nodi, servizi e comunità che può sostituire la proprietà della piattaforma con la competizione tra protocolli.",
     "epilogueFinal": "I social media trovano finalmente il loro equilibrio: un social network peer-to-peer completamente decentralizzato che nessuno possiede; Bitsocial.",
     "phases": {
       "phase1": {
@@ -213,7 +213,7 @@
       },
       "phase4": {
         "phase": "Fase 4",
-        "title": "Economie in scala Bitsocial",
+        "title": "Far crescere le economie di Bitsocial",
         "description": "<strong>Bitsocial Forge non dovrebbe essere l'unica impresa di successo su Bitsocial.</strong> Aziende, team indipendenti, operatori anonimi e comunità dovrebbero competere per gestire RPC, hosting, algoritmi dei feed, moderazione con IA, media e scoperta. Ogni servizio resta sostituibile, così i provider guadagnano rendendosi utili e nessuno di loro diventa la nuova piattaforma. I finanziamenti dovrebbero far avanzare questo pluralismo, rendendo la rete più veloce, più economica, più affidabile e più difficile da catturare."
       },
       "phase5": {
@@ -776,37 +776,37 @@
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
     "title": "Anti spam? A prova di futuro.",
-    "supporting": "Ogni nodo esegue la sua <antiSpamChallenge>sfida anti-spam</antiSpamChallenge> propria, scambiata puramente peer-to-peer con l'utente. Quando lo spam evolve, i nodi si adattano senza modificare il protocollo.",
+    "supporting": "Ogni nodo esegue la propria <antiSpamChallenge>sfida anti-spam</antiSpamChallenge>, scambiata in modo puramente peer-to-peer con l'utente. Quando lo spam evolve, i nodi si adattano senza modificare il protocollo.",
     "diagram": {
       "user": "Utente",
       "userHint": "pubblica un post",
       "node": "Nodo Bitsocial",
       "nodeHint": "esegue la sfida",
       "module": "Modulo di sfida",
-      "moduleHint": "qualsiasi test supportato da codice",
+      "moduleHint": "qualsiasi test basato su codice",
       "request": "Richiesta",
       "challenge": "Verifica"
     },
-    "optionsLabel": "Collegare qualsiasi sfida",
+    "optionsLabel": "Collega qualsiasi sfida",
     "options": {
       "code": "codice qualsiasi",
       "service": "Moderazione alimentata da IA",
       "proof": "SMS OTP",
       "next": "ciò che verrà"
     },
-    "quote": "L'unica innovazione di Bitsocial è risolvere spam e attacchi DDoS utilizzando sfide arbitrarie come captchas su p2p.",
+    "quote": "L'unica innovazione di Bitsocial è risolvere spam e attacchi DDoS utilizzando sfide arbitrarie come i captcha su p2p.",
     "quoteAttribution": "— Esteban Abaroa, fondatore di Bitsocial"
   },
   "textOnlyProtocol": {
     "sectionLabel": "Protocollo solo testo",
     "title": "La libertà ha la sua moderazione.",
-    "supporting": "Il protocollo trasporta soltanto testo e non è una rete nascosta. Non esiste un amministratore globale né un server da sequestrare, quindi nessuno può bandirti dall'intera rete. La moderazione si avvicina semplicemente a te.",
+    "supporting": "Il protocollo trasporta soltanto testo e non è una rete nascosta. Non esiste un amministratore globale né un server da sequestrare, quindi nessuno può bannarti dall'intera rete. La moderazione si avvicina semplicemente a te.",
     "carouselLabel": "Dubbi comuni, chiariti",
     "communities": {
       "myth": "Senza ban è il caos totale.",
       "reality": "Le comunità moderano.",
       "rules": "Ogni comunità stabilisce e applica le proprie regole, con il proprio anti-spam.",
-      "noGlobalAdmin": "Semplicemente non esiste un unico amministratore sopra la rete che possa bandirti ovunque."
+      "noGlobalAdmin": "Semplicemente non esiste un unico amministratore sopra la rete che possa bannarti ovunque."
     },
     "apps": {
       "myth": "Client aperti significano nessuna responsabilità.",

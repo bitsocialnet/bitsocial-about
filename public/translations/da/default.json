@@ -1,9 +1,9 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial er en open source-</openSource> <p2p>peer-to-peer-netværk</p2p> <socialApps>til sociale apps</socialApps>, <noServers>uden centrale servere</noServers>, <noBans>uden globale udelukkelser</noBans>, <crypto>hvor brugere og fællesskaber er kryptografisk ejendom.</crypto>",
-    "exploreApps": "Udforsk Apps",
+    "tagline": "<openSource>Bitsocial er et open source-</openSource> <p2p>peer-to-peer-netværk</p2p> <socialApps>til sociale apps</socialApps>, <noServers>uden centrale servere</noServers>, <noBans>uden globale udelukkelser</noBans>, <crypto>hvor brugere og fællesskaber er kryptografisk ejendom.</crypto>",
+    "exploreApps": "Udforsk apps",
     "taglineSegments": {
-      "openSource": "Bitsocial er en open source-",
+      "openSource": "Bitsocial er et open source-",
       "p2p": "peer-to-peer-netværk",
       "socialApps": "til sociale apps",
       "noServers": "uden centrale servere",
@@ -48,7 +48,7 @@
   },
   "mailingList": {
     "title": "Hold dig opdateret",
-    "description": "Få besked om protokolmilepæle, nye Bitsocial-apps og opdateringer til økosystemet. Lav frekvens, højt signal.",
+    "description": "Få besked om protokolmilepæle, nye Bitsocial-apps og opdateringer til økosystemet. Få mails, masser af indhold.",
     "placeholder": "you@example.com",
     "inputLabel": "E-mailadresse",
     "subscribe": "Tilmeld",
@@ -66,8 +66,8 @@
     "noResults": "Ingen sprog matcher din søgning."
   },
   "problem": {
-    "sectionLabel": "Problem",
-    "title": "Webs sociale lag har en ejer.",
+    "sectionLabel": "Problemet",
+    "title": "Webbets sociale lag har en ejer.",
     "supporting": "På de fleste sociale netværk styrer ét firma din konto, driver serverne og fastsætter reglerne.",
     "items": {
       "rented-identity": {
@@ -76,32 +76,32 @@
         "answer": "Kryptografisk ejendom"
       },
       "single-owner": {
-        "title": "En ejer er et kritisk fejlpunkt.",
+        "title": "Én ejer er ét fejlpunkt.",
         "description": "En virksomhed kan blive presset, solgt, lukket ned eller simpelthen ændre mening. Alt, hvad der afhænger af den, ændres med den.",
         "answer": "Uden servere"
       },
       "one-rulebook": {
-        "title": "En regelbok styrer alle.",
-        "description": "Et enkelt regelsæt, skrevet privat og anvendt globalt, afgør hvad milliarder mennesker kan sige til hinanden.",
+        "title": "Ét regelsæt styrer alle.",
+        "description": "Et enkelt regelsæt, skrevet privat og anvendt globalt, afgør, hvad milliarder af mennesker kan sige til hinanden.",
         "answer": "Uden globale udelukkelser"
       }
     },
     "answerLabel": "Bitsocials løsning",
-    "carouselLabel": "De tre konsekvenser af et privat socialt lag",
+    "carouselLabel": "De tre konsekvenser af et privatejet socialt lag",
     "quote": "Hvad er pointen i at skabe en virksomhed eller et produkt for at gøre verden bedre, hvis centraliserede sociale medieapps bare kan blokere dig, og så kan du ikke længere nå ud til dine kunder?",
     "quoteAttribution": "— Esteban Abaroa, grundlægger af Bitsocial"
   },
   "features": {
     "sectionLabel": "Kernefunktioner",
     "title": "Mange apps. Ét netværk.",
-    "supporting": "Et stadigt voksende univers af sociale medieapps, der alle bruger det samme underliggende decentraliserede sociale netværk — et som ingen virksomhed ejer, og ingen kan tage fra dig.",
+    "supporting": "Et stadigt voksende univers af sociale medieapps, der alle bruger det samme underliggende decentraliserede sociale netværk — et netværk, som ingen virksomhed ejer, og som ingen virksomhed kan tage fra dig.",
     "items": {
       "open-source": {
-        "description": "Bitsocial er <strong>gratis og open source</strong>-software: protokollen og klienterne er offentlige, forkable og åbne for eksterne bidrag. <strong>Alle kan inspicere koden</strong>, sende forbedringer eller bygge en kompatibel app uden at bede om tilladelse fra en virksomhed.",
+        "description": "Bitsocial er <strong>gratis og open source</strong>-software: protokollen og klienterne er offentlige, kan forkes af alle og er åbne for eksterne bidrag. <strong>Alle kan inspicere koden</strong>, sende forbedringer eller bygge en kompatibel app uden at bede om tilladelse fra en virksomhed.",
         "cta": "Gennemse kildekoden"
       },
       "peer-to-peer": {
-        "description": "Bitsocial er <strong>hverken fødereret eller on-chain</strong>. Hver community er en peer-to-peer sværm, der bruger <ipfs>IPFS</ipfs>, <strong>tættere på BitTorrent</strong> end et hoste websted: brugere seedet uden besvær, nodes kører på billigt hardware, og hver community er fuldt uafhængig og selvstændig. En browserfane kan deltage i sværmen som en peer, så web-appen er ikke en klient på en andens server.",
+        "description": "Bitsocial er <strong>hverken fødereret eller on-chain</strong>. Hvert fællesskab er en peer-to-peer-sværm, der bruger <ipfs>IPFS</ipfs>, <strong>tættere på BitTorrent</strong> end på et hostet websted: brugerne seeder uden besvær, noder kører på billig hardware, og hvert fællesskab er fuldt uafhængigt og suverænt. En browserfane kan deltage i sværmen som en peer, så webappen er ikke en klient til en andens server.",
         "cta": "Lær hvordan p2p fungerer"
       },
       "social-apps": {
@@ -109,16 +109,16 @@
         "cta": "Udforsk apps"
       },
       "no-servers": {
-        "description": "Bitsocial kræver ikke, at alle fællesskaber lejer en datacenterboks, køber et domæne eller administrerer SSL bare for at blive online. En fællesskabsknude kan køre hjemmefra på forbrugerhardware, og <strong>der er ingen enkelt virksomhedsdrevet backend, der kan tage hele netværket ned</strong>.",
+        "description": "Bitsocial kræver ikke, at alle fællesskaber lejer en server i et datacenter, køber et domæne eller administrerer SSL bare for at blive online. En fællesskabsnode kan køre hjemmefra på forbrugerhardware, og <strong>der er ingen enkelt virksomhedsdrevet backend, der kan tage hele netværket ned</strong>.",
         "cta": "Tjek netværksstatus",
         "offline": "Hvis et fællesskabs node går offline, bliver fællesskabet ikke slettet. Det bliver <offline>skrivebeskyttet og kan genoplives</offline>: peers kan blive ved med at levere de seneste opslag i en begrænset periode, og ejeren kan bringe det tilbage."
       },
       "no-global-bans": {
-        "description": "Mådehold eksisterer stadig, men det forbliver lokalt. Fællesskabsejere sætter regler for deres egne rum, og apps kan vælge, hvad de indekserer eller viser, men alligevel <strong>der er ingen superadministrator på protokolniveau</strong>, der kan slette en profil eller beslaglægge et fællesskab fra selve netværket.",
+        "description": "Moderation findes stadig, men den forbliver lokal. Fællesskabsejere sætter regler for deres egne rum, og apps kan vælge, hvad de indekserer eller viser, men <strong>der er ingen superadministrator på protokolniveau</strong>, der kan slette en profil eller overtage et fællesskab fra selve netværket.",
         "cta": "Læs moderationsnoter"
       },
       "cryptographic-property": {
-        "description": "Profiler og fællesskaber styres af private nøgler, ikke af tilbagekaldelige platformkonti. Du kan uddelegere hosting uden at give ejerskab væk, så <strong>din identitet og fællesskab opfører sig mere som tegnebogskontrolleret ejendom</strong> end et brugernavn lejet af en virksomhed.",
+        "description": "Profiler og fællesskaber styres af private nøgler, ikke af tilbagekaldelige platformkonti. Du kan uddelegere hosting uden at give ejerskab væk, så <strong>din identitet og dit fællesskab opfører sig mere som ejendom styret af en wallet</strong> end som et brugernavn lejet af en virksomhed.",
         "cta": "Læs ejerskabsnoter"
       }
     }
@@ -187,12 +187,12 @@
     "title": "Et opråb til byggerne.",
     "logoAlt": "Logo",
     "easterEggAlt": "SvampeBob",
-    "epilogue": "Sluttilstanden er ikke én app. Det er et marked af kunder, noder, tjenester og fællesskaber, der kan erstatte platformsejerskab med protokolkonkurrence.",
+    "epilogue": "Sluttilstanden er ikke én app. Det er et marked af klienter, noder, tjenester og fællesskaber, der kan erstatte platformsejerskab med protokolkonkurrence.",
     "epilogueFinal": "Sociale medier finder endelig sin ligevægt: et fuldt decentraliseret, peer-to-peer socialt netværk, som ingen ejer; Bitsocial.",
     "phases": {
       "phase1": {
         "phase": "Fase 1",
-        "status": "Løbende",
+        "status": "I gang",
         "title": "Decentraliser imageboards og fora",
         "description": "<strong>Imageboards og fora er de sociale medier, der er nemmest at decentralisere</strong>: nogle få standardfællesskaber og ingen følgegraf. 5chan og Seedit kører i dag på web, Android og desktop, uden virksomhedsserver og uden globale administratorer. De giver netværket dets første brugere og fællesskaber.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> er ved at bygge <rpcLink>Forge RPC</rpcLink>, den første non-custodial hosting til Bitsocial-apps: en node, der altid er online, til hver bruger og hvert fællesskab, mens nøglerne bliver i ejerens hænder. <strong>Alle vil kunne oprette og drive et ustoppeligt fællesskab fra en telefon</strong>, og alle kan stadig hoste selv eller drive en konkurrerende RPC.",
@@ -213,7 +213,7 @@
       },
       "phase4": {
         "phase": "Fase 4",
-        "title": "Skala Bitsocial økonomier",
+        "title": "Skaler Bitsocials økonomier",
         "description": "<strong>Bitsocial Forge bør ikke være den eneste succesfulde virksomhed på Bitsocial.</strong> Virksomheder, uafhængige teams, anonyme operatører og fællesskaber bør konkurrere om at drive RPC'er, hosting, feedalgoritmer, AI-moderation, medier og opdagelse. Enhver tjeneste forbliver udskiftelig, så udbydere tjener penge ved at være nyttige, og ingen af dem bliver den nye platform. Finansiering bør drive den pluralisme fremad og gøre netværket hurtigere, billigere, mere pålideligt og sværere at kapre."
       },
       "phase5": {
@@ -759,14 +759,14 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Fremtidssikker.",
-    "supporting": "Hver node kører sin egen <antiSpamChallenge>anti-spam-udfordring</antiSpamChallenge>, udvekslet rent peer-to-peer med brugeren. Når spam udvikler sig, tilpasser knudepunkter sig uden at ændre protokollen.",
+    "title": "Anti-spam? Fremtidssikret.",
+    "supporting": "Hver node kører sin egen <antiSpamChallenge>anti-spam-udfordring</antiSpamChallenge>, udvekslet rent peer-to-peer med brugeren. Når spam udvikler sig, tilpasser noder sig uden at ændre protokollen.",
     "diagram": {
       "user": "Bruger",
       "userHint": "udgiver et opslag",
-      "node": "Bitsocial-knude",
+      "node": "Bitsocial-node",
       "nodeHint": "kører udfordringen",
-      "module": "Udfordringmodul",
+      "module": "Udfordringsmodul",
       "moduleHint": "enhver kodebaseret test",
       "request": "Anmodning",
       "challenge": "Bekræftelse"
@@ -776,7 +776,7 @@
       "code": "vilkårlig kode",
       "service": "AI-drevet moderation",
       "proof": "SMS OTP",
-      "next": "hvad der kommer næste"
+      "next": "hvad der end kommer"
     },
     "quote": "Bitsocials eneste innovation er at løse spam og DDoS-angreb ved hjælp af vilkårlige udfordringer som captchas over p2p.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial-stifter"

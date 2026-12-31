@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "<openSource>Bitsocial est un réseau open source</openSource> <p2p>peer-to-peer</p2p> <socialApps>pour les applis sociales</socialApps>, <noServers>sans serveurs centralisés</noServers>, <noBans>sans bannissements globaux</noBans>, <crypto>où utilisateurs et communautés sont une propriété cryptographique.</crypto>",
-    "exploreApps": "Explorer les Applications",
+    "exploreApps": "Explorer les applications",
     "taglineSegments": {
       "openSource": "Bitsocial est un réseau open source",
       "p2p": "peer-to-peer",
@@ -57,7 +57,7 @@
     "privacy": "Jamais de spam. Désabonnez-vous à tout moment.",
     "error": "L'inscription a échoué. Veuillez réessayer.",
     "unavailable": "L'inscription à la newsletter est temporairement indisponible.",
-    "confirmationSent": "Consultez votre e-mail pour confirmer votre inscription.",
+    "confirmationSent": "Consultez vos e-mails pour confirmer votre inscription.",
     "verificationFailed": "Nous n'avons pas pu confirmer que cette inscription provenait d'une personne. Veuillez réessayer ou utiliser un autre navigateur."
   },
   "languageSelector": {
@@ -66,7 +66,7 @@
     "noResults": "Aucune langue ne correspond à votre recherche."
   },
   "problem": {
-    "sectionLabel": "Problème",
+    "sectionLabel": "Le problème",
     "title": "La couche sociale du web a un propriétaire.",
     "supporting": "Sur la plupart des réseaux sociaux, une seule entreprise contrôle votre compte, gère les serveurs et fixe les règles.",
     "items": {
@@ -76,12 +76,12 @@
         "answer": "Propriété cryptographique"
       },
       "single-owner": {
-        "title": "Un propriétaire est un point de défaillance.",
+        "title": "Un seul propriétaire, un seul point de défaillance.",
         "description": "Une entreprise peut être mise sous pression, vendue, fermée ou simplement changer d'avis. Tout ce qui en dépend change avec elle.",
         "answer": "Sans serveurs"
       },
       "one-rulebook": {
-        "title": "Un seul code de règles gouverne tous.",
+        "title": "Un seul règlement s'impose à tous.",
         "description": "Un seul ensemble de règles, écrit en privé et appliqué mondialement, décide ce que des milliards de personnes peuvent se dire les unes aux autres.",
         "answer": "Sans bannissements globaux"
       }
@@ -94,27 +94,27 @@
   "features": {
     "sectionLabel": "Fonctionnalités principales",
     "title": "Plusieurs applications. Un seul réseau.",
-    "supporting": "Un univers en constante expansion d'applications de réseaux sociaux, utilisant toutes le même réseau social décentralisé sous-jacent — un qu'aucune entreprise ne possède, et qu'aucune ne peut vous retirer.",
+    "supporting": "Un univers en constante expansion d'applications de réseaux sociaux, utilisant toutes le même réseau social décentralisé sous-jacent — un réseau qu'aucune entreprise ne possède et qu'aucune ne peut vous retirer.",
     "items": {
       "open-source": {
-        "description": "Bitsocial est un logiciel <strong>gratuit et open source</strong> : le protocole et les clients sont publics, exécutables et ouverts aux contributions extérieures. <strong>N'importe qui peut inspecter le code</strong>, apporter des améliorations ou créer une application compatible sans demander l'autorisation d'une entreprise.",
+        "description": "Bitsocial est un logiciel <strong>libre et open source</strong> : le protocole et les clients sont publics, peuvent être forkés et sont ouverts aux contributions extérieures. <strong>N'importe qui peut inspecter le code</strong>, apporter des améliorations ou créer une application compatible sans demander l'autorisation d'une entreprise.",
         "cta": "Parcourir le code source"
       },
       "peer-to-peer": {
-        "description": "Bitsocial n'est <strong>ni fédéré ni on-chain</strong>. Chaque communauté est un essaim pair-à-pair utilisant <ipfs>IPFS</ipfs>, <strong>plus proche de BitTorrent</strong> qu'un site web hébergé: les utilisateurs partagent sans effort, les nœuds fonctionnent sur du matériel bon marché, et chaque communité est totalement indépendante et souveraine. Un onglet du navigateur peut rejoindre l'essaim en tant que pair, de sorte que l'application web n'est pas un client du serveur de quelqu'un d'autre.",
-        "cta": "Découvrez comment fonctionne p2p"
+        "description": "Bitsocial n'est <strong>ni fédéré ni on-chain</strong>. Chaque communauté est un essaim pair-à-pair utilisant <ipfs>IPFS</ipfs>, <strong>plus proche de BitTorrent</strong> que d'un site web hébergé : les utilisateurs partagent sans effort, les nœuds fonctionnent sur du matériel bon marché, et chaque communité est totalement indépendante et souveraine. Un onglet du navigateur peut rejoindre l'essaim en tant que pair, de sorte que l'application web n'est pas un client du serveur de quelqu'un d'autre.",
+        "cta": "Découvrez comment fonctionne le p2p"
       },
       "social-apps": {
-        "description": "N'importe qui peut créer une application Bitsocial avec sa propre interface, son propre modèle de découverte ou ses propres valeurs par défaut. Les applications rivalisent sur la qualité des produits au lieu d'enfermer les utilisateurs dans une base de données privée, car les clients compatibles peuvent <strong>partager les mêmes communautés, identités et réseau</strong>.",
+        "description": "N'importe qui peut créer une application Bitsocial avec sa propre interface, son propre modèle de découverte ou ses propres valeurs par défaut. Les applications rivalisent sur la qualité des produits au lieu d'enfermer les utilisateurs dans une base de données privée, car les clients compatibles peuvent <strong>partager les mêmes communautés, les mêmes identités et le même réseau</strong>.",
         "cta": "Explorer les applications"
       },
       "no-servers": {
-        "description": "Bitsocial n'exige pas que chaque communauté loue un boîtier de centre de données, achète un domaine ou gère SSL juste pour rester en ligne. Un nœud communautaire peut fonctionner à domicile sur du matériel grand public, et <strong>il n'existe pas de backend géré par l'entreprise qui puisse mettre hors service l'ensemble du réseau</strong>.",
+        "description": "Bitsocial n'exige pas que chaque communauté loue un serveur dans un centre de données, achète un domaine ou gère SSL juste pour rester en ligne. Un nœud communautaire peut fonctionner à domicile sur du matériel grand public, et <strong>il n'existe aucun backend unique géré par une entreprise qui puisse mettre hors service l'ensemble du réseau</strong>.",
         "cta": "Vérifier l’état du réseau",
         "offline": "Si le nœud d'une communauté se déconnecte, la communauté n'est pas supprimée. Elle passe <offline>en lecture seule et peut être réactivée</offline> : les pairs peuvent continuer à diffuser ses dernières publications pendant une durée limitée, et le propriétaire peut la remettre en ligne."
       },
       "no-global-bans": {
-        "description": "La modération existe toujours, mais elle reste locale. Les propriétaires de communauté définissent des règles pour leurs propres espaces et les applications peuvent choisir ce qu'elles indexent ou affichent, mais <strong>il n'existe pas de super-administrateur au niveau du protocole</strong> qui puisse effacer un profil ou saisir une communauté du réseau lui-même.",
+        "description": "La modération existe toujours, mais elle reste locale. Les propriétaires de communauté définissent des règles pour leurs propres espaces et les applications peuvent choisir ce qu'elles indexent ou affichent, mais <strong>il n'existe pas de super-administrateur au niveau du protocole</strong> qui puisse effacer un profil ou s'emparer d'une communauté depuis le réseau lui-même.",
         "cta": "Lire les notes de modération"
       },
       "cryptographic-property": {
@@ -213,7 +213,7 @@
       },
       "phase4": {
         "phase": "Phase 4",
-        "title": "Échelle des économies Bitsocial",
+        "title": "Développer les économies Bitsocial",
         "description": "<strong>Bitsocial Forge ne devrait pas être la seule entreprise à succès sur Bitsocial.</strong> Entreprises, équipes indépendantes, opérateurs anonymes et communautés devraient se faire concurrence pour exploiter des RPC, de l'hébergement, des algorithmes de fil d'actualité, de la modération par IA, des médias et de la découverte. Chaque service reste remplaçable, si bien que les fournisseurs gagnent de l'argent en étant utiles et qu'aucun d'eux ne devient la nouvelle plateforme. Le financement devrait faire progresser ce pluralisme, en rendant le réseau plus rapide, moins cher, plus fiable et plus difficile à capturer."
       },
       "phase5": {
@@ -223,7 +223,7 @@
       }
     },
     "cta": {
-      "learnMore": "Apprendre encore plus",
+      "learnMore": "En savoir plus",
       "try5chan": "Essayez 5chan",
       "trySeedit": "Essayez Seedit",
       "buildYourOwn": "Construisez le vôtre"
@@ -775,7 +775,7 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? À l'épreuve du temps.",
+    "title": "Anti-spam ? À l'épreuve du temps.",
     "supporting": "Chaque nœud exécute son propre <antiSpamChallenge>défi anti-spam</antiSpamChallenge>, échangé purement en peer-to-peer avec l'utilisateur. Lorsque le spam évolue, les nœuds s'adaptent sans modifier le protocole.",
     "diagram": {
       "user": "Utilisateur",
@@ -783,7 +783,7 @@
       "node": "Nœud Bitsocial",
       "nodeHint": "exécute le défi",
       "module": "Module de défi",
-      "moduleHint": "tout test supporté par le code",
+      "moduleHint": "tout test basé sur du code",
       "request": "Demande",
       "challenge": "Vérification"
     },
@@ -792,7 +792,7 @@
       "code": "n'importe quel code",
       "service": "Modération par IA",
       "proof": "SMS OTP",
-      "next": "ce qui vient ensuite"
+      "next": "tout ce qui viendra ensuite"
     },
     "quote": "La seule innovation de Bitsocial est de résoudre le spam et les attaques DDoS en utilisant des défis arbitraires comme les captchas en p2p.",
     "quoteAttribution": "— Esteban Abaroa, fondateur de Bitsocial"
@@ -820,7 +820,7 @@
       "notPrivate": "Le peer-to-peer n'est pas totalement anonyme : comme avec BitTorrent, votre IP peut être visible par les autres pairs.",
       "textOnly": "Protocole texte uniquement : les images et les vidéos sont intégrées depuis des sites web externes."
     },
-    "quote": "Personne ne peut forcer une communauté à te censurer, et personne ne peut l'en empêcher. Si une communauté a de mauvais modérateurs, tu peux en utiliser une autre.",
+    "quote": "Personne ne peut forcer une communauté à vous censurer, et personne ne peut l'en empêcher. Si une communauté a de mauvais modérateurs, vous pouvez en utiliser une autre.",
     "quoteAttribution": "— Esteban Abaroa, fondateur de Bitsocial"
   },
   "adoptionThesis": {

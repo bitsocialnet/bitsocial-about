@@ -1,6 +1,6 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial 是一个开源</openSource> <p2p>peer-to-peer网络</p2p> <socialApps>面向社交应用</socialApps>，<noServers>没有中心化服务器</noServers>，<noBans>也没有自上而下的全网封禁</noBans>，<crypto>用户与社区是加密资产。</crypto>",
+    "tagline": "<openSource>Bitsocial 是一个开源</openSource> <p2p>peer-to-peer网络</p2p> <socialApps>面向社交应用</socialApps>，<noServers>没有中心化服务器</noServers>，<noBans>也没有自上而下的全网封禁</noBans>，<crypto>用户与社区都是由密码学保障的财产。</crypto>",
     "exploreApps": "探索应用",
     "taglineSegments": {
       "openSource": "Bitsocial 是一个开源",
@@ -8,7 +8,7 @@
       "socialApps": "面向社交应用",
       "noServers": "没有中心化服务器",
       "noBans": "也没有自上而下的全网封禁",
-      "crypto": "用户与社区是加密资产。"
+      "crypto": "用户与社区都是由密码学保障的财产。"
     },
     "namesCta": ".bso 名称现已开放购买",
     "title": "一个不属于任何人的社交网络。"
@@ -73,10 +73,10 @@
       "rented-identity": {
         "title": "你的身份是租来的。",
         "description": "你的账户、你的粉丝和你的社区仅仅因为一家公司的数据库这样说而存在。你在那里建立的一切都不是你的。",
-        "answer": "加密资产"
+        "answer": "密码学保障的财产"
       },
       "single-owner": {
-        "title": "一个所有者就是一个故障点。",
+        "title": "单一所有者就是单点故障。",
         "description": "公司可能受到压力、被出售、被关闭，或者只是改变主意。依赖它的一切都会随之改变。",
         "answer": "没有服务器"
       },
@@ -94,31 +94,31 @@
   "features": {
     "sectionLabel": "核心功能",
     "title": "众多应用，同一个网络。",
-    "supporting": "社交媒体应用的不断扩展的生态，都在使用相同的底层去中心化社交网络——一个任何公司都不拥有、任何人都无法从你手中夺走的网络。",
+    "supporting": "一个不断扩展的社交媒体应用生态，所有应用都使用同一个底层去中心化社交网络——一个不属于任何公司、也没有谁能从你手中夺走的网络。",
     "items": {
       "open-source": {
-        "description": "Bitsocial 是<strong>免费和开源</strong>软件：协议和客户端是公开的、可分叉的，并对外部贡献开放。 <strong>任何人都可以检查代码</strong>、发布改进或构建兼容的应用程序，而无需征求公司的许可。",
+        "description": "Bitsocial 是<strong>免费和开源</strong>软件：协议和客户端是公开的、可分叉的，并对外部贡献开放。<strong>任何人都可以检查代码</strong>、发布改进或构建兼容的应用程序，而无需征求公司的许可。",
         "cta": "浏览源代码"
       },
       "peer-to-peer": {
-        "description": "Bitsocial <strong>既不是联合型也不是链上型</strong>。每个社区都是一个使用 <ipfs>IPFS</ipfs> 的点对点网络，<strong>更接近 BitTorrent</strong> 而不是托管网站：用户轻松共享数据，节点在廉价硬件上运行，每个社区都完全独立和自主。浏览器选项卡可以作为对等方加入网络，因此网络应用不是其他人服务器的客户端。",
+        "description": "Bitsocial <strong>既不是联邦式，也不在链上</strong>。每个社区都是一个使用 <ipfs>IPFS</ipfs> 的点对点网络，<strong>更接近 BitTorrent</strong>，而不是托管网站：用户轻松共享数据，节点在廉价硬件上运行，每个社区都完全独立和自主。浏览器标签页可以作为对等节点加入该网络，因此网页应用并不是别人服务器的客户端。",
         "cta": "了解p2p如何工作"
       },
       "social-apps": {
-        "description": "任何人都可以使用自己的界面、发现模型或默认设置来构建 Bitsocial 应用程序。应用程序在产品质量上展开竞争，而不是将用户锁定在私有数据库中，因为兼容的客户端可以<strong>共享相同的社区、身份和网络</strong>。",
+        "description": "任何人都可以构建拥有自己的界面、发现模型或默认设置的 Bitsocial 应用程序。应用程序在产品质量上展开竞争，而不是将用户锁定在私有数据库中，因为兼容的客户端可以<strong>共享相同的社区、身份和网络</strong>。",
         "cta": "探索应用"
       },
       "no-servers": {
-        "description": "Bitsocial 并不要求每个社区都租用数据中心盒子、购买域名或管理 SSL 以保持在线状态。社区节点可以在家中在消费类硬件上运行，并且<strong>没有任何一个公司运行的后端可以使整个网络瘫痪</strong>。",
+        "description": "Bitsocial 并不要求每个社区都租用数据中心服务器、购买域名或管理 SSL 以保持在线状态。社区节点可以在家中的普通硬件上运行，并且<strong>没有任何由单一公司运营的后端能让整个网络瘫痪</strong>。",
         "cta": "查看网络状态",
         "offline": "如果社区的节点离线，社区并不会被删除，而是变为<offline>只读且可恢复</offline>：其他节点可以在有限时间内继续提供它的最新帖子，所有者也可以让它恢复运行。"
       },
       "no-global-bans": {
-        "description": "适度仍然存在，但它仍然是局部的。社区所有者为自己的空间设置规则，应用程序可以选择索引或显示的内容，但<strong>没有协议级超级管理员</strong>可以删除个人资料或从网络本身夺取社区。",
+        "description": "审核仍然存在，但只在本地进行。社区所有者为自己的空间设置规则，应用程序可以选择索引或显示的内容，但<strong>没有协议级超级管理员</strong>能够抹除个人资料或从网络本身夺走社区。",
         "cta": "阅读审核说明"
       },
       "cryptographic-property": {
-        "description": "个人资料和社区由私钥控制，而不是由可撤销的平台帐户控制。您可以在不放弃所有权的情况下委托托管，因此<strong>您的身份和社区的行为更像是钱包控制的财产</strong>，而不是从公司租用的用户名。",
+        "description": "个人资料和社区由私钥控制，而不是由可撤销的平台账号控制。你可以在不放弃所有权的情况下委托托管，因此<strong>你的身份和社区更像是由钱包控制的财产</strong>，而不是从公司租用的用户名。",
         "cta": "阅读所有权说明"
       }
     }
@@ -188,12 +188,12 @@
     "logoAlt": "标志",
     "easterEggAlt": "海绵宝宝",
     "epilogue": "最终状态不是一个应用程序。这是一个由客户端、节点、服务和社区组成的市场，可以用协议竞争取代平台所有权。",
-    "epilogueFinal": "社交媒体最终找到了平衡：一个完全去中心化的、无人拥有的点对点社交网络； Bitsocial。",
+    "epilogueFinal": "社交媒体终于找到了平衡：一个完全去中心化的、无人拥有的点对点社交网络；Bitsocial。",
     "phases": {
       "phase1": {
         "phase": "第一阶段",
         "status": "进行中",
-        "title": "分散图像板和论坛",
+        "title": "让图像板和论坛去中心化",
         "description": "<strong>图像板和论坛是最容易去中心化的社交媒体</strong>：只有少数几个默认社区，也没有关注图谱。5chan 和 Seedit 如今已在网页、Android 和桌面端运行，没有公司服务器，也没有全局管理员。它们为这个网络带来第一批用户和社区。",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> 正在构建 <rpcLink>Forge RPC</rpcLink>，这是首个面向 Bitsocial 应用的非托管式节点托管服务：为每位用户和每个社区提供一个始终在线的节点，密钥则留在所有者自己手中。<strong>任何人都将能够用一部手机创建并运营一个不可阻挡的社区</strong>，而且任何人仍然可以自托管，或运行与之竞争的 RPC。",
         "directoriesDescription": "两款应用都内置了<strong>目录</strong>：话题名称是一个由社区竞争的席位，而不是谁先占下就永远归谁的东西。排名第一的社区持有该名称，而失去名称不会删除任何内容。针对这些席位的点对点投票已经在测试网上运行。"
@@ -213,12 +213,12 @@
       },
       "phase4": {
         "phase": "第四阶段",
-        "title": "经济规模 Bitsocial",
+        "title": "扩大 Bitsocial 经济规模",
         "description": "<strong>Bitsocial Forge 不应该是 Bitsocial 上唯一成功的企业。</strong>公司、独立团队、匿名运营者和社区应当相互竞争，来运营 RPC、托管、信息流算法、AI 审核、媒体和发现服务。每项服务都始终可以被替换，因此提供方靠有用来赚钱，谁也不会成为新的平台。资金应当推动这种多元化向前发展，让网络更快、更便宜、更可靠，也更难被把持。"
       },
       "phase5": {
         "phase": "第五阶段",
-        "title": "去中心化所有社交媒体",
+        "title": "让所有社交媒体去中心化",
         "description": "随着核心应用、托管、信息流提供方和变现就位，<strong>Bitsocial 可以资助并构建社交应用的长尾</strong>：创作者视频和一个可信的 <wetubeLink>YouTube 替代品</wetubeLink>、维基、代码托管、博客、众筹，以及所有对前四个阶段来说还为时过早的形式。Bitsocial Forge 可以构建其中一部分，中心化客户端也可以参与竞争，它们不必全都是 FOSS，而去中心化的社区资助可以为尽可能多的开发者提供资金。"
       }
     },
@@ -226,7 +226,7 @@
       "learnMore": "了解更多",
       "try5chan": "试试5chan",
       "trySeedit": "试试Seedit",
-      "buildYourOwn": "建立你自己的"
+      "buildYourOwn": "构建你自己的应用"
     },
     "subtitle": "Bitsocial 是一个网络，而不是一个应用。每个阶段都会为它增添一种新的应用，因此每个应用一开始就拥有先前应用带来的用户和社区。运营你自己的不可阻挡的社区，构建你自己的应用，或者在 Bitsocial 之上创办一家企业。",
     "sectionLabel": "总体规划",
@@ -757,42 +757,42 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "反垃圾邮件? 面向未来。",
-    "supporting": "每个节点运行自己的<antiSpamChallenge>反垃圾邮件挑战</antiSpamChallenge>，纯粹与用户进行点对点交换。当垃圾邮件演变时，节点无需更改协议即可适应。",
+    "title": "反垃圾信息？面向未来。",
+    "supporting": "每个节点运行自己的<antiSpamChallenge>反垃圾信息验证</antiSpamChallenge>，完全以点对点方式与用户进行。当垃圾信息演变时，节点无需更改协议即可适应。",
     "diagram": {
       "user": "用户",
       "userHint": "发布一条帖子",
       "node": "Bitsocial 节点",
-      "nodeHint": "运行挑战",
-      "module": "挑战模块",
+      "nodeHint": "运行验证",
+      "module": "验证模块",
       "moduleHint": "任何代码驱动的测试",
       "request": "请求",
       "challenge": "验证"
     },
-    "optionsLabel": "插入任何挑战",
+    "optionsLabel": "接入任意验证方式",
     "options": {
       "code": "任意代码",
       "service": "AI驱动的内容审核",
       "proof": "SMS OTP",
-      "next": "接下来的一切"
+      "next": "未来出现的任何方式"
     },
-    "quote": "Bitsocial唯一的创新是使用p2p上的验证码等任意挑战来解决垃圾邮件和DDoS攻击。",
+    "quote": "Bitsocial 唯一的创新，是在 p2p 上使用验证码等任意验证方式来解决垃圾信息和 DDoS 攻击。",
     "quoteAttribution": "— Esteban Abaroa，Bitsocial 创始人"
   },
   "textOnlyProtocol": {
     "sectionLabel": "纯文本协议",
-    "title": "自由也有约束。",
+    "title": "自由也有审核。",
     "supporting": "该协议只传输文本，也不是一个隐匿的网络。没有全局管理员，也没有可以被查封的服务器，因此没有人能把你从整个网络中封禁。审核只是离你更近了一步。",
     "carouselLabel": "常见疑虑，逐一解答",
     "communities": {
       "myth": "不封号就意味着毫无秩序。",
-      "reality": "社区会自我约束。",
+      "reality": "社区会自行审核。",
       "rules": "每个社区都自行制定并执行规则，并配有自己的反垃圾机制。",
       "noGlobalAdmin": "只是没有一个凌驾于网络之上、能在任何地方封禁你的单一管理员。"
     },
     "apps": {
       "myth": "开放客户端意味着无人担责。",
-      "reality": "应用也会约束。",
+      "reality": "应用也会审核。",
       "blacklist": "客户端开发者可以隐藏已知的危险社区。",
       "reputation": "开发者可以提供可自愿加入的信誉与评分服务，以提升安全性。"
     },

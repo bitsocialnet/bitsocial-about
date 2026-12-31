@@ -1,11 +1,11 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial은 오픈소스</openSource> <p2p>peer-to-peer 네트워크</p2p> <socialApps>로 소셜 앱을 위한 플랫폼이며</socialApps>, <noServers>중앙 서버가 없고</noServers>, <noBans>전 세계 일괄 차단도 없으며</noBans>, <crypto>사용자와 커뮤니티가 암호학적 자산인 곳입니다.</crypto>",
+    "tagline": "<openSource>Bitsocial은 오픈소스</openSource> <p2p>peer-to-peer 네트워크로</p2p> <socialApps>소셜 앱을 위한 플랫폼이며</socialApps>, <noServers>중앙 서버가 없고</noServers>, <noBans>전 세계 일괄 차단도 없으며</noBans>, <crypto>사용자와 커뮤니티가 암호학적 자산인 곳입니다.</crypto>",
     "exploreApps": "앱 탐색",
     "taglineSegments": {
       "openSource": "Bitsocial은 오픈소스",
-      "p2p": "peer-to-peer 네트워크",
-      "socialApps": "로 소셜 앱을 위한 플랫폼이며",
+      "p2p": "peer-to-peer 네트워크로",
+      "socialApps": "소셜 앱을 위한 플랫폼이며",
       "noServers": "중앙 서버가 없고",
       "noBans": "전 세계 일괄 차단도 없으며",
       "crypto": "사용자와 커뮤니티가 암호학적 자산인 곳입니다."
@@ -67,11 +67,11 @@
   },
   "problem": {
     "sectionLabel": "문제",
-    "title": "웹의 사회적 계층에는 소유자가 있다.",
+    "title": "웹의 소셜 레이어에는 소유자가 있다.",
     "supporting": "대부분의 소셜 네트워크에서는 한 회사가 계정을 관리하고 서버를 운영하며 규칙을 정합니다.",
     "items": {
       "rented-identity": {
-        "title": "당신의 정체성은 임대입니다.",
+        "title": "당신의 정체성은 빌린 것입니다.",
         "description": "당신의 계정, 팔로워, 커뮤니티는 회사의 데이터베이스가 그렇다고 말하기 때문에만 존재합니다. 그곳에서 당신이 만든 것은 아무것도 당신의 것이 아닙니다.",
         "answer": "암호학적 자산"
       },
@@ -87,17 +87,17 @@
       }
     },
     "answerLabel": "Bitsocial의 해결책",
-    "carouselLabel": "민간 소유 사회적 계층의 세 가지 결과",
+    "carouselLabel": "사기업이 소유한 소셜 레이어의 세 가지 결과",
     "quote": "세상을 더 좋게 만들려고 회사나 제품을 만드는 게 무슨 소용이 있나요? 중앙집중식 소셜 미디어 앱이 그냥 당신을 차단해 버리면, 그다음엔 고객들에게 더 이상 닿을 수 없잖아요?",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial 창립자"
   },
   "features": {
     "sectionLabel": "핵심 기능",
     "title": "여러 앱. 하나의 네트워크.",
-    "supporting": "지속적으로 확장되는 소셜 미디어 앱 생태계, 모두 동일한 기저 분산형 소셜 네트워크를 사용합니다 — 어떤 회사도 소유하지 않으며, 누구도 당신에게서 빼앗을 수 없는 네트워크입니다.",
+    "supporting": "끊임없이 확장되는 소셜 미디어 앱 생태계. 모두 동일한 탈중앙화 소셜 네트워크를 기반으로 합니다 — 어떤 회사도 소유하지 않으며, 어떤 회사도 당신에게서 빼앗을 수 없는 네트워크입니다.",
     "items": {
       "open-source": {
-        "description": "Bitsocial은 <strong>무료 오픈 소스</strong> 소프트웨어입니다. 프로토콜과 클라이언트는 공개되고 포크 가능하며 외부 기여에 개방되어 있습니다. <strong>누구나 코드를 검사</strong>하고, 개선 사항을 출시하고, 회사의 허가를 받지 않고도 호환되는 앱을 구축할 수 있습니다.",
+        "description": "Bitsocial은 <strong>무료 오픈 소스</strong> 소프트웨어입니다. 프로토콜과 클라이언트는 공개되어 있고, 누구나 포크할 수 있으며, 외부 기여에 열려 있습니다. <strong>누구나 코드를 검사</strong>하고, 개선 사항을 제출하고, 회사의 허가를 받지 않고도 호환되는 앱을 구축할 수 있습니다.",
         "cta": "소스 코드 둘러보기"
       },
       "peer-to-peer": {
@@ -105,20 +105,20 @@
         "cta": "p2p 작동 방식 알아보기"
       },
       "social-apps": {
-        "description": "누구나 자체 인터페이스, 검색 모델 또는 기본값을 사용하여 Bitsocial 앱을 구축할 수 있습니다. 앱은 사용자를 비공개 데이터베이스에 가두는 대신 제품 품질을 놓고 경쟁합니다. 호환되는 클라이언트가 <strong>동일한 커뮤니티, ID, 네트워크를 공유</strong>할 수 있기 때문입니다.",
+        "description": "누구나 자체 인터페이스, 탐색 모델 또는 기본 설정을 갖춘 Bitsocial 앱을 구축할 수 있습니다. 앱은 사용자를 비공개 데이터베이스에 가두는 대신 제품 품질을 놓고 경쟁합니다. 호환되는 클라이언트가 <strong>동일한 커뮤니티, ID, 네트워크를 공유</strong>할 수 있기 때문입니다.",
         "cta": "앱 둘러보기"
       },
       "no-servers": {
-        "description": "Bitsocial은 모든 커뮤니티가 단지 온라인 상태를 유지하기 위해 데이터 센터 상자를 임대하거나 도메인을 구입하거나 SSL을 관리하도록 요구하지 않습니다. 커뮤니티 노드는 소비자 하드웨어에서 집에서 실행할 수 있으며 <strong>전체 네트워크를 중단시킬 수 있는 단일 회사 운영 백엔드가 없습니다</strong>.",
+        "description": "Bitsocial은 모든 커뮤니티가 단지 온라인 상태를 유지하기 위해 데이터 센터 서버를 임대하거나 도메인을 구입하거나 SSL을 관리하도록 요구하지 않습니다. 커뮤니티 노드는 집에서 일반 소비자용 하드웨어로 실행할 수 있으며 <strong>전체 네트워크를 중단시킬 수 있는 한 회사가 운영하는 단일 백엔드가 없습니다</strong>.",
         "cta": "네트워크 상태 확인",
         "offline": "커뮤니티의 노드가 오프라인이 되어도 커뮤니티는 삭제되지 않습니다. <offline>읽기 전용이지만 되살릴 수 있는</offline> 상태가 됩니다. 피어들이 한정된 기간 동안 최신 게시물을 계속 제공할 수 있고, 소유자는 커뮤니티를 다시 살릴 수 있습니다."
       },
       "no-global-bans": {
-        "description": "조정은 여전히 ​​존재하지만 지역적으로 유지됩니다. 커뮤니티 소유자는 자신의 공간에 대한 규칙을 설정하고 앱은 색인을 생성하거나 표시할 내용을 선택할 수 있지만 프로필을 삭제하거나 네트워크 자체에서 커뮤니티를 점유할 수 있는 <strong>프로토콜 수준 최고 관리자는 없습니다</strong>.",
+        "description": "모더레이션은 여전히 존재하지만 각 커뮤니티 안에 머무릅니다. 커뮤니티 소유자는 자신의 공간에 대한 규칙을 정하고 앱은 무엇을 색인하거나 표시할지 선택할 수 있지만, 프로필을 삭제하거나 네트워크 자체에서 커뮤니티를 빼앗을 수 있는 <strong>프로토콜 수준의 최고 관리자는 없습니다</strong>.",
         "cta": "모더레이션 참고사항 읽기"
       },
       "cryptographic-property": {
-        "description": "프로필과 커뮤니티는 취소 가능한 플랫폼 계정이 아닌 개인 키로 제어됩니다. 소유권을 포기하지 않고 호스팅을 위임할 수 있으므로 회사에서 임대한 사용자 이름보다는 <strong>귀하의 신원과 커뮤니티가 지갑이 관리하는 자산처럼 작동</strong>합니다.",
+        "description": "프로필과 커뮤니티는 취소 가능한 플랫폼 계정이 아닌 개인 키로 제어됩니다. 소유권을 포기하지 않고 호스팅을 위임할 수 있으므로 회사에서 임대한 사용자 이름보다는 <strong>당신의 신원과 커뮤니티가 지갑이 관리하는 자산처럼 작동</strong>합니다.",
         "cta": "소유권 참고사항 읽기"
       }
     }
@@ -188,12 +188,12 @@
     "logoAlt": "로고",
     "easterEggAlt": "스폰지밥",
     "epilogue": "최종 상태는 하나의 앱이 아닙니다. 플랫폼 소유권을 프로토콜 경쟁으로 대체할 수 있는 클라이언트, 노드, 서비스, 커뮤니티의 시장입니다.",
-    "epilogueFinal": "소셜 미디어는 마침내 균형을 찾았습니다. 아무도 소유하지 않는 완전히 분산된 P2P 소셜 네트워크입니다. Bitsocial.",
+    "epilogueFinal": "소셜 미디어가 마침내 균형을 찾습니다. 아무도 소유하지 않는, 완전히 탈중앙화된 피어-투-피어 소셜 네트워크, Bitsocial.",
     "phases": {
       "phase1": {
         "phase": "1단계",
-        "status": "진행중",
-        "title": "이미지보드와 포럼을 분산화하세요",
+        "status": "진행 중",
+        "title": "이미지보드와 포럼 탈중앙화",
         "description": "<strong>이미지보드와 포럼은 탈중앙화하기 가장 쉬운 소셜 미디어입니다</strong>: 기본 커뮤니티는 몇 개뿐이고 팔로우 그래프도 없습니다. 5chan과 Seedit은 현재 웹, Android, 데스크톱에서 운영되고 있으며, 회사 서버도 글로벌 관리자도 없습니다. 이 두 앱이 네트워크에 첫 사용자와 커뮤니티를 데려옵니다.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink>는 Bitsocial 앱을 위한 최초의 비수탁형 호스팅인 <rpcLink>Forge RPC</rpcLink>를 만들고 있습니다. 모든 사용자와 커뮤니티에 항상 켜져 있는 노드를 제공하면서, 키는 소유자의 손에 그대로 남겨 둡니다. <strong>누구나 휴대폰으로 멈출 수 없는 커뮤니티를 만들고 운영할 수 있게 됩니다</strong>. 그리고 누구나 여전히 직접 호스팅하거나 경쟁 RPC를 운영할 수 있습니다.",
         "directoriesDescription": "두 앱 모두 <strong>디렉터리</strong>를 제공합니다. 주제 이름은 먼저 차지한 사람이 영원히 갖는 것이 아니라, 커뮤니티들이 경쟁하는 자리입니다. 1위에 오른 커뮤니티가 그 이름을 갖고, 이름을 잃어도 아무것도 삭제되지 않습니다. 이 자리를 두고 벌이는 피어-투-피어 투표는 이미 테스트넷에서 작동하고 있습니다."
@@ -218,14 +218,14 @@
       },
       "phase5": {
         "phase": "5단계",
-        "title": "모든 소셜 미디어를 분산화하세요",
+        "title": "모든 소셜 미디어 탈중앙화",
         "description": "핵심 앱, 호스팅, 피드 제공자, 수익화가 갖춰지면 <strong>Bitsocial은 소셜 앱의 롱테일에 자금을 지원하고 이를 구축할 수 있습니다</strong>: 크리에이터 동영상과 신뢰할 만한 <wetubeLink>YouTube 대안</wetubeLink>, 위키, 코드 호스팅, 블로그, 크라우드펀딩, 그리고 처음 네 단계에는 너무 이른 모든 형식. Bitsocial Forge가 그중 일부를 만들 수 있고, 중앙화된 클라이언트도 경쟁할 수 있으며, 모두가 FOSS일 필요는 없고, 탈중앙화된 커뮤니티 보조금으로 가능한 한 많은 개발자에게 자금을 지원할 수 있습니다."
       }
     },
     "cta": {
       "learnMore": "자세히 알아보기",
-      "try5chan": "5chan를 사용해 보세요",
-      "trySeedit": "Seedit를 사용해 보세요",
+      "try5chan": "5chan을 사용해 보세요",
+      "trySeedit": "Seedit을 사용해 보세요",
       "buildYourOwn": "나만의 것을 만들어보세요"
     },
     "subtitle": "Bitsocial은 하나의 앱이 아니라 하나의 네트워크입니다. 단계마다 새로운 종류의 앱이 더해지므로, 모든 앱은 앞선 앱들이 데려온 사용자와 커뮤니티를 가지고 시작합니다. 멈출 수 없는 나만의 커뮤니티를 운영하거나, 나만의 앱을 만들거나, Bitsocial 위에서 사업을 시작하세요.",
@@ -765,18 +765,18 @@
       "node": "Bitsocial 노드",
       "nodeHint": "챌린지를 실행한다",
       "module": "챌린지 모듈",
-      "moduleHint": "코드로 구현된 모든 테스트",
+      "moduleHint": "코드로 구현된 어떤 테스트든",
       "request": "요청",
       "challenge": "인증"
     },
-    "optionsLabel": "모든 챌린지 추가",
+    "optionsLabel": "어떤 챌린지든 연결",
     "options": {
-      "code": "모든 코드",
+      "code": "어떤 코드든",
       "service": "AI 기반 모더레이션",
       "proof": "SMS OTP",
-      "next": "다음에 올 것"
+      "next": "앞으로 나올 무엇이든"
     },
-    "quote": "Bitsocial의 유일한 혁신은 p2p에서 captchas와 같은 임의의 챌린지를 사용하여 스팸과 DDoS 공격을 해결하는 것입니다.",
+    "quote": "Bitsocial의 유일한 혁신은 캡차와 같은 임의의 챌린지를 p2p로 사용하여 스팸과 DDoS 공격을 해결하는 것입니다.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial 창립자"
   },
   "textOnlyProtocol": {

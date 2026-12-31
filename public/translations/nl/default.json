@@ -54,8 +54,8 @@
     "subscribe": "Abonneren",
     "subscribing": "Bezig met abonneren…",
     "success": "Je staat op de lijst!",
-    "privacy": "Geen spam, nooit. U kunt zich op elk moment uitschrijven.",
-    "error": "Abonnement mislukt. Probeer het opnieuw.",
+    "privacy": "Geen spam, nooit. Je kunt je op elk moment uitschrijven.",
+    "error": "Aanmelding mislukt. Probeer het opnieuw.",
     "unavailable": "Aanmelden voor de nieuwsbrief is tijdelijk niet beschikbaar.",
     "confirmationSent": "Controleer je e-mail om je aanmelding te bevestigen.",
     "verificationFailed": "We konden niet bevestigen dat deze aanmelding van een persoon komt. Probeer het opnieuw of probeer een andere browser."
@@ -76,49 +76,49 @@
         "answer": "Cryptografisch eigendom"
       },
       "single-owner": {
-        "title": "Eén eigenaar is één foutpunt.",
+        "title": "Eén eigenaar is één zwakke plek.",
         "description": "Een bedrijf kan onder druk worden gezet, verkocht, gesloten of simpelweg van gedachten veranderen. Alles wat ervan afhangt, verandert mee.",
         "answer": "Zonder servers"
       },
       "one-rulebook": {
-        "title": "Eén regelboek beheerst iedereen.",
-        "description": "Een enkel regelset, privé geschreven en globaal toegepast, bepaalt wat miljarden mensen tegen elkaar kunnen zeggen.",
+        "title": "Eén regelboek geldt voor iedereen.",
+        "description": "Eén set regels, achter gesloten deuren geschreven en wereldwijd toegepast, bepaalt wat miljarden mensen tegen elkaar kunnen zeggen.",
         "answer": "Zonder wereldwijde bans"
       }
     },
     "answerLabel": "Bitsocials oplossing",
-    "carouselLabel": "De drie gevolgen van een privaat bezeten sociale laag",
+    "carouselLabel": "De drie gevolgen van een sociale laag in privébezit",
     "quote": "Wat heeft het voor zin om een bedrijf of product te creëren om de wereld beter te maken, als gecentraliseerde socialmedia-apps je gewoon kunnen verbannen en je daarna je klanten niet meer kunt bereiken?",
     "quoteAttribution": "— Esteban Abaroa, oprichter van Bitsocial"
   },
   "features": {
     "sectionLabel": "Kernfuncties",
     "title": "Veel apps. Eén netwerk.",
-    "supporting": "Een voortdurend uitbreidend universum van social media-apps, die allemaal hetzelfde onderliggende gedecentraliseerde sociale netwerk gebruiken — er een dat geen bedrijf bezit, en niemand kan van je afnemen.",
+    "supporting": "Een voortdurend uitdijend universum van socialmedia-apps, die allemaal hetzelfde onderliggende gedecentraliseerde sociale netwerk gebruiken — een netwerk dat van geen enkel bedrijf is en dat geen enkel bedrijf je kan afnemen.",
     "items": {
       "open-source": {
-        "description": "Bitsocial is <strong>gratis en open source</strong> software: het protocol en de clients zijn openbaar, afsplitsbaar en staan ​​open voor bijdragen van buitenaf. <strong>Iedereen kan de code inspecteren</strong>, verbeteringen aandragen of een compatibele app bouwen zonder toestemming te vragen aan een bedrijf.",
+        "description": "Bitsocial is <strong>gratis en open source</strong> software: het protocol en de clients zijn openbaar, vrij te forken en open voor bijdragen van buitenaf. <strong>Iedereen kan de code inspecteren</strong>, verbeteringen aandragen of een compatibele app bouwen zonder toestemming te vragen aan een bedrijf.",
         "cta": "Broncode bekijken"
       },
       "peer-to-peer": {
-        "description": "Bitsocial is <strong>noch gefedereerd noch on-chain</strong>. Elke gemeenschap is een peer-to-peer zwerm die <ipfs>IPFS</ipfs> gebruikt, <strong>dichter bij BitTorrent</strong> dan een gehoste website: gebruikers delen moeiteloos, knooppunten draaien op goedkope hardware, en elke gemeenschap is volledig onafhankelijk en soeverein. Een browsertabblad kan zich als peer bij de zwerm aansluiten, dus de web-app is geen client van iemand anders server.",
+        "description": "Bitsocial is <strong>niet gefedereerd en niet on-chain</strong>. Elke community is een peer-to-peerzwerm die <ipfs>IPFS</ipfs> gebruikt, <strong>dichter bij BitTorrent</strong> dan bij een gehoste website: gebruikers delen moeiteloos, knooppunten draaien op goedkope hardware, en elke community is volledig onafhankelijk en soeverein. Een browsertabblad kan zich als peer bij de zwerm aansluiten, dus de webapp is geen client van de server van iemand anders.",
         "cta": "Lees hoe p2p werkt"
       },
       "social-apps": {
-        "description": "Iedereen kan een Bitsocial-app bouwen met zijn eigen interface, ontdekkingsmodel of standaardinstellingen. Apps concurreren op productkwaliteit in plaats van gebruikers op te sluiten in een privédatabase, omdat compatibele clients <strong>dezelfde communities, identiteiten en netwerken kunnen delen</strong>.",
+        "description": "Iedereen kan een Bitsocial-app bouwen met zijn eigen interface, ontdekkingsmodel of standaardinstellingen. Apps concurreren op productkwaliteit in plaats van gebruikers op te sluiten in een privédatabase, omdat compatibele clients <strong>dezelfde communities, dezelfde identiteiten en hetzelfde netwerk kunnen delen</strong>.",
         "cta": "Apps verkennen"
       },
       "no-servers": {
-        "description": "Bitsocial vereist niet dat elke community een datacenterbox huurt, een domein koopt of SSL beheert om online te blijven. Een communitynode kan vanuit huis op consumentenhardware draaien, en <strong>er is geen enkele door het bedrijf beheerde backend die het hele netwerk kan platleggen</strong>.",
+        "description": "Bitsocial vereist niet dat elke community een server in een datacenter huurt, een domein koopt of SSL beheert om online te blijven. Een communityknooppunt kan vanuit huis op consumentenhardware draaien, en <strong>er is geen enkele door één bedrijf beheerde backend die het hele netwerk kan platleggen</strong>.",
         "cta": "Netwerkstatus controleren",
         "offline": "Als het knooppunt van een community offline gaat, wordt de community niet verwijderd. Ze wordt <offline>alleen-lezen en kan weer tot leven worden gebracht</offline>: peers kunnen de nieuwste berichten nog een beperkte tijd blijven aanbieden, en de eigenaar kan de community terugbrengen."
       },
       "no-global-bans": {
-        "description": "Moderatie bestaat nog steeds, maar het blijft lokaal. Community-eigenaren stellen regels op voor hun eigen ruimtes en apps kunnen kiezen wat ze indexeren of weergeven, maar <strong>er is geen superbeheerder op protocolniveau</strong> die een profiel kan wissen of een community van het netwerk zelf kan overnemen.",
+        "description": "Moderatie bestaat nog steeds, maar blijft lokaal. Community-eigenaren stellen regels op voor hun eigen ruimtes en apps kunnen kiezen wat ze indexeren of weergeven, maar <strong>er is geen superbeheerder op protocolniveau</strong> die een profiel kan wissen of een community op het netwerk zelf in beslag kan nemen.",
         "cta": "Moderatie-notities lezen"
       },
       "cryptographic-property": {
-        "description": "Profielen en communities worden beheerd door privésleutels, niet door herroepbare platformaccounts. U kunt de hosting delegeren zonder het eigendom weg te geven, zodat <strong>uw identiteit en community zich meer gedragen als door een portemonnee beheerd eigendom</strong> dan als een gebruikersnaam die van een bedrijf wordt gehuurd.",
+        "description": "Profielen en communities worden beheerd door privésleutels, niet door herroepbare platformaccounts. Je kunt de hosting delegeren zonder het eigendom weg te geven, zodat <strong>je identiteit en community zich meer gedragen als eigendom dat je met een wallet beheert</strong> dan als een gebruikersnaam die van een bedrijf wordt gehuurd.",
         "cta": "Eigendomsnotities lezen"
       }
     }
@@ -187,7 +187,7 @@
     "title": "Een oproep aan bouwers.",
     "logoAlt": "Logo",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "De eindstatus is niet één app. Het is een markt van klanten, knooppunten, diensten en gemeenschappen die platformeigendom kunnen vervangen door protocolconcurrentie.",
+    "epilogue": "Het eindpunt is niet één app. Het is een markt van clients, knooppunten, diensten en communities die platformeigendom kan vervangen door protocolconcurrentie.",
     "epilogueFinal": "Sociale media vinden eindelijk hun evenwicht: een volledig gedecentraliseerd, peer-to-peer sociaal netwerk waarvan niemand de eigenaar is; Bitsocial.",
     "phases": {
       "phase1": {
@@ -213,7 +213,7 @@
       },
       "phase4": {
         "phase": "Fase 4",
-        "title": "Schaal Bitsocial-economieën",
+        "title": "Bitsocial-economieën opschalen",
         "description": "<strong>Bitsocial Forge zou niet het enige succesvolle bedrijf op Bitsocial moeten zijn.</strong> Bedrijven, onafhankelijke teams, anonieme operators en community's zouden moeten concurreren om RPC's, hosting, feedalgoritmen, AI-moderatie, media en vindbaarheid te leveren. Elke dienst blijft vervangbaar, zodat aanbieders verdienen door nuttig te zijn en geen van hen het nieuwe platform wordt. Financiering zou dat pluralisme vooruit moeten helpen en het netwerk sneller, goedkoper, betrouwbaarder en moeilijker te veroveren moeten maken."
       },
       "phase5": {
@@ -767,25 +767,25 @@
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
     "title": "Anti-spam? Toekomstbestendig.",
-    "supporting": "Elke node voert zijn eigen <antiSpamChallenge>anti-spam-uitdaging</antiSpamChallenge> uit, zuiver peer-to-peer uitgewisseld met de gebruiker. Wanneer spam zich ontwikkelt, passen nodes zich aan zonder het protocol te wijzigen.",
+    "supporting": "Elk knooppunt voert zijn eigen <antiSpamChallenge>anti-spam-uitdaging</antiSpamChallenge> uit, zuiver peer-to-peer uitgewisseld met de gebruiker. Wanneer spam zich ontwikkelt, passen knooppunten zich aan zonder het protocol te wijzigen.",
     "diagram": {
       "user": "Gebruiker",
       "userHint": "plaatst een bericht",
       "node": "Bitsocial-knooppunt",
       "nodeHint": "voert de uitdaging uit",
       "module": "Uitdagingsmodule",
-      "moduleHint": "elke door code ondersteunde test",
+      "moduleHint": "elke test op basis van code",
       "request": "Verzoek",
       "challenge": "Verificatie"
     },
-    "optionsLabel": "Voeg elke uitdaging in",
+    "optionsLabel": "Sluit elke uitdaging aan",
     "options": {
       "code": "willekeurige code",
       "service": "AI-aangedreven moderatie",
       "proof": "SMS OTP",
       "next": "wat nog komt"
     },
-    "quote": "De enige innovatie van Bitsocial is het oplossen van spam en DDoS-aanvallen met behulp van willekeurige uitdagingen zoals captchas over p2p.",
+    "quote": "De enige innovatie van Bitsocial is het oplossen van spam en DDoS-aanvallen met behulp van willekeurige uitdagingen zoals captcha's over p2p.",
     "quoteAttribution": "— Esteban Abaroa, Bitsocial-oprichter"
   },
   "textOnlyProtocol": {
@@ -794,7 +794,7 @@
     "supporting": "Het protocol vervoert alleen tekst en het is geen verborgen netwerk. Er is geen globale beheerder en geen server die in beslag genomen kan worden, dus niemand kan je van het hele netwerk verbannen. Moderatie komt gewoon dichter bij jou te liggen.",
     "carouselLabel": "Veelvoorkomende zorgen, beantwoord",
     "communities": {
-      "myth": "Geen verbanningen betekent dat het een vrijbrief is.",
+      "myth": "Geen bans betekent dat alles maar mag.",
       "reality": "Communities modereren.",
       "rules": "Elke community stelt eigen regels op en handhaaft die, met eigen anti-spam.",
       "noGlobalAdmin": "Er is alleen geen enkele beheerder boven het netwerk die je overal kan verbannen."

@@ -1,13 +1,13 @@
 {
   "hero": {
-    "tagline": "<openSource>Bitsocial este o rețea open source</openSource> <p2p>peer-to-peer</p2p> <socialApps>pentru aplicații sociale</socialApps>, <noServers>fără servere centrale</noServers>, <noBans>fără interdicții globale</noBans>, <crypto>în care utilizatorii și comunitățile sunt proprietate criptografică.</crypto>",
+    "tagline": "<openSource>Bitsocial este o rețea open source</openSource> <p2p>peer-to-peer</p2p> <socialApps>pentru aplicații sociale</socialApps>, <noServers>fără servere centrale</noServers>, <noBans>fără excluderi globale</noBans>, <crypto>în care utilizatorii și comunitățile sunt proprietate criptografică.</crypto>",
     "exploreApps": "Explorează Aplicațiile",
     "taglineSegments": {
       "openSource": "Bitsocial este o rețea open source",
       "p2p": "peer-to-peer",
       "socialApps": "pentru aplicații sociale",
       "noServers": "fără servere centrale",
-      "noBans": "fără interdicții globale",
+      "noBans": "fără excluderi globale",
       "crypto": "în care utilizatorii și comunitățile sunt proprietate criptografică."
     },
     "namesCta": "Numele .bso pot fi cumpărate acum",
@@ -55,10 +55,10 @@
     "subscribing": "Se abonează…",
     "success": "Ești pe listă!",
     "privacy": "Fără spam, niciodată. Te poți dezabona oricând.",
-    "error": "Abonarea a eșuat. Încercați din nou.",
+    "error": "Abonarea a eșuat. Încearcă din nou.",
     "unavailable": "Înscrierea la newsletter este temporar indisponibilă.",
     "confirmationSent": "Verifică e-mailul pentru a confirma abonamentul.",
-    "verificationFailed": "Nu am putut confirma că această înscriere vine de la o persoană. Încercați din nou sau folosiți alt browser."
+    "verificationFailed": "Nu am putut confirma că această înscriere vine de la o persoană. Încearcă din nou sau folosește alt browser."
   },
   "languageSelector": {
     "title": "Selectează limba",
@@ -72,53 +72,53 @@
     "items": {
       "rented-identity": {
         "title": "Identitatea ta este închiriată.",
-        "description": "Contul tău, publicul tău și comunitatea ta exista doar pentru că o bază de date a unei companii o spune. Nimic din ceea ce ai construit acolo nu este al tău.",
+        "description": "Contul tău, publicul tău și comunitatea ta există doar pentru că așa spune baza de date a unei companii. Nimic din ceea ce ai construit acolo nu este al tău.",
         "answer": "Proprietate criptografică"
       },
       "single-owner": {
-        "title": "Un singur proprietar este un punct de defecțiune.",
-        "description": "O companie poate fi sub presiune, vândută, închisă sau pur și simplu să-și schimbe părerea. Tot ceea ce depinde de ea se schimbă cu ea.",
+        "title": "Un singur proprietar înseamnă un singur punct de defectare.",
+        "description": "O companie poate fi pusă sub presiune, vândută, închisă sau se poate răzgândi pur și simplu. Tot ceea ce depinde de ea se schimbă odată cu ea.",
         "answer": "Fără servere"
       },
       "one-rulebook": {
-        "title": "Un cod de reguli guvernează pe toți.",
+        "title": "Un singur regulament îi guvernează pe toți.",
         "description": "Un singur set de reguli, scris în privat și aplicat la nivel global, decide ce pot spune între ele miliarde de oameni.",
-        "answer": "Fără interdicții globale"
+        "answer": "Fără excluderi globale"
       }
     },
     "answerLabel": "Soluția Bitsocial",
     "carouselLabel": "Cele trei consecințe ale unui strat social deținut în proprietate privată",
-    "quote": "Ce rost are să creezi o companie sau un produs ca să faci lumea mai bună, dacă aplicațiile centralizate de social media te pot interzice pur și simplu și apoi nu-ți mai poți contacta clienții?",
+    "quote": "Ce rost are să creezi o companie sau un produs ca să faci lumea mai bună, dacă aplicațiile centralizate de social media te pot bloca pur și simplu și apoi nu-ți mai poți contacta clienții?",
     "quoteAttribution": "— Esteban Abaroa, fondatorul Bitsocial"
   },
   "features": {
     "sectionLabel": "Funcționalități de bază",
     "title": "Multe aplicații. O singură rețea.",
-    "supporting": "Un univers în continuă expansiune de aplicații de rețele sociale, toate utilizând aceeași rețea socială descentralizată de bază — una pe care nicio companie nu o deține, și nicio nu ți-o poate lua.",
+    "supporting": "Un univers în continuă expansiune de aplicații de rețele sociale, toate utilizând aceeași rețea socială descentralizată de bază — una pe care nicio companie nu o deține și pe care nimeni nu ți-o poate lua.",
     "items": {
       "open-source": {
-        "description": "Bitsocial este un software <strong>gratuit și cu sursă deschisă</strong>: protocolul și clienții sunt publici, se pot obține și sunt deschiși contribuțiilor externe. <strong>Oricine poate inspecta codul</strong>, poate livra îmbunătățiri sau poate crea o aplicație compatibilă fără a cere permisiunea unei companii.",
+        "description": "Bitsocial este un software <strong>gratuit și cu sursă deschisă</strong>: protocolul și clienții sunt publici, pot fi copiați și dezvoltați separat (fork) și sunt deschiși contribuțiilor externe. <strong>Oricine poate inspecta codul</strong>, poate trimite îmbunătățiri sau poate crea o aplicație compatibilă fără a cere permisiunea unei companii.",
         "cta": "Răsfoiește codul sursă"
       },
       "peer-to-peer": {
-        "description": "Bitsocial nu este <strong>nici federalizat nici on-chain</strong>. Fiecare comunitate este un roi peer-to-peer care utilizează <ipfs>IPFS</ipfs>, <strong>mai apropiat de BitTorrent</strong> decât de un site găzduit: utilizatorii partajează fără efort, nodurile rulează pe hardware ieftin, și fiecare comunitate este complet independentă și suverană. O filă a browserului poate intra în roi ca peer, deci aplicația web nu este un client al serverului cuiva altcuiva.",
-        "cta": "Aflați cum funcționează p2p"
+        "description": "Bitsocial nu este <strong>nici federat, nici on-chain</strong>. Fiecare comunitate este un roi peer-to-peer care utilizează <ipfs>IPFS</ipfs>, <strong>mai apropiat de BitTorrent</strong> decât de un site găzduit: utilizatorii partajează fără efort, nodurile rulează pe hardware ieftin, și fiecare comunitate este complet independentă și suverană. O filă a browserului poate intra în roi ca peer, deci aplicația web nu este un client al serverului altcuiva.",
+        "cta": "Află cum funcționează p2p"
       },
       "social-apps": {
-        "description": "Oricine poate crea o aplicație Bitsocial cu propria interfață, model de descoperire sau implicite. Aplicațiile concurează în ceea ce privește calitatea produsului în loc să blocheze utilizatorii într-o bază de date privată, deoarece clienții compatibili pot <strong>să partajeze aceleași comunități, identități și rețea</strong>.",
+        "description": "Oricine poate crea o aplicație Bitsocial cu propria interfață, propriul model de descoperire sau propriile setări implicite. Aplicațiile concurează în ceea ce privește calitatea produsului în loc să blocheze utilizatorii într-o bază de date privată, deoarece clienții compatibili pot <strong>să partajeze aceleași comunități, identități și rețea</strong>.",
         "cta": "Explorează aplicațiile"
       },
       "no-servers": {
-        "description": "Bitsocial nu solicită fiecărei comunități să închirieze o casetă de centru de date, să cumpere un domeniu sau să gestioneze SSL doar pentru a rămâne online. Un nod comunitar poate rula de acasă pe hardware de consum și <strong>nu există un backend unic condus de companie care să poată distruge întreaga rețea</strong>.",
+        "description": "Bitsocial nu cere fiecărei comunități să închirieze un server într-un centru de date, să cumpere un domeniu sau să gestioneze SSL doar pentru a rămâne online. Nodul unei comunități poate rula de acasă pe hardware obișnuit și <strong>nu există un backend unic administrat de o companie, care să poată doborî întreaga rețea</strong>.",
         "cta": "Verifică starea rețelei",
         "offline": "Dacă nodul unei comunități trece offline, comunitatea nu este ștearsă. Devine <offline>disponibilă doar pentru citire și poate fi readusă la viață</offline>: peer-ii pot continua să distribuie cele mai recente postări pentru o perioadă limitată, iar proprietarul o poate reactiva."
       },
       "no-global-bans": {
-        "description": "Moderația încă există, dar rămâne locală. Proprietarii comunității stabilesc reguli pentru propriile spații, iar aplicațiile pot alege ceea ce indexează sau afișează, dar <strong>nu există un super-administrator la nivel de protocol</strong> care să poată șterge un profil sau să confisc o comunitate din rețea însăși.",
+        "description": "Moderația încă există, dar rămâne locală. Proprietarii comunităților stabilesc reguli pentru propriile spații, iar aplicațiile pot alege ceea ce indexează sau afișează, dar <strong>nu există un super-administrator la nivel de protocol</strong> care să poată șterge un profil sau să confiște o comunitate din rețea însăși.",
         "cta": "Citește notele de moderare"
       },
       "cryptographic-property": {
-        "description": "Profilurile și comunitățile sunt controlate de chei private, nu de conturi de platformă revocabile. Puteți delega găzduirea fără a renunța la proprietate, astfel că <strong>identitatea și comunitatea dvs. se comportă mai mult ca o proprietate controlată de portofel</strong> decât un nume de utilizator închiriat de la o companie.",
+        "description": "Profilurile și comunitățile sunt controlate de chei private, nu de conturi de platformă revocabile. Poți delega găzduirea fără a renunța la proprietate, astfel că <strong>identitatea ta și comunitatea ta se comportă mai mult ca o proprietate controlată prin portofel</strong> decât un nume de utilizator închiriat de la o companie.",
         "cta": "Citește notele despre proprietate"
       }
     }
@@ -193,7 +193,7 @@
       "phase1": {
         "phase": "Faza 1",
         "status": "În curs de desfășurare",
-        "title": "Descentralizați panourile de imagini și forumurile",
+        "title": "Descentralizarea imageboardurilor și a forumurilor",
         "description": "<strong>Imageboardurile și forumurile sunt cele mai simple rețele sociale de descentralizat</strong>: câteva comunități implicite și niciun graf de urmăriri. 5chan și Seedit rulează astăzi pe web, pe Android și pe desktop, fără niciun server al vreunei companii și fără administratori globali. Ele aduc rețelei primii utilizatori și primele comunități.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> construiește în prezent <rpcLink>Forge RPC</rpcLink>, prima găzduire fără custodie pentru aplicațiile Bitsocial: un nod mereu activ pentru fiecare utilizator și fiecare comunitate, cu cheile rămase în mâinile proprietarului. <strong>Oricine va putea crea și administra o comunitate de neoprit de pe un telefon</strong>, iar oricine poate în continuare să aleagă auto-găzduirea sau să ruleze un RPC concurent.",
         "directoriesDescription": "Ambele aplicații vin cu <strong>directoare</strong>: numele unui subiect este o poziție pentru care comunitățile concurează, nu ceva ce prima persoană care îl revendică păstrează pentru totdeauna. Comunitatea clasată pe primul loc deține numele, iar pierderea lui nu șterge nimic. Votul peer-to-peer pentru aceste poziții rulează deja pe un testnet."
@@ -213,23 +213,23 @@
       },
       "phase4": {
         "phase": "Faza 4",
-        "title": "Scala economiile Bitsocial",
+        "title": "Extinderea economiilor Bitsocial",
         "description": "<strong>Bitsocial Forge nu ar trebui să fie singura afacere de succes de pe Bitsocial.</strong> Companiile, echipele independente, operatorii anonimi și comunitățile ar trebui să concureze pentru a opera RPC-uri, găzduire, algoritmi de feed, moderare cu AI, media și descoperire. Fiecare serviciu rămâne înlocuibil, așa că furnizorii câștigă fiind utili și niciunul dintre ei nu devine noua platformă. Finanțarea ar trebui să împingă înainte acest pluralism, făcând rețeaua mai rapidă, mai ieftină, mai fiabilă și mai greu de capturat."
       },
       "phase5": {
         "phase": "Faza 5",
-        "title": "Descentralizați toate rețelele sociale",
+        "title": "Descentralizarea tuturor rețelelor sociale",
         "description": "Cu aplicațiile de bază, găzduirea, furnizorii de feed-uri și monetizarea puse la punct, <strong>Bitsocial poate finanța și construi coada lungă a aplicațiilor sociale</strong>: videoclipuri ale creatorilor și o <wetubeLink>alternativă credibilă la YouTube</wetubeLink>, wikiuri, găzduire de cod, blogging, crowdfunding și toate formatele pentru care era prea devreme în primele patru faze. Bitsocial Forge poate construi unele dintre ele, clienții centralizați pot concura și ei, nu trebuie să fie toate FOSS, iar granturile comunitare descentralizate pot finanța cât mai mulți dezvoltatori."
       }
     },
     "cta": {
-      "learnMore": "Aflați mai multe",
-      "try5chan": "Încercați 5chan",
-      "trySeedit": "Încercați Seedit",
-      "buildYourOwn": "Construiește-ți propriul tău"
+      "learnMore": "Află mai multe",
+      "try5chan": "Încearcă 5chan",
+      "trySeedit": "Încearcă Seedit",
+      "buildYourOwn": "Construiește-o pe a ta"
     },
     "subtitle": "Bitsocial este o singură rețea, nu o singură aplicație. Fiecare fază îi adaugă un nou tip de aplicație, astfel încât fiecare aplicație pornește cu utilizatorii și comunitățile aduse de cele dinainte. Condu-ți propria comunitate de neoprit, construiește-ți propria aplicație sau pornește o afacere pe Bitsocial.",
-    "sectionLabel": "Master Plan",
+    "sectionLabel": "Planul general",
     "tide": "Mareea crește cu fiecare om care contribuie."
   },
   "home": {
@@ -776,7 +776,7 @@
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
     "title": "Anti-spam? Rezistent la viitor.",
-    "supporting": "Fiecare nod rulează propria <antiSpamChallenge>provocare anti-spam</antiSpamChallenge>, schimbat pur peer-to-peer cu utilizatorul. Când spam-ul evoluează, nodurile se adaptează fără a modifica protocolul.",
+    "supporting": "Fiecare nod rulează propria <antiSpamChallenge>provocare anti-spam</antiSpamChallenge>, schimbată direct, peer-to-peer, cu utilizatorul. Când spam-ul evoluează, nodurile se adaptează fără a modifica protocolul.",
     "diagram": {
       "user": "Utilizator",
       "userHint": "publică o postare",
@@ -790,11 +790,11 @@
     "optionsLabel": "Conectează orice provocare",
     "options": {
       "code": "orice cod",
-      "service": "Moderare powered de AI",
+      "service": "Moderare cu AI",
       "proof": "SMS OTP",
       "next": "orice vine după"
     },
-    "quote": "Singura inovație a Bitsocial este rezolvarea spam și a atacurilor DDoS folosind provocări arbitrare precum captchas peste p2p.",
+    "quote": "Singura inovație a Bitsocial este rezolvarea spamului și a atacurilor DDoS prin provocări arbitrare, precum captcha, peste p2p.",
     "quoteAttribution": "— Esteban Abaroa, fondator Bitsocial"
   },
   "textOnlyProtocol": {
@@ -817,7 +817,7 @@
     "media": {
       "myth": "Oamenii vor răspândi conținut ilegal.",
       "reality": "Nu e o rețea ascunsă.",
-      "notPrivate": "Peer-to-peer nu este complet anonim: la fel ca la BitTorrent, IP-ul tău poate fi vizibil pentru ceilalți parteneri.",
+      "notPrivate": "Peer-to-peer nu este complet anonim: la fel ca la BitTorrent, IP-ul tău poate fi vizibil pentru ceilalți peer-i.",
       "textOnly": "Protocol doar text: imaginile și videoclipurile sunt încorporate de pe site-uri web externe."
     },
     "quote": "Nimeni nu poate obliga o comunitate să te cenzureze și nimeni nu o poate obliga să nu o facă. Dacă o comunitate are moderatori slabi, poți folosi alta.",
