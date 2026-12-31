@@ -51,7 +51,7 @@ export default function CategoryFilter({
         </div>
       )}
 
-      <div className="space-y-1">
+      <div className="space-y-0.5">
         {/* "All Projects" only clears the category; never blocked by the cap. */}
         <CategoryButton
           active={activeCategory === null}
@@ -107,11 +107,16 @@ function CategoryButton({
 }) {
   const { t } = useTranslation();
   const className = cn(
-    "category-filter-button group block w-full rounded-2xl border px-4 py-2.5 text-start transition-colors duration-200",
+    "category-filter-button group block w-full rounded-2xl border px-4 py-2.5 text-start transition-[background-color,border-color,color] duration-500 ease-in-out motion-reduce:transition-none",
     active
-      ? "border-blue-core/30 bg-blue-core/[0.07] text-foreground dark:border-blue-core/55 dark:bg-blue-core/[0.14]"
-      : "border-transparent text-foreground/90 hover:bg-foreground/5",
-    disabled && "cursor-not-allowed opacity-40 hover:bg-transparent",
+      ? "border-blue-core/30 bg-blue-core/[0.12] text-foreground dark:border-blue-core/55 dark:bg-blue-core/[0.18]"
+      : "border-transparent text-foreground/90",
+    // The tint appears at once under the pointer and fades out after it leaves, so sweeping the
+    // list feels immediate. Same timing and tint as the Bitsocial Forum sidebar.
+    !active &&
+      !disabled &&
+      "hover:border-blue-glow/30 hover:bg-blue-core/[0.08] hover:text-foreground hover:transition-none dark:hover:bg-blue-core/[0.16]",
+    disabled && "cursor-not-allowed opacity-40",
   );
   // Only the selected row spells out its description, so the whole menu fits on one screen.
   const content = (
