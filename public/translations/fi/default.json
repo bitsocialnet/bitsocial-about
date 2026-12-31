@@ -202,7 +202,7 @@
         "title": "Kuvataulujen ja foorumien hajauttaminen",
         "description": "<strong>Kuvataulut ja foorumit ovat sosiaalisen median muodoista yksinkertaisimmat hajauttaa</strong>: muutama oletusyhteisö eikä seuraajaverkostoa. 5chan ja Seedit toimivat jo nyt webissä, Androidilla ja työpöydällä ilman yrityksen palvelinta ja ilman globaaleja ylläpitäjiä. Ne tuovat verkkoon sen ensimmäiset käyttäjät ja yhteisöt.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> rakentaa parhaillaan <rpcLink>Forge RPC</rpcLink> -palvelua, ensimmäistä ei-säilyttävää isännöintiä Bitsocial-sovelluksille: aina päällä oleva solmu jokaiselle käyttäjälle ja yhteisölle niin, että avaimet pysyvät omistajan käsissä. <strong>Kuka tahansa pystyy jatkossa luomaan pysäyttämättömän yhteisön ja pyörittämään sitä puhelimesta käsin</strong>, ja kuka tahansa voi edelleen isännöidä itse tai pyörittää kilpailevaa RPC:tä.",
-        "directoriesDescription": "Molemmissa sovelluksissa on <strong>hakemistot</strong>: aiheen nimi on paikka, josta yhteisöt kilpailevat, ei jotain, minkä ensimmäinen varaaja pitää ikuisesti. Ensimmäiseksi sijoittunut yhteisö pitää nimeä hallussaan, eikä nimen menettäminen poista mitään. Peer-to-peer-äänestys näistä paikoista toimii jo testiverkossa."
+        "directoriesDescription": "Molemmissa sovelluksissa on <strong>hakemistot</strong>: aiheen nimi on paikka, josta yhteisöt kilpailevat, ei jotain, minkä ensimmäinen varaaja pitää ikuisesti. Ensimmäiseksi sijoittunut yhteisö pitää nimeä hallussaan, eikä nimen menettäminen poista mitään. Peer-to-peer-äänestys ratkaisee nämä paikat jo nyt Ethereumin pääverkossa."
       },
       "phase2": {
         "phase": "Vaihe 2",
@@ -252,7 +252,6 @@
     "clearFilters": "Tyhjennä suodattimet",
     "noMatches": "Mikään projekti ei täsmää näihin suodattimiin",
     "noMatchesDescription": "Kokeile eri hakua, alustaa tai kategoriaa.",
-    "viewDetails": "Tiedot",
     "readyToUse": "Valmis käytettäväksi",
     "webLinks": "Avaa verkossa",
     "mobileDownloads": "Mobiililataukset",
@@ -572,7 +571,6 @@
     "screenshots": "Kuvakaappaukset"
   },
   "privacy": {
-    "eyebrow": "Miten bitsocial.net käsittelee tietoja",
     "title": "Tietosuojailmoitus",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Pyyntö",
       "challenge": "Vahvistus"
     },
-    "optionsLabel": "Liitä mikä tahansa haaste",
     "options": {
       "code": "mikä tahansa koodi",
       "service": "Tekoälypohjainen moderointi",
@@ -880,7 +877,6 @@
     "title": "Selaimet eivät olleet valmiita ennen vuotta 2026."
   },
   "faq": {
-    "sectionLabel": "UKK",
     "title": "Usein kysytyt kysymykset",
     "supporting": "Sivuston jokainen osio vastaa yhteen niistä. Klikkaa kysymystä, niin siirryt sen kohdalle.",
     "navLabel": "Kysymykset, joihin tällä sivulla vastataan",

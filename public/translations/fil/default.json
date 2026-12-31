@@ -202,7 +202,7 @@
         "title": "I-desentralisa ang mga imageboard at forum",
         "description": "<strong>Ang mga imageboard at forum ang pinakasimpleng social media na i-desentralisa</strong>: iilang default na komunidad at walang follow graph. Tumatakbo na ngayon ang 5chan at Seedit sa web, Android, at desktop, nang walang server ng kumpanya at walang mga pandaigdigang admin. Sila ang nagdadala sa network ng mga unang user at komunidad nito.",
         "rpcDescription": "Binubuo ng <forgeLink>Bitsocial Forge</forgeLink> ang <rpcLink>Forge RPC</rpcLink>, ang unang non-custodial na hosting para sa mga Bitsocial app: isang laging-online na node para sa bawat user at komunidad, habang nananatili ang mga key sa kamay ng may-ari. <strong>Sinuman ay makakagawa at makakapagpatakbo ng hindi mapipigilang komunidad mula sa telepono</strong>, at sinuman ay maaari pa ring mag-self-host o magpatakbo ng kakumpitensyang RPC.",
-        "directoriesDescription": "May kasamang <strong>mga direktoryo</strong> ang parehong app: ang pangalan ng paksa ay isang puwestong pinaglalabanan ng mga komunidad, hindi bagay na habambuhay na hawak ng unang umangkin dito. Ang komunidad na nangunguna sa ranggo ang may hawak ng pangalan, at walang nabubura kapag nawala ito. Tumatakbo na sa isang testnet ang peer-to-peer na botohan para sa mga puwestong iyon."
+        "directoriesDescription": "May kasamang <strong>mga direktoryo</strong> ang parehong app: ang pangalan ng paksa ay isang puwestong pinaglalabanan ng mga komunidad, hindi bagay na habambuhay na hawak ng unang umangkin dito. Ang komunidad na nangunguna sa ranggo ang may hawak ng pangalan, at walang nabubura kapag nawala ito. Peer-to-peer na botohan na ang nagpapasya sa mga puwestong iyon, sa Ethereum mainnet."
       },
       "phase2": {
         "phase": "Phase 2",
@@ -252,7 +252,6 @@
     "clearFilters": "I-clear ang mga filter",
     "noMatches": "Walang proyektong tumutugma sa mga filter na ito",
     "noMatchesDescription": "Subukan ang ibang kombinasyon ng paghahanap, platform, o kategorya.",
-    "viewDetails": "Mga detalye",
     "readyToUse": "Handa nang gamitin",
     "webLinks": "Buksan sa web",
     "mobileDownloads": "Mga download sa mobile",
@@ -572,7 +571,6 @@
     "screenshots": "Mga screenshot"
   },
   "privacy": {
-    "eyebrow": "Paano hinahandle ng bitsocial.net ang data",
     "title": "Paunawa sa Privacy",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Kahilingan",
       "challenge": "Challenge"
     },
-    "optionsLabel": "Magkabit ng anumang challenge",
     "options": {
       "code": "anumang code",
       "service": "AI-powered na moderation",
@@ -880,7 +877,6 @@
     "title": "Hindi pa handa ang mga browser bago ang 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Madalas na Tanong",
     "supporting": "Sinasagot ng bawat seksyon ng site na ito ang isa sa mga ito. I-click ang isang tanong para dumiretso roon.",
     "navLabel": "Mga tanong na sinasagot sa pahinang ito",

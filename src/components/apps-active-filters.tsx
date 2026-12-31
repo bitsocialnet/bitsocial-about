@@ -33,7 +33,7 @@ export default function AppsActiveFilters({ filters, clearHref, onClear }: AppsA
       aria-live="polite"
       className="glass-card mb-5 flex flex-wrap items-center gap-2 !rounded-2xl border-blue-core/30 px-4 py-3 dark:border-blue-core/45"
     >
-      <span className="mr-1 font-display text-xs font-semibold uppercase tracking-[0.2em] text-foreground/90">
+      <span className="mr-1 font-display text-sm font-semibold text-foreground/90">
         {t("apps.filteringBy")}
       </span>
       {filters.map((filter) => {

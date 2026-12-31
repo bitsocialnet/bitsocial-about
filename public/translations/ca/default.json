@@ -202,7 +202,7 @@
         "title": "Descentralitzar taulers d'imatges i fòrums",
         "description": "<strong>Els taulers d'imatges i els fòrums són les xarxes socials més senzilles de descentralitzar</strong>: unes poques comunitats predeterminades i cap graf de seguidors. 5chan i Seedit funcionen avui al web, a Android i a l'escriptori, sense cap servidor d'empresa i sense administradors globals. Aporten a la xarxa els seus primers usuaris i comunitats.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> està construint <rpcLink>Forge RPC</rpcLink>, el primer allotjament sense custòdia per a aplicacions Bitsocial: un node sempre actiu per a cada usuari i cada comunitat, amb les claus en mans del propietari. <strong>Qualsevol persona podrà crear i gestionar una comunitat imparable des d'un telèfon</strong>, i tothom encara pot autoallotjar-se o gestionar un RPC competidor.",
-        "directoriesDescription": "Totes dues aplicacions inclouen <strong>directoris</strong>: el nom d'un tema és una plaça per la qual competeixen les comunitats, no una cosa que la primera persona que el reclama es queda per sempre. La comunitat classificada en primer lloc té el nom, i perdre'l no esborra res. La votació d'igual a igual per aquestes places ja funciona en una testnet."
+        "directoriesDescription": "Totes dues aplicacions inclouen <strong>directoris</strong>: el nom d'un tema és una plaça per la qual competeixen les comunitats, no una cosa que la primera persona que el reclama es queda per sempre. La comunitat classificada en primer lloc té el nom, i perdre'l no esborra res. La votació d'igual a igual ja decideix aquestes places, a la mainnet d'Ethereum."
       },
       "phase2": {
         "phase": "Fase 2",
@@ -252,7 +252,6 @@
     "clearFilters": "Esborra els filtres",
     "noMatches": "Cap projecte no coincideix amb aquests filtres",
     "noMatchesDescription": "Prova una combinació diferent de cerca, plataforma o categoria.",
-    "viewDetails": "Detalls",
     "readyToUse": "A punt per utilitzar",
     "webLinks": "Obre al web",
     "mobileDownloads": "Descàrregues mòbils",
@@ -572,7 +571,6 @@
     "screenshots": "Captures de pantalla"
   },
   "privacy": {
-    "eyebrow": "Com gestiona bitsocial.net les dades",
     "title": "Avís de privadesa",
     "sections": {
       "summary": {
@@ -795,7 +793,6 @@
       "request": "Petició",
       "challenge": "Desafiament"
     },
-    "optionsLabel": "Connecta qualsevol desafiament",
     "options": {
       "code": "qualsevol codi",
       "service": "Moderació amb IA",
@@ -889,7 +886,6 @@
     "title": "Els navegadors no han estat a punt fins al 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Preguntes freqüents",
     "supporting": "Cada secció d'aquest lloc web en respon una. Clica una pregunta per anar-hi.",
     "navLabel": "Preguntes contestades en aquesta pàgina",

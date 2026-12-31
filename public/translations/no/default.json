@@ -202,7 +202,7 @@
         "title": "Desentraliser bildetavler og fora",
         "description": "<strong>Bildetavler og fora er de sosiale mediene som er enklest å desentralisere</strong>: noen få standardfellesskap og ingen følgegraf. 5chan og Seedit kjører i dag på web, Android og desktop, uten selskapsserver og uten globale administratorer. De gir nettverket dets første brukere og fellesskap.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> holder på å bygge <rpcLink>Forge RPC</rpcLink>, den første ikke-forvarende hostingen for Bitsocial-apper: en node som alltid er på, for hver bruker og hvert fellesskap, mens nøklene blir værende hos eieren. <strong>Hvem som helst vil kunne opprette og drive et ustoppelig fellesskap fra en telefon</strong>, og hvem som helst kan fortsatt hoste selv eller drive en konkurrerende RPC.",
-        "directoriesDescription": "Begge appene har <strong>kataloger</strong>: et emnenavn er en plass som fellesskap konkurrerer om, ikke noe som den første som gjør krav på det, beholder for alltid. Fellesskapet som er rangert først, har navnet, og ingenting slettes om det mister det. Peer-to-peer-avstemning om disse plassene kjører allerede på et testnett."
+        "directoriesDescription": "Begge appene har <strong>kataloger</strong>: et emnenavn er en plass som fellesskap konkurrerer om, ikke noe som den første som gjør krav på det, beholder for alltid. Fellesskapet som er rangert først, har navnet, og ingenting slettes om det mister det. Peer-to-peer-avstemning avgjør allerede disse plassene på Ethereums hovednett."
       },
       "phase2": {
         "phase": "Fase 2",
@@ -252,7 +252,6 @@
     "clearFilters": "Tøm filtre",
     "noMatches": "Ingen prosjekter samsvarer med disse filtrene",
     "noMatchesDescription": "Prøv en annen kombinasjon av søk, plattform eller kategori.",
-    "viewDetails": "Detaljer",
     "readyToUse": "Klar til bruk",
     "webLinks": "Åpne på nettet",
     "mobileDownloads": "Nedlastinger for mobil",
@@ -572,7 +571,6 @@
     "screenshots": "Skjermbilder"
   },
   "privacy": {
-    "eyebrow": "Hvordan bitsocial.net håndterer data",
     "title": "Personvernerklæring",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Forespørsel",
       "challenge": "Verifisering"
     },
-    "optionsLabel": "Plugg inn hvilken som helst utfordring",
     "options": {
       "code": "vilkårlig kode",
       "service": "AI-drevet moderering",
@@ -880,7 +877,6 @@
     "title": "Nettleserne var ikke klare før i 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Ofte stilte spørsmål",
     "supporting": "Hver del av dette nettstedet svarer på ett av dem. Klikk på et spørsmål for å hoppe dit.",
     "navLabel": "Spørsmål som besvares på denne siden",

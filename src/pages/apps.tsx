@@ -219,10 +219,6 @@ export default function Apps() {
     updateSearchParams({ status });
   }
 
-  function handleStatusSelect(status: AppStatus) {
-    handleStatusChange(activeStatus === status ? null : status);
-  }
-
   function handleTagSelect(tag: string) {
     // Removing an active tag is always allowed; only block fresh adds at cap.
     if (!tagsMatchFilter(activeTags, tag) && isAtFilterCap) return;
@@ -310,30 +306,6 @@ export default function Apps() {
   ];
   const noscriptActiveFilters = activeFilters.map(({ onRemove: _onRemove, ...filter }) => filter);
 
-  const buildCardFilterHref = (
-    updates: Partial<Record<"category" | "platform" | "status" | "tag", string | null>>,
-  ) => {
-    const nextUpdates: Record<string, string | null> = {};
-
-    if ("category" in updates) {
-      nextUpdates.category = updates.category ?? null;
-    }
-
-    if ("platform" in updates) {
-      nextUpdates.platform = updates.platform ?? null;
-    }
-
-    if ("status" in updates) {
-      nextUpdates.status = updates.status ?? null;
-    }
-
-    if ("tag" in updates) {
-      nextUpdates.tag = updates.tag ?? null;
-    }
-
-    return buildAppsHref(searchParams, nextUpdates);
-  };
-
   return (
     <div
       className="apps-page min-h-screen overflow-x-hidden supports-[overflow:clip]:overflow-x-clip"
@@ -358,7 +330,7 @@ export default function Apps() {
             </div>
           </section>
 
-          <section className="apps-js-controls glass-card mb-6 p-4 md:p-5">
+          <section className="apps-js-controls mb-6">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
               <div className={searchShellClassName}>
                 <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -393,7 +365,7 @@ export default function Apps() {
                     const baseClass = cn(
                       "touch-target inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-300 md:gap-2 md:px-4 md:py-2 md:text-sm",
                       active
-                        ? "border-blue-core/30 text-foreground ring-glow shadow-[0_0_24px_rgba(37,99,235,0.12)] dark:border-blue-core/55"
+                        ? "border-blue-core/30 text-foreground ring-glow dark:border-blue-core/55"
                         : "border-border/70 text-foreground/95 hover:border-blue-glow hover:text-foreground",
                       disabled &&
                         "cursor-not-allowed opacity-40 hover:!border-border/70 hover:!text-foreground/95",
@@ -402,14 +374,7 @@ export default function Apps() {
                       <>
                         <Icon className="h-3.5 w-3.5 md:h-4 md:w-4" />
                         <span>{getPlatformShortLabel(platform.slug, t)}</span>
-                        <span
-                          className={cn(
-                            "text-micro-fluid hidden rounded-full border px-2 py-0.5 md:inline",
-                            active
-                              ? "border-blue-core/20 text-foreground"
-                              : "border-border/60 text-foreground/90",
-                          )}
-                        >
+                        <span className="hidden tabular-nums text-muted-foreground md:inline">
                           {platform.count}
                         </span>
                       </>
@@ -465,7 +430,7 @@ export default function Apps() {
           </section>
 
           <noscript>
-            <section className="glass-card mb-6 p-4 md:p-5">
+            <section className="mb-6">
               <form
                 action="/projects"
                 method="get"
@@ -517,20 +482,13 @@ export default function Apps() {
                           className={cn(
                             "touch-target inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-300 md:gap-2 md:px-4 md:py-2 md:text-sm",
                             active
-                              ? "border-blue-core/30 text-foreground ring-glow shadow-[0_0_24px_rgba(37,99,235,0.12)] dark:border-blue-core/55"
+                              ? "border-blue-core/30 text-foreground ring-glow dark:border-blue-core/55"
                               : "border-border/70 text-foreground/95 hover:border-blue-glow hover:text-foreground",
                           )}
                         >
                           <Icon className="h-3.5 w-3.5 md:h-4 md:w-4" />
                           <span>{getPlatformShortLabel(platform.slug, t)}</span>
-                          <span
-                            className={cn(
-                              "text-micro-fluid hidden rounded-full border px-2 py-0.5 md:inline",
-                              active
-                                ? "border-blue-core/20 text-foreground"
-                                : "border-border/60 text-foreground/90",
-                            )}
-                          >
+                          <span className="hidden tabular-nums text-muted-foreground md:inline">
                             {platform.count}
                           </span>
                         </a>
@@ -570,7 +528,7 @@ export default function Apps() {
             <div className="apps-js-sidebar">
               {/* Mobile: collapsed under a disclosure to save vertical space. */}
               <details className="apps-mobile-categories group glass-card overflow-hidden lg:hidden">
-                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-display font-semibold uppercase tracking-[0.2em] text-foreground/85 [&::-webkit-details-marker]:hidden">
+                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-display text-sm font-semibold text-foreground/95 [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-2">
                     <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t("apps.directoryLabel")}</span>
@@ -612,7 +570,7 @@ export default function Apps() {
 
             <noscript>
               <details className="apps-mobile-categories group glass-card overflow-hidden lg:hidden">
-                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-display font-semibold uppercase tracking-[0.2em] text-foreground/85 [&::-webkit-details-marker]:hidden">
+                <summary className="touch-target flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-display text-sm font-semibold text-foreground/95 [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-2">
                     <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t("apps.directoryLabel")}</span>
@@ -673,32 +631,7 @@ export default function Apps() {
               ) : (
                 <div className="grid gap-5 xl:grid-cols-2">
                   {filteredApps.map((app) => (
-                    <AppCard
-                      key={app.slug}
-                      activeCategory={activeCategory}
-                      activePlatform={activePlatform}
-                      activeStatus={activeStatus}
-                      activeTags={activeTags}
-                      app={app}
-                      isAtFilterCap={isAtFilterCap}
-                      onCategorySelect={(slug) => {
-                        handleCategoryChange(slug);
-                        revealResults();
-                      }}
-                      onPlatformSelect={(platform) => {
-                        handlePlatformChange(platform);
-                        revealResults();
-                      }}
-                      onStatusSelect={(status) => {
-                        handleStatusSelect(status);
-                        revealResults();
-                      }}
-                      onTagSelect={(tag) => {
-                        handleTagSelect(tag);
-                        revealResults();
-                      }}
-                      preferredPlatform={activePlatform}
-                    />
+                    <AppCard key={app.slug} app={app} preferredPlatform={activePlatform} />
                   ))}
                 </div>
               )}
@@ -728,18 +661,7 @@ export default function Apps() {
                 ) : (
                   <div className="grid gap-5 xl:grid-cols-2">
                     {filteredApps.map((app) => (
-                      <AppCard
-                        key={app.slug}
-                        activeCategory={activeCategory}
-                        activePlatform={activePlatform}
-                        activeStatus={activeStatus}
-                        activeTags={activeTags}
-                        app={app}
-                        buildAppsHref={buildCardFilterHref}
-                        detailHref={`/projects/${app.slug}`}
-                        isAtFilterCap={isAtFilterCap}
-                        preferredPlatform={activePlatform}
-                      />
+                      <AppCard key={app.slug} app={app} preferredPlatform={activePlatform} />
                     ))}
                   </div>
                 )}

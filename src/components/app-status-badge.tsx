@@ -5,12 +5,9 @@ import { cn } from "@/lib/utils";
 
 interface AppStatusBadgeProps {
   status: AppStatus;
-  /** True when the directory is filtered by this status. */
-  active?: boolean;
-  /** Renders a plain label (e.g. when adding the filter would exceed the filter cap). */
-  disabled?: boolean;
   href?: string;
-  onClick?: () => void;
+  /** In lists, most projects are ready to use, so only the ones that are not get a badge. */
+  onlyExceptions?: boolean;
 }
 
 const statusClassNames: Record<AppStatus, string> = {
@@ -25,52 +22,23 @@ const interactiveClassName =
 
 export default function AppStatusBadge({
   status,
-  active = false,
-  disabled = false,
   href,
-  onClick,
+  onlyExceptions = false,
 }: AppStatusBadgeProps) {
   const { t } = useTranslation();
+  if (onlyExceptions && status === "ready") return null;
+
   const label = getAppStatusLabel(status, t);
   const className = cn(
-    "rounded-full border px-2 py-0.5 text-[0.625rem] font-medium uppercase leading-4 tracking-[0.14em]",
+    "whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium leading-4",
     statusClassNames[status],
   );
-  const activeAttr = active ? "true" : undefined;
 
-  if (disabled || (!href && !onClick)) {
-    return (
-      <span
-        className={className}
-        data-active={activeAttr}
-        title={
-          disabled
-            ? t("apps.filterLimitReached", { defaultValue: "Filter limit reached" })
-            : undefined
-        }
-      >
-        {label}
-      </span>
-    );
-  }
-
-  if (href) {
-    return (
-      <Link to={href} className={cn(className, interactiveClassName)} data-active={activeAttr}>
-        {label}
-      </Link>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(className, interactiveClassName)}
-      data-active={activeAttr}
-    >
+  return href ? (
+    <Link to={href} className={cn(className, interactiveClassName)}>
       {label}
-    </button>
+    </Link>
+  ) : (
+    <span className={className}>{label}</span>
   );
 }

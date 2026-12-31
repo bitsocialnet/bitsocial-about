@@ -114,9 +114,7 @@ function ComparisonValues({ approach, rows }: { approach: Approach; rows: Compar
     <div className="space-y-3.5">
       {rows.map((row) => (
         <div key={row.label}>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-0.5">
-            {row.label}
-          </p>
+          <p className="mb-0.5 text-sm text-muted-foreground">{row.label}</p>
           <div className="flex gap-2 items-start">
             <ResultIcon result={row.results[approach.id]} />
             <p

@@ -57,16 +57,14 @@ export default function AboutFounder() {
             loading="lazy"
             width={72}
             height={72}
-            className="h-16 w-16 shrink-0 rounded-[12px] border border-border bg-muted object-cover md:h-[72px] md:w-[72px]"
+            className="h-16 w-16 shrink-0 rounded-sm border border-border bg-muted object-cover md:h-[72px] md:w-[72px]"
           />
           <div className="flex min-w-0 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <h3 className="font-display text-xl font-semibold leading-tight text-foreground">
                 {ABOUT_FOUNDER.name}
               </h3>
-              <span className="rounded-full border border-border px-2 py-0.5 font-display text-[0.6875rem] uppercase leading-none tracking-[0.14em] text-muted-foreground">
-                {t("about.founder.title")}
-              </span>
+              <span className="text-sm text-muted-foreground">{t("about.founder.title")}</span>
             </div>
             <p className="text-pretty leading-relaxed text-muted-foreground">
               <Trans

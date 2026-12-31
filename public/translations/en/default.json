@@ -221,7 +221,6 @@
       "request": "Request",
       "challenge": "Challenge"
     },
-    "optionsLabel": "Plug in any challenge",
     "options": {
       "code": "any code",
       "service": "AI-powered moderation",
@@ -309,7 +308,7 @@
         "title": "Decentralize imageboards and forums",
         "description": "<strong>Imageboards and forums are the simplest social media to decentralize</strong>: a few default communities and no follow graph. 5chan and Seedit run today on web, Android, and desktop, with no company server and no global admins. They bring the network its first users and communities.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> is building <rpcLink>Forge RPC</rpcLink>, the first non-custodial hosting for Bitsocial apps: an always-on node for every user and community, with the keys left in the owner's hands. <strong>Anyone will be able to create and run an unstoppable community from a phone</strong>, and anyone can still self-host or run a competing RPC.",
-        "directoriesDescription": "Both apps ship <strong>directories</strong>: a topic name is a slot that communities compete for, not something the first person to claim it keeps forever. The community ranked first holds the name, and losing it deletes nothing. Peer-to-peer voting for those slots already runs on a testnet."
+        "directoriesDescription": "Both apps ship <strong>directories</strong>: a topic name is a slot that communities compete for, not something the first person to claim it keeps forever. The community ranked first holds the name, and losing it deletes nothing. Peer-to-peer voting already decides those slots, on Ethereum mainnet."
       },
       "phase2": {
         "phase": "Phase 2",
@@ -345,7 +344,6 @@
     "sectionLabel": "Master Plan"
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Common Questions",
     "supporting": "Every section of this site answers one. Click a question to jump to it.",
     "navLabel": "Questions answered on this page",
@@ -413,7 +411,6 @@
     "noMatches": "No projects match these filters",
     "or": "or",
     "noMatchesDescription": "Try a different search, platform, or category combination.",
-    "viewDetails": "Details",
     "readyToUse": "Ready to use",
     "experimental": "Experimental",
     "mirrors": "Mirrors",
@@ -735,7 +732,6 @@
     "next": "Next"
   },
   "privacy": {
-    "eyebrow": "How bitsocial.net handles data",
     "title": "Privacy Notice",
     "sections": {
       "summary": {

@@ -1,33 +1,19 @@
 import { m } from "framer-motion";
-import {
-  Bot,
-  Code2,
-  MessageSquare,
-  Puzzle,
-  Server,
-  Sparkles,
-  User,
-  type LucideIcon,
-} from "lucide-react";
+import { Puzzle, Server, User, type LucideIcon } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
-type OptionId = "code" | "service" | "proof" | "next";
-
-const OPTIONS: Array<{ id: OptionId; icon: LucideIcon }> = [
-  { id: "code", icon: Code2 },
-  { id: "service", icon: Bot },
-  { id: "proof", icon: MessageSquare },
-  { id: "next", icon: Sparkles },
+const OPTION_KEYS = [
+  "arbitraryChallenges.options.code",
+  "arbitraryChallenges.options.service",
+  "arbitraryChallenges.options.proof",
+  "arbitraryChallenges.options.next",
 ];
 
-const OPTION_I18N: Record<OptionId, string> = {
-  code: "arbitraryChallenges.options.code",
-  service: "arbitraryChallenges.options.service",
-  proof: "arbitraryChallenges.options.proof",
-  next: "arbitraryChallenges.options.next",
-};
+// Solid page color under the tint, so the background network does not run through the text.
+const challengeSurfaceClassName =
+  "border-blue-core/40 bg-background bg-gradient-to-b from-blue-core/[0.05] to-blue-core/[0.05] dark:border-blue-core/55 dark:from-blue-core/[0.12] dark:to-blue-core/[0.12]";
 
 function PeerNode({
   label,
@@ -43,21 +29,13 @@ function PeerNode({
   return (
     <div
       className={`relative flex items-center gap-3 rounded-2xl border px-4 py-3 ${
-        highlight
-          ? "border-blue-core/40 bg-blue-core/[0.04] shadow-[0_0_24px_rgba(37,99,235,0.14)] dark:border-blue-core/55 dark:bg-blue-core/[0.12]"
-          : "border-[var(--glass-border-subtle)] bg-background/55 dark:bg-background/25"
+        highlight ? challengeSurfaceClassName : "border-border bg-background"
       }`}
     >
-      <span
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-          highlight
-            ? "border-blue-core/45 bg-blue-core/[0.12] text-blue-glow dark:bg-blue-core/[0.22]"
-            : "border-[var(--glass-border-subtle)] bg-background/60 text-foreground/90 dark:bg-background/30"
-        }`}
+      <Icon
+        className={`h-5 w-5 shrink-0 ${highlight ? "text-blue-glow" : "text-foreground/90"}`}
         aria-hidden
-      >
-        <Icon className="h-4 w-4" />
-      </span>
+      />
       <div className="min-w-0">
         <p className="font-display text-sm font-semibold leading-tight text-foreground/88">
           {label}
@@ -85,9 +63,7 @@ function ExchangeConnector({
     <div className="relative flex w-full items-center justify-center md:w-auto">
       {/* Mobile vertical */}
       <div className="flex w-full flex-col items-center gap-1.5 md:hidden">
-        <span className="text-micro-fluid font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
-          {requestLabel}
-        </span>
+        <span className="text-sm text-muted-foreground">{requestLabel}</span>
         <svg
           aria-hidden
           className="text-blue-glow/60 dark:text-blue-glow/75"
@@ -131,16 +107,12 @@ function ExchangeConnector({
           />
           <path d="M20 14 L26 6 L32 14" stroke="currentColor" strokeWidth="1.4" fill="none" />
         </svg>
-        <span className="text-micro-fluid font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
-          {challengeLabel}
-        </span>
+        <span className="text-sm text-muted-foreground">{challengeLabel}</span>
       </div>
 
       {/* Desktop horizontal */}
       <div className="hidden flex-col items-center md:flex">
-        <span className="text-micro-fluid mb-1 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
-          {requestLabel}
-        </span>
+        <span className="text-sm mb-1 text-muted-foreground">{requestLabel}</span>
         <svg
           aria-hidden
           className="text-blue-glow/60 dark:text-blue-glow/75"
@@ -184,9 +156,7 @@ function ExchangeConnector({
           />
           <path d="M16 24 L8 30 L16 36" stroke="currentColor" strokeWidth="1.4" fill="none" />
         </svg>
-        <span className="text-micro-fluid mt-1 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
-          {challengeLabel}
-        </span>
+        <span className="text-sm mt-1 text-muted-foreground">{challengeLabel}</span>
       </div>
     </div>
   );
@@ -274,14 +244,9 @@ function ProtocolDiagram({
 
 function ChallengeModule({ t }: { t: (key: string) => string }) {
   return (
-    <div className="rounded-2xl border border-blue-core/30 bg-blue-core/[0.05] p-5 dark:border-blue-core/45 dark:bg-blue-core/[0.1] md:p-6">
-      <div className="flex items-center gap-3">
-        <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-core/45 bg-blue-core/[0.12] text-blue-glow dark:bg-blue-core/[0.24]"
-          aria-hidden
-        >
-          <Puzzle className="h-4 w-4" />
-        </span>
+    <div className={`mx-auto max-w-2xl rounded-2xl border p-5 md:p-6 ${challengeSurfaceClassName}`}>
+      <div className="flex items-center justify-center gap-3">
+        <Puzzle className="h-5 w-5 shrink-0 text-blue-glow" aria-hidden />
         <div className="min-w-0">
           <p className="font-display text-sm font-semibold leading-tight text-foreground/88">
             {t("arbitraryChallenges.diagram.module")}
@@ -292,23 +257,10 @@ function ChallengeModule({ t }: { t: (key: string) => string }) {
         </div>
       </div>
 
-      <p className="text-micro-fluid mb-2.5 mt-5 font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground/90">
-        {t("arbitraryChallenges.optionsLabel")}
-      </p>
-      <ul className="flex flex-wrap gap-2">
-        {OPTIONS.map((option) => {
-          const Icon = option.icon;
-
-          return (
-            <li
-              key={option.id}
-              className="flex items-center gap-1.5 rounded-full border border-[var(--glass-border-subtle)] bg-background/55 px-3 py-1.5 text-xs font-medium text-foreground/82 dark:bg-background/22 md:text-sm"
-            >
-              <Icon className="h-3 w-3 text-blue-glow md:h-3.5 md:w-3.5" aria-hidden />
-              <span className="leading-tight">{t(OPTION_I18N[option.id])}</span>
-            </li>
-          );
-        })}
+      <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-sm font-medium text-foreground/90">
+        {OPTION_KEYS.map((key) => (
+          <li key={key}>{t(key)}</li>
+        ))}
       </ul>
     </div>
   );
@@ -317,6 +269,16 @@ function ChallengeModule({ t }: { t: (key: string) => string }) {
 export default function ArbitraryChallenges() {
   const { t } = useTranslation();
   const prefersReducedMotion = usePrefersReducedMotion();
+  // Reduced motion jumps hydrated reveals to their end state; see usePrefersReducedMotion.
+  const reveal = (y: number, delay = 0, duration = 0.6) =>
+    prefersReducedMotion
+      ? { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
+      : {
+          initial: { opacity: 0, y },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration, delay },
+        };
 
   return (
     <section className="home-section" aria-labelledby="arbitrary-challenges-title">
@@ -327,10 +289,7 @@ export default function ArbitraryChallenges() {
           className="scroll-mt-[99px] md:scroll-mt-[103px]"
         >
           <m.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            {...reveal(14, 0, 0.5)}
             className="home-section-question mb-5 block text-center font-display text-balance text-muted-foreground"
           >
             <a
@@ -344,20 +303,14 @@ export default function ArbitraryChallenges() {
 
         <m.h2
           id="arbitrary-challenges-title"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          {...reveal(20, 0.1)}
           className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
         >
           {t("arbitraryChallenges.title")}
         </m.h2>
 
         <m.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          {...reveal(20, 0.2)}
           className="home-section-lede mx-auto mb-12 text-balance text-center text-muted-foreground"
         >
           <Trans
@@ -373,13 +326,7 @@ export default function ArbitraryChallenges() {
           />
         </m.p>
 
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="glass-card surface-pad mx-auto max-w-3xl"
-        >
+        <m.div {...reveal(20, 0.3)} className="mx-auto max-w-3xl">
           <ProtocolDiagram t={t} prefersReducedMotion={prefersReducedMotion} />
 
           <div className="mt-8">
@@ -388,10 +335,7 @@ export default function ArbitraryChallenges() {
         </m.div>
 
         <m.blockquote
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          {...reveal(0, 0.6, 0.8)}
           className="mx-auto mt-14 block max-w-2xl text-balance text-center text-sm italic text-muted-foreground/90 md:text-base"
         >
           &ldquo;{t("arbitraryChallenges.quote")}&rdquo;

@@ -202,7 +202,7 @@
         "title": "Decentralizovat imageboardy a fóra",
         "description": "<strong>Imageboardy a fóra jsou sociální média, která je nejjednodušší decentralizovat</strong>: několik výchozích komunit a žádný graf sledování. 5chan a Seedit dnes běží na webu, Androidu a desktopu, bez firemního serveru a bez globálních správců. Přivádějí do sítě její první uživatele a komunity.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> buduje <rpcLink>Forge RPC</rpcLink>, první hosting bez úschovy pro aplikace Bitsocial: stále zapnutý uzel pro každého uživatele a každou komunitu, přičemž klíče zůstávají v rukou vlastníka. <strong>Kdokoli bude moci vytvořit a provozovat nezastavitelnou komunitu z telefonu</strong> a kdokoli může i nadále hostovat sám nebo provozovat konkurenční RPC.",
-        "directoriesDescription": "Obě aplikace obsahují <strong>adresáře</strong>: název tématu je místo, o které komunity soutěží, ne něco, co si navždy ponechá ten, kdo si ho zabere první. Název drží komunita na prvním místě v pořadí a jeho ztrátou se nic nesmaže. Peer-to-peer hlasování o tato místa už běží na testovací síti."
+        "directoriesDescription": "Obě aplikace obsahují <strong>adresáře</strong>: název tématu je místo, o které komunity soutěží, ne něco, co si navždy ponechá ten, kdo si ho zabere první. Název drží komunita na prvním místě v pořadí a jeho ztrátou se nic nesmaže. O těchto místech už rozhoduje peer-to-peer hlasování na hlavní síti Etherea."
       },
       "phase2": {
         "phase": "Fáze 2",
@@ -252,7 +252,6 @@
     "clearFilters": "Vymazat filtry",
     "noMatches": "Žádné projekty neodpovídají těmto filtrům",
     "noMatchesDescription": "Vyzkoušejte jinou kombinaci hledání, platformy nebo kategorie.",
-    "viewDetails": "Podrobnosti",
     "readyToUse": "Připraveno k použití",
     "webLinks": "Otevřít na webu",
     "mobileDownloads": "Mobilní stahování",
@@ -565,7 +564,6 @@
     "screenshots": "Snímky obrazovky"
   },
   "privacy": {
-    "eyebrow": "Jak bitsocial.net zachází s daty",
     "title": "Zásady ochrany osobních údajů",
     "sections": {
       "summary": {
@@ -797,7 +795,6 @@
       "request": "Požadavek",
       "challenge": "Ověření"
     },
-    "optionsLabel": "Přidejte libovolnou výzvu",
     "options": {
       "code": "libovolný kód",
       "service": "Moderování poháněné AI",
@@ -891,7 +888,6 @@
     "title": "Prohlížeče na to do roku 2026 nebyly připravené."
   },
   "faq": {
-    "sectionLabel": "Časté dotazy",
     "title": "Často kladené otázky",
     "supporting": "Každá sekce tohoto webu odpovídá na jednu z nich. Klikněte na otázku a přejdete k odpovědi.",
     "navLabel": "Otázky zodpovězené na této stránce",

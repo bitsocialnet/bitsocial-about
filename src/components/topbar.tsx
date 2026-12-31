@@ -55,7 +55,7 @@ function UpcomingNavItem({ item, className }: { item: UpcomingLink; className?: 
       )}
     >
       {item.label}
-      <span className="rounded-full border border-border px-1.5 py-0.5 text-[0.625rem] uppercase leading-none tracking-wider">
+      <span className="rounded-full border border-border px-1.5 py-0.5 text-[0.6875rem] leading-none">
         {item.soonLabel}
       </span>
     </span>
@@ -438,7 +438,7 @@ export default function Topbar() {
           className={cn(
             "relative topbar-frosted",
             hydrated ? "overflow-hidden" : "topbar-nojs",
-            isMenuExpanded ? "rounded-[2rem]" : "rounded-full",
+            isMenuExpanded ? "rounded-4xl" : "rounded-full",
           )}
         >
           <div className="relative px-4 md:px-5 py-2">

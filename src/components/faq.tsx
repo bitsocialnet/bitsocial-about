@@ -24,7 +24,7 @@ type FaqId =
 
 /**
  * Static i18n keys (avoid dynamic `t(\`...\${id}\`)` for tooling). Ids are byte-identical to the
- * anchor ids they scroll to, and `sectionLabel` reuses the destination's own eyebrow string so the
+ * anchor ids they scroll to, and `sectionLabel` reuses the destination's own short name so the
  * row label matches what the reader lands on and no new label needs translating. `route` marks the
  * rows whose answer lives on another page instead of a section of this one.
  */
@@ -76,7 +76,7 @@ const FAQ_I18N: Record<FaqId, { question: string; sectionLabel: string; route?: 
   },
   "mailing-list": {
     question: "faq.items.mailing-list.question",
-    // The newsletter section renders no eyebrow, so `mailingList` has no `sectionLabel` to reuse.
+    // The newsletter section has no short name, so `mailingList` has no `sectionLabel` to reuse.
     sectionLabel: "nav.newsletter",
   },
 };
@@ -171,26 +171,14 @@ export default function Faq() {
     >
       <div className="mx-auto max-w-6xl">
         <div id="faq" data-home-section-label className="scroll-mt-[99px] md:scroll-mt-[103px]">
-          <m.div
-            {...reveal(14, 0, 0.5)}
-            className="home-section-eyebrow mb-6 block text-center font-display uppercase tracking-[0.2em] text-muted-foreground/90"
+          <m.h2
+            id="faq-title"
+            {...reveal(20)}
+            className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
           >
-            <a
-              href="#faq"
-              className="rounded-md transition-[color,box-shadow] duration-300 dark:hover:text-muted-foreground/82"
-            >
-              {t("faq.sectionLabel")}
-            </a>
-          </m.div>
+            {t("faq.title")}
+          </m.h2>
         </div>
-
-        <m.h2
-          id="faq-title"
-          {...reveal(20, 0.1)}
-          className="home-section-title mb-6 text-center font-display font-semibold text-balance text-headline"
-        >
-          {t("faq.title")}
-        </m.h2>
 
         <m.p
           {...reveal(20, 0.2)}
@@ -206,7 +194,7 @@ export default function Faq() {
         >
           <nav aria-label={t("faq.navLabel")}>
             <ol className="divide-y divide-border/50">
-              {FAQ_IDS.map((id, index) => {
+              {FAQ_IDS.map((id) => {
                 const keys = FAQ_I18N[id];
                 // The diagonal arrow is what tells the reader this row leaves the page instead of
                 // scrolling, so it also leans right on hover rather than straight up.
@@ -215,24 +203,16 @@ export default function Faq() {
                   ? "group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   : "group-hover:-translate-y-0.5";
                 const rowClassName =
-                  "group flex items-center gap-3.5 rounded-2xl px-4 py-3 md:gap-5 md:px-6 md:py-3.5";
+                  "group flex items-center rounded-2xl px-4 py-3 md:px-6 md:py-3.5";
                 const rowContent = (
                   <>
-                    {/* Reading order comes from the <ol>, so the painted ordinal is decoration. */}
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 font-display text-xs font-semibold tabular-nums text-muted-foreground/85 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:text-sm"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
                     <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-6">
                       <span className="min-w-0 font-display text-sm font-semibold text-balance text-foreground/95 transition-colors duration-300 group-hover:text-foreground group-focus-visible:text-foreground motion-reduce:transition-none md:text-base">
                         {t(keys.question)}
                       </span>
 
                       {/* Keep the arrow beside the first line when a translated label wraps. */}
-                      <span className="text-micro-fluid flex shrink-0 items-start gap-1.5 font-display uppercase tracking-[0.18em] text-muted-foreground/90 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:max-w-[50%]">
+                      <span className="flex shrink-0 items-start gap-1.5 text-sm text-muted-foreground transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:max-w-[50%]">
                         <ArrowIcon
                           className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${arrowHoverClassName} motion-reduce:transform-none motion-reduce:transition-none`}
                           aria-hidden="true"

@@ -16,11 +16,6 @@ export default function AboutGrowth() {
       count: ABOUT_STATS.publicRepositories,
       labelKey: "about.growth.repositories",
     },
-    {
-      key: "organizations",
-      count: ABOUT_STATS.organizations.length,
-      labelKey: "about.growth.organizations",
-    },
   ];
 
   return (

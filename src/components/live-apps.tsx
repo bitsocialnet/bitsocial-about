@@ -50,7 +50,7 @@ function LiveAppCard({ app, image }: (typeof LIVE_APPS)[number]) {
               {app.name}
             </Link>
           </h3>
-          <AppStatusBadge status={app.status} />
+          <AppStatusBadge status={app.status} onlyExceptions />
         </div>
 
         <p className="mb-4 mt-2 text-sm leading-relaxed text-muted-foreground/95">

@@ -202,7 +202,7 @@
         "title": "Az imageboardok és fórumok decentralizálása",
         "description": "<strong>Az imageboardok és a fórumok a közösségi média legegyszerűbben decentralizálható formái</strong>: néhány alapértelmezett közösség, követési gráf nélkül. Az 5chan és a Seedit már ma is fut weben, Androidon és asztali gépen, céges szerver és globális adminisztrátorok nélkül. Ezek hozzák a hálózat első felhasználóit és közösségeit.",
         "rpcDescription": "A <forgeLink>Bitsocial Forge</forgeLink> most építi a <rpcLink>Forge RPC</rpcLink> szolgáltatást, az első nem letétkezelő tárhelyet a Bitsocial-alkalmazásokhoz: folyamatosan működő csomópont minden felhasználónak és közösségnek, miközben a kulcsok a tulajdonos kezében maradnak. <strong>Bárki létrehozhat és működtethet majd megállíthatatlan közösséget egy telefonról</strong>, és továbbra is bárki választhatja a saját üzemeltetést, vagy futtathat versengő RPC-t.",
-        "directoriesDescription": "Mindkét alkalmazásban vannak <strong>címtárak</strong>: egy témanév olyan hely, amelyért a közösségek versengenek, nem pedig olyasmi, amit örökre megtart az, aki elsőként lefoglalja. A nevet az első helyre rangsorolt közösség birtokolja, és az elvesztése semmit sem töröl. Az ezekért a helyekért folyó peer-to-peer szavazás már fut egy teszthálózaton."
+        "directoriesDescription": "Mindkét alkalmazásban vannak <strong>címtárak</strong>: egy témanév olyan hely, amelyért a közösségek versengenek, nem pedig olyasmi, amit örökre megtart az, aki elsőként lefoglalja. A nevet az első helyre rangsorolt közösség birtokolja, és az elvesztése semmit sem töröl. Ezekről a helyekről már peer-to-peer szavazás dönt az Ethereum főhálózatán."
       },
       "phase2": {
         "phase": "2. fázis",
@@ -252,7 +252,6 @@
     "clearFilters": "Szűrők törlése",
     "noMatches": "Egyetlen projekt sem felel meg ezeknek a szűrőknek",
     "noMatchesDescription": "Próbáljon ki egy másik keresési, platform- vagy kategóriakombinációt.",
-    "viewDetails": "Részletek",
     "readyToUse": "Használatra kész",
     "webLinks": "Megnyitás a weben",
     "mobileDownloads": "Mobil letöltések",
@@ -572,7 +571,6 @@
     "screenshots": "Képernyőképek"
   },
   "privacy": {
-    "eyebrow": "Hogyan kezeli a bitsocial.net az adatokat",
     "title": "Adatvédelmi tájékoztató",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Kérelem",
       "challenge": "Ellenőrzés"
     },
-    "optionsLabel": "Bármilyen kihívás csatlakoztatása",
     "options": {
       "code": "bármilyen kód",
       "service": "MI-alapú moderálás",
@@ -880,7 +877,6 @@
     "title": "A böngészők 2026-ig nem álltak készen."
   },
   "faq": {
-    "sectionLabel": "GYIK",
     "title": "Gyakran ismételt kérdések",
     "supporting": "Az oldal minden szakasza egy-egy kérdésre válaszol. Kattints egy kérdésre, és odaugrasz.",
     "navLabel": "Ezen az oldalon megválaszolt kérdések",

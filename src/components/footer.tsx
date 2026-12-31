@@ -85,7 +85,7 @@ export default function Footer() {
 
           {exploreLinks.length > 0 ? (
             <div>
-              <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
+              <h3 className="mb-5 font-display text-sm font-semibold text-foreground/90">
                 {t("footer.explore")}
               </h3>
               <ul className="space-y-2.5">
@@ -111,14 +111,14 @@ export default function Footer() {
           ) : null}
 
           <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
+            <h3 className="mb-5 font-display text-sm font-semibold text-foreground/90">
               {t("footer.resources")}
             </h3>
             <ul className="space-y-2.5">
               <li>
                 <span className="touch-target inline-flex cursor-default items-center gap-1.5 text-sm text-muted-foreground/90">
                   {t("nav.forum")}
-                  <span className="rounded-full border border-border px-1.5 py-0.5 text-[0.625rem] uppercase leading-none tracking-wider">
+                  <span className="rounded-full border border-border px-1.5 py-0.5 text-[0.6875rem] leading-none">
                     {t("nav.soon")}
                   </span>
                 </span>
@@ -148,7 +148,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
+            <h3 className="mb-5 font-display text-sm font-semibold text-foreground/90">
               {t("footer.community")}
             </h3>
             <ul className="space-y-2.5">

@@ -202,7 +202,7 @@
         "title": "Imageboards und Foren dezentralisieren",
         "description": "<strong>Imageboards und Foren sind die am einfachsten zu dezentralisierenden sozialen Medien</strong>: ein paar Standard-Communitys und kein Follow-Graph. 5chan und Seedit laufen heute im Web, auf Android und auf dem Desktop, ohne Firmenserver und ohne globale Administratoren. Sie bringen dem Netzwerk seine ersten Nutzer und Communitys.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> baut derzeit <rpcLink>Forge RPC</rpcLink>, das erste nicht verwahrende Hosting für Bitsocial-Apps: ein Knoten, der immer online ist, für jeden Nutzer und jede Community, wobei die Schlüssel in den Händen des Eigentümers bleiben. <strong>Jeder wird von einem Smartphone aus eine unaufhaltsame Community erstellen und betreiben können</strong>, und jeder kann weiterhin selbst hosten oder einen konkurrierenden RPC betreiben.",
-        "directoriesDescription": "Beide Apps bringen <strong>Verzeichnisse</strong> mit: Ein Themenname ist ein Platz, um den Communitys konkurrieren, und nichts, was die erste Person, die ihn beansprucht, für immer behält. Die erstplatzierte Community hält den Namen, und sein Verlust löscht nichts. Die Peer-to-Peer-Abstimmung um diese Plätze läuft bereits in einem Testnet."
+        "directoriesDescription": "Beide Apps bringen <strong>Verzeichnisse</strong> mit: Ein Themenname ist ein Platz, um den Communitys konkurrieren, und nichts, was die erste Person, die ihn beansprucht, für immer behält. Die erstplatzierte Community hält den Namen, und sein Verlust löscht nichts. Über diese Plätze entscheidet bereits eine Peer-to-Peer-Abstimmung im Ethereum-Mainnet."
       },
       "phase2": {
         "phase": "Phase 2",
@@ -252,7 +252,6 @@
     "clearFilters": "Filter löschen",
     "noMatches": "Keine Projekte entsprechen diesen Filtern",
     "noMatchesDescription": "Versuche eine andere Kombination aus Suche, Plattform oder Kategorie.",
-    "viewDetails": "Einzelheiten",
     "readyToUse": "Bereit zur Verwendung",
     "webLinks": "Im Web öffnen",
     "mobileDownloads": "Mobile Downloads",
@@ -572,7 +571,6 @@
     "screenshots": "Bildschirmfotos"
   },
   "privacy": {
-    "eyebrow": "Wie bitsocial.net mit Daten umgeht",
     "title": "Datenschutzhinweis",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Anfrage",
       "challenge": "Verifikation"
     },
-    "optionsLabel": "Beliebige Challenge einfügen",
     "options": {
       "code": "beliebiger Code",
       "service": "KI-gestützte Moderation",
@@ -880,7 +877,6 @@
     "title": "Browser waren erst 2026 so weit."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Häufig gestellte Fragen",
     "supporting": "Jeder Abschnitt dieser Website beantwortet eine davon. Klick auf eine Frage, um dorthin zu springen.",
     "navLabel": "Auf dieser Seite beantwortete Fragen",

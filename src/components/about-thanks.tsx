@@ -42,7 +42,7 @@ export default function AboutThanks() {
                 title={label}
                 aria-label={label}
                 {...intlTextProps}
-                className="block h-11 w-11 overflow-hidden rounded-[8px] border border-border bg-muted transition-colors hover:border-blue-glow"
+                className="block h-11 w-11 overflow-hidden rounded-sm border border-border bg-muted transition-colors hover:border-blue-glow"
               >
                 <img
                   src={getGithubAvatarUrl(contributor.login, 88)}
@@ -63,7 +63,7 @@ export default function AboutThanks() {
             rel="noopener noreferrer"
             title={nextLabel}
             aria-label={nextLabel}
-            className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-dashed border-border text-muted-foreground transition-colors hover:border-blue-glow hover:text-foreground"
+            className="flex h-11 w-11 items-center justify-center rounded-sm border border-dashed border-border text-muted-foreground transition-colors hover:border-blue-glow hover:text-foreground"
           >
             <Plus aria-hidden="true" className="h-4 w-4" />
           </a>

@@ -202,7 +202,7 @@
         "title": "Decentralisera imageboards och forum",
         "description": "<strong>Imageboards och forum är de sociala medier som är enklast att decentralisera</strong>: några få standardgemenskaper och ingen följargraf. 5chan och Seedit körs i dag på webb, Android och desktop, utan företagsserver och utan globala administratörer. De ger nätverket dess första användare och gemenskaper.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> håller på att bygga <rpcLink>Forge RPC</rpcLink>, den första icke-förvarande hostingen för Bitsocial-appar: en nod som alltid är igång för varje användare och gemenskap, med nycklarna kvar i ägarens händer. <strong>Vem som helst kommer att kunna skapa och driva en ostoppbar gemenskap från en telefon</strong>, och vem som helst kan fortfarande hosta själv eller driva en konkurrerande RPC.",
-        "directoriesDescription": "Båda apparna har <strong>kataloger</strong>: ett ämnesnamn är en plats som gemenskaper tävlar om, inte något som den första som gör anspråk på det behåller för alltid. Den gemenskap som rankas först innehar namnet, och inget raderas om den förlorar det. Peer-to-peer-röstning om de platserna körs redan på ett testnät."
+        "directoriesDescription": "Båda apparna har <strong>kataloger</strong>: ett ämnesnamn är en plats som gemenskaper tävlar om, inte något som den första som gör anspråk på det behåller för alltid. Den gemenskap som rankas först innehar namnet, och inget raderas om den förlorar det. Peer-to-peer-röstning avgör redan de platserna på Ethereums huvudnät."
       },
       "phase2": {
         "phase": "Fas 2",
@@ -252,7 +252,6 @@
     "clearFilters": "Rensa filter",
     "noMatches": "Inga projekt matchar dessa filter",
     "noMatchesDescription": "Prova en annan kombination av sökning, plattform eller kategori.",
-    "viewDetails": "Detaljer",
     "readyToUse": "Klar att använda",
     "webLinks": "Öppna på webben",
     "mobileDownloads": "Mobilnedladdningar",
@@ -572,7 +571,6 @@
     "screenshots": "Skärmbilder"
   },
   "privacy": {
-    "eyebrow": "Hur bitsocial.net hanterar data",
     "title": "Integritetsmeddelande",
     "sections": {
       "summary": {
@@ -786,7 +784,6 @@
       "request": "Begäran",
       "challenge": "Verifiering"
     },
-    "optionsLabel": "Anslut vilken utmaning som helst",
     "options": {
       "code": "godtycklig kod",
       "service": "AI-driven moderering",
@@ -880,7 +877,6 @@
     "title": "Webbläsarna var inte redo förrän 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Vanliga frågor",
     "supporting": "Varje avsnitt på den här sidan svarar på en av dem. Klicka på en fråga för att hoppa dit.",
     "navLabel": "Frågor som besvaras på den här sidan",

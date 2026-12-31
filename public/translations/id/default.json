@@ -202,7 +202,7 @@
         "title": "Desentralisasi imageboard dan forum",
         "description": "<strong>Imageboard dan forum adalah media sosial yang paling sederhana untuk didesentralisasi</strong>: hanya ada beberapa komunitas default dan tidak ada grafik pengikut. 5chan dan Seedit kini berjalan di web, Android, dan desktop, tanpa server perusahaan dan tanpa admin global. Keduanya membawa pengguna dan komunitas pertama ke jaringan.",
         "rpcDescription": "<forgeLink>Bitsocial Forge</forgeLink> sedang membangun <rpcLink>Forge RPC</rpcLink>, hosting non-kustodial pertama untuk aplikasi Bitsocial: node yang selalu aktif untuk setiap pengguna dan komunitas, dengan kunci tetap berada di tangan pemiliknya. <strong>Siapa pun akan dapat membuat dan menjalankan komunitas yang tak terhentikan dari ponsel</strong>, dan siapa pun tetap dapat menghosting sendiri atau menjalankan RPC pesaing.",
-        "directoriesDescription": "Kedua aplikasi dilengkapi <strong>direktori</strong>: nama topik adalah slot yang diperebutkan oleh komunitas, bukan sesuatu yang disimpan selamanya oleh orang pertama yang mengklaimnya. Komunitas dengan peringkat pertama memegang nama itu, dan kehilangan nama tidak menghapus apa pun. Pemungutan suara peer-to-peer untuk slot tersebut sudah berjalan di testnet."
+        "directoriesDescription": "Kedua aplikasi dilengkapi <strong>direktori</strong>: nama topik adalah slot yang diperebutkan oleh komunitas, bukan sesuatu yang disimpan selamanya oleh orang pertama yang mengklaimnya. Komunitas dengan peringkat pertama memegang nama itu, dan kehilangan nama tidak menghapus apa pun. Pemungutan suara peer-to-peer sudah menentukan slot tersebut, di mainnet Ethereum."
       },
       "phase2": {
         "phase": "Fase 2",
@@ -252,7 +252,6 @@
     "clearFilters": "Hapus filter",
     "noMatches": "Tidak ada proyek yang cocok dengan filter ini",
     "noMatchesDescription": "Coba kombinasi pencarian, platform, atau kategori yang berbeda.",
-    "viewDetails": "Detail",
     "readyToUse": "Siap digunakan",
     "webLinks": "Buka di web",
     "mobileDownloads": "Unduhan seluler",
@@ -572,7 +571,6 @@
     "screenshots": "Tangkapan layar"
   },
   "privacy": {
-    "eyebrow": "Cara bitsocial.net menangani data",
     "title": "Pemberitahuan Privasi",
     "sections": {
       "summary": {
@@ -777,7 +775,6 @@
       "request": "Permintaan",
       "challenge": "Tantangan"
     },
-    "optionsLabel": "Pasang tantangan apa saja",
     "options": {
       "code": "kode apa pun",
       "service": "Moderasi bertenaga AI",
@@ -871,7 +868,6 @@
     "title": "Browser belum siap sebelum 2026."
   },
   "faq": {
-    "sectionLabel": "FAQ",
     "title": "Pertanyaan umum",
     "supporting": "Setiap bagian situs ini menjawab satu pertanyaan. Klik salah satu untuk langsung menuju ke sana.",
     "navLabel": "Pertanyaan yang dijawab di halaman ini",
