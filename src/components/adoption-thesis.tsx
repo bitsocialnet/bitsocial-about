@@ -99,12 +99,7 @@ function PillarStrip({ pillars }: { pillars: Pillar[] }) {
     <ul className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
       {pillars.map(({ icon: Icon, label }) => (
         <li key={label} className="flex items-center gap-3.5">
-          <span
-            aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-blue-core/35 bg-blue-core/[0.08] text-blue-glow dark:border-blue-core/50 dark:bg-blue-core/[0.16]"
-          >
-            <Icon className="h-5 w-5" />
-          </span>
+          <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-blue-glow" />
           <p className="font-display text-base font-semibold leading-tight text-foreground/95">
             {label}
           </p>
