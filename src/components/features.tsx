@@ -5,6 +5,8 @@ import { Trans, useTranslation } from "react-i18next";
 import AppNetwork from "@/components/app-network";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import ConceptFigure from "@/components/concept-figure";
+import ReadMore from "@/components/read-more";
+import SwipeRow from "@/components/swipe-row";
 import { DOCS_LINKS, STATS_LINKS, isDocsPath, isStatsPath } from "@/lib/docs-links";
 import { rememberScrollReturn } from "@/lib/scroll-return";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
@@ -21,6 +23,7 @@ type FeatureId =
 interface Feature {
   id: FeatureId;
   description: ReactNode;
+  summary: string;
   ctaLabel: string;
   ctaHref: string;
   external?: boolean;
@@ -29,9 +32,6 @@ interface Feature {
 /** Circle quarter fillet via cubic Bézier (avoids elliptical-arc sweep ambiguity in SVG). */
 const CONNECTOR_R = 10;
 const CONNECTOR_CARD_GAP = 1;
-const CONNECTOR_MATCH_EPSILON = 1;
-const MOBILE_CONNECTOR_START_FRACTION = 0.25;
-const MOBILE_CONNECTOR_END_FRACTION = 0.75;
 
 const FEATURE_ORDER: FeatureId[] = [
   "open-source",
@@ -43,28 +43,34 @@ const FEATURE_ORDER: FeatureId[] = [
 ];
 
 /** Static i18n keys (avoid dynamic `t(\`...\${id}\`)` for tooling). */
-const FEATURE_I18N: Record<FeatureId, { description: string; cta: string }> = {
+const FEATURE_I18N: Record<FeatureId, { description: string; cta: string; summary: string }> = {
   "open-source": {
+    summary: "features.items.open-source.summary",
     description: "features.items.open-source.description",
     cta: "features.items.open-source.cta",
   },
   "peer-to-peer": {
+    summary: "features.items.peer-to-peer.summary",
     description: "features.items.peer-to-peer.description",
     cta: "features.items.peer-to-peer.cta",
   },
   "social-apps": {
+    summary: "features.items.social-apps.summary",
     description: "features.items.social-apps.description",
     cta: "features.items.social-apps.cta",
   },
   "no-servers": {
+    summary: "features.items.no-servers.summary",
     description: "features.items.no-servers.description",
     cta: "features.items.no-servers.cta",
   },
   "no-global-bans": {
+    summary: "features.items.no-global-bans.summary",
     description: "features.items.no-global-bans.description",
     cta: "features.items.no-global-bans.cta",
   },
   "cryptographic-property": {
+    summary: "features.items.cryptographic-property.summary",
     description: "features.items.cryptographic-property.description",
     cta: "features.items.cryptographic-property.cta",
   },
@@ -83,6 +89,7 @@ function buildFeatures(t: (key: string) => string): Feature[] {
   return FEATURE_ORDER.map((id) => ({
     id,
     description: <Trans i18nKey={FEATURE_I18N[id].description} components={richTextComponents} />,
+    summary: t(FEATURE_I18N[id].summary),
     ctaLabel: t(FEATURE_I18N[id].cta),
     ctaHref: hrefs[id].ctaHref,
     external: hrefs[id].external,
@@ -150,24 +157,6 @@ interface FeatureConnectorLayout {
   id: string;
   top: number;
   width: number;
-}
-
-function approximatelyEqual(left: number, right: number): boolean {
-  return Math.abs(left - right) <= CONNECTOR_MATCH_EPSILON;
-}
-
-function getMobileConnectorFraction(index: number, isRtl: boolean): { end: number; start: number } {
-  const start = index % 2 === 0 ? MOBILE_CONNECTOR_START_FRACTION : MOBILE_CONNECTOR_END_FRACTION;
-  const end = index % 2 === 0 ? MOBILE_CONNECTOR_END_FRACTION : MOBILE_CONNECTOR_START_FRACTION;
-
-  if (!isRtl) {
-    return { start, end };
-  }
-
-  return {
-    start: 1 - start,
-    end: 1 - end,
-  };
 }
 
 function featureConnectorPathD(startX: number, endX: number, height: number): string {
@@ -325,7 +314,6 @@ export default function Features() {
       frameId = null;
 
       const featureListRect = featureList.getBoundingClientRect();
-      const isRtl = getComputedStyle(featureList).direction === "rtl";
       const nextConnectors: FeatureConnectorLayout[] = [];
       const existingConnectorsById = new Map(
         connectors.map((connector) => [connector.id, connector]),
@@ -341,14 +329,8 @@ export default function Features() {
 
         const currentRect = currentCard.getBoundingClientRect();
         const nextRect = nextCard.getBoundingClientRect();
-        const isStacked =
-          approximatelyEqual(currentRect.left, nextRect.left) &&
-          approximatelyEqual(currentRect.right, nextRect.right);
-        const mobileFractions = getMobileConnectorFraction(index, isRtl);
-        const startFraction = isStacked ? mobileFractions.start : 0.5;
-        const endFraction = isStacked ? mobileFractions.end : 0.5;
-        const startX = currentRect.left - featureListRect.left + currentRect.width * startFraction;
-        const endX = nextRect.left - featureListRect.left + nextRect.width * endFraction;
+        const startX = currentRect.left - featureListRect.left + currentRect.width / 2;
+        const endX = nextRect.left - featureListRect.left + nextRect.width / 2;
         const top = currentRect.bottom - featureListRect.top + CONNECTOR_CARD_GAP;
         const height = Math.max(nextRect.top - currentRect.bottom - CONNECTOR_CARD_GAP * 2, 1);
         const viewportTop = currentRect.bottom + CONNECTOR_CARD_GAP;
@@ -462,82 +444,91 @@ export default function Features() {
 
         <AppNetwork />
 
-        <div ref={featureListRef} className="relative mt-12 md:mt-16">
-          {features.map((feature, index) => {
-            const isEven = index % 2 === 0;
+        <div ref={featureListRef} className="relative mt-8 md:mt-16">
+          <SwipeRow
+            className="md:block"
+            itemLabels={features.map(({ id }) => featureTitleFromTaglineSegments(t, id))}
+            label={t("features.sectionLabel")}
+          >
+            {features.map((feature, index) => {
+              const isEven = index % 2 === 0;
 
-            return (
-              <div
-                key={feature.id}
-                id={feature.id}
-                className={`nojs-target-highlight scroll-mt-24 ${index < features.length - 1 ? "pb-12 md:pb-16" : ""}`}
-              >
-                <m.div
-                  initial={{ y: 30 }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                  onUpdate={() => {
-                    scheduleConnectorMeasurementRef.current();
-                  }}
-                  className={`flex flex-col ${
-                    isEven ? "md:flex-row" : "md:flex-row-reverse"
-                  } gap-2 md:gap-8 items-center`}
+              return (
+                <li
+                  key={feature.id}
+                  id={feature.id}
+                  className={`nojs-target-highlight scroll-mt-24 ${index < features.length - 1 ? "md:pb-16" : ""}`}
                 >
-                  {/* Card Content */}
-                  <div className="flex-1 w-full md:w-1/2">
-                    <div
-                      ref={setFeatureCardRef(feature.id)}
-                      className="glass-card flex h-full flex-col overflow-hidden"
-                    >
-                      <div className="md:hidden">
-                        <ConceptFigure id={feature.id} variant="header" />
-                      </div>
-                      <div className="surface-pad flex flex-1 flex-col">
-                        <h3 className="mb-4">
-                          <button
-                            type="button"
-                            onClick={() => handleTitleClick(feature.id)}
-                            className="touch-target js-only interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/95 focus-visible:outline-none"
-                          >
-                            {featureTitleFromTaglineSegments(t, feature.id)}
-                          </button>
-                          <noscript>
-                            <a
-                              href="#hero-tagline"
-                              className="touch-target nojs-inline interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/95 focus-visible:outline-none"
+                  <m.div
+                    initial={{ y: 30 }}
+                    whileInView={{ y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                    onUpdate={() => {
+                      scheduleConnectorMeasurementRef.current();
+                    }}
+                    className={`flex h-full flex-col ${
+                      isEven ? "md:flex-row" : "md:flex-row-reverse"
+                    } md:items-center md:gap-8`}
+                  >
+                    {/* Card Content */}
+                    <div className="flex-1 w-full md:w-1/2">
+                      <div
+                        ref={setFeatureCardRef(feature.id)}
+                        className="glass-card flex h-full flex-col overflow-hidden"
+                      >
+                        <div className="md:hidden">
+                          <ConceptFigure id={feature.id} variant="header" />
+                        </div>
+                        <div className="surface-pad flex flex-1 flex-col">
+                          <h3 className="mb-4">
+                            <button
+                              type="button"
+                              onClick={() => handleTitleClick(feature.id)}
+                              className="touch-target js-only interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/95 focus-visible:outline-none"
                             >
                               {featureTitleFromTaglineSegments(t, feature.id)}
-                            </a>
-                          </noscript>
-                        </h3>
-                        <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
-                          {feature.description}
-                        </p>
-                        {feature.id === "no-servers" && (
-                          <p className="mt-3 text-muted-foreground text-sm md:text-base leading-relaxed">
-                            <Trans
-                              i18nKey="features.items.no-servers.offline"
-                              components={richTextComponents}
-                            />
+                            </button>
+                            <noscript>
+                              <a
+                                href="#hero-tagline"
+                                className="touch-target nojs-inline interactive-feature-link card-title-fluid w-full text-start font-display font-normal italic text-foreground/95 focus-visible:outline-none"
+                              >
+                                {featureTitleFromTaglineSegments(t, feature.id)}
+                              </a>
+                            </noscript>
+                          </h3>
+                          <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                            {feature.summary}
                           </p>
-                        )}
-                        <div className="mt-4 flex justify-end rtl:justify-start md:hidden -mb-2 -mr-2 rtl:-ml-2 rtl:mr-0">
-                          <MobileFeatureCta feature={feature} />
+                          <ReadMore topic={featureTitleFromTaglineSegments(t, feature.id)}>
+                            <p>{feature.description}</p>
+                            {feature.id === "no-servers" && (
+                              <p>
+                                <Trans
+                                  i18nKey="features.items.no-servers.offline"
+                                  components={richTextComponents}
+                                />
+                              </p>
+                            )}
+                          </ReadMore>
+                          <div className="mt-auto flex justify-end pt-4 rtl:justify-start md:hidden -mb-2 -mr-2 rtl:-ml-2 rtl:mr-0">
+                            <MobileFeatureCta feature={feature} />
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Desktop Stage Schematic + Feature CTA */}
-                  <div className="hidden md:flex flex-1 w-full md:w-1/2 flex-col items-center justify-center gap-6 px-4">
-                    <ConceptFigure id={feature.id} variant="stage" />
-                    <FeatureCta feature={feature} className={featureCtaClassName} />
-                  </div>
-                </m.div>
-              </div>
-            );
-          })}
+                    {/* Desktop Stage Schematic + Feature CTA */}
+                    <div className="hidden md:flex flex-1 w-full md:w-1/2 flex-col items-center justify-center gap-6 px-4">
+                      <ConceptFigure id={feature.id} variant="stage" />
+                      <FeatureCta feature={feature} className={featureCtaClassName} />
+                    </div>
+                  </m.div>
+                </li>
+              );
+            })}
+          </SwipeRow>
           {connectors.map((connector) => {
             const isDrawn = prefersReducedMotion || Boolean(drawnConnectorIds[connector.id]);
 
@@ -545,7 +536,7 @@ export default function Features() {
               <svg
                 key={connector.id}
                 viewBox={`0 0 ${connector.width} ${connector.height}`}
-                className="pointer-events-none absolute left-0 w-full select-none"
+                className="pointer-events-none absolute left-0 hidden w-full select-none md:block"
                 style={{ top: `${connector.top}px`, height: `${connector.height}px` }}
                 fill="none"
                 aria-hidden="true"

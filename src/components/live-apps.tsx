@@ -1,65 +1,71 @@
 import { m } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import AppStatusBadge from "@/components/app-status-badge";
 import CardInlineCta from "@/components/card-inline-cta";
+import SwipeRow from "@/components/swipe-row";
+import { getAppScreenshots } from "@/lib/app-screenshots";
+import { getAppBySlug, getAppLinkLabel, getAppTagline, getLaunchLinks } from "@/lib/apps-data";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
+/** Apps anyone can open in a browser now, with the screenshot that reads best when small. */
 const LIVE_APPS = [
-  {
-    id: "5chan",
-    name: "5chan",
-    screenshot: "/assets/projects/5chan/thread.webp",
-    width: 1600,
-    height: 1155,
-    href: "https://5chan.app",
-    descriptionKey: "liveApps.items.5chan.description",
-    ctaKey: "masterPlan.cta.try5chan",
-  },
-  {
-    id: "seedit",
-    name: "Seedit",
-    screenshot: "/assets/projects/seedit/modern.webp",
-    width: 1600,
-    height: 1000,
-    href: "https://seedit.app",
-    descriptionKey: "liveApps.items.seedit.description",
-    ctaKey: "masterPlan.cta.trySeedit",
-  },
-] as const;
+  { slug: "5chan", screenshot: "thread" },
+  { slug: "seedit", screenshot: "modern" },
+  { slug: "wetube", screenshot: "feed" },
+  { slug: "infinipedia", screenshot: "points-of-view" },
+  { slug: "gitcommons", screenshot: "project" },
+  { slug: "bitbones", screenshot: "feed" },
+].flatMap(({ slug, screenshot }) => {
+  const app = getAppBySlug(slug);
+  const image = getAppScreenshots(slug).find(({ src }) => src.endsWith(`/${screenshot}.webp`));
+  return app && image ? [{ app, image }] : [];
+});
 
-function LiveAppCard({ app }: { app: (typeof LIVE_APPS)[number] }) {
+function LiveAppCard({ app, image }: (typeof LIVE_APPS)[number]) {
   const { t } = useTranslation();
+  const launch = getLaunchLinks(app)[0];
 
   return (
     <article className="glass-card flex h-full flex-col overflow-hidden">
-      {/* The name and description below say what this shows, so the picture stays decorative. */}
+      {/* The name and tagline below say what this shows, so the picture stays decorative. */}
       <img
-        src={app.screenshot}
-        width={app.width}
-        height={app.height}
+        src={image.src}
+        width={image.width}
+        height={image.height}
         alt=""
         loading="lazy"
         decoding="async"
-        className="aspect-[16/10] w-full border-b border-[var(--glass-border-subtle)] object-cover object-top"
+        className="aspect-[16/9] w-full border-b border-[var(--glass-border-subtle)] object-cover object-top"
       />
 
-      <div className="surface-pad flex flex-1 flex-col">
-        <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/95">
-          <Link
-            to={`/projects/${app.id}`}
-            className="focus-ring-app rounded-md underline-offset-4 hover:underline"
-          >
-            {app.name}
-          </Link>
-        </h3>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h3 className="font-display text-lg font-semibold leading-snug text-foreground/95">
+            <Link
+              to={`/projects/${app.slug}`}
+              className="focus-ring-app rounded-md underline-offset-4 hover:underline"
+            >
+              {app.name}
+            </Link>
+          </h3>
+          <AppStatusBadge status={app.status} />
+        </div>
 
-        <p className="mb-5 mt-3 text-sm leading-relaxed text-muted-foreground/95 md:text-base">
-          {t(app.descriptionKey)}
+        <p className="mb-4 mt-2 text-sm leading-relaxed text-muted-foreground/95">
+          {getAppTagline(app, t)}
         </p>
 
-        <div className="mt-auto flex justify-end rtl:justify-start md:justify-start">
-          <CardInlineCta href={app.href}>{t(app.ctaKey)}</CardInlineCta>
-        </div>
+        {launch ? (
+          <div className="mt-auto">
+            <CardInlineCta
+              href={launch.url}
+              aria-label={`${getAppLinkLabel(launch, t)}: ${app.name}`}
+            >
+              {getAppLinkLabel(launch, t)}
+            </CardInlineCta>
+          </div>
+        ) : null}
       </div>
     </article>
   );
@@ -126,13 +132,17 @@ export default function LiveApps() {
           {t("liveApps.supporting")}
         </m.p>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:gap-5">
-          {LIVE_APPS.map((app, index) => (
-            <m.div key={app.id} {...revealCard(20, 0.3 + index * 0.08)}>
-              <LiveAppCard app={app} />
-            </m.div>
+        <SwipeRow
+          wide
+          itemLabels={LIVE_APPS.map(({ app }) => app.name)}
+          label={t("liveApps.sectionLabel")}
+        >
+          {LIVE_APPS.map(({ app, image }, index) => (
+            <m.li key={app.slug} {...revealCard(20, 0.3 + Math.min(index, 2) * 0.08)}>
+              <LiveAppCard app={app} image={image} />
+            </m.li>
           ))}
-        </div>
+        </SwipeRow>
       </div>
     </section>
   );

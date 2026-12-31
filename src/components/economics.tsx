@@ -1,25 +1,36 @@
 import { m } from "framer-motion";
 import { Trans, useTranslation } from "react-i18next";
+import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure";
+import ReadMore from "@/components/read-more";
+import SwipeRow from "@/components/swipe-row";
 import { CHAIN_SITE_URL, DOCS_LINKS } from "@/lib/docs-links";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
-const CARDS = [
+const CARDS: Array<{
+  descriptionKey: string;
+  figure: ConceptFigureId;
+  summaryKey: string;
+  titleKey: string;
+}> = [
   {
-    id: "network",
+    figure: "free-network",
     titleKey: "economics.cards.network.title",
+    summaryKey: "economics.cards.network.summary",
     descriptionKey: "economics.cards.network.description",
   },
   {
-    id: "services",
+    figure: "competing-services",
     titleKey: "economics.cards.services.title",
+    summaryKey: "economics.cards.services.summary",
     descriptionKey: "economics.cards.services.description",
   },
   {
-    id: "token",
+    figure: "optional-token",
     titleKey: "economics.cards.token.title",
+    summaryKey: "economics.cards.token.summary",
     descriptionKey: "economics.cards.token.description",
   },
-] as const;
+];
 
 const sourceLinkClassName =
   "font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow";
@@ -99,20 +110,32 @@ export default function Economics() {
           {t("economics.supporting")}
         </m.p>
 
-        <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+        <SwipeRow
+          className="md:grid md:grid-cols-3 md:gap-4 lg:gap-5"
+          itemLabels={CARDS.map(({ titleKey }) => t(titleKey))}
+          label={t("economics.sectionLabel")}
+        >
           {CARDS.map((card, index) => (
-            <m.div key={card.id} {...revealCard(20, 0.3 + index * 0.08)}>
-              <article className="glass-card surface-pad h-full">
-                <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/95 [overflow-wrap:anywhere]">
-                  {t(card.titleKey)}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground/95 md:text-base">
-                  <Trans i18nKey={card.descriptionKey} components={richTextComponents} />
-                </p>
+            <m.li key={card.figure} {...revealCard(20, 0.3 + index * 0.08)}>
+              <article className="glass-card h-full overflow-hidden">
+                <ConceptFigure id={card.figure} variant="header" />
+                <div className="surface-pad">
+                  <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/95">
+                    {t(card.titleKey)}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground/95 md:text-base">
+                    {t(card.summaryKey)}
+                  </p>
+                  <ReadMore topic={t(card.titleKey)}>
+                    <p>
+                      <Trans i18nKey={card.descriptionKey} components={richTextComponents} />
+                    </p>
+                  </ReadMore>
+                </div>
               </article>
-            </m.div>
+            </m.li>
           ))}
-        </div>
+        </SwipeRow>
       </div>
     </section>
   );

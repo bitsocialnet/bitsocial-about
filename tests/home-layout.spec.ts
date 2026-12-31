@@ -102,3 +102,43 @@ test("the headline stays on one desktop line and is larger than every section ti
     if (width === 1440) expect(lines).toBe(1);
   }
 });
+
+test("related cards sit in one sideways row on a phone and can be stepped through", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?lang=en#live-apps");
+  const rows = page.locator(".swipe-row");
+  await expect(rows).toHaveCount(7);
+  for (const row of await rows.all()) {
+    const tops = await row
+      .locator(":scope > li")
+      .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  const apps = page.locator('[aria-labelledby="live-apps-title"]');
+  // The dots are in the server markup; they respond once React has started this section.
+  await expect(async () => {
+    await apps.getByRole("button", { name: "WeTube" }).click();
+    await expect(apps.getByRole("heading", { name: "WeTube" })).toBeInViewport({
+      ratio: 1,
+      timeout: 500,
+    });
+  }).toPass();
+});
+
+test("the live apps arrows reach the last app and stop there", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/?lang=en#live-apps");
+  const apps = page.locator('[aria-labelledby="live-apps-title"]');
+  const next = apps.getByRole("button", { name: "Next" });
+  const last = apps.getByRole("heading", { name: "bitbones" });
+  await expect(last).not.toBeInViewport();
+  await next.click();
+  await expect(apps.getByRole("button", { name: "Previous" })).toBeEnabled();
+  await next.click();
+  await expect(next).toBeDisabled();
+  await expect(last).toBeInViewport({ ratio: 1 });
+});

@@ -16,6 +16,16 @@ import {
   SocialAppsFigure,
 } from "@/components/concept-figures/feature-figures";
 import {
+  CompetingServicesFigure,
+  FreeNetworkFigure,
+  OptionalTokenFigure,
+} from "@/components/concept-figures/economics-figures";
+import {
+  AppFiltersFigure,
+  CommunityRulesFigure,
+  TextOnlyFigure,
+} from "@/components/concept-figures/moderation-figures";
+import {
   PlanAllFigure,
   PlanBoardsFigure,
   PlanChainFigure,
@@ -41,6 +51,12 @@ const FIGURES = {
   "cryptographic-property": [CryptographicPropertyFigure, "0 0 380 210"],
   "browser-node": [BrowserNodeFigure, "0 0 420 184"],
   "browser-unstoppable": [BrowserUnstoppableFigure, "0 0 420 184"],
+  "community-rules": [CommunityRulesFigure, "0 0 320 144"],
+  "app-filters": [AppFiltersFigure, "0 0 320 144"],
+  "text-only": [TextOnlyFigure, "0 0 320 144"],
+  "free-network": [FreeNetworkFigure, "0 0 320 144"],
+  "competing-services": [CompetingServicesFigure, "0 0 320 144"],
+  "optional-token": [OptionalTokenFigure, "0 0 320 144"],
   "plan-boards": [PlanBoardsFigure, "0 0 400 220"],
   "plan-feed": [PlanFeedFigure, "0 0 400 220"],
   "plan-chain": [PlanChainFigure, "0 0 400 220"],

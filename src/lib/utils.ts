@@ -64,7 +64,11 @@ export function triggerFeatureGlow(hash: string) {
   if (element) {
     const card = element.querySelector(".glass-card");
     const scrollTarget = card instanceof HTMLElement ? card : element;
-    scrollTarget.scrollIntoView({ behavior: getScrollBehavior(), block: "center" });
+    scrollTarget.scrollIntoView({
+      behavior: getScrollBehavior(),
+      block: "center",
+      inline: "center",
+    });
 
     if (card instanceof HTMLElement) {
       applyTemporaryHighlight(card, "highlight-glow");

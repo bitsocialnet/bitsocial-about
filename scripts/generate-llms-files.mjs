@@ -910,14 +910,13 @@ function buildLandingData(translations) {
     textOnlyProtocol: {
       cards: ["communities", "apps", "media"]
         .map((id) => {
-          const { myth, reality, ...points } = textOnlyProtocol[id] ?? {};
+          const card = textOnlyProtocol[id] ?? {};
           return {
-            myth: translationToSingleLine(myth),
-            reality: translationToSingleLine(reality),
-            points: Object.values(points).map(translationToSingleLine).filter(Boolean),
+            description: translationToSingleLine(card.description),
+            title: translationToSingleLine(card.title),
           };
         })
-        .filter((card) => card.reality || card.points.length),
+        .filter((card) => card.title),
       supporting: translationToSingleLine(textOnlyProtocol.supporting),
       title: translationToSingleLine(textOnlyProtocol.title),
       quote: translationToSingleLine(textOnlyProtocol.quote),
@@ -1065,7 +1064,7 @@ function renderLandingFullCorpus(landing) {
     .map((card) => `- ${card.title}: ${card.description}`)
     .join("\n");
   const textOnlyCardRows = landing.textOnlyProtocol.cards
-    .map((card) => `- ${card.reality} ${card.points.join(" ")}`.trim())
+    .map((card) => `- ${card.title} ${card.description}`)
     .join("\n");
   const adoptionPillarRows = landing.adoptionThesis.pillars
     .map((pillar) => `- ${pillar.label}: ${pillar.description}`)

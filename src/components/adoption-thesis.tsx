@@ -19,8 +19,8 @@ const MEAN = COLUMN * 3;
 const CHASM_X = COLUMN * 2;
 // Half the width of the break in the curve, taken equally from the bands on either side.
 const CHASM_HALF_GAP = 20;
-const BASELINE = 250;
-const PEAK = 40;
+const BASELINE = 210;
+const PEAK = 34;
 
 function curveY(x: number) {
   return BASELINE - Math.exp(-((x - MEAN) ** 2) / (2 * COLUMN * COLUMN)) * (BASELINE - PEAK);
@@ -131,110 +131,113 @@ function AdoptionCurve({ prefersReducedMotion }: { prefersReducedMotion: boolean
 
   return (
     // The curve reads left to right in every language, so its columns must not mirror under it.
-    <div dir="ltr" className="mt-8 md:mt-6">
-      <span
-        dir={direction}
-        className="relative block w-fit -translate-x-1/2 rounded-full bg-blue-core/10 px-2.5 py-0.5 font-display text-xs font-semibold text-blue-core dark:text-[#7cb2ff] md:text-sm"
-        style={{ left: `${(CHASM_X / WIDTH) * 100}%` }}
+    <div dir="ltr" className="mt-7">
+      {/* Phones scroll the chart sideways so every reason stays under its own band. */}
+      <div
+        role="region"
+        aria-label={t("adoptionThesis.sectionLabel")}
+        tabIndex={0}
+        className="-mx-[var(--space-surface)] overflow-x-auto overscroll-x-contain px-[var(--space-surface)] [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0"
       >
-        {t("adoptionThesis.curve.chasm")}
-      </span>
-      <svg
-        viewBox={`0 0 ${WIDTH} ${BASELINE}`}
-        className="block w-full select-none"
-        role="img"
-        aria-label={t("adoptionThesis.diagramLabel")}
-      >
-        <defs>
-          <linearGradient
-            id="adoption-curve-stroke"
-            gradientUnits="userSpaceOnUse"
-            x1="0"
-            y1="0"
-            x2={WIDTH}
-            y2="0"
+        <div className="w-[42rem] md:w-full">
+          <span
+            dir={direction}
+            className="relative block w-fit -translate-x-1/2 rounded-full bg-blue-core/10 px-2.5 py-0.5 font-display text-xs font-semibold text-blue-core dark:text-[#7cb2ff] md:text-sm"
+            style={{ left: `${(CHASM_X / WIDTH) * 100}%` }}
           >
-            <stop offset="0" stopColor="#1a4fd0" />
-            <stop offset="0.55" stopColor="#2563eb" />
-            <stop offset="1" stopColor="#7cb2ff" />
-          </linearGradient>
-        </defs>
+            {t("adoptionThesis.curve.chasm")}
+          </span>
+          <svg
+            viewBox={`0 0 ${WIDTH} ${BASELINE}`}
+            className="block w-full select-none"
+            role="img"
+            aria-label={t("adoptionThesis.diagramLabel")}
+          >
+            <defs>
+              <linearGradient
+                id="adoption-curve-stroke"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2={WIDTH}
+                y2="0"
+              >
+                <stop offset="0" stopColor="#1a4fd0" />
+                <stop offset="0.55" stopColor="#2563eb" />
+                <stop offset="1" stopColor="#7cb2ff" />
+              </linearGradient>
+            </defs>
 
-        {COHORTS.map(({ id, color }, index) => {
-          const left = index * COLUMN;
-          const start = left === CHASM_X ? left + CHASM_HALF_GAP : left;
-          const end = left + COLUMN === CHASM_X ? CHASM_X - CHASM_HALF_GAP : left + COLUMN;
-          return (
+            {COHORTS.map(({ id, color }, index) => {
+              const left = index * COLUMN;
+              const start = left === CHASM_X ? left + CHASM_HALF_GAP : left;
+              const end = left + COLUMN === CHASM_X ? CHASM_X - CHASM_HALF_GAP : left + COLUMN;
+              return (
+                <path
+                  key={id}
+                  d={`M${start},${BASELINE} L${curvePoints(start, end)} L${end},${BASELINE} Z`}
+                  fill={color}
+                  fillOpacity={0.38}
+                />
+              );
+            })}
+
+            {COHORTS.slice(1).map(({ id }, index) => {
+              const x = (index + 1) * COLUMN;
+              if (x === CHASM_X) return null;
+              return (
+                <line
+                  key={id}
+                  x1={x}
+                  x2={x}
+                  y1={curveY(x)}
+                  y2={BASELINE}
+                  stroke="currentColor"
+                  className="text-muted-foreground/30"
+                  strokeWidth={1.5}
+                  strokeDasharray="4 6"
+                />
+              );
+            })}
+
             <path
-              key={id}
-              d={`M${start},${BASELINE} L${curvePoints(start, end)} L${end},${BASELINE} Z`}
-              fill={color}
-              fillOpacity={0.38}
-            />
-          );
-        })}
-
-        {COHORTS.slice(1).map(({ id }, index) => {
-          const x = (index + 1) * COLUMN;
-          if (x === CHASM_X) return null;
-          return (
-            <line
-              key={id}
-              x1={x}
-              x2={x}
-              y1={curveY(x)}
-              y2={BASELINE}
+              d={`M${CHASM_X},0 V${BASELINE}`}
               stroke="currentColor"
-              className="text-muted-foreground/30"
-              strokeWidth={1.5}
-              strokeDasharray="4 6"
+              className="text-blue-glow"
+              strokeWidth={2}
+              strokeDasharray="3 6"
             />
-          );
-        })}
 
-        <path
-          d={`M${CHASM_X},0 V${BASELINE}`}
-          stroke="currentColor"
-          className="text-blue-glow"
-          strokeWidth={2}
-          strokeDasharray="3 6"
-        />
+            {CURVE_PATHS.map((d) => (
+              <m.path
+                key={`${pathKey}-${d}`}
+                d={d}
+                fill="none"
+                stroke="url(#adoption-curve-stroke)"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={3.5}
+                {...motionProps}
+              />
+            ))}
+          </svg>
 
-        {CURVE_PATHS.map((d) => (
-          <m.path
-            key={`${pathKey}-${d}`}
-            d={d}
-            fill="none"
-            stroke="url(#adoption-curve-stroke)"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={3.5}
-            {...motionProps}
-          />
-        ))}
-      </svg>
-
-      <ul className="grid gap-4 border-t border-[var(--glass-border-subtle)] pt-5 md:grid-cols-5 md:gap-0 md:pt-4">
-        {COHORTS.map(({ color, id, labelKey, reasonKey }) => (
-          <li key={id} dir={direction} className="flex gap-3 md:block md:px-3 md:text-center">
-            <span
-              aria-hidden="true"
-              className="mt-1 h-3 w-3 shrink-0 rounded-[4px] md:hidden"
-              style={{ backgroundColor: color }}
-            />
-            <div>
-              <p className="text-sm text-muted-foreground">{t(labelKey)}</p>
-              <p className="mt-1 font-display text-base font-semibold leading-snug text-balance text-foreground/95">
-                {t(reasonKey)}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+          <ul className="grid grid-cols-5 border-t border-[var(--glass-border-subtle)] pt-4">
+            {COHORTS.map(({ id, labelKey, reasonKey }) => (
+              <li key={id} dir={direction} className="px-2.5 text-center">
+                <p className="text-xs text-muted-foreground md:text-sm">{t(labelKey)}</p>
+                <p className="mt-1 font-display text-sm font-semibold leading-snug text-balance text-foreground/95">
+                  {t(reasonKey)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <p
         dir={direction}
-        className="mx-auto mt-7 max-w-lg text-balance text-center text-sm italic leading-relaxed text-muted-foreground"
+        className="mx-auto mt-6 max-w-lg text-balance text-center text-sm italic leading-relaxed text-muted-foreground"
       >
         {t("adoptionThesis.curve.caption")}
       </p>
@@ -293,7 +296,10 @@ export default function AdoptionThesis() {
           {t("adoptionThesis.supporting")}
         </m.p>
 
-        <m.div {...reveal(20, 0.3)} className="glass-card surface-pad [overflow-wrap:anywhere]">
+        <m.div
+          {...reveal(20, 0.3)}
+          className="glass-card surface-pad mx-auto max-w-4xl [overflow-wrap:anywhere]"
+        >
           <PillarStrip pillars={pillars} />
           <AdoptionCurve prefersReducedMotion={prefersReducedMotion} />
         </m.div>

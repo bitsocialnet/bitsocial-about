@@ -19,13 +19,10 @@ export const DOCS_LINKS = {
   blueskyComparison: `${DOCS_SITE_URL}/comparisons/bluesky/`,
   activityPubComparison: `${DOCS_SITE_URL}/comparisons/activitypub/`,
   farcasterComparison: `${DOCS_SITE_URL}/comparisons/farcaster/`,
-  blockchainSocialComparison: `${DOCS_SITE_URL}/comparisons/blockchain-social/`,
+  freenetComparison: `${DOCS_SITE_URL}/comparisons/freenet/`,
 } as const;
 
-/**
- * Comparisons linked from the Decentralized section. Each anchor used to open a comparison table on
- * the home page, so shared links to it keep landing on the page that replaced the table.
- */
+/** The networks people compare Bitsocial with most, linked from the Decentralized section. */
 export const COMPARISON_DOCS = [
   { anchor: "nostr-comparison", name: "Nostr", href: DOCS_LINKS.nostrComparison },
   { anchor: "bluesky-comparison", name: "Bluesky", href: DOCS_LINKS.blueskyComparison },
@@ -34,27 +31,16 @@ export const COMPARISON_DOCS = [
     name: "Mastodon",
     href: `${DOCS_LINKS.activityPubComparison}#identity-belongs-to-a-domain`,
   },
-  {
-    anchor: "lemmy-comparison",
-    name: "Lemmy",
-    href: `${DOCS_LINKS.activityPubComparison}#where-a-community-lives`,
-  },
   { anchor: "farcaster-comparison", name: "Farcaster", href: DOCS_LINKS.farcasterComparison },
-  {
-    anchor: "lens-comparison",
-    name: "Lens",
-    href: `${DOCS_LINKS.blockchainSocialComparison}#lens`,
-  },
-  {
-    anchor: "deso-comparison",
-    name: "DeSo",
-    href: `${DOCS_LINKS.blockchainSocialComparison}#deso`,
-  },
-  {
-    anchor: "steemit-comparison",
-    name: "Steemit",
-    href: `${DOCS_LINKS.blockchainSocialComparison}#steem`,
-  },
+  { anchor: "freenet-comparison", name: "Freenet", href: DOCS_LINKS.freenetComparison },
+] as const;
+
+/** Networks no longer named on the home page. Links shared to their old tables still land here. */
+export const RETIRED_COMPARISON_ANCHORS = [
+  "lemmy-comparison",
+  "lens-comparison",
+  "deso-comparison",
+  "steemit-comparison",
 ] as const;
 
 export const CHAIN_SITE_URL = "https://chain.bitsocial.net" as const;

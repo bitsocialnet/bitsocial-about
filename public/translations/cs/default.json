@@ -47,8 +47,8 @@
     "explore": "Prozkoumat"
   },
   "mailingList": {
-    "title": "Buďte v obraze",
-    "description": "Dostávejte upozornění na milníky protokolu, nové aplikace Bitsocial a aktualizace ekosystému. Nízká frekvence, vysoká hodnota informace.",
+    "title": "Novinky e-mailem",
+    "description": "Píšeme, když vyjde nová aplikace nebo protokol dosáhne milníku, a to nebývá často.",
     "placeholder": "you@example.com",
     "inputLabel": "E-mailová adresa",
     "subscribe": "Přihlásit se",
@@ -67,22 +67,22 @@
   },
   "problem": {
     "sectionLabel": "Problém",
-    "title": "Sociální vrstva webu má majitele.",
+    "title": "Sociální sítě vlastní pár firem.",
     "supporting": "Na většině sociálních sítí jedna firma ovládá váš účet, provozuje servery a určuje pravidla.",
     "items": {
       "rented-identity": {
-        "title": "Vaše identita je pronajatá.",
-        "description": "Váš účet, vaše publikum a vaše komunita existují, protože to říká databáze některé společnosti. Nic z toho, co jste si tam postavili, není vaše.",
+        "title": "Váš účet není váš.",
+        "description": "Existuje, protože to říká databáze nějaké firmy. Totéž platí pro vaše sledující a vaši komunitu.",
         "answer": "Kryptografický majetek"
       },
       "single-owner": {
-        "title": "Jeden vlastník je jeden bod selhání.",
-        "description": "Na společnost může někdo tlačit, může být prodána nebo zavřena, nebo může prostě změnit názor. Vše, co na ní závisí, se mění s ní.",
+        "title": "Jedna firma může všechno vypnout.",
+        "description": "Může se dostat pod tlak, může být prodána nebo zavřena, nebo prostě změní názor.",
         "answer": "Bez serverů"
       },
       "one-rulebook": {
-        "title": "Jeden řád platí pro všechny.",
-        "description": "Jediná sada pravidel, psaná soukromě a aplikovaná globálně, určuje, co si mohou říci miliardy lidí.",
+        "title": "Pro všechny platí stejná pravidla.",
+        "description": "Firma je napíše za zavřenými dveřmi a pak je uplatňuje na miliardy lidí.",
         "answer": "Bez globálních banů"
       }
     },
@@ -93,49 +93,55 @@
   },
   "features": {
     "sectionLabel": "Klíčové funkce",
-    "title": "Spousta aplikací. Jedna síť.",
-    "supporting": "Stále se rozšiřující vesmír aplikací sociálních médií, které všechny používají stejnou základní decentralizovanou sociální síť — síť, kterou nevlastní žádná společnost a žádná vám ji nemůže vzít.",
+    "title": "Všechny aplikace sdílejí stejnou síť.",
+    "supporting": "Každá aplikace vypadá a funguje po svém. Pod povrchem mohou sdílet stejné komunity a síť nevlastní žádná firma.",
     "items": {
       "open-source": {
         "description": "Bitsocial je <strong>svobodný a open source</strong> software: protokol a klienti jsou veřejné, kdokoli je může forknout a jsou otevřené příspěvkům zvenčí. <strong>Kdokoli může zkontrolovat kód</strong>, přispět vylepšením nebo vytvořit kompatibilní aplikaci, aniž by musel žádat nějakou společnost o povolení.",
-        "cta": "Procházet zdrojový kód"
+        "cta": "Procházet zdrojový kód",
+        "summary": "Kdokoli si může kód přečíst, změnit ho nebo vytvořit kompatibilní aplikaci. Nikdo vám k tomu nemusí dávat povolení."
       },
       "peer-to-peer": {
         "description": "Bitsocial není <strong>ani federovaný, ani on-chain</strong>. Každá komunita je peer-to-peer roj používající <ipfs>IPFS</ipfs>, <strong>bližší BitTorrentu</strong> než hostované webové stránce: uživatelé bez námahy sdílí, uzly běží na levném hardwaru a každá komunita je zcela nezávislá a suverénní. Karta prohlížeče se může připojit k roji jako peer, takže webová aplikace není klientem cizího serveru.",
-        "cta": "Zjistěte, jak p2p funguje"
+        "cta": "Zjistěte, jak p2p funguje",
+        "summary": "Funguje to spíš jako BitTorrent než jako web. Zařízení lidí se spojují přímo a předávají si příspěvky dál."
       },
       "social-apps": {
         "description": "Kdokoli může vytvořit aplikaci Bitsocial s vlastním rozhraním, modelem objevování obsahu nebo výchozími nastaveními. Aplikace soutěží kvalitou produktu namísto zamykání uživatelů do soukromé databáze, protože kompatibilní klienti mohou <strong>sdílet stejné komunity, identity a síť</strong>.",
-        "cta": "Prozkoumat aplikace"
+        "cta": "Prozkoumat aplikace",
+        "summary": "Kdokoli může vytvořit aplikaci s vlastním vzhledem a vlastním výchozím nastavením a otevřít v ní stejné komunity."
       },
       "no-servers": {
         "description": "Bitsocial nevyžaduje, aby si každá komunita pronajala server v datovém centru, zakoupila doménu nebo spravovala SSL, jen aby zůstala online. Komunitní uzel může běžet z domova na spotřebním hardwaru a <strong>neexistuje žádný jediný backend provozovaný firmou, který by dokázal vyřadit celou síť</strong>.",
         "cta": "Zkontrolovat stav sítě",
-        "offline": "Když uzel komunity přejde do režimu offline, komunita se nesmaže. Stane se <offline>komunitou jen pro čtení, kterou lze oživit</offline>: peery mohou po omezenou dobu dál poskytovat její nejnovější příspěvky a vlastník ji může znovu zprovoznit."
+        "offline": "Když uzel komunity přejde do režimu offline, komunita se nesmaže. Stane se <offline>komunitou jen pro čtení, kterou lze oživit</offline>: peery mohou po omezenou dobu dál poskytovat její nejnovější příspěvky a vlastník ji může znovu zprovoznit.",
+        "summary": "Komunita může běžet na obyčejném domácím počítači. Není tu žádný firemní server, který by šlo odstavit."
       },
       "no-global-bans": {
         "description": "Moderování stále existuje, ale zůstává lokální. Vlastníci komunity si nastavují pravidla pro své vlastní prostory a aplikace si mohou vybrat, co budou indexovat nebo zobrazovat, ale <strong>neexistuje žádný superadministrátor na úrovni protokolu</strong>, který by mohl vymazat profil nebo odebrat komunitu ze samotné sítě.",
-        "cta": "Přečíst poznámky k moderaci"
+        "cta": "Přečíst poznámky k moderaci",
+        "summary": "Každá komunita si určuje vlastní pravidla. Nikdo vás nemůže vymazat z celé sítě."
       },
       "cryptographic-property": {
         "description": "Profily a komunity jsou řízeny soukromými klíči, nikoli odvolatelnými účty platformy. Hosting můžete delegovat, aniž byste se vzdali vlastnictví, takže <strong>vaše identita a komunita se chovají spíše jako majetek ovládaný peněženkou</strong> než jako uživatelské jméno pronajaté od společnosti.",
-        "cta": "Přečíst poznámky k vlastnictví"
+        "cta": "Přečíst poznámky k vlastnictví",
+        "summary": "Soukromé klíče ke svému profilu i komunitě máte vy, takže vám je žádná firma nemůže vzít."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Decentralizované",
-    "headline": "Není to jen módní slovo.",
-    "supporting": "Mnoho sítí se označuje za decentralizované, ale někdo uprostřed může komunitu stále vypnout. To není odolnost vůči cenzuře.",
+    "headline": "„Dostatečně decentralizovaná“ není decentralizovaná.",
+    "supporting": "V těchto sítích může někdo uprostřed komunitu stále vypnout. To není odolnost vůči cenzuře. Na Bitsocial ji může vypnout jen její vlastník, nebo hostitel, kterého si vybere.",
     "approaches": {
       "federated": {
         "label": "Servery a relay servery",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Tři propojené servery. Každý má vypínač pro své komunity."
       },
       "blockchain": {
         "label": "Založeno na blockchainu",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Čtyři propojené uzly, každý s vypínačem. Komunity se spojují jen přes tyto uzly."
       },
       "bitsocial": {
@@ -184,11 +190,11 @@
     "docsLinksLabel": "Úplná srovnání v dokumentaci:"
   },
   "masterPlan": {
-    "title": "Výzva pro tvůrce.",
+    "title": "Potřebujeme víc lidí, kteří to budou stavět.",
     "logoAlt": "Logo",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "Koncový stav není jedna aplikace. Je to trh klientů, uzlů, služeb a komunit, který může nahradit vlastnictví platforem konkurencí protokolů.",
-    "epilogueFinal": "Sociální média konečně nacházejí svou rovnováhu: plně decentralizovaná sociální síť typu peer-to-peer, kterou nikdo nevlastní; Bitsocial.",
+    "epilogue": "Nemusí vyhrát jediná aplikace. Aplikací, uzlů a služeb může být mnoho, každé může provozovat někdo jiný a od kterékoli můžete odejít, aniž byste přišli o účet.",
+    "epilogueFinal": "To je cíl: sociální síť, kterou nikdo nevlastní.",
     "phases": {
       "phase1": {
         "phase": "Fáze 1",
@@ -228,13 +234,15 @@
       "trySeedit": "Zkuste Seedit",
       "buildYourOwn": "Sestavte si vlastní"
     },
-    "subtitle": "Bitsocial je jedna síť, ne jedna aplikace. Každá fáze do ní přidává nový druh aplikace, takže každá aplikace začíná s uživateli a komunitami, které přivedly ty předchozí. Provozujte vlastní nezastavitelnou komunitu, postavte si vlastní aplikaci nebo rozjeďte podnikání nad Bitsocial.",
-    "sectionLabel": "Hlavní plán",
-    "tide": "S každým dalším tvůrcem stoupá příliv."
+    "subtitle": "Každá fáze přidává nový druh aplikace, který začíná s uživateli a komunitami, které přivedly ty předchozí. Můžete provozovat komunitu, vytvořit aplikaci nebo na síti rozjet podnikání.",
+    "sectionLabel": "Hlavní plán"
   },
   "home": {
     "devOnlyRouteNotice": "{{path}} je stále ve výstavbě. Byli jste přesměrováni na úvodní stránku.",
-    "dismissDevOnlyRouteNotice": "Zavřít upozornění"
+    "dismissDevOnlyRouteNotice": "Zavřít upozornění",
+    "readMore": "Číst dál",
+    "previous": "Předchozí",
+    "next": "Další"
   },
   "apps": {
     "allProjects": "Všechny projekty",
@@ -777,8 +785,8 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? Připravený na budoucnost.",
-    "supporting": "Každý uzel provozuje svou vlastní <antiSpamChallenge>anti-spam výzvu</antiSpamChallenge>, vyměňovanou čistě peer-to-peer s uživatelem. Když se spam vyvíjí, uzly se přizpůsobují bez změny protokolu.",
+    "title": "Každá komunita má vlastní test proti spamu.",
+    "supporting": "Než příspěvek projde, může si uzel komunity vyžádat <antiSpamChallenge>test</antiSpamChallenge>, jaký chce. Když se spammeři přizpůsobí, může přejít na jiný.",
     "diagram": {
       "user": "Uživatel",
       "userHint": "zveřejňuje příspěvek",
@@ -801,46 +809,39 @@
   },
   "textOnlyProtocol": {
     "sectionLabel": "Pouze textový protokol",
-    "title": "Svoboda má moderaci.",
-    "supporting": "Protokol přenáší pouze text a nejde o skrytou síť. Neexistuje žádný globální správce ani server, který by šlo zabavit, takže vás nikdo nemůže vykázat z celé sítě. Moderování se jen posouvá blíž k vám.",
-    "carouselLabel": "Odpovědi na časté obavy",
+    "title": "Moderují komunity a aplikace.",
+    "supporting": "Celou síť nikdo neřídí, takže nad ní není žádný správce. Moderování se děje blíž k vám.",
     "communities": {
-      "myth": "Žádné bany znamenají, že tu vládne naprostá libovůle.",
-      "reality": "Komunity moderují.",
-      "rules": "Každá komunita si nastavuje a vynucuje vlastní pravidla i vlastní ochranu proti spamu.",
-      "noGlobalAdmin": "Jen tu není jediný administrátor nad sítí, který by vás mohl vykázat všude."
+      "title": "Pravidla určují komunity.",
+      "description": "Každá má vlastní pravidla a vlastní test proti spamu. Žádná vás nemůže zablokovat všude."
     },
     "apps": {
-      "myth": "Otevření klienti znamenají nulovou odpovědnost.",
-      "reality": "Aplikace také moderují.",
-      "blacklist": "Vývojáři klientů mohou skrývat známé nebezpečné komunity.",
-      "reputation": "Vývojáři mohou provozovat dobrovolné služby reputace a hodnocení pro zvýšení bezpečnosti."
+      "title": "Aplikace si vybírají, co ukážou.",
+      "description": "Vývojáři aplikací mohou skrýt komunity, o kterých vědí, že jsou nebezpečné, nebo nabídnout skóre reputace, které si můžete zapnout."
     },
     "media": {
-      "myth": "Lidé budou šířit nelegální obsah.",
-      "reality": "Není to skrytá síť.",
-      "notPrivate": "Peer-to-peer není plně anonymní: stejně jako u BitTorrentu může být vaše IP viditelná pro ostatní účastníky.",
-      "textOnly": "Pouze textový protokol: obrázky a videa se vkládají z externích webů."
+      "title": "Síť přenáší jen text.",
+      "description": "Obrázky a videa se vkládají z jiných webů. Není to ani skrytá síť: stejně jako u BitTorrentu mohou ostatní peeři vidět vaši IP adresu."
     },
     "quote": "Nikdo nemůže komunitu přinutit, aby vás cenzurovala, a nikdo ji nemůže přinutit, aby to nedělala. Pokud má komunita špatné moderátory, můžete využít jinou.",
     "quoteAttribution": "— Esteban Abaroa, zakladatel Bitsocial"
   },
   "adoptionThesis": {
     "sectionLabel": "Teze adopce",
-    "title": "Vlastnit je lepší než si pronajímat.",
-    "supporting": "Nejde cenzurovat, nikdy nevypadne a všechno, co vyděláte, zůstane vám. Tady je, kdo se objeví — a proč.",
+    "title": "Nikdo vám ho nemůže vzít.",
+    "supporting": "Ze sítě vás nikdo nemůže vyhodit a co na ní vyděláte, zůstane vám. Různí lidé přijdou z různých důvodů.",
     "diagramLabel": "Křivka přijetí ukazující, proč každá uživatelská kohorta přijímá Bitsocial.",
     "curve": {
       "chasm": "propast",
-      "caption": "Monetizace je to, co nese Bitsocial přes propast, tu mezeru, kde většina sítí umírá."
+      "caption": "Většina sítí zanikne právě v té propasti. Myslíme si, že Bitsocial ji překoná díky tomu, že na něm lidé budou vydělávat."
     },
     "pillars": {
       "adminless": {
-        "label": "Nikdo tě nemůže odstavit z platformy",
+        "label": "Nikdo vás nemůže zablokovat všude",
         "description": "Žádný protokolový superadministrátor nemůže smazat profil ani převzít komunitu."
       },
       "serverless": {
-        "label": "Nikdy nevypadne",
+        "label": "Žádná firma to nemůže vypnout",
         "description": "Žádný firemní backend ani hostovaná instance nemůže shodit celou síť."
       },
       "economics": {
@@ -875,17 +876,19 @@
     "cards": {
       "node": {
         "description": "Stránka spustí uzel <helia>Helia</helia> a komunikuje stejným protokolem jako desktopové a CLI uzly, dosahuje partnerů prostřednictvím stejného typu šifrovaného připojení, které používá jakýkoli web. Zveřejňování z prohlížeče se stalo spolehlivým v <gossipsub>2026</gossipsub>, jakmile dorazila poslední upstream oprava.",
-        "title": "Karta spouští uzel"
+        "title": "Karta spouští uzel",
+        "summary": "Stránka se sama připojuje k uzlům ostatních lidí a používá stejný protokol jako desktopový uzel."
       },
       "unstoppable": {
         "description": "Stránka je pouze klient: jakákoli její kopie, na jakékoli doméně nebo jako desktopová aplikace, dosáhne stejné sítě. <strong>Tvoje identita a tvoje komunita jsou klíče, které držíš</strong>, ne řádky v databázi společnosti, takže neexistuje žádný účet ke ztrátě a žádný hostitel k převzetí.",
-        "title": "Nic k vypnutí"
+        "title": "Nic k vypnutí",
+        "summary": "Stránka je jen vstup. Jakákoli její kopie na jakékoli adrese vede do stejné sítě."
       }
     },
     "docsCta": "Jak funguje P2P v prohlížeči",
     "sectionLabel": "Prohlížeč P2P",
-    "supporting": "Otevřete webovou aplikaci Bitsocial v běžné záložce a sama se připojí k síti – načítá příspěvky od ostatních peerů a publikuje ty vaše. Právě tohle je ta těžká část a důvod, proč každá jiná decentralizovaná sociální síť pořád drží uprostřed server.",
-    "title": "Průlom je samotný prohlížeč."
+    "supporting": "Aplikace Bitsocial se na běžné kartě prohlížeče sama připojí k síti. Příspěvky získává přímo od ostatních lidí a publikuje ty vaše, bez serveru uprostřed.",
+    "title": "Prohlížeče na to do roku 2026 nebyly připravené."
   },
   "faq": {
     "sectionLabel": "Časté dotazy",
@@ -960,33 +963,32 @@
   },
   "liveApps": {
     "sectionLabel": "Fungující aplikace",
-    "title": "Už to běží.",
-    "supporting": "Otevřete 5chan nebo Seedit na kartě prohlížeče a začněte číst. Nic se neinstaluje a obě aplikace běží také na Androidu a desktopu.",
+    "title": "Tyhle můžete otevřít hned teď.",
+    "supporting": "Běží na kartě prohlížeče a nic se neinstaluje. Některé jsou zatím experimentální a ty jsou označené.",
     "items": {
-      "5chan": {
-        "description": "Anonymní imageboardy: boardy, vlákna a obrázky, za kterými nestojí žádný firemní server."
-      },
-      "seedit": {
-        "description": "Komunity ve stylu Redditu: příspěvky, hlasy a komentáře ve vláknech, s pravidly, která určuje vlastník každé komunity."
-      }
+      "5chan": {},
+      "seedit": {}
     }
   },
   "economics": {
     "sectionLabel": "Ekonomika",
-    "title": "Síť zdarma. Placené služby.",
-    "supporting": "Za používání Bitsocial si žádná firma neúčtuje poplatek. Firmy mohou vydělávat prodejem služeb nad ním a vy můžete kdykoli přejít jinam.",
+    "title": "Za používání sítě si nikdo nic neúčtuje.",
+    "supporting": "Firmy nad ní mohou prodávat služby. Vždycky můžete přejít k jiné nebo si provozovat vlastní.",
     "cards": {
       "network": {
         "title": "Síť je zdarma.",
-        "description": "Bitsocial je open-source software. Protokol si nic neúčtuje za přispívání, čtení ani provozování komunity a na nic z toho nepotřebujete token."
+        "description": "Bitsocial je open-source software. Protokol si nic neúčtuje za přispívání, čtení ani provozování komunity a na nic z toho nepotřebujete token.",
+        "summary": "Za přispívání, čtení ani provozování komunity se nic neplatí."
       },
       "services": {
         "title": "Služby si konkurují.",
-        "description": "Hosting, feedy i moderování mohou být placené služby. <forge>Bitsocial Forge</forge> je firma, která některé z nich buduje. Síť nevlastní a <strong>konkurovat jí může kdokoli</strong>."
+        "description": "Hosting, feedy i moderování mohou být placené služby. <forge>Bitsocial Forge</forge> je firma, která některé z nich buduje. Síť nevlastní a <strong>konkurovat jí může kdokoli</strong>.",
+        "summary": "Hosting, feedy i moderování mohou být placené služby a nabízet je může kdokoli."
       },
       "token": {
         "title": "Token je volitelný.",
-        "description": "<bso>BSO</bso> se v roce 2022 rozdával zdarma, bez předprodeje a bez podílu vyhrazeného pro tým. <strong>K používání Bitsocial ho nikdy nepotřebujete.</strong> Platily by se jím transakce na <chain>Bitsocial Chain</chain>, který je zatím jen návrhem."
+        "description": "<bso>BSO</bso> se v roce 2022 rozdával zdarma, bez předprodeje a bez podílu vyhrazeného pro tým. <strong>K používání Bitsocial ho nikdy nepotřebujete.</strong> Platily by se jím transakce na <chain>Bitsocial Chain</chain>, který je zatím jen návrhem.",
+        "summary": "K používání Bitsocial BSO nikdy nepotřebujete. V roce 2022 se rozdával zdarma, bez předprodeje."
       }
     }
   }

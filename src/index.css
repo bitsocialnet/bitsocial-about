@@ -289,7 +289,7 @@
     --space-page-bottom: clamp(4rem, 3.6667rem + 1.4815vw, 5rem);
     --space-hero-stack-gap: clamp(1.75rem, 2.5vw, 2rem);
     --space-hero-top: clamp(calc(max(0.75rem, env(safe-area-inset-top)) + 7rem), 11vh, 9.5rem);
-    --space-section-block: clamp(4rem, 3.1667rem + 3.7037vw, 6.5rem);
+    --space-section-block: clamp(3.25rem, 2.1667rem + 4.8148vw, 6.5rem);
     --space-surface: clamp(1.25rem, 1rem + 1.1111vw, 2rem);
     --text-route-title: clamp(2.5rem, 2rem + 2.2222vw, 4rem);
     /* Stays below .hero-title at every width so the headline remains the largest text. */
@@ -450,6 +450,57 @@
   .home-section {
     padding-block: var(--space-section-block);
     padding-inline: var(--space-page-inline);
+  }
+
+  /* Phones move sideways through related cards instead of stacking them. See SwipeRow. */
+  @media (max-width: 767.98px) {
+    .swipe-row {
+      --swipe-peek: 2.25rem;
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: calc(0px - var(--space-page-inline));
+      padding: 0.5rem var(--swipe-peek);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .swipe-row > li {
+      width: calc(100vw - 2 * var(--swipe-peek));
+      flex-shrink: 0;
+      scroll-snap-align: center;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .swipe-row-wide {
+      --swipe-columns: 2;
+      --swipe-gap: 1.25rem;
+      display: flex;
+      gap: var(--swipe-gap);
+      padding-block: 0.5rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .swipe-row-wide > li {
+      width: calc((100% - (var(--swipe-columns) - 1) * var(--swipe-gap)) / var(--swipe-columns));
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .swipe-row-wide {
+      --swipe-columns: 3;
+    }
+  }
+
+  .swipe-row::-webkit-scrollbar {
+    display: none;
   }
 
   /* The network fades in below the buttons instead of starting on a hard edge. */

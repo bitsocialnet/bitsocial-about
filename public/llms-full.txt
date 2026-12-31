@@ -33,15 +33,15 @@ Two interpretation notes matter:
 - [Home](https://bitsocial.net/): Bitsocial is an open-source peer-to-peer network for social apps, with no servers, no global bans, where users and communities are cryptographic property.
 - [The problem](https://bitsocial.net/#problem): On most social networks, one company controls your account, runs the servers, and sets the rules.
 - [Core features](https://bitsocial.net/#core-features): Bitsocial is open source, peer-to-peer via IPFS/libp2p, app-oriented, serverless by default, locally moderated with no protocol-level global bans, and built around key-controlled identities and communities.
-- [Live apps](https://bitsocial.net/#live-apps): Open 5chan or Seedit in a browser tab and start reading. There is nothing to install, and both also run on Android and desktop.
-- [Browser P2P](https://bitsocial.net/#browser-peer): Open a Bitsocial web app in a normal tab and it joins the network itself, fetching posts from other peers and publishing your own. That's the hard part — and why every other decentralized social network still keeps a server in the middle.
-- [Sanctuary comparison](https://bitsocial.net/#decentralized): Compares Servers & relays (Nostr, Bluesky, Mastodon, Lemmy); Blockchain-based (Farcaster, Lens, DeSo, Steemit); Bitsocial (Peer-to-peer communities) on who can turn a community off, hosting, who pays when readers grow, spam protection and posting costs.
-- [Arbitrary Challenges](https://bitsocial.net/#arbitrary-challenges): Each node runs its own anti-spam challenge, exchanged purely peer-to-peer with the user. When spam evolves, nodes adapt without changing the protocol. Example modules include any code, AI-powered moderation, SMS OTP, whatever comes next.
-- [Text-only Protocol](https://bitsocial.net/#text-only-protocol): The protocol carries only text, and it's not a hidden network. There's no global admin and no server to seize, so nobody can ban you from the whole network. Moderation just moves closer to you.
-- [Adoption thesis](https://bitsocial.net/#adoption-thesis): It can't be censored, it never goes down, and you keep everything you earn. Here's who shows up — and why.
-- [Economics](https://bitsocial.net/#economics): No company collects a fee for using Bitsocial. Businesses can earn by selling services on top of it, and you are always free to switch.
-- [Master Plan](https://bitsocial.net/#master-plan): Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial.
-- [Newsletter](https://bitsocial.net/#mailing-list): Get notified about protocol milestones, new Bitsocial apps, and ecosystem updates. Low frequency, high signal.
+- [Live apps](https://bitsocial.net/#live-apps): They run in a browser tab, with nothing to install. Some are still experimental, and those are marked.
+- [Browser P2P](https://bitsocial.net/#browser-peer): A Bitsocial app in a normal browser tab joins the network by itself. It gets posts straight from other people and publishes yours, with no server in the middle.
+- [Sanctuary comparison](https://bitsocial.net/#decentralized): Compares Servers & relays (Nostr, Bluesky, Mastodon); Blockchain-based (Farcaster); Bitsocial (Peer-to-peer communities) on who can turn a community off, hosting, who pays when readers grow, spam protection and posting costs.
+- [Arbitrary Challenges](https://bitsocial.net/#arbitrary-challenges): Before a post goes through, the community's node can ask for any test it likes. When spammers adapt, it can switch to another one. Example modules include any code, AI-powered moderation, SMS OTP, whatever comes next.
+- [Text-only Protocol](https://bitsocial.net/#text-only-protocol): Nobody runs the whole network, so there is no admin above it. Moderation happens closer to you.
+- [Adoption thesis](https://bitsocial.net/#adoption-thesis): You can't be thrown off the network, and you keep what you earn on it. Different people will come for different reasons.
+- [Economics](https://bitsocial.net/#economics): Businesses can sell services on top of it. You can always switch to another one or run your own.
+- [Master Plan](https://bitsocial.net/#master-plan): Each phase adds a new kind of app, which starts with the users and communities the earlier ones brought. You can run a community, build an app, or start a business on it.
+- [Newsletter](https://bitsocial.net/#mailing-list): We write when a new app comes out or the protocol reaches a milestone, and not often.
 - [FAQ](https://bitsocial.net/#faq): Every section of this site answers one. Click a question to jump to it.
 
 ## Public apps and tools
@@ -106,13 +106,13 @@ Bitsocial is an open-source peer-to-peer network for social apps, with no server
 
 Source: https://bitsocial.net/#problem
 
-The social layer of the web has an owner.
+A few companies own social media.
 
 On most social networks, one company controls your account, runs the servers, and sets the rules.
 
-- Your identity is rented.: Your account, your audience, and your community exist because a company's database says so. Nothing you built there is yours. Bitsocial's answer: Cryptographic property.
-- One owner is one point of failure.: A company can be pressured, sold, shut down, or simply change its mind. Everything downstream of it changes with it. Bitsocial's answer: No servers.
-- One rulebook governs everyone.: A single ruleset, written privately and applied globally, decides what billions of people can say to each other. Bitsocial's answer: No global bans.
+- Your account isn't yours.: It exists because a company's database says so. The same goes for your followers and your community. Bitsocial's answer: Cryptographic property.
+- One company can pull the plug.: It can be pressured, sold or shut down, or just change its mind. Bitsocial's answer: No servers.
+- Everyone gets the same rules.: A company writes them in private, then applies them to billions of people. Bitsocial's answer: No global bans.
 
 Founder note: What's the point of creating a company or product to make the world better, if centralized social media apps can just ban you, and then you can no longer reach your customers? — Esteban Abaroa, Bitsocial founder
 
@@ -129,17 +129,17 @@ Founder note: What's the point of creating a company or product to make the worl
 
 Source: https://bitsocial.net/#live-apps
 
-Already running.
+You can open these right now.
 
-Open 5chan or Seedit in a browser tab and start reading. There is nothing to install, and both also run on Android and desktop.
+They run in a browser tab, with nothing to install. Some are still experimental, and those are marked.
 
 ### Browser P2P
 
 Source: https://bitsocial.net/#browser-peer
 
-The browser is the breakthrough.
+Browsers weren't ready until 2026.
 
-Open a Bitsocial web app in a normal tab and it joins the network itself, fetching posts from other peers and publishing your own. That's the hard part — and why every other decentralized social network still keeps a server in the middle.
+A Bitsocial app in a normal browser tab joins the network by itself. It gets posts straight from other people and publishes yours, with no server in the middle.
 
 - The tab runs a node: The page boots a Helia node and speaks the same protocol as desktop and CLI nodes, reaching peers over the same kind of encrypted connection any website uses. Publishing from a browser became reliable in 2026, once the last upstream fix landed.
 - Nothing to shut down: The page is only a client: any copy of it, on any domain or as a desktop build, reaches the same network. Your identity and your community are keys you hold, not rows in a company's database, so there is no account to lose and no host to seize.
@@ -148,7 +148,7 @@ Open a Bitsocial web app in a normal tab and it joins the network itself, fetchi
 
 Source: https://bitsocial.net/#decentralized
 
-Many networks are called decentralized, but someone in the middle can still turn a community off. That is not censorship resistance.
+On these networks, someone in the middle can still turn a community off. That is not censorship resistance. On Bitsocial only the owner can, or a host they choose.
 
 | Topic | Servers & relays | Blockchain-based | Bitsocial |
 | --- | --- | --- | --- |
@@ -162,9 +162,9 @@ Many networks are called decentralized, but someone in the middle can still turn
 
 Source: https://bitsocial.net/#arbitrary-challenges
 
-Anti-spam? Future-proof.
+Each community runs its own spam test.
 
-Each node runs its own anti-spam challenge, exchanged purely peer-to-peer with the user. When spam evolves, nodes adapt without changing the protocol.
+Before a post goes through, the community's node can ask for any test it likes. When spammers adapt, it can switch to another one.
 
 Plug-in examples: any code, AI-powered moderation, SMS OTP, whatever comes next.
 
@@ -174,13 +174,13 @@ Founder note: The only Bitsocial innovation is solving spam and DDoS using arbit
 
 Source: https://bitsocial.net/#text-only-protocol
 
-Freedom has moderation.
+Communities and apps do the moderating.
 
-The protocol carries only text, and it's not a hidden network. There's no global admin and no server to seize, so nobody can ban you from the whole network. Moderation just moves closer to you.
+Nobody runs the whole network, so there is no admin above it. Moderation happens closer to you.
 
-- Communities moderate. Each community sets and enforces its own rules, with its own anti-spam. There's just no single admin above the network who can ban you everywhere.
-- Apps moderate too. Client developers can hide known-dangerous communities. Developers can run opt-in reputation and scoring services to increase safety.
-- Not a hidden network. Peer-to-peer is not fully anonymous: like BitTorrent, your IP can be visible to peers. Text-only protocol: images and videos are embedded from external websites.
+- Communities set the rules. Each one has its own rules and its own spam test. None of them can ban you everywhere.
+- Apps choose what to show. App developers can hide communities they know are dangerous, or offer reputation scores you can turn on.
+- The network carries only text. Images and videos are embedded from other websites. It isn't a hidden network either: as with BitTorrent, peers can see your IP address.
 
 Founder note: No one can force a community to censor you, and no one can force it not to. If a community has bad mods, you can use another one.
 
@@ -188,14 +188,14 @@ Founder note: No one can force a community to censor you, and no one can force i
 
 Source: https://bitsocial.net/#adoption-thesis
 
-Owning beats renting.
+Nobody can take it away from you.
 
-It can't be censored, it never goes down, and you keep everything you earn. Here's who shows up — and why.
+You can't be thrown off the network, and you keep what you earn on it. Different people will come for different reasons.
 
 Reasons to adopt:
 
-- Nobody can deplatform you: No protocol super-admin can erase a profile or seize a community.
-- It never goes down: No company backend or instance can take the whole network down.
+- Nobody can ban you everywhere: No protocol super-admin can erase a profile or seize a community.
+- No company can shut it down: No company backend or instance can take the whole network down.
 - You keep 100% of what you earn: Run your own ads and keep every cent. Nobody can demonetize you.
 
 Adoption cohorts:
@@ -210,9 +210,9 @@ Adoption cohorts:
 
 Source: https://bitsocial.net/#economics
 
-Free network. Paid services.
+Nobody charges you to use the network.
 
-No company collects a fee for using Bitsocial. Businesses can earn by selling services on top of it, and you are always free to switch.
+Businesses can sell services on top of it. You can always switch to another one or run your own.
 
 - The network is free.: Bitsocial is open-source software. The protocol charges nothing to post, read or run a community, and you don't need a token for any of it.
 - Services compete.: Hosting, feeds and moderation can all be paid services. Bitsocial Forge is a company building some of them. It doesn't own the network, and anyone can compete with it.
@@ -222,9 +222,9 @@ No company collects a fee for using Bitsocial. Businesses can earn by selling se
 
 Source: https://bitsocial.net/#master-plan
 
-A call to builders.
+We need more people building this.
 
-Bitsocial is one network, not one app. Each phase adds a new kind of app to it, so every app starts with the users and communities the earlier ones brought in. Run your own unstoppable community, build your own app, or start a business on top of Bitsocial.
+Each phase adds a new kind of app, which starts with the users and communities the earlier ones brought. You can run a community, build an app, or start a business on it.
 
 - Phase 1 - Decentralize imageboards and forums: Imageboards and forums are the simplest social media to decentralize: a few default communities and no follow graph. 5chan and Seedit run today on web, Android, and desktop, with no company server and no global admins. They bring the network its first users and communities.
 - Phase 2 - Decentralize Twitter/X: The Bitsocial app is a focused alternative to Twitter/X: posts, replies, reposts, follows, and real-time public conversation. It is the main goal for 2027, and it launches into a network that already has users and communities, because every Bitsocial app shares the same ones.
@@ -232,17 +232,17 @@ Bitsocial is one network, not one app. Each phase adds a new kind of app to it, 
 - Phase 4 - Scale Bitsocial economies: Bitsocial Forge should not be the only successful business on Bitsocial. Companies, independent teams, anonymous operators, and communities should compete to run RPCs, hosting, feed algorithms, AI moderation, media, and discovery. Every service stays replaceable, so providers earn by being useful and none of them becomes the new platform. Funding should push that pluralism forward, making the network faster, cheaper, more reliable, and harder to capture.
 - Phase 5 - Decentralize all social media: With the core apps, hosting, feed providers, and monetization in place, Bitsocial can fund and build the long tail of social apps: creator video and a credible YouTube alternative, wikis, code hosting, blogging, crowdfunding, and every format too early for the first four phases. Bitsocial Forge can build some of them, centralized clients can compete too, they do not all have to be FOSS, and decentralized community grants can fund as many developers as possible.
 
-The end state is not one app. It is a market of clients, nodes, services, and communities that can replace platform ownership with protocol competition.
+No single app has to win. Many apps, nodes and services can be run by different people, and you can leave any of them without losing your account.
 
-Social media finally finds its equilibrium: a fully decentralized, peer-to-peer social network that nobody owns; Bitsocial.
+That is the goal: a social network nobody owns.
 
 ### Newsletter
 
 Source: https://bitsocial.net/#mailing-list
 
-Stay in the Loop
+Get updates by email
 
-Get notified about protocol milestones, new Bitsocial apps, and ecosystem updates. Low frequency, high signal. No spam, ever. Unsubscribe anytime.
+We write when a new app comes out or the protocol reaches a milestone, and not often. No spam, ever. Unsubscribe anytime.
 
 ### FAQ
 
@@ -5790,7 +5790,7 @@ Verified NostrFace listings point to the same 20 swarms and one additional Qwen 
 
 ## What You Can Do
 
-- **[Run offline on a Mac](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md).** Build the Apple Silicon alpha or [make a signed disk image](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/PACKAGING.md) locally. Choose **Detect my Mac** to read chip and memory on this device. **Download & run** checks the selected weights and runs llama.cpp. Reopen verified downloads under **On this Mac**. There is no public installer yet.
+- **[Run offline in the desktop app](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md).** Build the alpha for Mac, Windows or Linux, or [make an installer](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/PACKAGING.md), locally. Only the Mac app has been tested on real hardware. Choose **Detect my hardware** to read chip and memory on this device. **Download & run** checks the selected weights and runs llama.cpp. Reopen verified downloads under **On this computer**. There is no public installer yet.
 - **[Use an installed runtime](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/README.md#runtime-options).** Run a public GGUF with llama.cpp, Ollama or LM Studio. The CLI looks for existing files first. For a supported pin, `--swarm` lets peers help HTTPS and can recover a file when the origin is unavailable. Peers can see your IP address and receive pieces.
 - **[Seed models you already have](https://github.com/bitsocialnet/modelswarm/blob/HEAD/desktop/README.md#share-models-you-already-have).** The Mac app can share verified files from local caches. Automatic sharing and capped preservation downloads are opt-in. Check the license before sharing.
 - **[Share a torrent](https://github.com/bitsocialnet/modelswarm/blob/HEAD/cli/interop/README.md).** Reuse an existing torrent to keep its peers together. For a new archive, pack a hybrid torrent that works with BitTorrent v1 and v2 clients.
@@ -5872,7 +5872,7 @@ Set `HF_ENDPOINT` to use the [local endpoint](https://github.com/bitsocialnet/mo
 
 ### Does it run models for me?
 
-Qwen runs in the browser. The Mac alpha also runs supported GGUF files locally. There is no hosted inference.
+Qwen runs in the browser. The desktop alpha also runs supported GGUF files locally. There is no hosted inference.
 
 ### Is it a blockchain?
 

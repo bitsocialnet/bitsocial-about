@@ -47,8 +47,8 @@
     "explore": "Eksploro"
   },
   "mailingList": {
-    "title": "Qëndro në hap",
-    "description": "Merrni njoftime për arritje të protokollit, aplikacione të reja Bitsocial dhe përditësime të ekosistemit. Rrallë, por me vlerë.",
+    "title": "Merr lajme me email",
+    "description": "Shkruajmë kur del një aplikacion i ri ose kur protokolli arrin një pikë të rëndësishme, dhe jo shpesh.",
     "placeholder": "you@example.com",
     "inputLabel": "Adresa e-mail",
     "subscribe": "Abonohu",
@@ -67,22 +67,22 @@
   },
   "problem": {
     "sectionLabel": "Problemi",
-    "title": "Shtresa shoqërore e webit ka një pronar.",
+    "title": "Pak kompani i zotërojnë mediat sociale.",
     "supporting": "Në shumicën e rrjeteve sociale, një kompani e vetme kontrollon llogarinë tënde, administron serverët dhe vendos rregullat.",
     "items": {
       "rented-identity": {
-        "title": "Identiteti yt është me qira.",
-        "description": "Llogaria jote, audienca jote dhe komuniteti yt ekzistojnë sepse kështu thotë baza e të dhënave e një kompanie. Asgjë nga ato që ke ndërtuar atje nuk është e jotja.",
+        "title": "Llogaria jote nuk është e jotja.",
+        "description": "Ajo ekziston sepse kështu thotë baza e të dhënave e një kompanie. E njëjta gjë vlen për ndjekësit e tu dhe komunitetin tënd.",
         "answer": "Pronë kriptografike"
       },
       "single-owner": {
-        "title": "Një pronar i vetëm është një pikë e vetme dështimi.",
-        "description": "Një kompani mund të vihet nën presion, të shitet, të mbyllet ose thjesht të ndryshojë mendje. Çdo gjë që varet nga ajo ndryshon me të.",
+        "title": "Një kompani e vetme mund ta mbyllë gjithçka.",
+        "description": "Mund t'i bëjnë presion, mund të shitet ose të mbyllet, ose thjesht mund të ndryshojë mendje.",
         "answer": "Pa serverë"
       },
       "one-rulebook": {
-        "title": "Një rregullore i qeveris të gjithë.",
-        "description": "Një grup i vetëm rregullash, i shkruar privatisht dhe i aplikuar globalisht, vendos se çfarë mund t'i thonë njëri-tjetrit miliarda njerëz.",
+        "title": "Të gjithë kanë të njëjtat rregulla.",
+        "description": "Një kompani i shkruan me dyer të mbyllura, pastaj ua zbaton miliarda njerëzve.",
         "answer": "Pa bllokime globale"
       }
     },
@@ -93,49 +93,55 @@
   },
   "features": {
     "sectionLabel": "Karakteristikat Kryesore",
-    "title": "Shumë aplikacione. Një rrjet i vetëm.",
-    "supporting": "Një univers gjithnjë në zgjerim aplikacionesh të mediave sociale, që të gjitha përdorin të njëjtin rrjet social të decentralizuar — një rrjet që nuk e zotëron asnjë kompani dhe që askush nuk mund të ta marrë.",
+    "title": "Të gjitha aplikacionet ndajnë të njëjtin rrjet.",
+    "supporting": "Çdo aplikacion duket dhe punon në mënyrën e vet. Poshtë tyre mund të jenë të njëjtat komunitete, dhe rrjetin nuk e zotëron asnjë kompani.",
     "items": {
       "open-source": {
         "description": "Bitsocial është softuer <strong>falas dhe me burim të hapur</strong>: protokolli dhe klientët janë publikë, mund të kopjohen e të zhvillohen më vete (fork) dhe janë të hapur ndaj kontributeve e jashtme. <strong>Çdokush mund të inspektojë kodin</strong>, të dërgojë përmirësime ose të ndërtojë një aplikacion të pajtueshëm pa kërkuar leje nga një kompani.",
-        "cta": "Shfleto kodin burimor"
+        "cta": "Shfleto kodin burimor",
+        "summary": "Çdokush mund ta lexojë kodin, ta ndryshojë ose të ndërtojë një aplikacion të pajtueshëm. Nuk të duhet leja e askujt."
       },
       "peer-to-peer": {
         "description": "Bitsocial nuk është <strong>as i federuar as on-chain</strong>. Çdo komunitet është një rrjet peer-to-peer që përdor <ipfs>IPFS</ipfs>, <strong>më afër BitTorrent</strong> sesa një uebfaqe e hostuar: përdoruesit ndajnë pa përpjekje, nyjet ekzekutohen në pajisje të lira, dhe çdo komunitet është plotësisht i pavarur dhe sovran. Një skedë shfletuesi mund të hyjë në rrjet si peer, kështu që aplikacioni web nuk është klient i serverit të dikujt tjetër.",
-        "cta": "Mësoni se si funksionon p2p"
+        "cta": "Mësoni se si funksionon p2p",
+        "summary": "Funksionon më shumë si BitTorrent sesa si një faqe interneti. Pajisjet e njerëzve lidhen drejtpërdrejt dhe ia kalojnë postimet njëra-tjetrës."
       },
       "social-apps": {
         "description": "Çdokush mund të ndërtojë një aplikacion Bitsocial me ndërfaqen e tij, modelin e zbulimit ose parazgjedhjet. Aplikacionet konkurrojnë për cilësinë e produktit në vend që të kyçin përdoruesit në një bazë të dhënash private, sepse klientët e pajtueshëm mund <strong>të ndajnë të njëjtat komunitete, identitete dhe rrjet</strong>.",
-        "cta": "Eksploro aplikacionet"
+        "cta": "Eksploro aplikacionet",
+        "summary": "Çdokush mund të ndërtojë një aplikacion me pamjen dhe parazgjedhjet e veta, dhe të hapë në të të njëjtat komunitete."
       },
       "no-servers": {
         "description": "Bitsocial nuk kërkon që çdo komunitet të marrë me qira një server në një qendër të dhënash, të blejë një domen ose të menaxhojë SSL vetëm për të qëndruar në internet. Një nyje e komunitetit mund të funksionojë nga shtëpia me pajisje të zakonshme dhe <strong>nuk ka asnjë backend të vetëm të drejtuar nga një kompani që mund të rrëzojë të gjithë rrjetin</strong>.",
         "cta": "Kontrollo statusin e rrjetit",
-        "offline": "Nëse nyja e një komuniteti del jashtë linje, komuniteti nuk fshihet. Ai bëhet <offline>vetëm për lexim dhe mund të ringjallet</offline>: peer-ët mund të vazhdojnë t'i shpërndajnë postimet e fundit për një kohë të kufizuar, dhe pronari mund ta rikthejë në punë."
+        "offline": "Nëse nyja e një komuniteti del jashtë linje, komuniteti nuk fshihet. Ai bëhet <offline>vetëm për lexim dhe mund të ringjallet</offline>: peer-ët mund të vazhdojnë t'i shpërndajnë postimet e fundit për një kohë të kufizuar, dhe pronari mund ta rikthejë në punë.",
+        "summary": "Një komunitet mund të funksionojë nga një kompjuter i zakonshëm në shtëpi. Nuk ka server kompanie që mund të rrëzohet."
       },
       "no-global-bans": {
         "description": "Moderimi ekziston ende, por ai mbetet lokal. Pronarët e komuniteteve vendosin rregulla për hapësirat e tyre dhe aplikacionet mund të zgjedhin atë që indeksojnë ose shfaqin, megjithatë <strong>nuk ka asnjë super-administrator të nivelit të protokollit</strong> që mund të fshijë një profil ose të sekuestrojë një komunitet nga vetë rrjeti.",
-        "cta": "Lexo shënimet e moderimit"
+        "cta": "Lexo shënimet e moderimit",
+        "summary": "Çdo komunitet vendos rregullat e veta. Askush nuk mund të të fshijë nga i gjithë rrjeti."
       },
       "cryptographic-property": {
         "description": "Profilet dhe komunitetet kontrollohen nga çelësa privatë, jo nga llogari platformash që mund të revokohen. Mund të delegosh strehimin pa hequr dorë nga pronësia, kështu që <strong>identiteti dhe komuniteti yt sillen më shumë si pronë e kontrolluar nga portofolin</strong> sesa një emër përdoruesi i marrë me qira nga një kompani.",
-        "cta": "Lexo shënimet e pronësisë"
+        "cta": "Lexo shënimet e pronësisë",
+        "summary": "Çelësat privatë të profilit dhe të komunitetit tënd i mban ti, ndaj asnjë kompani nuk mund të t'i marrë mbrapsht."
       }
     }
   },
   "sanctuary": {
     "sectionLabel": "Decentralizuar",
-    "headline": "Nuk është thjesht një fjalë në modë.",
-    "supporting": "Shumë rrjete quhen të decentralizuara, por dikush në mes mundet ende ta fikë një komunitet. Kjo nuk është rezistencë ndaj censurës.",
+    "headline": "“Mjaftueshëm i decentralizuar” nuk do të thotë i decentralizuar.",
+    "supporting": "Në këto rrjete, dikush në mes mundet ende ta fikë një komunitet. Kjo nuk është rezistencë ndaj censurës. Në Bitsocial këtë mund ta bëjë vetëm pronari i tij, ose një host që e zgjedh vetë ai.",
     "approaches": {
       "federated": {
         "label": "Serverë dhe relay",
-        "subtitle": "Nostr, Bluesky, Mastodon, Lemmy",
+        "subtitle": "Nostr, Bluesky, Mastodon",
         "drawing": "Tre serverë të lidhur. Secili ka një ndërprerës për komunitetet e veta."
       },
       "blockchain": {
         "label": "I bazuar në blockchain",
-        "subtitle": "Farcaster, Lens, DeSo, Steemit",
+        "subtitle": "Farcaster",
         "drawing": "Katër nyja të lidhura, secila me një ndërprerës. Komunitetet lidhen vetëm përmes nyjave."
       },
       "bitsocial": {
@@ -184,11 +190,11 @@
     "docsLinksLabel": "Krahasime të plota në dokumentacion:"
   },
   "masterPlan": {
-    "title": "Një thirrje për ndërtuesit.",
+    "title": "Na duhen më shumë njerëz që ta ndërtojnë këtë.",
     "logoAlt": "Logo",
     "easterEggAlt": "SpongeBob",
-    "epilogue": "Gjendja përfundimtare nuk është një aplikacion. Është një treg i klientëve, nyjeve, shërbimeve dhe komuniteteve që mund të zëvendësojnë pronësinë e platformës me konkurrencën e protokolleve.",
-    "epilogueFinal": "Mediat sociale më në fund gjejnë ekuilibrin e tyre: një rrjet social plotësisht i decentralizuar, peer-to-peer, që askush nuk e zotëron; Bitsocial.",
+    "epilogue": "Nuk ka pse të fitojë një aplikacion i vetëm. Shumë aplikacione, nyje dhe shërbime mund t'i mbajnë njerëz të ndryshëm, dhe ti mund të largohesh nga cilido prej tyre pa e humbur llogarinë.",
+    "epilogueFinal": "Ky është qëllimi: një rrjet social që nuk e zotëron askush.",
     "phases": {
       "phase1": {
         "phase": "Faza 1",
@@ -228,13 +234,15 @@
       "trySeedit": "Provoni Seedit",
       "buildYourOwn": "Ndërtoni tuajin"
     },
-    "subtitle": "Bitsocial është një rrjet i vetëm, jo një aplikacion i vetëm. Çdo fazë i shton një lloj të ri aplikacioni, kështu që çdo aplikacion nis me përdoruesit dhe komunitetet që sollën të mëparshmet. Drejto komunitetin tënd të pandalshëm, ndërto aplikacionin tënd ose nis një biznes mbi Bitsocial.",
-    "sectionLabel": "Plani i përgjithshëm",
-    "tide": "Me çdo krijues të ri, batica ngrihet edhe më lart."
+    "subtitle": "Çdo fazë shton një lloj të ri aplikacioni, që nis me përdoruesit dhe komunitetet që sollën të mëparshmet. Mund të drejtosh një komunitet, të ndërtosh një aplikacion ose të nisësh një biznes mbi të.",
+    "sectionLabel": "Plani i përgjithshëm"
   },
   "home": {
     "dismissDevOnlyRouteNotice": "Mbyll njoftimin",
-    "devOnlyRouteNotice": "{{path}} është ende në ndërtim. Jeni ridrejtuar te faqja kryesore."
+    "devOnlyRouteNotice": "{{path}} është ende në ndërtim. Jeni ridrejtuar te faqja kryesore.",
+    "readMore": "Lexo më shumë",
+    "previous": "Mbrapa",
+    "next": "Përpara"
   },
   "apps": {
     "allProjects": "Të gjitha projektet",
@@ -766,8 +774,8 @@
   },
   "arbitraryChallenges": {
     "sectionLabel": "Arbitrary Challenges",
-    "title": "Anti-spam? I sigurt për të ardhmen.",
-    "supporting": "Çdo nyje ekzekuton <antiSpamChallenge>sfidën e saj kundër spamit</antiSpamChallenge>, që shkëmbehet tërësisht peer-to-peer me përdoruesin. Kur spami evoluon, nyjet përshtaten pa ndryshuar protokollin.",
+    "title": "Çdo komunitet ka testin e vet kundër spamit.",
+    "supporting": "Para se një postim të kalojë, nyja e komunitetit mund të kërkojë çfarëdo <antiSpamChallenge>testi</antiSpamChallenge> që dëshiron. Kur spamuesit përshtaten, ajo mund të kalojë te një tjetër.",
     "diagram": {
       "user": "Përdorues",
       "userHint": "boton një postim",
@@ -790,46 +798,39 @@
   },
   "textOnlyProtocol": {
     "sectionLabel": "Protokoll vetëm me tekst",
-    "title": "Liria ka moderim.",
-    "supporting": "Protokolli mbart vetëm tekst dhe nuk është një rrjet i fshehtë. Nuk ka administrator global dhe as server që mund të sekuestrohet, ndaj askush nuk mund të të dëbojë nga i gjithë rrjeti. Moderimi thjesht zhvendoset më pranë teje.",
-    "carouselLabel": "Shqetësime të zakonshme, me përgjigje",
+    "title": "Moderimin e bëjnë komunitetet dhe aplikacionet.",
+    "supporting": "Askush nuk e drejton gjithë rrjetin, ndaj nuk ka administrator mbi të. Moderimi bëhet më pranë teje.",
     "communities": {
-      "myth": "Pa bllokime do të thotë rrëmujë e plotë.",
-      "reality": "Komunitetet moderojnë.",
-      "rules": "Çdo komunitet vendos dhe zbaton rregullat e veta, me anti-spam-in e vet.",
-      "noGlobalAdmin": "Thjesht nuk ka një administrator të vetëm mbi rrjetin që mund të të bllokojë kudo."
+      "title": "Komunitetet vendosin rregullat.",
+      "description": "Secili ka rregullat e veta dhe testin e vet kundër spamit. Asnjëri nuk mund të të përjashtojë nga kudo."
     },
     "apps": {
-      "myth": "Klientët e hapur do të thonë mungesë përgjegjshmërie.",
-      "reality": "Edhe aplikacionet moderojnë.",
-      "blacklist": "Zhvilluesit e klientëve mund të fshehin komunitetet e njohura si të rrezikshme.",
-      "reputation": "Zhvilluesit mund të ofrojnë shërbime vullnetare reputacioni dhe vlerësimi për të rritur sigurinë."
+      "title": "Aplikacionet zgjedhin çfarë të shfaqin.",
+      "description": "Zhvilluesit e aplikacioneve mund të fshehin komunitetet që e dinë se janë të rrezikshme, ose të ofrojnë pikë reputacioni që mund t'i aktivizosh vetë."
     },
     "media": {
-      "myth": "Njerëzit do të përhapin përmbajtje të paligjshme.",
-      "reality": "Nuk është rrjet i fshehtë.",
-      "notPrivate": "Peer-to-peer nuk është plotësisht anonim: si BitTorrent, IP-ja jote mund të jetë e dukshme për peer-ët e tjerë.",
-      "textOnly": "Protokoll vetëm me tekst: imazhet dhe videot integrohen nga faqe interneti të jashtme."
+      "title": "Rrjeti mbart vetëm tekst.",
+      "description": "Imazhet dhe videot shfaqen nga faqe të tjera interneti. Nuk është as rrjet i fshehtë: si te BitTorrent, kompjuterët e tjerë në rrjet mund ta shohin adresën tënde IP."
     },
     "quote": "Askush nuk mund të detyrojë një komunitet të të censurojë, dhe askush nuk mund ta detyrojë të mos e bëjë. Nëse një komunitet ka moderatorë të këqij, mund të përdorësh një tjetër.",
     "quoteAttribution": "— Esteban Abaroa, themeluesi i Bitsocial"
   },
   "adoptionThesis": {
     "sectionLabel": "Teza e adoptimit",
-    "title": "Më mirë ta zotërosh sesa ta marrësh me qira.",
-    "supporting": "Nuk mund të censurohet, nuk bie kurrë dhe i mban të gjitha ato që fiton. Ja kush shfaqet — dhe pse.",
+    "title": "Askush nuk mund të ta marrë.",
+    "supporting": "Askush nuk mund të të nxjerrë nga rrjeti, dhe ajo që fiton në të mbetet e jotja. Njerëz të ndryshëm do të vijnë për arsye të ndryshme.",
     "diagramLabel": "Kurba e adoptimit që tregon pse çdo grup përdoruesish e adopton Bitsocial.",
     "curve": {
       "chasm": "hendeku",
-      "caption": "Monetizimi është ajo që e çon Bitsocial përtej humnerës, ai boshllëk ku vdesin shumica e rrjeteve."
+      "caption": "Shumica e rrjeteve vdesin në atë hendek. Ne mendojmë se Bitsocial do ta kalojë sepse njerëzit mund të fitojnë para në të."
     },
     "pillars": {
       "adminless": {
-        "label": "Askush nuk mund të të përjashtojë nga platforma",
+        "label": "Askush nuk mund të të përjashtojë nga kudo",
         "description": "Asnjë superadministrator i protokollit nuk mund të fshijë një profil ose të marrë nën kontroll një komunitet."
       },
       "serverless": {
-        "label": "Nuk bie kurrë",
+        "label": "Asnjë kompani nuk mund ta mbyllë",
         "description": "Asnjë backend kompanie ose instancë e hostuar nuk mund ta rrëzojë gjithë rrjetin."
       },
       "economics": {
@@ -864,17 +865,19 @@
     "cards": {
       "node": {
         "description": "Faqja ngarkon një nyje <helia>Helia</helia> dhe flet protokollin e njëjtë si nyjet e desktopit dhe CLI, arrin te homolozët përmes të njëjtit lloj lidhjeje të enkriptuar që përdor çdo faqe web. Publikimi nga një shfletues u bë i besueshëm në <gossipsub>2026</gossipsub>, sapo mbërriti korrigjimi i fundit nga burimet para.",
-        "title": "Shiriti ekzekuton një nyje"
+        "title": "Shiriti ekzekuton një nyje",
+        "summary": "Faqja lidhet vetë me nyjet e njerëzve të tjerë, me të njëjtin protokoll si një nyje desktopi."
       },
       "unstoppable": {
         "description": "Faqja është vetëm një klient: ndonjë kopje e saj, në çdo domen ose si aplikacion desktop, arrin në të njëjtën rrjet. <strong>Identiteti juaj dhe komuniteti juaj janë çelësat që ju zotëroni</strong>, jo rreshta në një bazë të dhënash të kompanisë, prandaj nuk ka llogari për të humbur dhe asnjë host për të zënë.",
-        "title": "Asgjë për të mbyllur"
+        "title": "Asgjë për të mbyllur",
+        "summary": "Faqja është vetëm një hyrje. Çdo kopje e saj, në çdo adresë, të çon në të njëjtin rrjet."
       }
     },
     "docsCta": "Si funksionon P2P në shfletuesin",
     "sectionLabel": "Shfletues P2P",
-    "supporting": "Hap një aplikacion web të Bitsocial në një skedë të zakonshme dhe ai i bashkohet vetë rrjetit: merr postimet nga nyjet e tjera dhe publikon të tuat. Kjo është pjesa e vështirë — dhe arsyeja pse çdo rrjet tjetër social i decentralizuar ende mban një server në mes.",
-    "title": "Shfletuesi është kthesa vendimtare."
+    "supporting": "Një aplikacion Bitsocial në një skedë të zakonshme shfletuesi i bashkohet vetë rrjetit. I merr postimet drejtpërdrejt nga njerëz të tjerë dhe publikon të tuat, pa asnjë server në mes.",
+    "title": "Shfletuesit nuk ishin gati deri në 2026."
   },
   "faq": {
     "sectionLabel": "Pyetje të shpeshta",
@@ -949,33 +952,32 @@
   },
   "liveApps": {
     "sectionLabel": "Aplikacione aktive",
-    "title": "Tashmë në punë.",
-    "supporting": "Hap 5chan ose Seedit në një skedë të shfletuesit dhe fillo të lexosh. Nuk ka asgjë për të instaluar, dhe të dy funksionojnë edhe në Android e në desktop.",
+    "title": "Këto mund t'i hapësh që tani.",
+    "supporting": "Punojnë në një skedë të shfletuesit, pa instaluar asgjë. Disa janë ende eksperimentale, dhe ato janë të shënuara.",
     "items": {
-      "5chan": {
-        "description": "Tabela imazhesh anonime: borde, tema dhe imazhe, pa asnjë server kompanie pas tyre."
-      },
-      "seedit": {
-        "description": "Komunitete në stilin e Reddit: postime, vota dhe komente të ndërthurura, me rregulla të vendosura nga pronari i çdo komuniteti."
-      }
+      "5chan": {},
+      "seedit": {}
     }
   },
   "economics": {
     "sectionLabel": "Ekonomia",
-    "title": "Rrjet falas. Shërbime me pagesë.",
-    "supporting": "Asnjë kompani nuk merr tarifë për përdorimin e Bitsocial. Bizneset mund të fitojnë duke shitur shërbime mbi të, dhe ti je gjithmonë i lirë të kalosh te një tjetër.",
+    "title": "Askush nuk të merr para për të përdorur rrjetin.",
+    "supporting": "Bizneset mund të shesin shërbime mbi të. Ti mund të kalosh gjithmonë te një tjetër ose të mbash tëndin.",
     "cards": {
       "network": {
         "title": "Rrjeti është falas.",
-        "description": "Bitsocial është softuer me burim të hapur. Protokolli nuk kërkon asnjë pagesë për të postuar, për të lexuar ose për të drejtuar një komunitet, dhe nuk të duhet token për asnjë prej tyre."
+        "description": "Bitsocial është softuer me burim të hapur. Protokolli nuk kërkon asnjë pagesë për të postuar, për të lexuar ose për të drejtuar një komunitet, dhe nuk të duhet token për asnjë prej tyre.",
+        "summary": "Nuk ka asnjë tarifë për të postuar, për të lexuar ose për të drejtuar një komunitet."
       },
       "services": {
         "title": "Shërbimet konkurrojnë.",
-        "description": "Strehimi, feed-et dhe moderimi mund të jenë të gjitha shërbime me pagesë. <forge>Bitsocial Forge</forge> është një kompani që po ndërton disa prej tyre. Ajo nuk e zotëron rrjetin, dhe <strong>çdokush mund të konkurrojë me të</strong>."
+        "description": "Strehimi, feed-et dhe moderimi mund të jenë të gjitha shërbime me pagesë. <forge>Bitsocial Forge</forge> është një kompani që po ndërton disa prej tyre. Ajo nuk e zotëron rrjetin, dhe <strong>çdokush mund të konkurrojë me të</strong>.",
+        "summary": "Strehimi, feed-et dhe moderimi mund të jenë shërbime me pagesë, dhe mund t'i ofrojë kushdo."
       },
       "token": {
         "title": "Tokeni është opsional.",
-        "description": "<bso>BSO</bso> u shpërnda falas në vitin 2022, pa parashitje dhe pa pjesë të rezervuar për ekipin. <strong>Nuk të duhet kurrë për të përdorur Bitsocial.</strong> Do të shërbente për të paguar transaksionet në <chain>Bitsocial Chain</chain>, që është ende vetëm një propozim."
+        "description": "<bso>BSO</bso> u shpërnda falas në vitin 2022, pa parashitje dhe pa pjesë të rezervuar për ekipin. <strong>Nuk të duhet kurrë për të përdorur Bitsocial.</strong> Do të shërbente për të paguar transaksionet në <chain>Bitsocial Chain</chain>, që është ende vetëm një propozim.",
+        "summary": "Nuk të duhet kurrë BSO për të përdorur Bitsocial. U shpërnda falas në vitin 2022, pa parashitje."
       }
     }
   }
