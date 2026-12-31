@@ -17,6 +17,8 @@ const COLUMN = 200;
 const WIDTH = COLUMN * 5;
 const MEAN = COLUMN * 3;
 const CHASM_X = COLUMN * 2;
+// Half the width of the break in the curve, taken equally from the bands on either side.
+const CHASM_HALF_GAP = 20;
 const BASELINE = 250;
 const PEAK = 40;
 
@@ -32,7 +34,10 @@ function curvePoints(start: number, end: number): string {
   return points;
 }
 
-const CURVE_PATH = `M${curvePoints(0, WIDTH)}`;
+const CURVE_PATHS = [
+  `M${curvePoints(0, CHASM_X - CHASM_HALF_GAP)}`,
+  `M${curvePoints(CHASM_X + CHASM_HALF_GAP, WIDTH)}`,
+];
 
 const COHORTS: Array<{
   color: string;
@@ -141,7 +146,14 @@ function AdoptionCurve({ prefersReducedMotion }: { prefersReducedMotion: boolean
         aria-label={t("adoptionThesis.diagramLabel")}
       >
         <defs>
-          <linearGradient id="adoption-curve-stroke" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient
+            id="adoption-curve-stroke"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2={WIDTH}
+            y2="0"
+          >
             <stop offset="0" stopColor="#1a4fd0" />
             <stop offset="0.55" stopColor="#2563eb" />
             <stop offset="1" stopColor="#7cb2ff" />
@@ -149,11 +161,13 @@ function AdoptionCurve({ prefersReducedMotion }: { prefersReducedMotion: boolean
         </defs>
 
         {COHORTS.map(({ id, color }, index) => {
-          const start = index * COLUMN;
+          const left = index * COLUMN;
+          const start = left === CHASM_X ? left + CHASM_HALF_GAP : left;
+          const end = left + COLUMN === CHASM_X ? CHASM_X - CHASM_HALF_GAP : left + COLUMN;
           return (
             <path
               key={id}
-              d={`M${start},${BASELINE} L${curvePoints(start, start + COLUMN)} L${start + COLUMN},${BASELINE} Z`}
+              d={`M${start},${BASELINE} L${curvePoints(start, end)} L${end},${BASELINE} Z`}
               fill={color}
               fillOpacity={0.38}
             />
@@ -162,32 +176,42 @@ function AdoptionCurve({ prefersReducedMotion }: { prefersReducedMotion: boolean
 
         {COHORTS.slice(1).map(({ id }, index) => {
           const x = (index + 1) * COLUMN;
-          const isChasm = x === CHASM_X;
+          if (x === CHASM_X) return null;
           return (
             <line
               key={id}
               x1={x}
               x2={x}
-              y1={isChasm ? 0 : curveY(x)}
+              y1={curveY(x)}
               y2={BASELINE}
               stroke="currentColor"
-              className={isChasm ? "text-blue-glow" : "text-muted-foreground/30"}
-              strokeWidth={isChasm ? 2 : 1.5}
-              strokeDasharray={isChasm ? "3 6" : "4 6"}
+              className="text-muted-foreground/30"
+              strokeWidth={1.5}
+              strokeDasharray="4 6"
             />
           );
         })}
 
-        <m.path
-          key={pathKey}
-          d={CURVE_PATH}
-          fill="none"
-          stroke="url(#adoption-curve-stroke)"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={3.5}
-          {...motionProps}
+        <path
+          d={`M${CHASM_X},0 V${BASELINE}`}
+          stroke="currentColor"
+          className="text-blue-glow"
+          strokeWidth={2}
+          strokeDasharray="3 6"
         />
+
+        {CURVE_PATHS.map((d) => (
+          <m.path
+            key={`${pathKey}-${d}`}
+            d={d}
+            fill="none"
+            stroke="url(#adoption-curve-stroke)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={3.5}
+            {...motionProps}
+          />
+        ))}
       </svg>
 
       <ul className="grid gap-4 border-t border-[var(--glass-border-subtle)] pt-5 md:grid-cols-5 md:gap-0 md:pt-4">
