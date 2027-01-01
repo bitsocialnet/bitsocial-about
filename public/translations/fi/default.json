@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Ydintoiminnot",
     "title": "Kaikki sovellukset jakavat saman verkon.",
-    "supporting": "Jokainen sovellus näyttää omanlaiseltaan ja toimii omalla tavallaan. Pohjalla niillä voi olla samat yhteisöt, eikä mikään yritys omista verkkoa.",
+    "supporting": "Eri sovellukset, samat yhteisöt. Valitse mieleisesi käyttöliittymä ja ota identiteettisi mukaan.",
     "items": {
       "open-source": {
         "description": "Bitsocial on <strong>ilmainen ja avoimen lähdekoodin</strong> ohjelmisto: protokolla ja asiakasohjelmat ovat julkisia, kenen tahansa haarautettavissa ja avoimia ulkopuolisten kehitystyölle. <strong>Kuka tahansa voi tarkistaa koodin</strong>, tehdä parannuksia tai rakentaa yhteensopivan sovelluksen ilman minkään yrityksen lupaa.",
@@ -127,6 +127,11 @@
         "cta": "Lue omistajuushuomiot",
         "summary": "Profiilisi ja yhteisösi yksityiset avaimet ovat sinulla, joten mikään yritys ei voi ottaa niitä takaisin."
       }
+    },
+    "conversation": {
+      "caption": "Sama keskustelu. Eri sovellukset.",
+      "post": "Lettuja vai vohveleita?",
+      "reply": "Mulle lettuja."
     }
   },
   "sanctuary": {

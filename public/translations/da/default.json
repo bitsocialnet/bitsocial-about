@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Kernefunktioner",
     "title": "Alle apps deler det samme netværk.",
-    "supporting": "Hver app ser ud og fungerer på sin egen måde. Nedenunder kan de dele de samme fællesskaber, og ingen virksomhed ejer netværket.",
+    "supporting": "Forskellige apps, de samme fællesskaber. Vælg den brugerflade, du bedst kan lide, og tag din identitet med dig.",
     "items": {
       "open-source": {
         "description": "Bitsocial er <strong>gratis og open source</strong>-software: protokollen og klienterne er offentlige, kan forkes af alle og er åbne for eksterne bidrag. <strong>Alle kan inspicere koden</strong>, sende forbedringer eller bygge en kompatibel app uden at bede om tilladelse fra en virksomhed.",
@@ -127,6 +127,11 @@
         "cta": "Læs ejerskabsnoter",
         "summary": "Du har de private nøgler til din profil og dit fællesskab, så ingen virksomhed kan tage dem fra dig."
       }
+    },
+    "conversation": {
+      "caption": "Samme samtale. Forskellige apps.",
+      "post": "Pandekager eller vafler?",
+      "reply": "Jeg er til pandekager."
     }
   },
   "sanctuary": {

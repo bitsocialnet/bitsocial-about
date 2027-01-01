@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Kärnfunktioner",
     "title": "Alla appar delar samma nätverk.",
-    "supporting": "Varje app ser ut och fungerar på sitt eget sätt. Under ytan kan de dela samma gemenskaper, och inget företag äger nätverket.",
+    "supporting": "Olika appar, samma gemenskaper. Välj det gränssnitt du gillar bäst och ta med dig din identitet.",
     "items": {
       "open-source": {
         "description": "Bitsocial är <strong>fri programvara med öppen källkod</strong>: protokollet och klienterna är offentliga, kan forkas av vem som helst och är öppna för externa bidrag. <strong>Vem som helst kan inspektera koden</strong>, skicka förbättringar eller bygga en kompatibel app utan att fråga om tillstånd från ett företag.",
@@ -127,6 +127,11 @@
         "cta": "Läs anteckningar om ägande",
         "summary": "Du har själv de privata nycklarna till din profil och din gemenskap, så inget företag kan ta tillbaka dem."
       }
+    },
+    "conversation": {
+      "caption": "Samma samtal. Olika appar.",
+      "post": "Pannkakor eller våfflor?",
+      "reply": "Jag väljer pannkakor."
     }
   },
   "sanctuary": {

@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Kernfuncties",
     "title": "Alle apps delen hetzelfde netwerk.",
-    "supporting": "Elke app ziet er anders uit en werkt op zijn eigen manier. Daaronder kunnen ze dezelfde communities delen, en het netwerk is van geen enkel bedrijf.",
+    "supporting": "Verschillende apps, dezelfde communities. Kies de interface die je het prettigst vindt en neem je identiteit mee.",
     "items": {
       "open-source": {
         "description": "Bitsocial is <strong>gratis en open source</strong> software: het protocol en de clients zijn openbaar, vrij te forken en open voor bijdragen van buitenaf. <strong>Iedereen kan de code inspecteren</strong>, verbeteringen aandragen of een compatibele app bouwen zonder toestemming te vragen aan een bedrijf.",
@@ -127,6 +127,11 @@
         "cta": "Eigendomsnotities lezen",
         "summary": "Jij hebt de privésleutels van je profiel en je community, dus geen enkel bedrijf kan ze terugpakken."
       }
+    },
+    "conversation": {
+      "caption": "Hetzelfde gesprek. Verschillende apps.",
+      "post": "Pannenkoeken of wafels?",
+      "reply": "Voor mij pannenkoeken."
     }
   },
   "sanctuary": {

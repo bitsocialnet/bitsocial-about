@@ -967,6 +967,7 @@ function buildLandingData(translations) {
         .filter((row) => row.label),
       supporting: translationToSingleLine(sanctuary.supporting),
     },
+    featureIntro: translationToSingleLine(translations.features?.supporting),
     features: Object.entries(features)
       .map(([id, feature]) => ({
         title: titleFromId(id),
@@ -1121,6 +1122,8 @@ ${problemRows}
 Founder note: ${landing.problem.quote} ${landing.problem.quoteAttribution}
 
 ### Core features
+
+${landing.featureIntro}
 
 ${featureRows}
 

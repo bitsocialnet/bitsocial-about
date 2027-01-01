@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Karakteristikat Kryesore",
     "title": "Të gjitha aplikacionet ndajnë të njëjtin rrjet.",
-    "supporting": "Çdo aplikacion duket dhe punon në mënyrën e vet. Poshtë tyre mund të jenë të njëjtat komunitete, dhe rrjetin nuk e zotëron asnjë kompani.",
+    "supporting": "Aplikacione të ndryshme, të njëjtat komunitete. Zgjidh ndërfaqen që të pëlqen dhe merr me vete identitetin tënd.",
     "items": {
       "open-source": {
         "description": "Bitsocial është softuer <strong>falas dhe me burim të hapur</strong>: protokolli dhe klientët janë publikë, mund të kopjohen e të zhvillohen më vete (fork) dhe janë të hapur ndaj kontributeve e jashtme. <strong>Çdokush mund të inspektojë kodin</strong>, të dërgojë përmirësime ose të ndërtojë një aplikacion të pajtueshëm pa kërkuar leje nga një kompani.",
@@ -127,6 +127,11 @@
         "cta": "Lexo shënimet e pronësisë",
         "summary": "Çelësat privatë të profilit dhe të komunitetit tënd i mban ti, ndaj asnjë kompani nuk mund të t'i marrë mbrapsht."
       }
+    },
+    "conversation": {
+      "caption": "E njëjta bisedë. Aplikacione të ndryshme.",
+      "post": "Palaçinka apo vafla?",
+      "reply": "Unë preferoj palaçinkat."
     }
   },
   "sanctuary": {

@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Klíčové funkce",
     "title": "Všechny aplikace sdílejí stejnou síť.",
-    "supporting": "Každá aplikace vypadá a funguje po svém. Pod povrchem mohou sdílet stejné komunity a síť nevlastní žádná firma.",
+    "supporting": "Různé aplikace, stejné komunity. Vyberte si rozhraní, které vám vyhovuje, a svou identitu si vezměte s sebou.",
     "items": {
       "open-source": {
         "description": "Bitsocial je <strong>svobodný a open source</strong> software: protokol a klienti jsou veřejné, kdokoli je může forknout a jsou otevřené příspěvkům zvenčí. <strong>Kdokoli může zkontrolovat kód</strong>, přispět vylepšením nebo vytvořit kompatibilní aplikaci, aniž by musel žádat nějakou společnost o povolení.",
@@ -127,6 +127,11 @@
         "cta": "Přečíst poznámky k vlastnictví",
         "summary": "Soukromé klíče ke svému profilu i komunitě máte vy, takže vám je žádná firma nemůže vzít."
       }
+    },
+    "conversation": {
+      "caption": "Stejná konverzace. Různé aplikace.",
+      "post": "Lívance, nebo vafle?",
+      "reply": "Za mě lívance."
     }
   },
   "sanctuary": {

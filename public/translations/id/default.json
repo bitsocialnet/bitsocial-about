@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Fitur Inti",
     "title": "Semua aplikasi berbagi jaringan yang sama.",
-    "supporting": "Setiap aplikasi punya tampilan dan cara kerjanya sendiri. Di baliknya, semuanya bisa berbagi komunitas yang sama, dan tidak ada perusahaan yang memiliki jaringannya.",
+    "supporting": "Aplikasi berbeda, komunitas tetap sama. Pilih antarmuka yang Anda suka dan tetap gunakan identitas Anda di aplikasi mana pun.",
     "items": {
       "open-source": {
         "description": "Bitsocial adalah perangkat lunak <strong>gratis dan sumber terbuka</strong>: protokol dan kliennya bersifat publik, dapat di-fork, dan terbuka terhadap kontribusi dari luar. <strong>Siapa pun dapat memeriksa kode</strong>, mengirimkan penyempurnaan, atau membuat aplikasi yang kompatibel tanpa meminta izin dari perusahaan.",
@@ -127,6 +127,11 @@
         "cta": "Baca catatan kepemilikan",
         "summary": "Anda memegang kunci pribadi untuk profil dan komunitas Anda, jadi tidak ada perusahaan yang bisa mengambilnya kembali."
       }
+    },
+    "conversation": {
+      "caption": "Percakapan yang sama di aplikasi yang berbeda.",
+      "post": "Pancake atau wafel?",
+      "reply": "Aku pilih pancake."
     }
   },
   "sanctuary": {

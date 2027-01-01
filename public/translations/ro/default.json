@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Funcționalități de bază",
     "title": "Toate aplicațiile folosesc aceeași rețea.",
-    "supporting": "Fiecare aplicație arată și funcționează în felul ei. Dedesubt, pot avea aceleași comunități, iar rețeaua nu e a niciunei companii.",
+    "supporting": "Aplicații diferite, aceleași comunități. Alege interfața care îți place și ia-ți identitatea cu tine.",
     "items": {
       "open-source": {
         "description": "Bitsocial este un software <strong>gratuit și cu sursă deschisă</strong>: protocolul și clienții sunt publici, pot fi copiați și dezvoltați separat (fork) și sunt deschiși contribuțiilor externe. <strong>Oricine poate inspecta codul</strong>, poate trimite îmbunătățiri sau poate crea o aplicație compatibilă fără a cere permisiunea unei companii.",
@@ -127,6 +127,11 @@
         "cta": "Citește notele despre proprietate",
         "summary": "Cheile private ale profilului și ale comunității tale sunt la tine, așa că nicio companie nu ți le poate lua înapoi."
       }
+    },
+    "conversation": {
+      "caption": "Aceeași conversație. Aplicații diferite.",
+      "post": "Clătite sau gofre?",
+      "reply": "Eu prefer clătitele."
     }
   },
   "sanctuary": {

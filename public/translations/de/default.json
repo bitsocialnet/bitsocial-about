@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Kernfunktionen",
     "title": "Alle Apps teilen sich dasselbe Netzwerk.",
-    "supporting": "Jede App sieht anders aus und funktioniert auf ihre Art. Darunter können sie dieselben Communities teilen, und das Netzwerk gehört keinem Unternehmen.",
+    "supporting": "Verschiedene Apps, dieselben Communities. Wähle die Oberfläche, die dir gefällt, und nimm deine Identität mit.",
     "items": {
       "open-source": {
         "description": "Bitsocial ist <strong>freie und Open-Source</strong>-Software: Das Protokoll und die Clients sind öffentlich, forkbar und offen für Beiträge von außen. <strong>Jeder kann den Code einsehen</strong>, Verbesserungen liefern oder eine kompatible App erstellen, ohne die Erlaubnis eines Unternehmens einzuholen.",
@@ -127,6 +127,11 @@
         "cta": "Eigentumshinweise lesen",
         "summary": "Du hast die privaten Schlüssel zu deinem Profil und deiner Community, also kann sie dir kein Unternehmen wegnehmen."
       }
+    },
+    "conversation": {
+      "caption": "Dasselbe Gespräch. Verschiedene Apps.",
+      "post": "Pfannkuchen oder Waffeln?",
+      "reply": "Für mich Pfannkuchen."
     }
   },
   "sanctuary": {

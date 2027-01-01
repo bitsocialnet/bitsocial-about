@@ -5,6 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import AppNetwork from "@/components/app-network";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import ConceptFigure from "@/components/concept-figure";
+import SharedConversation from "@/components/concept-figures/shared-conversation";
 import ReadMore from "@/components/read-more";
 import SwipeRow from "@/components/swipe-row";
 import { DOCS_LINKS, STATS_LINKS, isDocsPath, isStatsPath } from "@/lib/docs-links";
@@ -443,6 +444,7 @@ export default function Features() {
         </m.p>
 
         <AppNetwork />
+        <SharedConversation />
 
         <div ref={featureListRef} className="relative mt-8 md:mt-16">
           <SwipeRow

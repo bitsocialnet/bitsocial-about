@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Tính năng cốt lõi",
     "title": "Mọi ứng dụng dùng chung một mạng.",
-    "supporting": "Mỗi ứng dụng có giao diện và cách hoạt động riêng. Bên dưới, chúng có thể dùng chung các cộng đồng, và không công ty nào sở hữu mạng này.",
+    "supporting": "Khác ứng dụng, chung cộng đồng. Chọn giao diện bạn thích và giữ nguyên danh tính khi đổi ứng dụng.",
     "items": {
       "open-source": {
         "description": "Bitsocial là phần mềm <strong>miễn phí và mã nguồn mở</strong>: giao thức và ứng dụng khách là công khai, có thể phân nhánh và mở cho sự đóng góp từ bên ngoài. <strong>Bất kỳ ai cũng có thể kiểm tra mã</strong>, đưa ra các cải tiến hoặc xây dựng ứng dụng tương thích mà không cần xin phép công ty.",
@@ -127,6 +127,11 @@
         "cta": "Đọc ghi chú về quyền sở hữu",
         "summary": "Bạn giữ khóa riêng của hồ sơ và cộng đồng của mình, nên không công ty nào lấy lại được."
       }
+    },
+    "conversation": {
+      "caption": "Cùng một cuộc trò chuyện trên hai ứng dụng khác nhau.",
+      "post": "Bánh pancake hay bánh waffle?",
+      "reply": "Mình thích pancake."
     }
   },
   "sanctuary": {

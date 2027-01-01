@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Temel Özellikler",
     "title": "Bütün uygulamalar aynı ağı paylaşıyor.",
-    "supporting": "Her uygulamanın görünüşü ve işleyişi kendine göre. Altta ise aynı toplulukları paylaşabiliyorlar ve ağ hiçbir şirkete ait değil.",
+    "supporting": "Farklı uygulamalar, aynı topluluklar. Beğendiğiniz arayüzü seçin, kimliğinizi de yanınızda götürün.",
     "items": {
       "open-source": {
         "description": "Bitsocial <strong>ücretsiz ve açık kaynaklı</strong> bir yazılımdır: protokol ve istemciler halka açıktır, çatallanabilir ve dış katkılara açıktır. <strong>Herkes, bir şirketten izin istemeden kodu inceleyebilir</strong>, iyileştirmeler gönderebilir veya uyumlu bir uygulama geliştirebilir.",
@@ -127,6 +127,11 @@
         "cta": "Sahiplik notlarını oku",
         "summary": "Profilinizin ve topluluğunuzun özel anahtarları sizdedir, bu yüzden hiçbir şirket onları geri alamaz."
       }
+    },
+    "conversation": {
+      "caption": "Aynı sohbet. Farklı uygulamalar.",
+      "post": "Pankek mi, waffle mı?",
+      "reply": "Ben pankek diyorum."
     }
   },
   "sanctuary": {

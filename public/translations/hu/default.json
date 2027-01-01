@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Alapfunkciók",
     "title": "Minden alkalmazás ugyanazt a hálózatot használja.",
-    "supporting": "Minden alkalmazás másképp néz ki és másképp működik. Alattuk viszont lehetnek ugyanazok a közösségek, és a hálózat egyetlen cégé sem.",
+    "supporting": "Különböző alkalmazások, ugyanazok a közösségek. Válaszd a neked tetsző felületet, és vidd magaddal az identitásodat.",
     "items": {
       "open-source": {
         "description": "A Bitsocial egy <strong>szabad és nyílt forráskódú</strong> szoftver: a protokoll és a kliensek nyilvánosak, bárki által forkolhatók, és nyitottak a külső hozzájárulásokra. <strong>Bárki ellenőrizheti a kódot</strong>, fejlesztéseket küldhet be, vagy kompatibilis alkalmazást készíthet anélkül, hogy engedélyt kérne egy vállalattól.",
@@ -127,6 +127,11 @@
         "cta": "Tulajdonlási jegyzetek elolvasása",
         "summary": "A profilod és a közösséged privát kulcsai nálad vannak, így egyetlen cég sem veheti vissza őket."
       }
+    },
+    "conversation": {
+      "caption": "Ugyanaz a beszélgetés. Más alkalmazások.",
+      "post": "Palacsinta vagy gofri?",
+      "reply": "Nálam a palacsinta a nyerő."
     }
   },
   "sanctuary": {

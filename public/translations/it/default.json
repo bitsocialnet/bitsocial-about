@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Funzionalità principali",
     "title": "Tutte le app condividono la stessa rete.",
-    "supporting": "Ogni app ha il suo aspetto e funziona a modo suo. Sotto, possono condividere le stesse comunità, e nessuna azienda possiede la rete.",
+    "supporting": "App diverse, stesse comunità. Scegli l’interfaccia che preferisci e porta con te la tua identità.",
     "items": {
       "open-source": {
         "description": "Bitsocial è un software <strong>libero e open source</strong>: il protocollo e i client sono pubblici, aperti ai fork e ai contributi esterni. <strong>Chiunque può controllare il codice</strong>, proporre miglioramenti o creare un'app compatibile senza chiedere l'autorizzazione a un'azienda.",
@@ -127,6 +127,11 @@
         "cta": "Leggi le note sulla proprietà",
         "summary": "Le chiavi private del tuo profilo e della tua comunità le hai tu, quindi nessuna azienda può riprendersele."
       }
+    },
+    "conversation": {
+      "caption": "Stessa conversazione. App diverse.",
+      "post": "Pancake o waffle?",
+      "reply": "Io voto pancake."
     }
   },
   "sanctuary": {

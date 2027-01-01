@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Core Features",
     "title": "Every app shares the same network.",
-    "supporting": "Each app looks and works its own way. Underneath, they can share the same communities, and no company owns the network.",
+    "supporting": "Different apps, shared communities. Choose the interface you like and take your identity with you.",
     "items": {
       "open-source": {
         "description": "Bitsocial is <strong>free and open source</strong> software: the protocol and clients are public, forkable, and open to outside contributions. <strong>Anyone can inspect the code</strong>, ship improvements, or build a compatible app without asking permission from a company.",
@@ -127,6 +127,11 @@
         "cta": "Read ownership notes",
         "summary": "You hold the private keys to your profile and your community, so no company can take them back."
       }
+    },
+    "conversation": {
+      "caption": "Same conversation. Different apps.",
+      "post": "Pancakes or waffles?",
+      "reply": "Pancakes for me."
     }
   },
   "browserPeer": {

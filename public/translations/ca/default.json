@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Característiques principals",
     "title": "Totes les aplicacions comparteixen la mateixa xarxa.",
-    "supporting": "Cada aplicació té el seu aspecte i funciona a la seva manera. Per sota poden compartir les mateixes comunitats, i cap empresa no és propietària de la xarxa.",
+    "supporting": "Aplicacions diferents, les mateixes comunitats. Tria la interfície que més t’agradi i emporta’t la teva identitat.",
     "items": {
       "open-source": {
         "description": "Bitsocial és programari <strong>gratuït i de codi obert</strong>: el protocol i els clients són públics, es poden bifurcar i estan oberts a contribucions externes. <strong>Qualsevol persona pot inspeccionar el codi</strong>, enviar millores o crear una aplicació compatible sense demanar permís a una empresa.",
@@ -127,6 +127,11 @@
         "cta": "Llegeix les notes de propietat",
         "summary": "Tu tens les claus privades del teu perfil i de la teva comunitat, així que cap empresa no te'ls pot prendre."
       }
+    },
+    "conversation": {
+      "caption": "La mateixa conversa. Aplicacions diferents.",
+      "post": "Creps americanes o gofres?",
+      "reply": "Jo, creps americanes."
     }
   },
   "sanctuary": {

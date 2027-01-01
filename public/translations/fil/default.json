@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Mga Pangunahing Tampok",
     "title": "Iisang network ang gamit ng lahat ng app.",
-    "supporting": "May sariling itsura at paraan ng paggana ang bawat app. Sa ilalim, puwede silang magbahagi ng parehong mga komunidad, at walang kumpanyang may-ari ng network.",
+    "supporting": "Iba-iba ang app, pareho ang mga komunidad. Piliin ang interface na gusto mo at gamitin ang iisang pagkakakilanlan sa lahat ng app.",
     "items": {
       "open-source": {
         "description": "Ang Bitsocial ay <strong>libre at open source</strong> na software: ang protocol at mga client ay pampubliko, puwedeng i-fork ninuman, at bukas sa mga kontribusyon sa labas. <strong>Maaaring suriin ng sinuman ang code</strong>, magdagdag ng mga pagpapahusay, o bumuo ng isang katugmang app nang hindi humihingi ng pahintulot mula sa isang kumpanya.",
@@ -127,6 +127,11 @@
         "cta": "Basahin ang mga tala sa pagmamay-ari",
         "summary": "Hawak mo ang mga pribadong key ng profile mo at ng komunidad mo, kaya walang kumpanyang makakabawi sa mga ito."
       }
+    },
+    "conversation": {
+      "caption": "Iisang usapan. Magkaibang app.",
+      "post": "Pancake o waffle?",
+      "reply": "Pancake ako."
     }
   },
   "sanctuary": {

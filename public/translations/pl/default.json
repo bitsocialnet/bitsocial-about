@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Kluczowe funkcje",
     "title": "Wszystkie aplikacje korzystają z tej samej sieci.",
-    "supporting": "Każda aplikacja wygląda i działa po swojemu. Pod spodem mogą mieć te same społeczności, a sieć nie należy do żadnej firmy.",
+    "supporting": "Różne aplikacje, te same społeczności. Wybierz interfejs, który lubisz, i zabierz ze sobą swoją tożsamość.",
     "items": {
       "open-source": {
         "description": "Bitsocial jest oprogramowaniem <strong>wolnym i otwartym</strong>: protokół i klienty są publiczne, każdy może je sforkować i są otwarte na wkład z zewnątrz. <strong>Każdy może sprawdzić kod</strong>, wnosić ulepszenia lub tworzyć zgodną aplikację bez pytania firmy o pozwolenie.",
@@ -127,6 +127,11 @@
         "cta": "Przeczytaj uwagi o własności",
         "summary": "To ty masz klucze prywatne do swojego profilu i swojej społeczności, więc żadna firma ci ich nie odbierze."
       }
+    },
+    "conversation": {
+      "caption": "Ta sama rozmowa. Różne aplikacje.",
+      "post": "Naleśniki czy gofry?",
+      "reply": "Dla mnie naleśniki."
     }
   },
   "sanctuary": {

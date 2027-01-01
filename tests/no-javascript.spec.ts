@@ -7,12 +7,34 @@ test.describe("without JavaScript", () => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto("/?lang=en#core-features");
     const section = page.locator('[aria-labelledby="core-features-title"]');
-    for (const name of ["5chan", "Seedit", "bitbones", "WeTube", "Infinipedia", "GitCommons"]) {
-      const link = section.getByRole("link", { name, exact: true });
-      await expect(link).toHaveAttribute("href", `/projects/${name.toLowerCase()}`);
+    const links = section.locator('.concept-figure a[href^="/projects/"]');
+    const apps = [
+      ["5chan", "5chan"],
+      ["Seedit", "seedit"],
+      ["WeTube", "wetube"],
+      ["Infinipedia", "infinipedia"],
+      ["People's Archive", "peoples-archive"],
+      ["Bitsocial Forum", "bitsocial-forum"],
+    ];
+    await expect(links).toHaveText(apps.map(([name]) => name));
+    for (const [index, [name, slug]] of apps.entries()) {
+      const link = links.nth(index);
+      await expect(link).toHaveAccessibleName(name);
+      await expect(link).toHaveAttribute("href", `/projects/${slug}`);
       await expect(link).toBeVisible();
       expect(await link.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     }
+
+    const thread = section
+      .locator("figure")
+      .filter({ hasText: "Same conversation. Different apps." });
+    for (const app of ["Seedit", "Bitsocial Forum"]) {
+      await expect(thread.getByText(app, { exact: true })).toBeVisible();
+    }
+    for (const text of ["askseedit.bso", "Pancakes or waffles?", "Pancakes for me."]) {
+      await expect(thread.getByText(text, { exact: true })).toHaveCount(2);
+    }
+    expect(await thread.evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(320);
   });
 
   test("lands an old comparison link on the docs page that replaced it", async ({ page }) => {
