@@ -19,7 +19,6 @@ async function createLocaleT(language: string) {
   const instance = createInstance();
   await instance.init({
     lng: language,
-    showSupportNotice: false,
     resources: { [language]: { translation: resources } },
     interpolation: { escapeValue: false },
   });

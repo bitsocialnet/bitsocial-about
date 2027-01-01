@@ -103,7 +103,6 @@ async function createServerI18n(payload: BootstrapPayload) {
     fallbackLng: DEFAULT_LANGUAGE_CODE,
     lng: payload.locale,
     debug: false,
-    showSupportNotice: false,
     resources: {
       ...fallbackResources,
       [payload.locale]: {
