@@ -13,6 +13,7 @@ interface AppStatusBadgeProps {
 const statusClassNames: Record<AppStatus, string> = {
   ready: "border-emerald-500/30 text-emerald-700 dark:border-emerald-400/35 dark:text-emerald-200",
   experimental: "border-amber-500/25 text-amber-700 dark:border-amber-400/35 dark:text-amber-200",
+  development: "border-blue-500/25 text-blue-700 dark:border-blue-400/35 dark:text-blue-200",
   idea: "border-violet-500/25 text-violet-700 dark:border-violet-400/35 dark:text-violet-200",
 };
 
@@ -30,7 +31,7 @@ export default function AppStatusBadge({
 
   const label = getAppStatusLabel(status, t);
   const className = cn(
-    "whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium leading-4",
+    "max-w-full rounded-full border px-2.5 py-0.5 text-xs font-medium leading-4 [overflow-wrap:anywhere]",
     statusClassNames[status],
   );
 

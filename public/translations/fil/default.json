@@ -288,7 +288,7 @@
         },
         "concepts": {
           "label": "Mga konsepto",
-          "description": "Mga app ng Bitsocial na ideya pa lang, nasa pananaliksik at disenyo, at hindi pa handang gamitin."
+          "description": "Mga proyektong sinasaliksik o binubuo pa, kasama ang mga unang prototype."
         }
       },
       "platforms": {
@@ -487,8 +487,8 @@
           "tagline": "Tinatanggihan ang mga publikasyong nagtatago ng mga larawan o iba pang file sa kanilang teksto bilang base64 data."
         },
         "bitsocial-algorithms": {
-          "description": "Ang Bitsocial Algorithms ay pananaliksik sa mga algorithm ng feed at rekomendasyon bilang mga napapalitang serbisyo sa iba't ibang client ng Bitsocial. Puwedeng may kasamang mahusay na default ang isang client, at puwedeng lumipat ang user sa ibang provider, magpatakbo ng sarili niya, o mag-rank ng mga post nang lokal nang hindi inililipat ang kanyang profile, habang nananatiling available ang chronological na feed kahit walang provider. Tumutuklas at nagra-rank ng mga post ang mga provider pero hindi kailanman nagmamay-ari ng mga identity, post, o social data, kaya walang iisang kumpanya ang nagpapasya kung ano ang nakikita ng lahat. Wala pang nabubuo; tinitipon ng repository ang pananaliksik at ang tinanggap na arkitektura.",
-          "tagline": "Mga provider ng feed at rekomendasyon na ideya pa lang, na puwedeng palitan ng mga user na parang isang setting."
+          "description": "Sinisiyasat ng Bitsocial Algorithms kung paano magpalit ng serbisyo sa pagraranggo nang hindi inililipat ang profile mo. Sa unang eksperimento, ikinonekta ang isang feed provider sa pansubok na bersyon ng Seedit.",
+          "tagline": "Piliin kung sino ang magtatakda ng pagkakasunod-sunod ng mga post sa feed mo."
         },
         "bitsocial-chain": {
           "description": "Ang Bitsocial Chain ang iminumungkahing economic layer para sa mga Bitsocial app sa Phase 3 ng Master Plan: isang Ethereum L2 na magho-host ng mga .bso name, tipping at bayad, mga token ng komunidad, at AgoraSwap. Layunin nitong hindi magdagdag ng anumang tiwala lampas sa Ethereum mismo, nang walang upgrade key, walang security council, at walang privileged na operator. Nananatiling peer-to-peer ang mga post at komunidad; walang anumang social na napupunta on-chain. Isang patunay ng konsepto ang humahango, mula sa karaniwang mga transaksyon sa Ethereum, ng isang .bso name registry na kayang kalkulahin muli ng sinuman. Hindi pa ito na-audit o na-deploy.",
@@ -499,8 +499,8 @@
           "tagline": "Hinahanap ang mga komunidad ng Bitsocial na wala pa sa anumang listahan at sinusuri kung alin sa mga ito ang aktibo."
         },
         "bitsocial-forum": {
-          "description": "Ang Bitsocial Forum ay isang nakaplanong forum para sa mga proyekto ng Bitsocial at ang ikatlong Bitsocial client kasunod ng Seedit at 5chan, na layong tipunin ang talakayang ngayon ay hati-hati sa Telegram, Twitter, at GitHub. Ang bawat seksyon, gaya ng isa para sa 5chan o para sa mga pangalang .bso, ay isang directory na pinag-aagawan ng mga komunidad: ang komunidad na nasa unang puwesto ang nagpapatakbo nito gamit ang sarili nitong mga moderator, at puwede itong akuin ng ibang komunidad kung mawala ang komunidad na iyon o hindi maayos ang pagpapatakbo nito. Walang server at walang pandaigdigang admin. Nababasa ng isang maagang build ang anumang komunidad ng Bitsocial, pero hindi pa nabubuo ang pag-post at mga profile.",
-          "tagline": "Forum client na ideya pa lang, kung saan bawat seksyon ay pag-aari ng alinmang komunidad na manalo rito."
+          "description": "Basahin ang mga thread na makikita rin sa Seedit at 5chan, na nakaayos dito ayon sa paksa. Sa lokal na preview, puwede kang mag-browse ng mga komunidad at gumawa ng profile na naka-host sa Forge. Ginagawa pa ang feature para makapag-post. Hindi pa bukas sa publiko ang site.",
+          "tagline": "Subaybayan ang mga talakayan tungkol sa mga proyekto ng Bitsocial sa isang tradisyonal na forum."
         },
         "bitsocial-graph": {
           "description": "Ang Bitsocial Graph ay pananaliksik sa isang bukas na crawler na bumubuo ng social graph ng Bitsocial mula sa pampublikong data ng protocol: mga author, komunidad, at kung paano sila nag-uugnayan. Naaabot lang ang content ng Bitsocial habang may patuloy na naglalathala o nagse-seed nito, kaya sinusubaybayan din ng graph kung ano ang aktibo pa at ipinapakita ang network kung ano ito ngayon sa halip na lahat ng sumali kailanman. Ilalathala ang mga resulta bilang open data at mga API para sa mga client at mga provider ng search at feed, at isa lang ang crawler na ito sa maraming provider. Ang mga komunidad na nagtatago ng pagkakakilanlan ng mga author ay nananatiling hindi maiuugnay. Wala pang nabubuo; tinitipon ng repository ang pananaliksik at ang tinanggap na arkitektura.",
@@ -519,8 +519,8 @@
           "tagline": "Mga beripikadong tip sa mga reply, ipinapadala mula wallet patungong wallet at sinusuri on-chain ng komunidad."
         },
         "bitsocial-chat": {
-          "description": "Ang Bitsocial Chat ay isang plano para sa chat na nakabatay sa mga identity at node na mayroon na ang Bitsocial, para iisang identity at iisang inbox lang ang gamit ng user sa bawat app. Magsisimula ito sa pampublikong live chat sa mga komunidad at sa tabi ng mga post o stream, na ipapadala sa pamamagitan ng pubsub at hindi iimbakin. Susunod ang mga pribadong mensahe: isa-sa-isa, end-to-end encrypted, at nakaimbak bilang ciphertext sa profile node ng tatanggap hanggang mabasa, na magbibigay rin ng modmail sa mga komunidad. Bukas pa ang tanong kung bubuuin ito nang native o gagamitin muli ang isang umiiral na network gaya ng XMTP. Wala pang nabubuo; tinitipon ng repository ang disenyo at ang pananaliksik.",
-          "tagline": "Live chat at mga pribadong mensahe na ideya pa lang, na gumagana sa bawat Bitsocial app."
+          "description": "Sa isang lokal na prototype, nakapagpalitan ng mga mensaheng may end-to-end encryption ang dalawang user na nasa magkaibang host. Ginagawa pa ang interface para sa Seedit.",
+          "tagline": "Mga pribadong mensahe sa iba’t ibang app ng Bitsocial, simula sa Seedit."
         },
         "bso-names": {
           "tagline": "On-chain na rehistro ng pangalang .bso sa Ethereum mainnet para sa mga komunidad at profile ng Bitsocial.",
@@ -548,7 +548,35 @@
         },
         "peoples-archive": {
           "tagline": "Isang arkibo ng mga libro, pananaliksik, musika, pelikula, larawan at software na iniingatan ng mga gumagamit nito.",
-          "description": "Ang People's Archive ay isang app para maghanap, magsuri at mag-ingat ng mga file na hindi dapat mawala, gaya ng mga libro, pananaliksik, musika, pelikula, larawan at software. Galing ang mga file sa mga source na may digital na lagda na puwedeng gawin at ibahagi ng kahit sino. Sa sarili mong device ginagawa ang paghahanap, at dina-download mo ang mga file sa BitTorrent mula sa mga taong may kopya pa. Sa mga komunidad ng Bitsocial, pinag-uusapan ang iba’t ibang edisyon at nagbabahagi ng mga source. Nagsisimula ang proyekto sa 1.39 milyong librong nasa pampublikong dominyo. Nasa unang yugto pa lang ito ng pagbuo kaya wala pang naka-host na web app o installer."
+          "description": "Maghanap sa 1.39 milyong librong nasa pampublikong dominyo, mag-download sa pamamagitan ng BitTorrent at talakayin ang iba’t ibang edisyon sa mga komunidad ng Bitsocial. Lokal na tumatakbo ang alpha sa Mac o sa browser. Wala pang naka-host na web app o installer na may digital na lagda."
+        },
+        "bitsocial-app": {
+          "tagline": "Isang desentralisadong alternatibo sa Twitter/X para sa maiikling post at pampublikong usapan.",
+          "description": "Sundan ang ibang tao at piliin kung paano isasaayos ang mga post sa feed mo. Mananatili ang mga follower mo kahit lumipat ka ng host. Ginagawa pa ang Bitsocial para sa web, iOS at Android. Gumagamit ng simulasyon ng feed ang lokal na demo."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Gumawa ng Bitsocial app gamit ang React.",
+          "description": "Gumamit ng mga React hook para mag-load ng mga feed, magbasa ng mga thread, mamahala ng mga account at mag-publish ng mga post. Subukan ang mga hook sa playground sa browser."
+        },
+        "bitsocial-stats": {
+          "tagline": "Tingnan kung aling mga komunidad ng Bitsocial ang online.",
+          "description": "Ihambing ang aktibidad sa 5chan at Seedit. Pumili ng board o komunidad para makita ang uptime, mga nakakonektang peer at mga trend sa pag-post."
+        },
+        "account-client": {
+          "tagline": "Gumamit ng iisang Bitsocial account sa iba’t ibang app.",
+          "description": "Gamit ang library na ito para sa browser, puwede kang mag-sign in sa iba’t ibang app gamit ang parehong email at password. Sa device mo mismo dine-decrypt ng browser ang key mo."
+        },
+        "bso-resolver": {
+          "tagline": "Hanapin ang public key na nakaugnay sa isang pangalang .bso.",
+          "description": "Binabasa ng library na ito ang Bitsocial record ng isang pangalan sa registry ng Ethereum para mahanap ng mga app ang tamang profile o komunidad."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Sumubok ng ibang paraan ng pagraranggo ng mga post sa Seedit.",
+          "description": "Nagbabalik ang sinusubukang serbisyong ito ng listahan ng mga reference sa post na nakaayos ayon sa ranggo. Ang Seedit mismo ang kumukuha at sumusuri sa mga post at nagpapatupad ng mga pag-block mo."
+        },
+        "lists": {
+          "tagline": "Tumulong sa pagpili ng mga komunidad para sa mga listahan ng 5chan at Seedit.",
+          "description": "Ang mga pinagsasaluhang listahang ito ang nagtatakda kung aling mga board ang kandidato sa 5chan at kung aling mga komunidad ang awtomatiko mong sinusubaybayan sa Seedit. Magbukas ng pull request para magmungkahi ng komunidad."
         }
       }
     },
@@ -568,7 +596,8 @@
     "idea": "Ideya",
     "filteringBy": "Naka-filter ayon sa:",
     "removeFilter": "Alisin ang filter: {{filter}}",
-    "screenshots": "Mga screenshot"
+    "screenshots": "Mga screenshot",
+    "inDevelopment": "Ginagawa pa"
   },
   "privacy": {
     "title": "Paunawa sa Privacy",

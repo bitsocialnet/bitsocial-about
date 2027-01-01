@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next";
 import {
   APPS,
+  FEATURED_APPS,
   getAppBySlug,
   getAppDescription,
   getAppPlatforms,
@@ -283,15 +284,13 @@ function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>): Str
 }
 
 function buildHomeItemListSchema(): StructuredDataValue {
-  const featuredApps = APPS.filter((app) => app.featured).slice(0, 4);
-
   return {
     "@type": "ItemList",
     "@id": `${SITE_ORIGIN}/#featured-apps`,
     name: "Featured Bitsocial apps",
     itemListOrder: "https://schema.org/ItemListOrderAscending",
-    numberOfItems: featuredApps.length,
-    itemListElement: featuredApps.map((app, index) => ({
+    numberOfItems: FEATURED_APPS.length,
+    itemListElement: FEATURED_APPS.map((app, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: app.name,
@@ -760,7 +759,6 @@ function renderStaticShell(content: string) {
 }
 
 function renderHomeStaticBody() {
-  const featuredApps = APPS.filter((app) => app.featured).slice(0, 4);
   const featuresMarkup = HOME_SEO_FEATURES.map(
     (
       feature,
@@ -770,19 +768,15 @@ function renderHomeStaticBody() {
               <a href="${escapeHtml(feature.href)}" class="mt-4 inline-flex text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow">${escapeHtml(feature.cta)}</a>
             </li>`,
   ).join("\n");
-  const featuredAppsMarkup = featuredApps
-    .map(
-      (
-        app,
-      ) => `            <li class="rounded-[1.5rem] border border-border/60 bg-background/80 p-5">
+  const featuredAppsMarkup = FEATURED_APPS.map(
+    (app) => `            <li class="rounded-[1.5rem] border border-border/60 bg-background/80 p-5">
               <h3 class="text-lg font-display font-semibold text-foreground">
                 <a href="/projects/${escapeHtml(app.slug)}" class="transition-colors hover:text-blue-glow">${escapeHtml(app.name)}</a>
               </h3>
               <p class="mt-2 text-sm font-medium text-foreground/90">${escapeHtml(app.tagline)}</p>
               <p class="mt-3 leading-7 text-muted-foreground">${escapeHtml(app.description)}</p>
             </li>`,
-    )
-    .join("\n");
+  ).join("\n");
 
   return renderStaticShell(`
     <main class="pt-14">

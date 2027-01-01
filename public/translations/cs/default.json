@@ -288,7 +288,7 @@
         },
         "concepts": {
           "label": "Koncepty",
-          "description": "Aplikace Bitsocial ve fázi nápadu, ve výzkumu a návrhu, zatím nepřipravené k použití."
+          "description": "Projekty ve fázi výzkumu nebo vývoje včetně prvních prototypů."
         }
       },
       "platforms": {
@@ -480,8 +480,8 @@
           "tagline": "Odmítá publikace, které ve svém textu skrývají obrázky nebo jiné soubory jako data base64."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms je výzkum algoritmů pro feedy a doporučování jako zaměnitelných služeb napříč klienty Bitsocial. Klient může být dodáván se silným výchozím nastavením a uživatel může přejít k jinému poskytovateli, provozovat vlastního nebo řadit příspěvky lokálně, aniž by musel přesouvat svůj profil, přičemž chronologický feed zůstává dostupný bez jakéhokoli poskytovatele. Poskytovatelé objevují a řadí příspěvky, ale nikdy nevlastní identity, příspěvky ani sociální data, takže žádná jednotlivá firma nerozhoduje o tom, co vidí všichni. Zatím není nic postaveno; repozitář shromažďuje výzkum a přijatou architekturu.",
-          "tagline": "Poskytovatelé feedů a doporučení ve fázi nápadu, které si uživatelé mohou přepnout jako nastavení."
+          "description": "Projekt Bitsocial Algorithms zkoumá, jak měnit služby pro řazení příspěvků bez přesouvání profilu. První experiment propojuje poskytovatele kanálu příspěvků s testovací verzí aplikace Seedit.",
+          "tagline": "Vyberte si, kdo bude řadit příspěvky ve vašem kanálu."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain je navrhovaná ekonomická vrstva pro aplikace Bitsocial ve fázi 3 hlavního plánu: Ethereum L2 pro jména .bso, spropitné a platby, komunitní tokeny a AgoraSwap. Nemá vyžadovat žádnou důvěru nad rámec samotné sítě Ethereum: žádné klíče pro upgrade, žádná bezpečnostní rada a žádný privilegovaný operátor. Příspěvky a komunity zůstávají peer-to-peer; nic sociálního nejde na blockchain. Ověření konceptu odvozuje z běžných transakcí sítě Ethereum registr jmen .bso, který si kdokoli může přepočítat. Není auditované ani nasazené.",
@@ -492,8 +492,8 @@
           "tagline": "Nachází komunity Bitsocial, které zatím nejsou na žádném seznamu, a ověřuje, které z nich jsou naživu."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum je plánované fórum pro projekty Bitsocial a třetí klient Bitsocial po klientech Seedit a 5chan, které má soustředit diskusi, jež je nyní roztříštěná mezi Telegram, Twitter a GitHub. Každá sekce, například pro 5chan nebo pro jména .bso, je adresářem, o který komunity soutěží: komunita na prvním místě ji spravuje se svými vlastními moderátory a jiná ji může převzít, pokud ta první zanikne nebo ji spravuje špatně. Neexistuje žádný server ani globální správce. Raná verze umí číst libovolnou komunitu Bitsocial, ale publikování a profily zatím postavené nejsou.",
-          "tagline": "Fórový klient ve fázi nápadu, kde každá sekce patří té komunitě, která ji vyhraje."
+          "description": "Čtěte stejná vlákna jako v aplikacích Seedit a 5chan, rozdělená podle témat. V lokální ukázkové verzi můžete procházet komunity a vytvořit si profil hostovaný službou Forge. Na zveřejňování příspěvků se ještě pracuje. Veřejný web zatím nebyl spuštěn.",
+          "tagline": "Sledujte diskuse o projektech Bitsocial na klasickém fóru."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph je výzkum otevřeného crawleru, který z veřejných dat protokolu sestavuje sociální graf Bitsocial: autory, komunity a to, jak spolu interagují. Obsah Bitsocial zůstává dostupný jen tak dlouho, dokud ho někdo dál publikuje nebo seeduje, takže graf sleduje i to, co je stále naživu, a ukazuje síť takovou, jaká je teď, nikoli každého, kdo se kdy připojil. Výsledky by byly zveřejněny jako otevřená data a API pro klienty a poskytovatele vyhledávání a feedů, přičemž tento crawler by byl jedním z mnoha poskytovatelů. Komunity, které skrývají identitu autorů, zůstávají nepropojitelné. Zatím není nic postaveno; repozitář shromažďuje výzkum a přijatou architekturu.",
@@ -512,8 +512,8 @@
           "tagline": "Ověřené spropitné u odpovědí, posílané z peněženky do peněženky a kontrolované komunitou on-chain."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat je plán chatu postaveného na identitách a uzlech, které Bitsocial už má, takže si uživatel v každé aplikaci ponechá jednu identitu a jednu schránku. Začínal by veřejným živým chatem v komunitách a vedle příspěvků či streamů, který by se posílal přes pubsub a neukládal. Následovaly by soukromé zprávy: mezi dvěma lidmi, koncově šifrované a uložené jako šifrový text na profilovém uzlu příjemce, dokud je nepřečte, což by komunitám přineslo i modmail. Zda to postavit nativně, nebo znovu využít existující síť, jako je XMTP, zůstává otevřenou otázkou. Zatím není nic postaveno; repozitář shromažďuje návrh a výzkum.",
-          "tagline": "Živý chat a soukromé zprávy ve fázi nápadu, které fungují ve všech aplikacích Bitsocial."
+          "description": "V lokálním prototypu si dva uživatelé u různých hostitelů vyměnili zprávy s koncovým šifrováním. Rozhraní pro Seedit je stále ve vývoji.",
+          "tagline": "Soukromé zprávy napříč aplikacemi Bitsocial, počínaje aplikací Seedit."
         },
         "bso-names": {
           "tagline": "On-chain registr jmen .bso na hlavní síti Ethereum pro komunity a profily Bitsocial.",
@@ -541,7 +541,35 @@
         },
         "peoples-archive": {
           "tagline": "Archiv knih, výzkumných prací, hudby, filmů, obrázků a softwaru, o který pečují sami uživatelé.",
-          "description": "People's Archive je aplikace na vyhledávání, ověřování a uchovávání souborů, které by neměly zmizet, od knih a výzkumných prací po hudbu, filmy, obrázky a software. Soubory pocházejí z podepsaných zdrojů, které může kdokoli vytvořit a sdílet. Vyhledávání probíhá přímo na vašem zařízení. Soubory stahujete přes BitTorrent od lidí, kteří je stále mají. V komunitách Bitsocial lidé diskutují o jednotlivých vydáních a sdílejí zdroje. Projekt začíná s 1,39 milionu volných knižních děl a je v rané fázi vývoje. Zatím není k dispozici hostovaná webová aplikace ani instalační program."
+          "description": "Prohledávejte 1,39 milionu knih ve veřejné doméně, stahujte je přes BitTorrent a diskutujte o jednotlivých vydáních v komunitách Bitsocial. Alfa verze běží lokálně na Macu nebo v prohlížeči. Hostovaná webová aplikace ani podepsaný instalační program zatím nejsou k dispozici."
+        },
+        "bitsocial-app": {
+          "tagline": "Decentralizovaná alternativa k síti Twitter/X pro krátké příspěvky a veřejné diskuse.",
+          "description": "Sledujte lidi, zvolte si řazení příspěvků a při změně hostitele si ponechte své sledující. Bitsocial se vyvíjí pro web, iOS a Android. Lokální ukázka používá simulovaný kanál příspěvků."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Vytvořte aplikaci pro Bitsocial pomocí Reactu.",
+          "description": "Pomocí hooků v Reactu můžete načítat kanály příspěvků, číst vlákna, spravovat účty a zveřejňovat příspěvky. Vyzkoušejte si hooky v interaktivním prostředí přímo v prohlížeči."
+        },
+        "bitsocial-stats": {
+          "tagline": "Podívejte se, které komunity na síti Bitsocial jsou online.",
+          "description": "Porovnejte aktivitu na 5chan a Seedit. Vyberte si nástěnku nebo komunitu a prohlédněte si dobu provozu, připojené uzly a vývoj počtu příspěvků."
+        },
+        "account-client": {
+          "tagline": "Používejte jeden účet Bitsocial v různých aplikacích.",
+          "description": "Díky této knihovně pro prohlížeče vás aplikace mohou přihlásit pomocí stejného e-mailu a hesla. Váš prohlížeč dešifruje klíč lokálně."
+        },
+        "bso-resolver": {
+          "tagline": "Vyhledejte veřejný klíč přiřazený ke jménu .bso.",
+          "description": "Knihovna načte z registru sítě Ethereum záznam Bitsocial pro dané jméno, aby aplikace našly správný profil nebo komunitu."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Vyzkoušejte jiný způsob řazení příspěvků v aplikaci Seedit.",
+          "description": "Tato experimentální služba vrací seřazený seznam odkazů na příspěvky. Seedit si příspěvky sám stáhne, ověří je a uplatní vaše nastavení blokování."
+        },
+        "lists": {
+          "tagline": "Pomozte se sestavováním seznamů komunit pro 5chan a Seedit.",
+          "description": "Tyto sdílené seznamy určují, které nástěnky lze zařadit do 5chan a které komunity se v aplikaci Seedit odebírají ve výchozím nastavení. Chcete-li navrhnout komunitu, otevřete pull request."
         }
       }
     },
@@ -561,7 +589,8 @@
     "idea": "Nápad",
     "filteringBy": "Filtrováno podle:",
     "removeFilter": "Odebrat filtr: {{filter}}",
-    "screenshots": "Snímky obrazovky"
+    "screenshots": "Snímky obrazovky",
+    "inDevelopment": "Ve vývoji"
   },
   "privacy": {
     "title": "Zásady ochrany osobních údajů",

@@ -288,7 +288,7 @@
         },
         "concepts": {
           "label": "Konsepter",
-          "description": "Bitsocial-apper på idéstadiet, under research og design, ennå ikke klare til bruk."
+          "description": "Prosjekter i forsknings- eller utviklingsfasen, inkludert tidlige prototyper."
         }
       },
       "platforms": {
@@ -487,8 +487,8 @@
           "tagline": "Avviser publiseringer som skjuler bilder eller andre filer i teksten sin som base64-data."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms er forskning på feed- og anbefalingsalgoritmer som utskiftbare tjenester på tvers av Bitsocial-klienter. En klient kan leveres med en sterk standard, og en bruker kan bytte til en annen leverandør, kjøre sin egen eller rangere innlegg lokalt uten å flytte profilen sin, mens en kronologisk feed forblir tilgjengelig uten noen leverandør. Leverandører oppdager og rangerer innlegg, men eier aldri identiteter, innlegg eller sosiale data, så ingen enkelt bedrift bestemmer hva alle ser. Ingenting er bygget ennå; repositoriet samler forskningen og den vedtatte arkitekturen.",
-          "tagline": "Feed- og anbefalingsleverandører på idéstadiet som brukerne kan bytte som en innstilling."
+          "description": "Bitsocial Algorithms undersøker hvordan du kan bytte tjenesten som sorterer feeden din, uten å flytte profilen din. Et første forsøk kobler en feedleverandør til en testversjon av Seedit.",
+          "tagline": "Velg hvem som bestemmer rekkefølgen på innleggene i feeden din."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain er det foreslåtte økonomiske laget for Bitsocial-apper i fase 3 av hovedplanen: en Ethereum-L2 som skal huse .bso-navn, tips og betalinger, fellesskapstokens og AgoraSwap. Målet er at den ikke skal kreve tillit utover Ethereum selv: ingen oppgraderingsnøkler, intet sikkerhetsråd og ingen privilegert operatør. Innlegg og fellesskap forblir peer-to-peer; ingenting sosialt havner on-chain. Et konseptbevis utleder fra vanlige Ethereum-transaksjoner et .bso-navneregister som hvem som helst kan beregne på nytt. Det er verken revidert eller rullet ut.",
@@ -499,8 +499,8 @@
           "tagline": "Finner Bitsocial-fellesskap som ingen liste har med ennå, og sjekker hvilke som er i live."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum er et planlagt forum for Bitsocial-prosjekter og den tredje Bitsocial-klienten etter Seedit og 5chan, ment å samle diskusjoner som nå er spredt over Telegram, Twitter og GitHub. Hver seksjon, for eksempel en for 5chan eller for .bso-navn, er en katalog som fellesskap konkurrerer om: fellesskapet som er rangert først, driver den med sine egne moderatorer, og et annet kan ta den over hvis det forsvinner eller driver den dårlig. Det finnes ingen server og ingen global administrator. En tidlig versjon leser ethvert Bitsocial-fellesskap, men posting og profiler er ikke bygget ennå.",
-          "tagline": "Forumklient på idéstadiet der hver seksjon tilhører det fellesskapet som vinner den."
+          "description": "Les de samme trådene som på Seedit og 5chan, sortert etter emne. I den lokale prøveversjonen kan du utforske fellesskap og opprette en profil som driftes av Forge. Funksjonen for å publisere innlegg er fortsatt under utvikling. Det offentlige nettstedet er ennå ikke lansert.",
+          "tagline": "Følg diskusjoner om Bitsocial-prosjekter i et tradisjonelt forum."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph er forskning på en åpen crawler som bygger Bitsocials sosiale graf fra offentlige protokolldata: forfattere, fellesskap og hvordan de samhandler. Innhold på Bitsocial forblir bare tilgjengelig så lenge noen fortsetter å publisere eller seede det, så grafen holder også oversikt over hva som fortsatt er i live, og viser nettverket slik det er nå, i stedet for alle som noen gang har blitt med. Resultatene ville blitt publisert som åpne data og API-er for klienter og leverandører av søk og feeder, med denne crawleren som én leverandør blant mange. Fellesskap som skjuler forfatteridentiteter, forblir umulige å koble sammen. Ingenting er bygget ennå; repositoriet samler forskningen og den vedtatte arkitekturen.",
@@ -519,8 +519,8 @@
           "tagline": "Verifiserte tips på svar, sendt fra lommebok til lommebok og sjekket on-chain av fellesskapet."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat er en plan for chat bygget på identitetene og nodene Bitsocial allerede har, slik at en bruker beholder én identitet og én innboks i alle apper. Den ville starte med offentlig livechat i fellesskap og ved siden av innlegg eller strømmer, sendt over pubsub og ikke lagret. Deretter ville private meldinger følge: én-til-én, ende-til-ende-kryptert og lagret som chiffertekst på mottakerens profilnode til de er lest, noe som også ville gi fellesskap modmail. Om dette skal bygges nativt, eller om man skal gjenbruke et eksisterende nettverk som XMTP, er fortsatt åpent. Ingenting er bygget ennå; repositoriet samler designet og forskningen.",
-          "tagline": "Livechat og private meldinger på idéstadiet som fungerer i alle Bitsocial-apper."
+          "description": "I en lokal prototype utvekslet to brukere på hver sin server ende-til-ende-krypterte meldinger. Grensesnittet i Seedit er fortsatt under utvikling.",
+          "tagline": "Private meldinger på tvers av Bitsocial-apper, først i Seedit."
         },
         "bso-names": {
           "tagline": "On-chain .bso-navneregister på Ethereum mainnet for Bitsocial-fellesskap og -profiler.",
@@ -548,7 +548,35 @@
         },
         "peoples-archive": {
           "tagline": "Et arkiv med bøker, forskning, musikk, film, bilder og programvare som tas vare på av dem som bruker det.",
-          "description": "Med People's Archive kan du finne, sjekke og ta vare på filer som ikke bør gå tapt, som bøker, forskning, musikk, film, bilder og programvare. Filene kommer fra signerte kilder som alle kan opprette og dele. Søket kjører på din egen enhet, og du laster ned filene via BitTorrent fra folk som fortsatt har dem. I Bitsocial-fellesskapene diskuterer folk ulike utgaver og deler kilder. Prosjektet starter med 1,39 millioner bøker som er falt i det fri. Utviklingen er i en tidlig fase, og det finnes ennå ingen nettapp i drift eller noe installasjonsprogram."
+          "description": "Søk blant 1,39 millioner bøker som er falt i det fri, last dem ned via BitTorrent og diskuter ulike utgaver i fellesskapene på Bitsocial. Alfaversjonen kjører lokalt på Mac eller i en nettleser. Det finnes ennå verken en ferdig driftet nettapp eller et signert installasjonsprogram."
+        },
+        "bitsocial-app": {
+          "tagline": "Et desentralisert alternativ til Twitter/X for korte innlegg og offentlige samtaler.",
+          "description": "Følg andre, velg hvordan innholdet i feeden din skal sorteres, og behold følgerne dine når du bytter driftsleverandør. Bitsocial er under utvikling for nett, iOS og Android. Den lokale demoen bruker en simulert feed."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Bygg en Bitsocial-app med React.",
+          "description": "Bruk React-hooks til å laste inn feeder, lese tråder, administrere kontoer og publisere innlegg. Prøv dem i testmiljøet i nettleseren."
+        },
+        "bitsocial-stats": {
+          "tagline": "Se hvilke fellesskap på Bitsocial som er på nett.",
+          "description": "Sammenlign aktiviteten på 5chan og Seedit. Velg et board eller et fellesskap for å se oppetid, tilkoblede peers og utviklingen i antall innlegg."
+        },
+        "account-client": {
+          "tagline": "Bruk samme Bitsocial-konto i flere apper.",
+          "description": "Med dette nettleserbiblioteket kan apper logge deg inn med samme e-postadresse og passord. Nettleseren dekrypterer nøkkelen din lokalt."
+        },
+        "bso-resolver": {
+          "tagline": "Slå opp den offentlige nøkkelen til et .bso-navn.",
+          "description": "Biblioteket leser Bitsocial-oppføringen for et navn i Ethereum-registeret, slik at apper finner riktig profil eller fellesskap."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Prøv en annen måte å sortere innlegg på i Seedit.",
+          "description": "Denne eksperimentelle tjenesten returnerer en sortert liste med referanser til innlegg. Seedit henter og kontrollerer innleggene selv og tar hensyn til blokkeringene dine."
+        },
+        "lists": {
+          "tagline": "Vær med på å velge hvilke fellesskap som skal stå på listene i 5chan og Seedit.",
+          "description": "Disse delte listene angir hvilke boards som er aktuelle for 5chan, og hvilke fellesskap du som standard abonnerer på i Seedit. Foreslå et fellesskap ved å åpne en pull request."
         }
       }
     },
@@ -568,7 +596,8 @@
     "idea": "Idé",
     "filteringBy": "Filtrerer etter:",
     "removeFilter": "Fjern filter: {{filter}}",
-    "screenshots": "Skjermbilder"
+    "screenshots": "Skjermbilder",
+    "inDevelopment": "Under utvikling"
   },
   "privacy": {
     "title": "Personvernerklæring",

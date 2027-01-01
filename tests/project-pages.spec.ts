@@ -1,16 +1,58 @@
 import { expect, test } from "@playwright/test";
 
-test("the Apps category includes the new and promoted projects", async ({ page }) => {
+test("the Apps category starts with the six apps in the homepage diagram", async ({ page }) => {
   await page.goto("/projects?category=apps&lang=en");
   const results = page.locator(".apps-js-results");
-  for (const project of ["People's Archive", "WeTube", "Infinipedia", "GitCommons"]) {
-    await expect(results.getByRole("heading", { name: project, exact: true })).toBeVisible();
-  }
+  await expect(results.getByRole("heading", { level: 3 })).toHaveText([
+    "5chan",
+    "Seedit",
+    "WeTube",
+    "Infinipedia",
+    "People's Archive",
+    "Bitsocial Forum",
+    "bitbones",
+    "GitCommons",
+    "ModelSwarm",
+  ]);
 
   await results.getByRole("link", { name: "WeTube", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "WeTube" })).toBeVisible();
   await expect(page.locator('main header a[href="https://wetube.me"]')).toBeVisible();
   await expect(page.locator('main header a[href="/projects?category=apps"]')).toBeVisible();
+});
+
+test("the flagship preview links to the projects in development", async ({ page }) => {
+  await page.goto("/projects/bitsocial-app?lang=en");
+  const header = page.locator("main header");
+  await expect(header.getByRole("heading", { level: 1 })).toHaveText("Bitsocial");
+  await expect(header.getByText(/simulated feed/)).toBeVisible();
+  await expect(header.locator('a[href^="https://"]')).toHaveAttribute(
+    "href",
+    "https://github.com/bitsocialnet/bitsocial-app",
+  );
+  await expect(page.locator(".app-screenshots a")).toHaveCount(2);
+  await header.getByRole("link", { name: "In development" }).click();
+  await expect(page.locator(".apps-js-results h3")).toHaveText([
+    "Bitsocial",
+    "Bitsocial Algorithms",
+    "Bitsocial Chat",
+  ]);
+});
+
+test("the new tools and account client are discoverable by category", async ({ page }) => {
+  await page.goto("/projects?category=tools&lang=en");
+  const results = page.locator(".apps-js-results");
+  for (const slug of [
+    "bitsocial-react-hooks",
+    "bitsocial-stats",
+    "bso-resolver",
+    "bitsocial-feed-provider",
+    "lists",
+  ]) {
+    await expect(results.locator(`h3 a[href="/projects/${slug}"]`)).toBeVisible();
+  }
+  await page.goto("/projects?category=identity&lang=en");
+  await expect(results.locator('h3 a[href="/projects/account-client"]')).toBeVisible();
 });
 
 test("project pages show full-size screenshot links and keep each action once", async ({
@@ -42,6 +84,17 @@ test("project pages show full-size screenshot links and keep each action once", 
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+
+  test("Forum is an experimental app with source and no public launch link", async ({ page }) => {
+    await page.goto("/projects/bitsocial-forum?lang=en");
+    const header = page.locator("main header");
+    await expect(header.locator('a[href="/projects?category=apps"]')).toBeVisible();
+    await expect(header.getByRole("link", { name: "Experimental" })).toBeVisible();
+    await expect(header.locator('a[href^="https://"]')).toHaveAttribute(
+      "href",
+      "https://github.com/bitsocialnet/bitsocial-forum",
+    );
+  });
 
   test("a project with no release keeps its gallery and source link", async ({ page }) => {
     await page.goto("/projects/peoples-archive?lang=en");

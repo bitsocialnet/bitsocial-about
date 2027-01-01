@@ -288,7 +288,7 @@
         },
         "concepts": {
           "label": "Konseptler",
-          "description": "Araştırma ve tasarım aşamasında, henüz kullanıma hazır olmayan fikir aşamasındaki Bitsocial uygulamaları."
+          "description": "İlk prototipler de dahil olmak üzere araştırma veya geliştirme aşamasındaki projeler."
         }
       },
       "platforms": {
@@ -487,8 +487,8 @@
           "tagline": "Metinlerinde görselleri veya başka dosyaları base64 verisi olarak gizleyen yayımları reddeder."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms, akış ve öneri algoritmalarını Bitsocial istemcilerinde değiştirilebilir hizmetler olarak ele alan bir araştırmadır. Bir istemci güçlü bir varsayılanla gelebilir; kullanıcı ise profilini taşımadan başka bir sağlayıcıya geçebilir, kendi sağlayıcısını çalıştırabilir ya da gönderileri yerel olarak sıralayabilir, bu sırada kronolojik akış hiçbir sağlayıcı olmadan da kullanılabilir kalır. Sağlayıcılar gönderileri keşfeder ve sıralar ama kimliklerin, gönderilerin veya sosyal verilerin asla sahibi olmaz; böylece herkesin ne göreceğine tek bir şirket karar vermez. Henüz hiçbir şey geliştirilmedi; depo araştırmayı ve kabul edilen mimariyi bir araya getiriyor.",
-          "tagline": "Kullanıcıların bir ayar gibi değiştirebildiği, fikir aşamasında akış ve öneri sağlayıcıları."
+          "description": "Bitsocial Algorithms, profilinizi taşımadan sıralama hizmetini nasıl değiştirebileceğinizi araştırıyor. İlk deneyde bir akış sağlayıcısı Seedit'in test sürümüne bağlanıyor.",
+          "tagline": "Akışınızdaki gönderileri kimin sıralayacağını seçin."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain, Master Planı'nın Aşama 3'ünde Bitsocial uygulamaları için önerilen ekonomik katmandır: .bso adlarını, bahşiş ve ödemeleri, topluluk token'larını ve AgoraSwap'i barındıracak bir Ethereum L2. Ethereum'un kendisinin ötesinde hiçbir güven gerektirmemesi amaçlanıyor: yükseltme anahtarı, güvenlik konseyi veya ayrıcalıklı operatör yok. Gönderiler ve topluluklar peer-to-peer kalır; sosyal hiçbir şey zincire yazılmaz. Bir kavram kanıtı, sıradan Ethereum işlemlerinden herkesin yeniden hesaplayabileceği bir .bso ad kaydı türetiyor. Denetlenmedi ve dağıtılmadı.",
@@ -499,8 +499,8 @@
           "tagline": "Henüz hiçbir listede yer almayan Bitsocial topluluklarını bulur ve hangilerinin canlı olduğunu kontrol eder."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum, Bitsocial projeleri için planlanan bir forum ve Seedit ile 5chan'den sonra üçüncü Bitsocial istemcisidir; şu anda Telegram, Twitter ve GitHub arasında dağılmış olan tartışmaları bir araya getirmeyi amaçlar. 5chan ya da .bso adları için olan gibi her bölüm, toplulukların uğruna yarıştığı bir dizindir: birinci sıradaki topluluk onu kendi moderatörleriyle yönetir, o topluluk ortadan kalkarsa ya da bölümü kötü yönetirse başka bir topluluk onu devralabilir. Sunucu yok, genel yönetici de yok. Erken bir sürüm herhangi bir Bitsocial topluluğunu okuyabiliyor, ancak gönderi paylaşma ve profiller henüz geliştirilmedi.",
-          "tagline": "Her bölümün onu kazanan topluluğa ait olduğu, fikir aşamasında bir forum istemcisi."
+          "description": "Seedit ve 5chan'de gördüğünüz tartışmaları konularına göre gruplandırılmış hâlde okuyun. Yerel önizlemede topluluklara göz atabilir ve Forge'da barındırılan bir profil oluşturabilirsiniz. Gönderi paylaşma özelliği hâlâ geliştiriliyor. Site henüz herkese açılmadı.",
+          "tagline": "Bitsocial projeleriyle ilgili tartışmaları klasik bir forumda takip edin."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph, herkese açık protokol verilerinden Bitsocial sosyal grafiğini (yazarlar, topluluklar ve bunların nasıl etkileşime girdiği) oluşturan açık bir crawler üzerine yapılan bir araştırmadır. Bitsocial içeriği yalnızca biri onu yayımlamaya ya da seed etmeye devam ettiği sürece erişilebilir kalır; bu yüzden grafik canlılığı da izler ve ağı bir zamanlar katılmış herkesi değil, şu anki hâliyle gösterir. Sonuçlar, istemciler ile arama ve akış sağlayıcıları için açık veri ve API'ler olarak yayımlanacak ve bu crawler pek çok sağlayıcıdan yalnızca biri olacak. Yazar kimliklerini gizleyen topluluklar ilişkilendirilemez olarak kalır. Henüz hiçbir şey geliştirilmedi; depo araştırmayı ve kabul edilen mimariyi bir araya getiriyor.",
@@ -519,8 +519,8 @@
           "tagline": "Yanıtlarda doğrulanmış bahşişler: cüzdandan cüzdana gönderilir ve topluluk tarafından on-chain kontrol edilir."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat, Bitsocial'ın zaten sahip olduğu kimlikler ve düğümler üzerine kurulu bir sohbet planıdır; böylece kullanıcı her uygulamada tek bir kimlik ve tek bir gelen kutusu kullanır. İlk adım, topluluklarda ve gönderilerin ya da yayınların yanında yer alan, pubsub üzerinden iletilen ve saklanmayan herkese açık canlı sohbet olacaktır. Ardından özel mesajlar gelecektir: bire bir, uçtan uca şifrelenmiş ve okunana kadar alıcının profil düğümünde şifreli metin olarak tutulan mesajlar; bu da topluluklara modmail de kazandıracaktır. Bunun yerel olarak mı geliştirileceği yoksa XMTP gibi mevcut bir ağın mı yeniden kullanılacağı henüz belli değil. Henüz hiçbir şey geliştirilmedi; depo tasarımı ve araştırmayı bir araya getiriyor.",
-          "tagline": "Her Bitsocial uygulamasında çalışan, fikir aşamasında canlı sohbet ve özel mesajlar."
+          "description": "Yerel bir prototipte farklı sunuculardaki iki kullanıcı birbirine uçtan uca şifreli mesajlar gönderdi. Seedit arayüzü hâlâ geliştiriliyor.",
+          "tagline": "Seedit'ten başlayarak Bitsocial uygulamaları arasında özel mesajlaşma."
         },
         "bso-names": {
           "tagline": "Bitsocial toplulukları ve profilleri için Ethereum mainnet üzerinde zincir üstü .bso ad kayıt defteri.",
@@ -548,7 +548,35 @@
         },
         "peoples-archive": {
           "tagline": "Kitapları, araştırmaları, müzikleri, filmleri, görselleri ve yazılımları kullanıcılarının koruduğu bir arşiv.",
-          "description": "People's Archive kaybolmaması gereken kitap, araştırma, müzik, film, görsel ve yazılım dosyalarını bulmaya, doğrulamaya ve saklamaya yarayan bir uygulamadır. Dosyalar herkesin oluşturup paylaşabileceği imzalı kaynaklardan gelir. Arama kendi cihazınızda yapılır. Dosyaları hâlâ elinde bulunduran kişilerden BitTorrent üzerinden indirirsiniz. Bitsocial topluluklarında kullanıcılar farklı baskıları tartışır ve kaynak paylaşır. Proje kamu malı olan 1,39 milyon kitapla yola çıkıyor. Henüz geliştirmenin ilk aşamalarında olduğu için barındırılan bir web uygulaması veya kurulum programı yok."
+          "description": "Kamu malı olan 1,39 milyon kitap arasında arama yapın, kitapları BitTorrent üzerinden indirin ve farklı baskıları Bitsocial topluluklarında tartışın. Alfa sürümü Mac'te veya tarayıcıda yerel olarak çalışır. Henüz sunucuda barındırılan bir web uygulaması ya da dijital imzalı bir yükleyici yok."
+        },
+        "bitsocial-app": {
+          "tagline": "Kısa gönderiler ve herkese açık sohbetler için Twitter/X'e merkeziyetsiz bir alternatif.",
+          "description": "Kişileri takip edin, akışınızdaki gönderilerin nasıl sıralanacağını seçin ve barındırma sağlayıcınızı değiştirdiğinizde takipçilerinizi koruyun. Bitsocial web, iOS ve Android için geliştiriliyor. Yerel demoda simüle edilmiş bir akış kullanılıyor."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "React ile bir Bitsocial uygulaması geliştirin.",
+          "description": "Akışları yüklemek, tartışmaları okumak, hesapları yönetmek ve gönderi paylaşmak için React hook'larını kullanın. Hook'ları tarayıcıdaki etkileşimli ortamda deneyin."
+        },
+        "bitsocial-stats": {
+          "tagline": "Hangi Bitsocial topluluklarının çevrimiçi olduğunu görün.",
+          "description": "5chan ve Seedit'teki etkinliği karşılaştırın. Kesintisiz çalışma süresini, bağlı eşleri ve gönderi paylaşım eğilimlerini görmek için bir pano veya topluluk seçin."
+        },
+        "account-client": {
+          "tagline": "Farklı uygulamalarda tek bir Bitsocial hesabı kullanın.",
+          "description": "Bu tarayıcı kütüphanesi sayesinde uygulamalarda aynı e-posta adresi ve parolayla oturum açabilirsiniz. Tarayıcınız anahtarınızın şifresini yerel olarak çözer."
+        },
+        "bso-resolver": {
+          "tagline": "Bir .bso adıyla ilişkili açık anahtarı bulun.",
+          "description": "Bu kütüphane, uygulamaların doğru profili veya topluluğu bulabilmesi için adın Bitsocial kaydını Ethereum kayıt defterinden okur."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Seedit'te gönderileri sıralamak için farklı bir yöntem deneyin.",
+          "description": "Bu deneysel hizmet, gönderilere ait referansları sıralı bir liste olarak döndürür. Seedit gönderileri kendisi alıp doğrular ve engelleme tercihlerinizi uygular."
+        },
+        "lists": {
+          "tagline": "5chan ve Seedit'teki topluluk listelerinin hazırlanmasına katkıda bulunun.",
+          "description": "Bu ortak listeler 5chan için aday panoları ve Seedit için varsayılan abonelikleri belirler. Bir topluluk önermek için pull request açın."
         }
       }
     },
@@ -568,7 +596,8 @@
     "idea": "Fikir",
     "filteringBy": "Filtreleme:",
     "removeFilter": "Filtreyi kaldır: {{filter}}",
-    "screenshots": "Ekran görüntüleri"
+    "screenshots": "Ekran görüntüleri",
+    "inDevelopment": "Geliştirme aşamasında"
   },
   "privacy": {
     "title": "Gizlilik Bildirimi",

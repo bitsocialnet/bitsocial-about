@@ -288,7 +288,7 @@
         },
         "concepts": {
           "label": "Koncepciók",
-          "description": "Ötletszakaszban lévő Bitsocial-alkalmazások, kutatás és tervezés alatt, még nem használatra készek."
+          "description": "Kutatási vagy fejlesztési szakaszban lévő projektek, köztük korai prototípusok."
         }
       },
       "platforms": {
@@ -487,8 +487,8 @@
           "tagline": "Elutasítja azokat a közzétételeket, amelyek base64-adatként képeket vagy más fájlokat rejtenek a szövegükben."
         },
         "bitsocial-algorithms": {
-          "description": "A Bitsocial Algorithms a feed- és ajánlóalgoritmusokat kutatja mint cserélhető szolgáltatásokat a Bitsocial-kliensekben. Egy kliens erős alapértelmezéssel érkezhet, a felhasználó pedig a profilja áthelyezése nélkül átválthat egy másik szolgáltatóra, futtathat sajátot, vagy helyben rangsorolhatja a bejegyzéseket, miközben egy időrendi feed bármilyen szolgáltató nélkül is elérhető marad. A szolgáltatók felfedezik és rangsorolják a bejegyzéseket, de soha nem birtokolják az identitásokat, a bejegyzéseket vagy a közösségi adatokat, így egyetlen cég sem dönti el, mit lát mindenki. Még semmi sem készült el; a repository a kutatást és az elfogadott architektúrát gyűjti.",
-          "tagline": "Ötletszakaszban lévő feed- és ajánlásszolgáltatók, amelyeket a felhasználók egy beállításhoz hasonlóan cserélhetnek le."
+          "description": "A Bitsocial Algorithms azt vizsgálja, hogyan válthatsz rangsorolási szolgáltatást a profilod áthelyezése nélkül. Az első kísérlet egy hírfolyam-szolgáltatót kapcsol össze a Seedit tesztverziójával.",
+          "tagline": "Válaszd ki, ki rangsorolja a bejegyzéseket a hírfolyamodban."
         },
         "bitsocial-chain": {
           "description": "A Bitsocial Chain a főterv 3. fázisában javasolt gazdasági réteg a Bitsocial-alkalmazások számára: egy Ethereum L2, amely .bso neveket, borravalókat és fizetéseket, közösségi tokeneket és az AgoraSwapot szolgálja ki. A cél az, hogy ne igényeljen bizalmat magán az Ethereumon túl: nincsenek frissítési kulcsok, nincs biztonsági tanács és nincs kiváltságos üzemeltető. A bejegyzések és a közösségek peer-to-peer maradnak; semmilyen közösségi tartalom nem kerül a láncra. Egy koncepcióbizonyítás egyszerű Ethereum-tranzakciókból vezet le egy .bso névregisztert, amelyet bárki újraszámolhat. Nincs auditálva, és nincs telepítve.",
@@ -499,8 +499,8 @@
           "tagline": "Megtalálja azokat a Bitsocial-közösségeket, amelyeket még egyetlen lista sem tartalmaz, és ellenőrzi, melyek élnek közülük."
         },
         "bitsocial-forum": {
-          "description": "A Bitsocial Forum egy tervezett fórum a Bitsocial-projektek számára, és a harmadik Bitsocial-kliens a Seedit és az 5chan után. Célja, hogy összegyűjtse a most a Telegram, a Twitter és a GitHub között szétszórt beszélgetéseket. Minden szekció, például egy az 5chan vagy a .bso nevek számára, egy címtár, amelyért a közösségek versengenek: az első helyre rangsorolt közösség a saját moderátoraival működteti, egy másik pedig átveheti, ha az eltűnik vagy rosszul működteti. Nincs szerver és nincs globális adminisztrátor. Egy korai build bármely Bitsocial-közösséget olvassa, de a posztolás és a profilok még nem készültek el.",
-          "tagline": "Ötletszakaszban lévő fórumkliens, amelyben minden szekció azé a közösségé, amelyik megnyeri."
+          "description": "Olvasd ugyanazokat a beszélgetéseket, mint a Seedit és az 5chan felületén, témák szerint rendezve. A helyben futó előzetes verzióban böngészhetsz a közösségek között, és létrehozhatsz egy profilt, amelyet a Forge tárol. A közzétételi funkció még fejlesztés alatt áll. A nyilvános webhely még nem indult el.",
+          "tagline": "Kövesd a Bitsocial projektjeiről szóló beszélgetéseket egy hagyományos fórumon."
         },
         "bitsocial-graph": {
           "description": "A Bitsocial Graph egy nyílt bejáró kutatása, amely nyilvános protokolladatokból építi fel a Bitsocial közösségi gráfját: a szerzőket, a közösségeket és azt, hogyan lépnek kapcsolatba egymással. A Bitsocial tartalma csak addig marad elérhető, amíg valaki tovább publikálja vagy seedeli, ezért a gráf azt is követi, mi él még, és a hálózatot olyannak mutatja, amilyen most, nem pedig mindenkit, aki valaha csatlakozott. Az eredmények nyílt adatként és API-kként jelennének meg kliensek, valamint keresési és hírfolyam-szolgáltatók számára, ez a bejáró pedig csak egy szolgáltató lenne a sok közül. Azok a közösségek, amelyek elrejtik a szerzők kilétét, összekapcsolhatatlanok maradnak. Még semmi sem készült el; a repository a kutatást és az elfogadott architektúrát gyűjti.",
@@ -519,8 +519,8 @@
           "tagline": "Ellenőrzött borravaló a válaszokon, tárcából tárcába küldve, a közösség által on-chain ellenőrizve."
         },
         "bitsocial-chat": {
-          "description": "A Bitsocial Chat egy terv a Bitsocial meglévő identitásaira és csomópontjaira épülő csevegésre, hogy a felhasználónak minden alkalmazásban egyetlen identitása és egyetlen postafiókja legyen. Először nyilvános élő csevegés indulna a közösségekben, valamint bejegyzések vagy streamek mellett; ezt pubsubon keresztül küldenék, és nem tárolnák. Ezt követnék a privát üzenetek: négyszemközti, végponttól végpontig titkosított üzenetek, amelyeket titkosított szövegként a címzett profilcsomópontján tárolnának, amíg el nem olvassák; ez a közösségeknek modmailt is adna. Nyitott kérdés, hogy natívan építsék-e meg, vagy egy meglévő hálózatot, például az XMTP-t használják újra. Még semmi sem készült el; a repository a terveket és a kutatást gyűjti.",
-          "tagline": "Ötletszakaszban lévő élő csevegés és privát üzenetek, amelyek minden Bitsocial-alkalmazásban működnek."
+          "description": "Egy helyben futó prototípusban két, különböző kiszolgálóhoz csatlakozó felhasználó végpontok között titkosított üzeneteket váltott. A Seedit felülete még fejlesztés alatt áll.",
+          "tagline": "Privát üzenetek a Bitsocial alkalmazásai között, elsőként a Seeditben."
         },
         "bso-names": {
           "tagline": "On-chain .bso névregiszter az Ethereum főhálózaton Bitsocial közösségek és profilok számára.",
@@ -548,7 +548,35 @@
         },
         "peoples-archive": {
           "tagline": "Könyvek, kutatások, zenék, filmek, képek és szoftverek archívuma, amelyet a használói őriznek meg.",
-          "description": "A People's Archive olyan fájlok keresésére, ellenőrzésére és megőrzésére szolgál, amelyeknek nem szabadna eltűnniük. Ilyenek a könyvek, a kutatási anyagok, a zenék, a filmek, a képek és a szoftverek. A fájlok digitálisan aláírt forrásokból származnak, amelyeket bárki létrehozhat és megoszthat. A keresés a saját eszközödön fut, a fájlokat pedig BitTorrenten keresztül töltöd le azoktól, akiknek még megvannak. A Bitsocial közösségeiben a felhasználók megvitatják az egyes kiadásokat és forrásokat osztanak meg. A projekt 1,39 millió közkincsnek számító könyvvel indul. A fejlesztés még az elején tart, így egyelőre sem üzemeltetett webalkalmazás, sem telepítő nem érhető el."
+          "description": "Keress 1,39 millió közkincsnek számító könyv között, töltsd le őket a BitTorrent segítségével, és beszéld meg a különböző kiadásokat a Bitsocial közösségeiben. Az alfaverzió helyben fut Macen vagy böngészőben. Még nincs szerveren üzemeltetett webalkalmazás vagy digitálisan aláírt telepítő."
+        },
+        "bitsocial-app": {
+          "tagline": "A Twitter/X decentralizált alternatívája rövid bejegyzésekhez és nyilvános beszélgetésekhez.",
+          "description": "Kövess másokat, válaszd ki a hírfolyamod rendezési módját, és tartsd meg a követőidet akkor is, ha tárhelyszolgáltatót váltasz. A Bitsocial webre, iOS-re és Androidra készül. A helyben futó demó szimulált hírfolyamot használ."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Készíts Bitsocial-alkalmazást a React segítségével.",
+          "description": "A React hookjaival hírfolyamokat tölthetsz be, beszélgetéseket olvashatsz, fiókokat kezelhetsz és bejegyzéseket tehetsz közzé. Próbáld ki a hookokat a böngészőben futó tesztkörnyezetben."
+        },
+        "bitsocial-stats": {
+          "tagline": "Nézd meg, mely Bitsocial-közösségek érhetők el éppen.",
+          "description": "Hasonlítsd össze az 5chan és a Seedit aktivitását. Válassz egy táblát vagy közösséget, és nézd meg az üzemidőt, a csatlakozó csomópontokat és a bejegyzések számának alakulását."
+        },
+        "account-client": {
+          "tagline": "Használd ugyanazt a Bitsocial-fiókot több alkalmazásban.",
+          "description": "Ezzel a böngészőben futó programkönyvtárral az alkalmazások ugyanazzal az e-mail-címmel és jelszóval jelentkeztethetnek be. A böngésződ helyben fejti vissza a kulcsodat."
+        },
+        "bso-resolver": {
+          "tagline": "Keresd meg az adott .bso névhez tartozó nyilvános kulcsot.",
+          "description": "A programkönyvtár kiolvassa a névhez tartozó Bitsocial-rekordot az Ethereum nyilvántartásából, hogy az alkalmazások megtalálják a megfelelő profilt vagy közösséget."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Próbálj ki más rangsorolási módot a Seedit bejegyzéseihez.",
+          "description": "Ez a kísérleti szolgáltatás a bejegyzésekre mutató hivatkozások rangsorolt listáját adja vissza. A Seedit maga tölti le és ellenőrzi a bejegyzéseket, és érvényesíti a tiltásaidat."
+        },
+        "lists": {
+          "tagline": "Segíts összeállítani az 5chan és a Seedit közösséglistáit.",
+          "description": "Ezek a közös listák határozzák meg, mely táblák kerülhetnek be az 5chan kínálatába, és mely közösségekre iratkozol fel alapértelmezés szerint a Seeditben. Új közösséget pull request megnyitásával javasolhatsz."
         }
       }
     },
@@ -568,7 +596,8 @@
     "idea": "Ötlet",
     "filteringBy": "Szűrés:",
     "removeFilter": "Szűrő eltávolítása: {{filter}}",
-    "screenshots": "Képernyőképek"
+    "screenshots": "Képernyőképek",
+    "inDevelopment": "Fejlesztés alatt"
   },
   "privacy": {
     "title": "Adatvédelmi tájékoztató",

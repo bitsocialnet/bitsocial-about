@@ -288,7 +288,7 @@
         },
         "concepts": {
           "label": "Concepte",
-          "description": "Aplicații Bitsocial în stadiu de idee, în cercetare și design, încă nepregătite pentru utilizare."
+          "description": "Proiecte în etapa de cercetare sau dezvoltare, inclusiv prototipuri timpurii."
         }
       },
       "platforms": {
@@ -487,8 +487,8 @@
           "tagline": "Respinge publicările care ascund imagini sau alte fișiere în textul lor sub formă de date base64."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms este o cercetare privind algoritmii de feed și de recomandare ca servicii înlocuibile în clienții Bitsocial. Un client poate veni cu o setare implicită solidă, iar un utilizator poate trece la alt furnizor, poate rula propriul furnizor sau poate ordona postările local fără să-și mute profilul, în timp ce un feed cronologic rămâne disponibil fără niciun furnizor. Furnizorii descoperă și ordonează postările, dar nu dețin niciodată identitățile, postările sau datele sociale, astfel încât nicio companie nu decide singură ce vede toată lumea. Încă nu s-a construit nimic; repository-ul adună cercetarea și arhitectura adoptată.",
-          "tagline": "Furnizori de feed-uri și recomandări în stadiu de idee, pe care utilizatorii îi pot schimba ca pe o setare."
+          "description": "Bitsocial Algorithms explorează cum poți schimba serviciul de ordonare a postărilor fără să îți muți profilul. Primul experiment conectează un furnizor de fluxuri la o versiune de test a aplicației Seedit.",
+          "tagline": "Alege cine stabilește ordinea postărilor din fluxul tău."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain este stratul economic propus pentru aplicațiile Bitsocial în Faza 3 din Master Plan: un L2 Ethereum care să găzduiască nume .bso, bacșișuri și plăți, tokenuri comunitare și AgoraSwap. Este gândit să nu adauge nicio încredere dincolo de Ethereum însuși, fără chei de upgrade, fără consiliu de securitate și fără operator privilegiat. Postările și comunitățile rămân peer-to-peer; nimic social nu ajunge on-chain. Un proof of concept derivă din tranzacții Ethereum obișnuite un registru de nume .bso pe care oricine îl poate recalcula. Nu este auditat și nici lansat.",
@@ -499,8 +499,8 @@
           "tagline": "Găsește comunitățile Bitsocial pe care încă nu le include nicio listă și verifică care dintre ele sunt active."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum este un forum planificat pentru proiectele Bitsocial și al treilea client Bitsocial după Seedit și 5chan, menit să adune discuțiile împărțite acum între Telegram, Twitter și GitHub. Fiecare secțiune, de exemplu una pentru 5chan sau pentru numele .bso, este un director pentru care concurează comunitățile: comunitatea clasată pe primul loc o administrează cu proprii moderatori, iar alta o poate prelua dacă aceea dispare sau o administrează prost. Nu există server și nici administrator global. O versiune timpurie citește orice comunitate Bitsocial, dar postarea și profilurile nu au fost încă construite.",
-          "tagline": "Client de forum în stadiu de idee, în care fiecare secțiune aparține comunității care o câștigă."
+          "description": "Citește aceleași fire de discuție ca pe Seedit și 5chan, grupate pe subiecte. Versiunea preliminară care rulează local îți permite să explorezi comunitățile și să creezi un profil găzduit de Forge. Funcția de publicare este încă în dezvoltare. Site-ul public nu a fost încă lansat.",
+          "tagline": "Urmărește discuțiile despre proiectele Bitsocial pe un forum tradițional."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph este o cercetare privind un crawler deschis care construiește graful social Bitsocial din date publice ale protocolului: autori, comunități și modul în care interacționează. Conținutul Bitsocial rămâne accesibil doar cât timp cineva continuă să-l publice sau să-i facă seeding, așa că graful urmărește și ce este încă activ și arată rețeaua așa cum este acum, nu pe toți cei care s-au alăturat vreodată. Rezultatele ar fi publicate ca date deschise și API-uri pentru clienți și furnizori de căutare și de feed-uri, acest crawler fiind doar unul dintre numeroșii furnizori. Comunitățile care ascund identitatea autorilor rămân imposibil de asociat. Încă nu s-a construit nimic; repository-ul adună cercetarea și arhitectura acceptată.",
@@ -519,8 +519,8 @@
           "tagline": "Bacșișuri verificate la răspunsuri, trimise de la portofel la portofel și verificate on-chain de comunitate."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat este un plan pentru un chat construit pe identitățile și nodurile pe care Bitsocial le are deja, astfel încât un utilizator să păstreze o singură identitate și o singură căsuță de mesaje în fiecare aplicație. Ar începe cu un chat live public în comunități și lângă postări sau transmisiuni, trimis prin pubsub și nestocat. Ar urma mesajele private: unu-la-unu, criptate end-to-end și păstrate ca text cifrat pe nodul de profil al destinatarului până la citire, ceea ce le-ar oferi comunităților și modmail. Rămâne încă deschisă întrebarea dacă acesta va fi construit nativ sau dacă va fi reutilizată o rețea existentă precum XMTP. Încă nu s-a construit nimic; repository-ul adună designul și cercetarea.",
-          "tagline": "Chat live și mesaje private în stadiu de idee, care funcționează în fiecare aplicație Bitsocial."
+          "description": "Într-un prototip local, doi utilizatori de pe servere diferite au făcut schimb de mesaje criptate de la un capăt la altul. Interfața pentru Seedit este încă în dezvoltare.",
+          "tagline": "Mesaje private între aplicațiile Bitsocial, începând cu Seedit."
         },
         "bso-names": {
           "tagline": "Registru on-chain de nume .bso pe rețeaua principală Ethereum pentru comunități și profiluri Bitsocial.",
@@ -548,7 +548,35 @@
         },
         "peoples-archive": {
           "tagline": "O arhivă de cărți, cercetări, muzică, filme, imagini și software, păstrată de cei care o folosesc.",
-          "description": "People's Archive este o aplicație pentru găsirea, verificarea și păstrarea fișierelor care nu ar trebui să se piardă, de la cărți și lucrări de cercetare la muzică, filme, imagini și software. Fișierele provin din surse semnate digital, pe care oricine le poate crea și distribui. Căutarea se face pe dispozitivul tău, iar fișierele se descarcă prin BitTorrent de la cei care încă le au. În comunitățile Bitsocial, oamenii discută despre ediții și fac schimb de surse. Proiectul pornește cu 1,39 milioane de cărți din domeniul public și se află la începutul dezvoltării. Nu există încă o aplicație web găzduită sau un program de instalare."
+          "description": "Caută printre 1,39 milioane de cărți din domeniul public, descarcă-le prin BitTorrent și discută despre ediții în comunitățile Bitsocial. Versiunea alfa rulează local pe Mac sau în browser. Încă nu există o aplicație web găzduită pe un server sau un program de instalare semnat digital."
+        },
+        "bitsocial-app": {
+          "tagline": "O alternativă descentralizată la Twitter/X pentru postări scurte și conversații publice.",
+          "description": "Urmărește persoane, alege cum se ordonează postările din flux și păstrează-ți urmăritorii când schimbi furnizorul de găzduire. Bitsocial este în dezvoltare pentru web, iOS și Android. Versiunea demonstrativă locală folosește un flux simulat."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Creează o aplicație Bitsocial cu React.",
+          "description": "Folosește hook-urile React pentru a încărca fluxuri, a citi fire de discuție, a gestiona conturi și a publica postări. Încearcă hook-urile în mediul interactiv din browser."
+        },
+        "bitsocial-stats": {
+          "tagline": "Vezi ce comunități Bitsocial sunt online.",
+          "description": "Compară activitatea de pe 5chan și Seedit. Alege un board sau o comunitate pentru a vedea timpul de funcționare, nodurile conectate și evoluția numărului de postări."
+        },
+        "account-client": {
+          "tagline": "Folosește același cont Bitsocial în mai multe aplicații.",
+          "description": "Această bibliotecă pentru browser permite aplicațiilor să te autentifice cu aceeași adresă de e-mail și aceeași parolă. Browserul îți decriptează cheia local."
+        },
+        "bso-resolver": {
+          "tagline": "Caută cheia publică asociată unui nume .bso.",
+          "description": "Biblioteca citește înregistrarea Bitsocial a numelui din registrul Ethereum, astfel încât aplicațiile să găsească profilul potrivit sau comunitatea potrivită."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Încearcă un alt mod de a ordona postările în Seedit.",
+          "description": "Acest serviciu experimental returnează o listă ordonată de referințe la postări. Seedit preia și verifică singur postările și aplică blocările stabilite de tine."
+        },
+        "lists": {
+          "tagline": "Ajută la alcătuirea listelor de comunități din 5chan și Seedit.",
+          "description": "Aceste liste comune stabilesc ce boarduri sunt propuse pentru 5chan și la ce comunități te abonezi implicit în Seedit. Deschide un pull request pentru a propune o comunitate."
         }
       }
     },
@@ -568,7 +596,8 @@
     "idea": "Idee",
     "filteringBy": "Filtrare după:",
     "removeFilter": "Elimină filtrul: {{filter}}",
-    "screenshots": "Capturi de ecran"
+    "screenshots": "Capturi de ecran",
+    "inDevelopment": "În dezvoltare"
   },
   "privacy": {
     "title": "Notificare de confidențialitate",

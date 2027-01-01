@@ -31,6 +31,7 @@ import {
   APPS,
   type AppStatus,
   CATEGORIES,
+  compareFeaturedApps,
   getAppStatusLabel,
   getAppTagLabel,
   getCategoryDescription,
@@ -52,6 +53,12 @@ import { cn } from "@/lib/utils";
 const MAX_FILTER_COUNT_DESKTOP = 3;
 const MAX_FILTER_COUNT_MOBILE = 2;
 const MOBILE_QUERY = "(max-width: 639px)";
+const STATUS_ORDER: Record<AppStatus, number> = {
+  ready: 0,
+  experimental: 0,
+  development: 1,
+  idea: 2,
+};
 
 // The search input is borderless, so its pill shell takes the focus outline that other text
 // inputs (the newsletter field, for one) get from the global input styles.
@@ -170,20 +177,12 @@ export default function Apps() {
   const filteredApps = searchFilteredApps
     .filter((app) => (activeCategory ? appHasCategory(app, activeCategory) : true))
     .filter((app) => (activePlatform ? appMatchesPlatform(app, activePlatform) : true))
-    .sort((left, right) => {
-      if (left.featured !== right.featured) {
-        return left.featured ? -1 : 1;
-      }
-
-      // Idea-stage concepts follow usable projects in mixed views such as All Projects.
-      const leftIsIdea = left.status === "idea";
-      const rightIsIdea = right.status === "idea";
-      if (leftIsIdea !== rightIsIdea) {
-        return leftIsIdea ? 1 : -1;
-      }
-
-      return left.name.localeCompare(right.name);
-    });
+    .sort(
+      (left, right) =>
+        compareFeaturedApps(left, right) ||
+        STATUS_ORDER[left.status] - STATUS_ORDER[right.status] ||
+        left.name.localeCompare(right.name),
+    );
   const isAtFilterCap = baseFilterCount + activeTags.length >= maxFilterCount;
   const useSimplifiedSurfaces = graphicsMode === "fallback" || isFirefoxLike;
 
