@@ -188,7 +188,7 @@ export default function MailingList() {
 
           {statusMessage ? (
             <p
-              aria-live="polite"
+              role="status"
               className={cn(
                 "mt-4 text-sm font-display",
                 formState === "error" || formState === "verificationError"
