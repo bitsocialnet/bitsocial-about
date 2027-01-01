@@ -565,7 +565,7 @@
         },
         "bitsocial-stats": {
           "tagline": "어떤 Bitsocial 커뮤니티가 온라인인지 확인하세요.",
-          "description": "5chan과 Seedit의 활동을 비교해 보세요. 보드이나 커뮤니티를 선택하면 가동 시간, 연결된 피어, 게시물 작성 추이를 볼 수 있습니다."
+          "description": "5chan과 Seedit의 활동을 비교해 보세요. 보드나 커뮤니티를 선택하면 가동 시간, 연결된 피어, 게시물 작성 추이를 볼 수 있습니다."
         },
         "account-client": {
           "tagline": "여러 앱에서 Bitsocial 계정 하나를 사용하세요.",
