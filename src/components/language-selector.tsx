@@ -133,7 +133,6 @@ export default function LanguageSelector({
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listScrollRef = useRef<HTMLDivElement>(null);
-  const focusSearchAfterOpenTimerRef = useRef<number | null>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [showListBottomFade, setShowListBottomFade] = useState(false);
   const currentLanguageCode = normalizeLanguageCode(i18n.resolvedLanguage ?? i18n.language);
@@ -184,14 +183,6 @@ export default function LanguageSelector({
     [i18n, location.hash, location.pathname, location.search, navigate, onOpenChange],
   );
 
-  useEffect(() => {
-    return () => {
-      if (focusSearchAfterOpenTimerRef.current !== null) {
-        window.clearTimeout(focusSearchAfterOpenTimerRef.current);
-      }
-    };
-  }, []);
-
   const updateListOverflow = useCallback(() => {
     const el = listScrollRef.current;
     if (!el) {
@@ -225,11 +216,6 @@ export default function LanguageSelector({
   }, [effectiveActiveIndex, open]);
 
   const handleOpenChange = (nextOpen: boolean) => {
-    if (focusSearchAfterOpenTimerRef.current !== null) {
-      window.clearTimeout(focusSearchAfterOpenTimerRef.current);
-      focusSearchAfterOpenTimerRef.current = null;
-    }
-
     setOpen(nextOpen);
     onOpenChange?.(nextOpen);
 
@@ -244,17 +230,6 @@ export default function LanguageSelector({
     setSearchQuery("");
     setActiveIndex(0);
   };
-
-  const focusSearchInputAfterOpen = useCallback(() => {
-    if (mobile) return;
-    if (focusSearchAfterOpenTimerRef.current !== null) {
-      window.clearTimeout(focusSearchAfterOpenTimerRef.current);
-    }
-    focusSearchAfterOpenTimerRef.current = window.setTimeout(() => {
-      focusSearchAfterOpenTimerRef.current = null;
-      inputRef.current?.focus();
-    }, 0);
-  }, [mobile]);
 
   const handleSheetKeyDownCapture = useCallback(
     (event: React.KeyboardEvent) => {
@@ -314,13 +289,16 @@ export default function LanguageSelector({
           </SheetTrigger>
           <SheetContent
             side="right"
+            aria-describedby={undefined}
             className="flex h-full min-h-0 flex-col w-full sm:max-w-md [&>button]:rounded-full"
             {...(mobile && mobileMenuInteractionGuardAttribute
               ? { [mobileMenuInteractionGuardAttribute]: "" }
               : {})}
             onOpenAutoFocus={(event) => {
+              // Let Radix focus the close button on phones without opening the keyboard.
+              if (mobile || !inputRef.current) return;
               event.preventDefault();
-              focusSearchInputAfterOpen();
+              inputRef.current.focus();
             }}
             onKeyDownCapture={handleSheetKeyDownCapture}
           >
@@ -363,6 +341,7 @@ export default function LanguageSelector({
                           optionRefs.current[index] = node;
                         }}
                         type="button"
+                        aria-current={currentLanguageCode === language.code ? "true" : undefined}
                         onClick={() => handleLanguageChange(language.code)}
                         onMouseEnter={() => setActiveIndex(index)}
                         className={cn(

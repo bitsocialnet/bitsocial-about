@@ -7,9 +7,24 @@ import Hero from "@/components/hero";
 import Topbar from "@/components/topbar";
 import { deferredComponent } from "@/lib/deferred-component";
 import { HOME_SECTION_HASHES, scrollToHomeSectionHash } from "@/lib/home-section-nav";
+import { useIsHydrated } from "@/lib/initial-render";
 import { MAILING_LIST_HASH, scheduleMailingListHashScroll } from "@/lib/mailing-list-nav";
 
 const HomeBelowFold = deferredComponent(() => import("@/components/home-below-fold"));
+
+// Centre the server-rendered phone carousel before React loads. Keep the script outside
+// Suspense: Radix skips scripts when hiding the page and would mark their unhydrated siblings.
+const centreDefaultPanelScript = `(() => {
+  const panel = document.getElementById("panel-bitsocial");
+  const carousel = panel?.offsetParent;
+  if (carousel) carousel.scrollLeft = panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2;
+})()`;
+
+function InitialComparisonScroll() {
+  return useIsHydrated() ? null : (
+    <script dangerouslySetInnerHTML={{ __html: centreDefaultPanelScript }} />
+  );
+}
 
 // Hoisted so a Home re-render hands React the same element: new props on a Suspense boundary
 // that has not hydrated yet would make React discard its server markup.
@@ -189,6 +204,7 @@ export default function Home() {
             />
           </div>
           <div className="relative z-10">{homeBelowFold}</div>
+          <InitialComparisonScroll />
         </div>
       </main>
       <BackToTop />

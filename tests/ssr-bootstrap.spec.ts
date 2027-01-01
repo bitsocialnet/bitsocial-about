@@ -244,6 +244,78 @@ test.describe("SSR bootstrap (constrained device user agent)", () => {
   });
 });
 
+async function withDeferredHomeSections(page: Page, interact: () => Promise<void>) {
+  const hydrationErrors = collectHydrationErrors(page);
+  const accessibilityWarnings: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "warning" && /aria-hidden|aria-describedby/i.test(message.text())) {
+      accessibilityWarnings.push(message.text());
+    }
+  });
+
+  // Let the topbar hydrate, but keep the server markup under the hero untouched until
+  // the visitor has opened the sheet or already chosen a different language.
+  let releaseSections!: () => void;
+  const sectionsReady = new Promise<void>((resolve) => {
+    releaseSections = resolve;
+  });
+  await page.route("**/home-below-fold*", async (route) => {
+    await sectionsReady;
+    await route.continue();
+  });
+  await page.goto("/?lang=en", { waitUntil: "domcontentloaded" });
+  const footer = await page.locator("footer").elementHandle();
+  const fallback = page.locator("section:has(#decentralized) details");
+  try {
+    await expect(page.locator(".topbar-nojs")).toHaveCount(0);
+    await expect(fallback.first()).toBeAttached();
+    await interact();
+  } finally {
+    releaseSections();
+  }
+  await expect(fallback).toHaveCount(0);
+  expect([...hydrationErrors(), ...accessibilityWarnings]).toEqual([]);
+  expect(await footer.evaluate((node) => node.isConnected), "keep the server footer").toBe(true);
+}
+
+test("opening the language sheet during hydration keeps the background hidden until Escape", async ({
+  page,
+}) => {
+  const trigger = page.getByRole("button", { name: "English", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Select Language" });
+  await withDeferredHomeSections(page, async () => {
+    await trigger.click();
+    await expect(dialog.getByRole("textbox")).toBeFocused();
+    await expect(dialog.getByRole("button", { name: "English" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+  });
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole("main")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(page.getByRole("main")).toHaveCount(1);
+});
+
+test.describe("phone language sheet", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("changing language before the home sections hydrate keeps their server markup", async ({
+    page,
+  }) => {
+    await withDeferredHomeSections(page, async () => {
+      await page.getByRole("button", { name: "Open menu" }).tap();
+      await page.getByRole("button", { name: "Language", exact: true }).tap();
+      const dialog = page.getByRole("dialog", { name: "Select Language" });
+      await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+      await dialog.getByRole("button", { name: "Italiano" }).tap();
+      await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    });
+    await expect(page.locator("#mailing-list h2")).toHaveText("Ricevi le novità via email");
+  });
+});
+
 test("the security policy allows every inline script the server sends", async ({ request }) => {
   const { routes } = JSON.parse(readFileSync("vercel.json", "utf8"));
   const policy: string = routes[0].headers["Content-Security-Policy"];
