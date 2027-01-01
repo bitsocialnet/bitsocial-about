@@ -193,39 +193,38 @@ export default function Faq() {
           className="glass-card mx-auto max-w-3xl px-2 py-1 md:px-3 md:py-2"
         >
           <nav aria-label={t("faq.navLabel")}>
-            <ol className="divide-y divide-border/50">
+            {/* Share the destination column across rows, sized to the longest translated label. */}
+            <ol className="divide-y divide-border/50 md:grid md:grid-cols-[minmax(0,1fr)_fit-content(45%)] md:gap-x-6">
               {FAQ_IDS.map((id) => {
                 const keys = FAQ_I18N[id];
                 // The diagonal arrow is what tells the reader this row leaves the page instead of
                 // scrolling, so it also leans right on hover rather than straight up.
                 const ArrowIcon = keys.route ? ArrowUpRight : ArrowUp;
                 const arrowHoverClassName = keys.route
-                  ? "group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  : "group-hover:-translate-y-0.5";
+                  ? "motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                  : "motion-safe:group-hover:-translate-y-0.5";
                 const rowClassName =
-                  "group flex items-center rounded-2xl px-4 py-3 md:px-6 md:py-3.5";
+                  "group grid gap-y-1 rounded-2xl px-4 py-3 md:col-span-full md:grid-cols-subgrid md:items-center md:px-6 md:py-3.5";
                 const rowContent = (
                   <>
-                    <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-6">
-                      <span className="min-w-0 font-display text-sm font-semibold text-balance text-foreground/95 transition-colors duration-300 group-hover:text-foreground group-focus-visible:text-foreground motion-reduce:transition-none md:text-base">
-                        {t(keys.question)}
-                      </span>
+                    <span className="min-w-0 font-display text-sm font-semibold text-balance text-foreground/95 transition-colors duration-300 group-hover:text-foreground group-focus-visible:text-foreground motion-reduce:transition-none md:text-base">
+                      {t(keys.question)}
+                    </span>
 
-                      {/* Keep the arrow beside the first line when a translated label wraps. */}
-                      <span className="flex shrink-0 items-start gap-1.5 text-sm text-muted-foreground transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:max-w-[50%]">
-                        <ArrowIcon
-                          className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${arrowHoverClassName} motion-reduce:transform-none motion-reduce:transition-none`}
-                          aria-hidden="true"
-                        />
-                        <span className="sr-only">{t("faq.answeredIn")} </span>
-                        <span className="[overflow-wrap:anywhere]">{t(keys.sectionLabel)}</span>
-                      </span>
+                    {/* Keep the arrow beside the first line when a translated label wraps. */}
+                    <span className="flex min-w-0 items-start gap-1.5 text-sm text-muted-foreground transition-colors duration-300 group-hover:text-link-emphasis group-focus-visible:text-link-emphasis motion-reduce:transition-none">
+                      <ArrowIcon
+                        className={`h-[1lh] w-3.5 shrink-0 transition-transform duration-300 ${arrowHoverClassName} motion-reduce:transition-none`}
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">{t("faq.answeredIn")} </span>
+                      <span className="[overflow-wrap:anywhere]">{t(keys.sectionLabel)}</span>
                     </span>
                   </>
                 );
 
                 return (
-                  <li key={id}>
+                  <li key={id} className="md:col-span-full md:grid md:grid-cols-subgrid">
                     {keys.route ? (
                       <Link to={keys.route} className={rowClassName}>
                         {rowContent}

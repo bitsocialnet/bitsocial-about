@@ -35,7 +35,7 @@ const RECEIPTS: Receipt[] = [
 ];
 
 const sourceLinkClassName =
-  "font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow";
+  "font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link-emphasis";
 
 const richTextComponents = {
   strong: <strong className="font-semibold" />,
@@ -56,7 +56,7 @@ function ReceiptCard({ receipt }: { receipt: Receipt }) {
   const { t } = useTranslation();
 
   return (
-    <article className="glass-card flex h-full flex-col overflow-hidden">
+    <article className="glass-card h-full overflow-hidden">
       <ConceptFigure
         id={receipt.figure}
         variant="header"
@@ -64,7 +64,7 @@ function ReceiptCard({ receipt }: { receipt: Receipt }) {
         svgClassName="max-w-[22rem]"
       />
 
-      <div className="surface-pad flex flex-1 flex-col">
+      <div className="surface-pad">
         <h3 className="card-title-fluid font-display font-semibold leading-snug text-foreground/95">
           {t(receipt.titleKey)}
         </h3>
@@ -144,7 +144,7 @@ export default function BrowserPeer() {
         </m.p>
 
         <SwipeRow
-          className="md:grid md:grid-cols-2 md:gap-4 lg:gap-5"
+          className="disclosure-row md:grid md:grid-cols-2 md:gap-x-4 lg:gap-x-5"
           itemLabels={RECEIPTS.map(({ titleKey }) => t(titleKey))}
           label={t("browserPeer.sectionLabel")}
         >

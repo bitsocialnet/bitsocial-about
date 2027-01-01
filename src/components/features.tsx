@@ -102,7 +102,7 @@ const richTextComponents = {
   offline: (
     <a
       href={`${DOCS_LINKS.contentPersistence}#when-a-communitys-node-goes-offline`}
-      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow"
+      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link-emphasis"
     />
   ),
   strong: <strong className="font-semibold" />,
@@ -111,7 +111,7 @@ const richTextComponents = {
       href="https://ipfs.tech/"
       target="_blank"
       rel="noreferrer"
-      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow"
+      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link-emphasis"
     />
   ),
 };

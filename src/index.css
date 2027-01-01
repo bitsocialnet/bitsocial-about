@@ -235,6 +235,7 @@
     --secondary-foreground: 0 0% 9%;
     --muted: 0 0% 96.1%;
     --muted-foreground: 218 5% 32%;
+    --link-emphasis: theme(colors.blue-core);
     /* Section and page titles: silver between the main text and the body gray. */
     --headline: 218 5% 24%;
     --accent: 0 0% 96.1%;
@@ -313,6 +314,7 @@
     --secondary-foreground: 218 5% 92.8%;
     --muted: 0 0% 20%;
     --muted-foreground: 218 5% 73.3%;
+    --link-emphasis: #7cb2ff;
     --headline: 218 5% 81.6%;
     --accent: 0 0% 20%;
     --accent-foreground: 218 5% 92.8%;
@@ -471,6 +473,22 @@
   }
 
   @media (min-width: 768px) {
+    /* Share the figure, title, summary and disclosure rows. Opening one explanation
+       grows the last track without moving any of the "Read more" controls. */
+    @supports (grid-template-rows: subgrid) {
+      .disclosure-row > li,
+      .disclosure-row > li > article,
+      .disclosure-row .surface-pad {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 4;
+      }
+
+      .disclosure-row .surface-pad {
+        grid-row: span 3;
+      }
+    }
+
     .swipe-row-wide {
       --swipe-columns: 2;
       --swipe-gap: 1.25rem;
@@ -577,6 +595,7 @@
   }
 
   /* Long German, Russian and Hungarian words break with a hyphen instead of leaving the card. */
+  main .route-title,
   main :is(h2, h3, h4, p, li) {
     overflow-wrap: break-word;
     hyphens: auto;

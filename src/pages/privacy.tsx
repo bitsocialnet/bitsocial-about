@@ -158,7 +158,7 @@ export default function Privacy() {
                 {privacy.contact.body}{" "}
                 <a
                   href="mailto:privacy@bitsocial.net"
-                  className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow"
+                  className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link-emphasis"
                 >
                   privacy@bitsocial.net
                 </a>

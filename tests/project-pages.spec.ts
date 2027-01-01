@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+test("translated launch labels fit beside verification badges on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/projects?category=apps&lang=ru");
+  const launch = page.locator('.apps-js-results a[href="https://5chan.app"]');
+  const label = launch.getByText("Открыть веб-приложение", { exact: true });
+  await expect(label).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await label.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  expect(await launch.evaluate((el) => el.getBoundingClientRect().right)).toBeLessThanOrEqual(320);
+});
+
 test("the Apps category starts with the six apps in the homepage diagram", async ({ page }) => {
   await page.goto("/projects?category=apps&lang=en");
   const results = page.locator(".apps-js-results");

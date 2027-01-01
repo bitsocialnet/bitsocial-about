@@ -22,7 +22,7 @@ const richTextComponents = {
       href="https://bitsocialforge.com"
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium underline decoration-current/35 underline-offset-4 transition-colors hover:text-blue-glow hover:decoration-blue-glow"
+      className="font-medium underline decoration-current/35 underline-offset-4 transition-colors hover:text-link-emphasis hover:decoration-blue-glow"
     />
   ),
   rpcLink: (
@@ -30,7 +30,7 @@ const richTextComponents = {
       href="https://bitsocialforge.com/#forge-rpc"
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium underline decoration-current/35 underline-offset-4 transition-colors hover:text-blue-glow hover:decoration-blue-glow"
+      className="font-medium underline decoration-current/35 underline-offset-4 transition-colors hover:text-link-emphasis hover:decoration-blue-glow"
     />
   ),
   wetubeLink: (
@@ -38,7 +38,7 @@ const richTextComponents = {
       href="https://github.com/bitsocialnet/wetube"
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium underline decoration-current/35 underline-offset-4 transition-colors hover:text-blue-glow hover:decoration-blue-glow"
+      className="font-medium underline decoration-current/35 underline-offset-4 transition-colors hover:text-link-emphasis hover:decoration-blue-glow"
     />
   ),
   strong: <strong className="font-semibold" />,

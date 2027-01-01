@@ -215,7 +215,7 @@ const descriptionRichTextComponents = {
       href="https://blog.xkcd.com/2008/01/14/robot9000-and-xkcd-signal-attacking-noise-in-chat/"
       target="_blank"
       rel="noreferrer"
-      className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-blue-core"
+      className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-link-emphasis"
     />
   ),
 };

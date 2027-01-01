@@ -140,7 +140,7 @@ export default function AboutTeam() {
               </div>
             </div>
             {/* Below md the links span the card; from md they line up under the text. */}
-            <div className="flex flex-wrap gap-2 md:ps-[6.25rem]">
+            <div className="mt-auto flex flex-wrap gap-1.5 min-[360px]:gap-2 md:ps-[6.25rem]">
               {member.links.map((link) => (
                 <ExternalLinkPill key={link.href} {...link} />
               ))}
