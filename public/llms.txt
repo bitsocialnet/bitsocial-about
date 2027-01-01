@@ -76,10 +76,10 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [Infinipedia](https://bitsocial.net/projects/infinipedia): The free encyclopedia with infinite points of view.
 - [GitCommons](https://bitsocial.net/projects/gitcommons): Open a Git project from a link, fix something and send a signed patch, all in your browser.
 - [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Follow discussions about Bitsocial projects in a traditional forum.
-- [Bitsocial](https://bitsocial.net/projects/bitsocial-app): A decentralized alternative to Twitter/X for short posts and public conversations.
-- [Bitsocial Chat](https://bitsocial.net/projects/bitsocial-chat): Private messages across Bitsocial apps, starting with Seedit.
+- [Bitsocial (In development)](https://bitsocial.net/projects/bitsocial-app): Follow people, choose how to rank your feed and keep your followers when you switch hosts. Bitsocial is in development for web, iOS and Android. The local demo uses a simulated feed.
+- [Bitsocial Chat (In development)](https://bitsocial.net/projects/bitsocial-chat): A local prototype exchanged end-to-end encrypted messages between two users on separate hosts. The Seedit interface is still in development.
 - [Bitsocial Graph](https://bitsocial.net/projects/bitsocial-graph): Idea-stage open crawler that maps which authors and communities are active on Bitsocial.
-- [Bitsocial Algorithms](https://bitsocial.net/projects/bitsocial-algorithms): Choose who ranks the posts in your feed.
+- [Bitsocial Algorithms (In development)](https://bitsocial.net/projects/bitsocial-algorithms): Bitsocial Algorithms explores how to switch ranking services without moving your profile. A first experiment pairs a feed provider with a test version of Seedit.
 - [Bitsocial Mesh](https://bitsocial.net/projects/bitsocial-mesh): Idea-stage plan to keep Bitsocial communities running when the internet is cut off.
 - [Prediction Markets](https://bitsocial.net/projects/prediction-markets): Idea-stage research into prediction markets with a Bitsocial community around each question.
 - [Bitsocial Chain](https://bitsocial.net/projects/bitsocial-chain): Idea-stage Ethereum L2 for .bso names, tips, payments and community tokens.

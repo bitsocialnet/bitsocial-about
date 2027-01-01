@@ -93,10 +93,10 @@ Two interpretation notes matter:
 - [Infinipedia](https://bitsocial.net/projects/infinipedia): The free encyclopedia with infinite points of view.
 - [GitCommons](https://bitsocial.net/projects/gitcommons): Open a Git project from a link, fix something and send a signed patch, all in your browser.
 - [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Follow discussions about Bitsocial projects in a traditional forum.
-- [Bitsocial](https://bitsocial.net/projects/bitsocial-app): A decentralized alternative to Twitter/X for short posts and public conversations.
-- [Bitsocial Chat](https://bitsocial.net/projects/bitsocial-chat): Private messages across Bitsocial apps, starting with Seedit.
+- [Bitsocial (In development)](https://bitsocial.net/projects/bitsocial-app): Follow people, choose how to rank your feed and keep your followers when you switch hosts. Bitsocial is in development for web, iOS and Android. The local demo uses a simulated feed.
+- [Bitsocial Chat (In development)](https://bitsocial.net/projects/bitsocial-chat): A local prototype exchanged end-to-end encrypted messages between two users on separate hosts. The Seedit interface is still in development.
 - [Bitsocial Graph](https://bitsocial.net/projects/bitsocial-graph): Idea-stage open crawler that maps which authors and communities are active on Bitsocial.
-- [Bitsocial Algorithms](https://bitsocial.net/projects/bitsocial-algorithms): Choose who ranks the posts in your feed.
+- [Bitsocial Algorithms (In development)](https://bitsocial.net/projects/bitsocial-algorithms): Bitsocial Algorithms explores how to switch ranking services without moving your profile. A first experiment pairs a feed provider with a test version of Seedit.
 - [Bitsocial Mesh](https://bitsocial.net/projects/bitsocial-mesh): Idea-stage plan to keep Bitsocial communities running when the internet is cut off.
 - [Prediction Markets](https://bitsocial.net/projects/prediction-markets): Idea-stage research into prediction markets with a Bitsocial community around each question.
 - [Bitsocial Chain](https://bitsocial.net/projects/bitsocial-chain): Idea-stage Ethereum L2 for .bso names, tips, payments and community tokens.
@@ -9563,17 +9563,17 @@ export default function CommunityCard({ name }) {
 
   if (!community.hasCachedData) {
     return (
-
+      <p role="status">
         {community.error?.message || "Loading community…"}
-
+      </p>
     );
   }
 
   return (
-
+    <article>
       <h1>{community.title || name}</h1>
       <p>{community.description}</p>
-
+    </article>
   );
 }
 ```
@@ -9998,7 +9998,7 @@ interface BsoResolveResult {
   publicKey: string;
   /** Custom metadata from key=value segments in the TXT record.
    *  Reserved key: publicKey. */
-  [key: string]: https://github.com/bitsocialnet/bso-resolver/blob/HEAD/string;
+  [key: string]: string;
 }
 ```
 
@@ -11312,7 +11312,7 @@ FLAGS
       --json               Print each entry as one JSON object ({ seq, time, level, namespace, msg, tags }), for
                            filtering with jq
       --level=<option>...  Show only entries of this level. Can be given more than once
-
+                           <options: log|error|trace>
       --logPath=<value>    Specify the directory containing log files
       --since=<value>      Show logs since timestamp (ISO 8601, e.g. 2026-01-02T13:23:37Z) or relative time (e.g. 30s,
                            42m, 2h, 1d)
@@ -17616,7 +17616,7 @@ FLAGS
       --[no-]color       Color human-readable output (automatic on terminals)
       --json             Print one JSON object per line
       --level=<option>   Show only entries at this level
-
+                         <options: log|error|trace>
       --logPath=<value>  Specify the directory containing log files
       --since=<value>    Include entries since an ISO timestamp or relative time such as 30s, 5m, 2h or 1d
       --stderr           Only standard error and logger entries
@@ -18922,7 +18922,7 @@ Agents working in this repo follow [AGENTS.md](https://github.com/bitsocialnet/b
 
 GPL-3.0-or-later. See [LICENSE](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/LICENSE).
 
-### Bitsocial
+### Bitsocial (In development)
 
 Repository: bitsocialnet/bitsocial-app
 Source: https://github.com/bitsocialnet/bitsocial-app#readme

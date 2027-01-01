@@ -380,17 +380,26 @@ function parseAppsFromAppsData(source, translations) {
   const appsSection = source.slice(appsSectionIndex);
   const apps = [
     ...appsSection.matchAll(
-      /^\s{2}\{\n\s{4}slug:\s*"([^"]+)",\n\s{4}name:\s*"([^"]+)",\n\s{4}tagline:\s*"([^"]+)",[\s\S]*?^\s{4}githubRepo:\s*"([^"]+)",/gmu,
+      /^  \{\n    slug:\s*"([^"]+)",\n    name:\s*"([^"]+)",\n    tagline:\s*"([^"]+)",[\s\S]*?^  \},/gmu,
     ),
-  ].map(([, slug, name, tagline, repo]) => ({
-    description:
-      translationToSingleLine(translations.apps?.catalog?.items?.[slug]?.tagline) || tagline,
-    name,
-    repo,
-    slug,
-    title: name,
-    url: `${siteOrigin}/projects/${slug}`,
-  }));
+  ].map(([record, slug, name, tagline]) => {
+    const repo = record.match(/^    githubRepo:\s*"([^"]+)"/mu)?.[1];
+    const status = record.match(/^    status:\s*"([^"]+)"/mu)?.[1];
+    if (!repo || !status) throw new Error("Missing repository or status for " + slug);
+    const copy = translations.apps.catalog.items[slug];
+    const inDevelopment = status === "development";
+    return {
+      description:
+        translationToSingleLine(inDevelopment ? copy?.description : copy?.tagline) || tagline,
+      launchUrl: record.match(/url:\s*"([^"]+)",\s*kind:\s*"launch"/u)?.[1],
+      name,
+      repo,
+      slug,
+      status,
+      title: inDevelopment ? `${name} (${translations.apps.inDevelopment})` : name,
+      url: `${siteOrigin}/projects/${slug}`,
+    };
+  });
 
   if (apps.length === 0) {
     throw new Error("could not parse any public apps from src/lib/apps-data.ts");
@@ -400,7 +409,7 @@ function parseAppsFromAppsData(source, translations) {
 }
 
 /** The apps shown on the home page, with the launch link and status each card shows. */
-function parseLiveApps(liveAppsSource, appsSource, apps) {
+function parseLiveApps(liveAppsSource, apps) {
   const slugs = [...liveAppsSource.matchAll(/\{ slug: "([^"]+)", screenshot:/gu)].map(
     ([, slug]) => slug,
   );
@@ -409,15 +418,15 @@ function parseLiveApps(liveAppsSource, appsSource, apps) {
   }
 
   return slugs.map((slug) => {
-    const start = appsSource.indexOf(`\n    slug: "${slug}",`);
-    const record = appsSource.slice(start, appsSource.indexOf("\n  },", start));
-    const url = record.match(/url:\s*"([^"]+)",\s*kind:\s*"launch"/u)?.[1];
-    const status = record.match(/^ {4}status:\s*"([^"]+)"/mu)?.[1];
     const app = apps.find((candidate) => candidate.slug === slug);
-    if (start === -1 || !app || !url || !status) {
+    if (!app?.launchUrl) {
       throw new Error(`could not read the live app ${slug} from src/lib/apps-data.ts`);
     }
-    return { ...app, status: status === "ready" ? "ready to use" : status, url };
+    return {
+      ...app,
+      status: app.status === "ready" ? "ready to use" : app.status,
+      url: app.launchUrl,
+    };
   });
 }
 
@@ -444,7 +453,6 @@ function convertReadmeHtml(value) {
 
   return (
     value
-      .replace(CODE_FENCE_PATTERN, protect)
       .replace(INLINE_CODE_PATTERN, protect)
       // Inline <code> and <kbd> become code spans, protected like any other.
       .replace(/<(code|kbd)\b[^>]*>([^\n`]*?)<\/\1>/giu, (_match, _tag, code) =>
@@ -577,9 +585,15 @@ function blankCodeFences(value) {
   return value.replace(CODE_FENCE_PATTERN, (fence) => fence.replace(/[^\n]/g, " "));
 }
 
-function sanitizeReadme(raw, repo) {
-  const normalized = convertReadmeHtml(normalizeLineEndings(raw)).replace(/^\s+/u, "");
-  const firstHeadingIndex = blankCodeFences(normalized).search(/^#\s+/m);
+export function sanitizeReadme(raw, repo) {
+  // Keep fenced examples out of both HTML cleanup and Markdown link rewriting.
+  const fences = [];
+  const prose = normalizeLineEndings(raw).replace(
+    CODE_FENCE_PATTERN,
+    (block) => `\uE001${fences.push(block) - 1}\uE001`,
+  );
+  const normalized = convertReadmeHtml(prose).trimStart();
+  const firstHeadingIndex = normalized.search(/^#\s+/m);
   const trimmed = firstHeadingIndex >= 0 ? normalized.slice(firstHeadingIndex) : normalized;
   const withoutProjectBoilerplate =
     repo === "bitsocialnet/bitsocial-web"
@@ -593,7 +607,7 @@ function sanitizeReadme(raw, repo) {
           "> The Bitsocial index omits setup steps that predate [BSIP-13](https://bsips.bitsocial.net/bsip-13). Use the [.bso registry](https://chain.bitsocial.net/names/) for name registration.\n\n",
         )
       : withoutProjectBoilerplate;
-  const cleaned = redactSensitiveRuntimeExamples(currentReadme)
+  const cleaned = currentReadme
     .replaceAll("https://bitsocial.net/apps?category=", "https://bitsocial.net/projects?category=")
     .replaceAll("Bitsocial app directory", "Bitsocial project directory")
     .replaceAll("[libp2p.direct](https://libp2p.direct)", "`libp2p.direct`")
@@ -607,8 +621,9 @@ function sanitizeReadme(raw, repo) {
     .replace(/^\[!\[[^\]]*]\([^)]+\)\]\([^)]+\)\s*$/gm, "")
     .replace(/^\s*<[^>]+>\s*$/gm, "");
 
-  return collapseBlankLines(
-    rewriteMarkdownLinks(cleaned, (target) => resolveRepoLink(target, repo)),
+  const linked = rewriteMarkdownLinks(cleaned, (target) => resolveRepoLink(target, repo));
+  return redactSensitiveRuntimeExamples(
+    collapseBlankLines(linked).replace(/\uE001(\d+)\uE001/gu, (_, index) => fences[Number(index)]),
   );
 }
 
@@ -1501,7 +1516,7 @@ async function main() {
   const appsData = await readFile(appsDataPath, "utf8");
   const apps = parseAppsFromAppsData(appsData, aboutTranslations);
   const landing = buildLandingData(aboutTranslations);
-  landing.liveApps.apps = parseLiveApps(await readFile(liveAppsPath, "utf8"), appsData, apps);
+  landing.liveApps.apps = parseLiveApps(await readFile(liveAppsPath, "utf8"), apps);
   const chain = await readChainLandingData();
   const docs = (await collectDocs()).sort((left, right) =>
     left.sortKey.localeCompare(right.sortKey),
@@ -1526,8 +1541,10 @@ async function main() {
   );
 }
 
-main().catch((error) => {
-  const detail = error instanceof Error ? error.stack || error.message : String(error);
-  console.error(detail);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    const detail = error instanceof Error ? error.stack || error.message : String(error);
+    console.error(detail);
+    process.exitCode = 1;
+  });
+}
