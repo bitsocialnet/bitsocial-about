@@ -158,7 +158,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.28.4, @babel/runtime@npm:^7.28.6":
+"@babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.28.4":
   version: 7.29.7
   resolution: "@babel/runtime@npm:7.29.7"
   checksum: 10c0/ca11572f7146b21e0bde6a9ed4bb6a89eafbee5f0944c7eb54d0d8a2dac962c33638a1d611e14faa71dfbb92b4b5f9236232208568a6b7d5c6f3f39ddb91771e
@@ -2730,9 +2730,9 @@ __metadata:
     framer-motion: "npm:11.18.2"
     gsap: "npm:3.14.2"
     husky: "npm:4.3.8"
-    i18next: "npm:25.8.18"
+    i18next: "npm:26.7.2"
     i18next-browser-languagedetector: "npm:8.2.1"
-    i18next-http-backend: "npm:4.0.4"
+    i18next-http-backend: "npm:4.1.3"
     js-yaml: "npm:4.3.3"
     knip: "npm:6.17.0"
     lint-staged: "npm:16.4.0"
@@ -4026,24 +4026,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next-http-backend@npm:4.0.4":
-  version: 4.0.4
-  resolution: "i18next-http-backend@npm:4.0.4"
-  checksum: 10c0/f7b6a07820f2a4917da1bd8af70c27ec6dfdfbb9b954240ad5d914cfcabc4b75288b821aa54e9394319e22d6db116b1a9af7a9346cca7f06966257c22872fe0d
+"i18next-http-backend@npm:4.1.3":
+  version: 4.1.3
+  resolution: "i18next-http-backend@npm:4.1.3"
+  checksum: 10c0/60e7a102b130469e7112477bdb4bcc4db1d4a265022219f3acfd2d4bdf1dfb5fa0d334ac9a6c66be83cffd5e5cfc509b810e2bb0caedf6365d0080dbc02647b0
   languageName: node
   linkType: hard
 
-"i18next@npm:25.8.18":
-  version: 25.8.18
-  resolution: "i18next@npm:25.8.18"
-  dependencies:
-    "@babel/runtime": "npm:^7.28.6"
+"i18next@npm:26.7.2":
+  version: 26.7.2
+  resolution: "i18next@npm:26.7.2"
   peerDependencies:
-    typescript: ^5
+    typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/a5b68b12a8de7db59c6253f6c714616e0a687f1543300cbcfdc847bf6199aef2e3d3645756e3c36a261fdbdde127ad42f4bd1d25571cfe0519849fcbe7665724
+  checksum: 10c0/671576c1a225e10994cff250dfc44585fcccc4486cda4162caadbefe5287052e56998fe80aa15e36e1c441215b601770702a820fd1dc5511255bc4ad514aa2cf
   languageName: node
   linkType: hard
 
