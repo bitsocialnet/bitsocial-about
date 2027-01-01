@@ -152,7 +152,7 @@ export default function AppMirrorLinkCta({
         ) : (
           <ArrowUpRight className={cn("shrink-0", iconClassName)} aria-hidden="true" />
         )}
-        <span className="min-w-0 truncate">{linkLabel}</span>
+        <span className="min-w-0 text-balance [overflow-wrap:anywhere]">{linkLabel}</span>
         {releaseIntegrity ? (
           <SignedReleaseBadge
             checkedAt={releaseIntegrity.checkedAt}
@@ -618,7 +618,7 @@ function MirrorVerifiedBadge({
                     href={IPFS_COMPANION_DOCS_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 font-semibold text-blue-core hover:text-blue-glow"
+                    className="mt-2 inline-flex items-center gap-1 font-semibold text-link-emphasis hover:underline"
                   >
                     <span>{activeWeb3Tooltip.companionLabel}</span>
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

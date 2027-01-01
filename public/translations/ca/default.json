@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Característiques principals",
     "title": "Totes les aplicacions comparteixen la mateixa xarxa.",
-    "supporting": "Cada aplicació té el seu aspecte i funciona a la seva manera. Per sota poden compartir les mateixes comunitats, i cap empresa no és propietària de la xarxa.",
+    "supporting": "Aplicacions diferents, les mateixes comunitats. Tria la interfície que més t’agradi i emporta’t la teva identitat.",
     "items": {
       "open-source": {
         "description": "Bitsocial és programari <strong>gratuït i de codi obert</strong>: el protocol i els clients són públics, es poden bifurcar i estan oberts a contribucions externes. <strong>Qualsevol persona pot inspeccionar el codi</strong>, enviar millores o crear una aplicació compatible sense demanar permís a una empresa.",
@@ -127,6 +127,11 @@
         "cta": "Llegeix les notes de propietat",
         "summary": "Tu tens les claus privades del teu perfil i de la teva comunitat, així que cap empresa no te'ls pot prendre."
       }
+    },
+    "conversation": {
+      "caption": "La mateixa conversa. Aplicacions diferents.",
+      "post": "Creps americanes o gofres?",
+      "reply": "Jo, creps americanes."
     }
   },
   "sanctuary": {
@@ -288,7 +293,7 @@
         },
         "concepts": {
           "label": "Conceptes",
-          "description": "Apps de Bitsocial en fase d'idea, en recerca i disseny, que encara no estan a punt per utilitzar."
+          "description": "Projectes en fase de recerca o desenvolupament, inclosos els primers prototips."
         }
       },
       "platforms": {
@@ -487,8 +492,8 @@
           "tagline": "Rebutja les publicacions que amaguen imatges o altres fitxers al seu text com a dades base64."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms és una recerca sobre algoritmes de feeds i recomanacions com a serveis substituïbles entre els clients de Bitsocial. Un client pot venir amb una opció per defecte sòlida, i un usuari pot passar a un altre proveïdor, fer funcionar el seu propi o classificar les publicacions localment sense traslladar el seu perfil, mentre que un feed cronològic continua disponible sense cap proveïdor. Els proveïdors descobreixen i classifiquen publicacions, però mai no posseeixen identitats, publicacions ni dades socials, de manera que cap empresa no decideix per si sola què veu tothom. Encara no hi ha res construït; el repositori recull la recerca i l'arquitectura acceptada.",
-          "tagline": "Proveïdors de feeds i recomanacions en fase d'idea que els usuaris poden canviar com una opció de configuració."
+          "description": "Bitsocial Algorithms estudia com canviar de servei d’ordenació sense traslladar el perfil. Un primer experiment connecta un proveïdor de canals amb una versió de prova de Seedit.",
+          "tagline": "Tria qui ordena les publicacions del teu canal."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain és la capa econòmica proposada per a les aplicacions de Bitsocial a la fase 3 del pla director: una L2 d'Ethereum per allotjar noms .bso, propines i pagaments, tokens comunitaris i AgoraSwap. Està pensada per no afegir cap confiança més enllà del mateix Ethereum, sense claus d'actualització, sense consell de seguretat i sense cap operador privilegiat. Les publicacions i les comunitats continuen sent peer-to-peer; no es posa res de social a la cadena. Una prova de concepte deriva, a partir de transaccions d'Ethereum normals, un registre de noms .bso que qualsevol pot recalcular. No està auditada ni desplegada.",
@@ -499,8 +504,8 @@
           "tagline": "Troba comunitats de Bitsocial que encara no figuren a cap llista i comprova quines estan actives."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum és un fòrum previst per als projectes de Bitsocial i el tercer client de Bitsocial després de Seedit i 5chan, pensat per reunir la conversa que ara està repartida entre Telegram, Twitter i GitHub. Cada secció, com ara una per a 5chan o per als noms .bso, és un directori pel qual competeixen les comunitats: la comunitat classificada en primer lloc la gestiona amb els seus propis moderadors, i una altra la pot assumir si aquella desapareix o la gestiona malament. No hi ha cap servidor ni cap administrador global. Una versió preliminar llegeix qualsevol comunitat de Bitsocial, però la publicació i els perfils encara no s'han construït.",
-          "tagline": "Client de fòrum en fase d'idea on cada secció pertany a la comunitat que la guanyi."
+          "description": "Llegeix els mateixos fils que a Seedit i 5chan, agrupats per temes. Amb la versió preliminar local pots explorar comunitats i crear un perfil allotjat a Forge. La funció de publicar encara està en desenvolupament. El web públic encara no s’ha estrenat.",
+          "tagline": "Segueix els debats sobre els projectes de Bitsocial en un fòrum tradicional."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph és una recerca sobre un rastrejador obert que construeix el graf social de Bitsocial a partir de dades públiques del protocol: autors, comunitats i com interactuen. El contingut de Bitsocial només continua accessible mentre algú el continuï publicant o en faci de seeder, així que el graf també registra què continua actiu i mostra la xarxa tal com és ara, en lloc de tothom que s'hi ha unit alguna vegada. Els resultats es publicarien com a dades obertes i APIs per a clients i proveïdors de cerca i de feeds, amb aquest rastrejador com un proveïdor entre molts. Les comunitats que amaguen la identitat dels autors continuen sent impossibles de vincular. Encara no hi ha res construït; el repositori recull la recerca i l'arquitectura acceptada.",
@@ -519,8 +524,8 @@
           "tagline": "Propines verificades a les respostes, enviades de cartera a cartera i comprovades on-chain per la comunitat."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat és un pla per a un xat construït sobre les identitats i els nodes que Bitsocial ja té, de manera que un usuari conserva una sola identitat i una sola safata d'entrada a totes les aplicacions. Començaria amb un xat públic en directe a les comunitats i al costat de publicacions o emissions, enviat per pubsub i sense emmagatzemar-se. Després vindrien els missatges privats: d'un a un, xifrats d'extrem a extrem i desats com a text xifrat al node de perfil del destinatari fins que es llegeixin, cosa que també donaria modmail a les comunitats. Queda per decidir si construir-ho de manera nativa o reutilitzar una xarxa existent com ara XMTP. Encara no hi ha res construït; el repositori recull el disseny i la recerca.",
-          "tagline": "Xat en directe i missatges privats en fase d'idea que funcionen a totes les aplicacions de Bitsocial."
+          "description": "En una prova amb un prototip local, dos usuaris en servidors diferents van intercanviar missatges xifrats d’extrem a extrem. La interfície de Seedit encara està en desenvolupament.",
+          "tagline": "Missatges privats entre aplicacions de Bitsocial, començant per Seedit."
         },
         "bso-names": {
           "tagline": "Registre on-chain de noms .bso a la xarxa principal d'Ethereum per a comunitats i perfils de Bitsocial.",
@@ -548,7 +553,35 @@
         },
         "peoples-archive": {
           "tagline": "Un arxiu de llibres, recerca, música, cinema, imatges i programari que conserven les persones que el fan servir.",
-          "description": "People's Archive és una aplicació per trobar, verificar i conservar fitxers que no s’haurien de perdre, com ara llibres, treballs de recerca, música, pel·lícules, imatges i programari. Els fitxers provenen de fonts signades que tothom pot crear i compartir. La cerca es fa al teu dispositiu i els fitxers es descarreguen per BitTorrent de qui encara els conserva. A les comunitats de Bitsocial es comenten les edicions i es comparteixen fonts. El projecte arrenca amb 1,39 milions de llibres de domini públic i es troba en una fase inicial de desenvolupament. Encara no hi ha cap aplicació web allotjada ni cap instal·lador."
+          "description": "Cerca entre 1,39 milions de llibres de domini públic, descarrega’ls per BitTorrent i comenta’n les edicions a les comunitats de Bitsocial. La versió alfa funciona en local al Mac o al navegador. Encara no hi ha cap aplicació web allotjada ni cap instal·lador signat."
+        },
+        "bitsocial-app": {
+          "tagline": "Una alternativa descentralitzada a Twitter/X per a publicacions breus i converses públiques.",
+          "description": "Segueix altres persones, tria com s’ordenen les publicacions del teu canal i conserva els seguidors quan canviïs de proveïdor d’allotjament. Bitsocial està en desenvolupament per a web, iOS i Android. La demo local utilitza un canal simulat."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Crea una aplicació de Bitsocial amb React.",
+          "description": "Fes servir els hooks de React per carregar canals, llegir fils, gestionar comptes i publicar missatges. Prova els hooks a l’entorn de proves del navegador."
+        },
+        "bitsocial-stats": {
+          "tagline": "Consulta quines comunitats de Bitsocial estan en línia.",
+          "description": "Compara l’activitat de 5chan i Seedit. Tria un tauler o una comunitat per veure el temps de disponibilitat, els parells connectats i l’evolució de les publicacions."
+        },
+        "account-client": {
+          "tagline": "Utilitza el mateix compte de Bitsocial en diverses aplicacions.",
+          "description": "Aquesta biblioteca per al navegador et permet iniciar sessió a les aplicacions amb el mateix correu electrònic i la mateixa contrasenya. El navegador desxifra la teva clau en local."
+        },
+        "bso-resolver": {
+          "tagline": "Consulta la clau pública associada a un nom .bso.",
+          "description": "Aquesta biblioteca llegeix l’entrada de Bitsocial d’un nom al registre d’Ethereum perquè les aplicacions puguin trobar el perfil o la comunitat corresponent."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Prova una altra manera d’ordenar les publicacions a Seedit.",
+          "description": "Aquest servei experimental retorna una llista ordenada de referències a publicacions. Seedit s’encarrega d’obtenir i verificar les publicacions i d’aplicar els teus bloquejos."
+        },
+        "lists": {
+          "tagline": "Ajuda a triar les comunitats que apareixen a les llistes de 5chan i Seedit.",
+          "description": "Aquestes llistes compartides defineixen els taulers candidats per a 5chan i les subscripcions predeterminades de Seedit. Obre una pull request per proposar una comunitat."
         }
       }
     },
@@ -568,7 +601,8 @@
     "idea": "Idea",
     "filteringBy": "Filtrant per:",
     "removeFilter": "Elimina el filtre: {{filter}}",
-    "screenshots": "Captures de pantalla"
+    "screenshots": "Captures de pantalla",
+    "inDevelopment": "En desenvolupament"
   },
   "privacy": {
     "title": "Avís de privadesa",

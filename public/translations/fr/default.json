@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Fonctionnalités principales",
     "title": "Toutes les applications partagent le même réseau.",
-    "supporting": "Chaque application a son apparence et sa façon de fonctionner. Derrière, elles peuvent partager les mêmes communautés, et aucune entreprise ne possède le réseau.",
+    "supporting": "Des applications différentes, les mêmes communautés. Choisissez l’interface qui vous plaît et gardez votre identité d’une application à l’autre.",
     "items": {
       "open-source": {
         "description": "Bitsocial est un logiciel <strong>libre et open source</strong> : le protocole et les clients sont publics, peuvent être forkés et sont ouverts aux contributions extérieures. <strong>N'importe qui peut inspecter le code</strong>, apporter des améliorations ou créer une application compatible sans demander l'autorisation d'une entreprise.",
@@ -127,6 +127,11 @@
         "cta": "Lire les notes sur la propriété",
         "summary": "Vous détenez les clés privées de votre profil et de votre communauté, donc aucune entreprise ne peut vous les reprendre."
       }
+    },
+    "conversation": {
+      "caption": "Même conversation. Applications différentes.",
+      "post": "Pancakes ou gaufres ?",
+      "reply": "Moi, je préfère les pancakes."
     }
   },
   "sanctuary": {
@@ -288,7 +293,7 @@
         },
         "concepts": {
           "label": "Concepts",
-          "description": "Apps Bitsocial au stade de l’idée, en recherche et conception, pas encore prêtes à l’emploi."
+          "description": "Projets en phase de recherche ou de développement, y compris les premiers prototypes."
         }
       },
       "platforms": {
@@ -487,8 +492,8 @@
           "tagline": "Rejette les publications qui cachent des images ou d'autres fichiers dans leur texte sous forme de données base64."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms est un travail de recherche sur les algorithmes de fil d'actualité et de recommandation en tant que services remplaçables dans les clients Bitsocial. Un client peut être livré avec un choix par défaut solide, et un utilisateur peut passer à un autre fournisseur, faire tourner le sien ou classer les publications localement sans déplacer son profil, tandis qu'un fil chronologique reste disponible sans aucun fournisseur. Les fournisseurs découvrent et classent les publications, mais ne possèdent jamais les identités, les publications ni les données sociales, si bien qu'aucune entreprise ne décide à elle seule de ce que tout le monde voit. Rien n'est encore construit ; le dépôt rassemble la recherche et l'architecture retenue.",
-          "tagline": "Fournisseurs de fils d’actualité et de recommandations au stade de l’idée, que les utilisateurs peuvent changer comme un simple réglage."
+          "description": "Bitsocial Algorithms étudie comment changer de service de classement sans déplacer votre profil. Une première expérience associe un fournisseur de flux à une version de test de Seedit.",
+          "tagline": "Choisissez qui détermine l’ordre des publications dans votre fil."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain est la couche économique proposée pour les applications Bitsocial dans la phase 3 du plan directeur : une L2 Ethereum destinée à héberger les noms .bso, les pourboires et paiements, les tokens communautaires et AgoraSwap. Elle est conçue pour n'ajouter aucune confiance au-delà d'Ethereum lui-même, sans clés de mise à niveau, sans conseil de sécurité et sans opérateur privilégié. Les publications et les communautés restent en pair-à-pair ; rien de social ne va on-chain. Une preuve de concept dérive, à partir de simples transactions Ethereum, un registre de noms .bso que chacun peut recalculer. Elle n'est ni auditée ni déployée.",
@@ -499,8 +504,8 @@
           "tagline": "Trouve les communautés Bitsocial qu'aucune liste ne recense encore et vérifie lesquelles sont actives."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum est un forum prévu pour les projets Bitsocial et le troisième client Bitsocial après Seedit et 5chan, destiné à réunir les discussions aujourd'hui dispersées entre Telegram, Twitter et GitHub. Chaque section, comme une section pour 5chan ou pour les noms .bso, est un annuaire que les communautés se disputent : la communauté classée première la gère avec ses propres modérateurs, et une autre peut en prendre le contrôle si celle-ci disparaît ou la gère mal. Il n'y a ni serveur ni administrateur global. Une première version lit n'importe quelle communauté Bitsocial, mais la publication et les profils ne sont pas encore construits.",
-          "tagline": "Client de forum au stade de l’idée, où chaque section appartient à la communauté qui la remporte."
+          "description": "Retrouvez les mêmes fils de discussion que sur Seedit et 5chan, classés par sujet. La version d’essai locale vous permet de parcourir les communautés et de créer un profil hébergé par Forge. La publication de messages est encore en développement. Le site public n’est pas encore en ligne.",
+          "tagline": "Suivez les discussions sur les projets Bitsocial dans un forum classique."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph est un travail de recherche sur un robot d'exploration ouvert qui construit le graphe social de Bitsocial à partir des données publiques du protocole : auteurs, communautés et leurs interactions. Le contenu Bitsocial ne reste accessible que tant que quelqu'un continue de le publier ou de le seeder, si bien que le graphe suit aussi ce qui est encore actif et montre le réseau tel qu'il est aujourd'hui plutôt que tous ceux qui l'ont un jour rejoint. Les résultats seraient publiés sous forme de données ouvertes et d'API pour les clients et les fournisseurs de recherche et de flux, ce robot d'exploration n'étant qu'un fournisseur parmi beaucoup d'autres. Les communautés qui masquent l'identité des auteurs restent impossibles à relier. Rien n'est encore construit ; le dépôt rassemble la recherche et l'architecture retenue.",
@@ -519,8 +524,8 @@
           "tagline": "Des pourboires vérifiés sur les réponses, envoyés de portefeuille à portefeuille et contrôlés on-chain par la communauté."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat est un plan de chat bâti sur les identités et les nœuds dont Bitsocial dispose déjà, afin qu'un utilisateur garde une seule identité et une seule boîte de réception dans toutes les applications. Il commencerait par un chat public en direct dans les communautés et à côté des publications ou des diffusions, envoyé via pubsub et non stocké. Viendraient ensuite les messages privés : en tête-à-tête, chiffrés de bout en bout et conservés sous forme de texte chiffré sur le nœud de profil du destinataire jusqu'à leur lecture, ce qui offrirait aussi un modmail aux communautés. Reste à décider s'il faut le construire nativement ou réutiliser un réseau existant comme XMTP. Rien n'est encore construit ; le dépôt rassemble la conception et la recherche.",
-          "tagline": "Chat en direct et messages privés au stade de l’idée, qui fonctionnent dans toutes les applications Bitsocial."
+          "description": "Avec un prototype local, deux personnes sur des serveurs distincts ont échangé des messages chiffrés de bout en bout. L’interface de Seedit est encore en développement.",
+          "tagline": "Des messages privés entre les applications Bitsocial, à commencer par Seedit."
         },
         "bso-names": {
           "tagline": "Registre on-chain de noms .bso sur le réseau principal Ethereum pour les communautés et profils Bitsocial.",
@@ -548,7 +553,35 @@
         },
         "peoples-archive": {
           "tagline": "Des archives de livres, de travaux de recherche, de musique, de films, d’images et de logiciels que préservent les personnes qui les utilisent.",
-          "description": "People's Archive est une application pour trouver, vérifier et conserver des fichiers qui ne devraient pas disparaître, qu’il s’agisse de livres, de travaux de recherche, de musique, de films, d’images ou de logiciels. Les fichiers proviennent de sources signées que chacun peut créer et partager. La recherche se fait sur votre appareil et vous téléchargez les fichiers via BitTorrent auprès des personnes qui les possèdent encore. Dans les communautés Bitsocial, on discute des éditions et on partage des sources. Le projet démarre avec 1,39 million de livres du domaine public. Le développement en est à ses débuts et il n’existe encore ni application web hébergée ni programme d’installation."
+          "description": "Recherchez des ouvrages parmi 1,39 million de livres du domaine public, téléchargez-les via BitTorrent et discutez des différentes éditions dans les communautés Bitsocial. La version alpha fonctionne en local sur Mac ou dans un navigateur. Il n’existe pas encore d’application web hébergée ni de programme d’installation signé."
+        },
+        "bitsocial-app": {
+          "tagline": "Une alternative décentralisée à Twitter/X pour les publications courtes et les conversations publiques.",
+          "description": "Suivez des personnes, choisissez l’ordre des publications dans votre fil et gardez vos abonnés quand vous changez d’hébergeur. Bitsocial est en développement pour le web, iOS et Android. La démo locale utilise un fil simulé."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Créez une application Bitsocial avec React.",
+          "description": "Utilisez les hooks de React pour charger des fils d’actualité, lire des fils de discussion, gérer des comptes et publier des messages. Essayez les hooks dans l’espace de test du navigateur."
+        },
+        "bitsocial-stats": {
+          "tagline": "Découvrez quelles communautés Bitsocial sont en ligne.",
+          "description": "Comparez l’activité sur 5chan et Seedit. Choisissez un board ou une communauté pour consulter sa disponibilité, les pairs connectés et l’évolution du nombre de publications."
+        },
+        "account-client": {
+          "tagline": "Utilisez le même compte Bitsocial dans plusieurs applications.",
+          "description": "Grâce à cette bibliothèque pour navigateur, les applications peuvent vous connecter avec la même adresse e-mail et le même mot de passe. Votre navigateur déchiffre votre clé en local."
+        },
+        "bso-resolver": {
+          "tagline": "Retrouvez la clé publique associée à un nom .bso.",
+          "description": "Cette bibliothèque lit l’enregistrement Bitsocial d’un nom dans le registre Ethereum pour que les applications puissent trouver le profil ou la communauté qui lui correspond."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Essayez une autre façon de classer les publications dans Seedit.",
+          "description": "Ce service expérimental renvoie une liste ordonnée de références à des publications. Seedit récupère et vérifie lui-même les publications, puis applique vos blocages."
+        },
+        "lists": {
+          "tagline": "Participez à la sélection des communautés pour les listes de 5chan et de Seedit.",
+          "description": "Ces listes partagées définissent les boards candidats pour 5chan et les abonnements par défaut de Seedit. Pour proposer une communauté, ouvrez une pull request."
         }
       }
     },
@@ -568,7 +601,8 @@
     "idea": "Idée",
     "filteringBy": "Filtré par :",
     "removeFilter": "Retirer le filtre : {{filter}}",
-    "screenshots": "Captures d’écran"
+    "screenshots": "Captures d’écran",
+    "inDevelopment": "En développement"
   },
   "privacy": {
     "title": "Avis de confidentialité",

@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "核心功能",
     "title": "所有应用共用同一个网络。",
-    "supporting": "每个应用都有自己的外观和用法。但在底层，它们可以共用同样的社区，而且没有哪家公司拥有这个网络。",
+    "supporting": "应用不同，社区相通。选你喜欢的界面，换个应用也能保留原来的身份。",
     "items": {
       "open-source": {
         "description": "Bitsocial 是<strong>免费和开源</strong>软件：协议和客户端是公开的、可分叉的，并对外部贡献开放。<strong>任何人都可以检查代码</strong>、发布改进或构建兼容的应用程序，而无需征求公司的许可。",
@@ -127,6 +127,11 @@
         "cta": "阅读所有权说明",
         "summary": "你的个人资料和社区的私钥在你自己手里，所以没有哪家公司能把它们收回去。"
       }
+    },
+    "conversation": {
+      "caption": "不同应用，同一场对话。",
+      "post": "美式松饼还是华夫饼？",
+      "reply": "我选美式松饼。"
     }
   },
   "sanctuary": {
@@ -288,7 +293,7 @@
         },
         "concepts": {
           "label": "概念",
-          "description": "处于构想阶段、仍在研究和设计中、尚不可用的 Bitsocial 应用。"
+          "description": "正在研究或开发的项目，包括早期原型。"
         }
       },
       "platforms": {
@@ -487,8 +492,8 @@
           "tagline": "拒绝在文本中以 base64 数据形式隐藏图片或其他文件的发布内容。"
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms 研究如何将信息流与推荐算法作为可替换的服务，用于各个 Bitsocial 客户端。客户端可以自带一个优秀的默认选项，用户则可以在不迁移个人资料的情况下切换到其他提供方、自行运行提供方，或在本地对帖子进行排序；同时，按时间排序的信息流无需任何提供方也依然可用。提供方负责发现帖子并为其排序，但从不拥有身份、帖子或社交数据，因此没有哪一家公司能决定所有人看到什么。目前尚未构建任何内容；该代码仓库汇集了研究成果和已采纳的架构。",
-          "tagline": "处于构想阶段的信息流与推荐服务提供方，用户可以像切换设置一样更换。"
+          "description": "Bitsocial Algorithms 正在研究如何在不迁移个人资料的情况下更换排序服务。首次实验将一家信息流提供方接入了 Seedit 测试版。",
+          "tagline": "由你选择谁来决定信息流中帖子的顺序。"
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain 是总体规划第三阶段中为 Bitsocial 应用提出的经济层：一个 Ethereum L2，用于承载 .bso 名称、打赏与支付、社区代币以及 AgoraSwap。它的设计目标是不在 Ethereum 本身之外引入任何额外信任：没有升级密钥，没有安全委员会，也没有特权运营方。帖子和社区仍然保持点对点；任何社交内容都不会上链。一个概念验证从普通的 Ethereum 交易中推导出 .bso 名称注册表，任何人都可以重新计算。它尚未经过审计，也未部署。",
@@ -499,8 +504,8 @@
           "tagline": "发现尚未被任何列表收录的 Bitsocial 社区，并检查其中哪些处于存活状态。"
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum 是为 Bitsocial 项目规划的论坛，也是继 Seedit 和 5chan 之后的第三个 Bitsocial 客户端，旨在汇集目前分散在 Telegram、Twitter 和 GitHub 上的讨论。每个版块（例如 5chan 版块或 .bso 名称版块）都是一个供社区竞争的目录：排名第一的社区用自己的版主来管理它，如果该社区消失或管理不善，其他社区可以将其接管。这里没有服务器，也没有全局管理员。早期版本可以读取任何 Bitsocial 社区，但发帖和个人资料功能尚未构建。",
-          "tagline": "处于构想阶段的论坛客户端，每个版块都归赢得它的社区所有。"
+          "description": "这里的讨论帖与 Seedit 和 5chan 上的相同，按话题分类，方便阅读。在本地预览版中，你可以浏览社区，创建由 Forge 托管的个人资料。发帖功能还在开发中，网站也尚未对外开放。",
+          "tagline": "在传统论坛里关注 Bitsocial 各个项目的讨论。"
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph 是一项关于开放爬虫的研究，该爬虫根据公开的协议数据构建 Bitsocial 社交图谱：作者、社区以及它们之间如何互动。Bitsocial 的内容只有在有人持续发布或做种时才能被访问，因此该图谱也会追踪哪些内容仍然存活，展示网络当前的样貌，而不是所有曾经加入过的人。结果将以开放数据和 API 的形式发布，供客户端以及搜索和信息流提供方使用，而这个爬虫只是众多提供方之一。隐藏作者身份的社区仍然无法被关联。目前尚未构建任何内容；该代码仓库汇集了相关研究和已采纳的架构。",
@@ -519,8 +524,8 @@
           "tagline": "回复上经过验证的打赏，从钱包发送到钱包，并由社区在链上核验。"
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat 是一项聊天计划，构建在 Bitsocial 已有的身份和节点之上，让用户在每个应用中都保留同一个身份和同一个收件箱。它将首先推出社区内以及帖子或直播旁的公开实时聊天，消息通过 pubsub 发送且不会被存储。随后是私信：一对一、端到端加密，并以密文形式保存在接收者的个人资料节点上，直到被阅读，这也将为社区带来 modmail。究竟是原生构建，还是复用 XMTP 等现有网络，目前仍未确定。目前尚未构建任何内容；该代码仓库汇集了设计方案和研究成果。",
-          "tagline": "处于构想阶段的实时聊天和私信，可在所有 Bitsocial 应用中使用。"
+          "description": "在本地原型测试中，使用不同主机的两位用户成功互发了端到端加密消息。Seedit 的界面仍在开发中。",
+          "tagline": "在不同的 Bitsocial 应用间收发私信，先从 Seedit 开始。"
         },
         "bso-names": {
           "tagline": "基于 Ethereum 主网的链上 .bso 域名注册表，用于 Bitsocial 社区和个人资料。",
@@ -548,7 +553,35 @@
         },
         "peoples-archive": {
           "tagline": "由使用者共同保存的书籍、研究成果、音乐、电影、图片和软件档案库。",
-          "description": "People's Archive 是一款用于查找、核验和保存重要文件的应用，帮助人们留住不该消失的书籍、研究成果、音乐、电影、图片和软件。文件来自带有数字签名的文件源，任何人都可以创建和分享这些来源。搜索在你自己的设备上进行，文件则通过 BitTorrent 从仍保有副本的用户那里下载。大家可以在 Bitsocial 社区里讨论不同版本、分享来源。项目从 139 万本公版书起步，目前仍处于开发初期，尚未提供托管的网页应用或安装程序。"
+          "description": "搜索 139 万本公版书，通过 BitTorrent 下载，在 Bitsocial 社区里讨论不同版本。Alpha 版可在 Mac 或浏览器中本地运行。目前还没有托管的网页应用或带数字签名的安装程序。"
+        },
+        "bitsocial-app": {
+          "tagline": "一个去中心化的 Twitter/X 替代应用，适合发短帖和公开交流。",
+          "description": "关注你感兴趣的人，自选信息流中帖子的排序方式，切换托管服务也能保留粉丝。Bitsocial 的网页版、iOS 版和 Android 版都在开发中。本地演示使用的是模拟信息流。"
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "用 React 开发 Bitsocial 应用。",
+          "description": "使用 React Hook 加载信息流、阅读讨论串、管理账号和发帖。你可以在浏览器的交互式试验场里试用这些 Hook。"
+        },
+        "bitsocial-stats": {
+          "tagline": "看看哪些 Bitsocial 社区在线。",
+          "description": "比较 5chan 和 Seedit 的活跃情况。选择版面或社区，查看在线时长、已连接的对等节点和发帖趋势。"
+        },
+        "account-client": {
+          "tagline": "在不同应用中使用同一个 Bitsocial 账号。",
+          "description": "借助这个浏览器端库，你可以用同一组邮箱和密码登录不同应用。浏览器会在你的设备上解密密钥。"
+        },
+        "bso-resolver": {
+          "tagline": "查询 .bso 名称对应的公钥。",
+          "description": "这个库从 Ethereum 注册表中读取名称对应的 Bitsocial 记录，帮助应用找到正确的个人资料或社区。"
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "在 Seedit 里试试另一种帖子排序方式。",
+          "description": "这项实验性服务返回排好序的帖子引用列表。Seedit 自行获取并验证帖子，再应用你的屏蔽设置。"
+        },
+        "lists": {
+          "tagline": "一起为 5chan 和 Seedit 的社区列表挑选社区。",
+          "description": "这些共享列表决定了 5chan 的候选版面和 Seedit 默认订阅的社区。你可以提交拉取请求来推荐社区。"
         }
       }
     },
@@ -568,7 +601,8 @@
     "idea": "构想中",
     "filteringBy": "筛选条件：",
     "removeFilter": "移除筛选：{{filter}}",
-    "screenshots": "屏幕截图"
+    "screenshots": "屏幕截图",
+    "inDevelopment": "开发中"
   },
   "privacy": {
     "title": "隐私声明",

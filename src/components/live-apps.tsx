@@ -151,7 +151,12 @@ export default function LiveApps() {
           className="glass-card mx-auto mt-10 max-w-3xl px-6 py-7 text-center"
         >
           <h3 className="font-display text-xl font-semibold leading-snug text-balance text-foreground/95">
-            {t("liveApps.flagship.title")}
+            <Link
+              to="/projects/bitsocial-app"
+              className="focus-ring-app rounded-md underline-offset-4 hover:underline"
+            >
+              {t("liveApps.flagship.title")}
+            </Link>
           </h3>
           <p className="mx-auto mb-5 mt-2 max-w-xl text-base leading-relaxed text-balance text-muted-foreground">
             {t("liveApps.flagship.description")}

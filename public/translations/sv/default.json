@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Kärnfunktioner",
     "title": "Alla appar delar samma nätverk.",
-    "supporting": "Varje app ser ut och fungerar på sitt eget sätt. Under ytan kan de dela samma gemenskaper, och inget företag äger nätverket.",
+    "supporting": "Olika appar, samma gemenskaper. Välj det gränssnitt du gillar bäst och ta med dig din identitet.",
     "items": {
       "open-source": {
         "description": "Bitsocial är <strong>fri programvara med öppen källkod</strong>: protokollet och klienterna är offentliga, kan forkas av vem som helst och är öppna för externa bidrag. <strong>Vem som helst kan inspektera koden</strong>, skicka förbättringar eller bygga en kompatibel app utan att fråga om tillstånd från ett företag.",
@@ -127,6 +127,11 @@
         "cta": "Läs anteckningar om ägande",
         "summary": "Du har själv de privata nycklarna till din profil och din gemenskap, så inget företag kan ta tillbaka dem."
       }
+    },
+    "conversation": {
+      "caption": "Samma samtal. Olika appar.",
+      "post": "Pannkakor eller våfflor?",
+      "reply": "Jag väljer pannkakor."
     }
   },
   "sanctuary": {
@@ -288,7 +293,7 @@
         },
         "concepts": {
           "label": "Koncept",
-          "description": "Bitsocial-appar på idéstadiet, under research och design, inte klara att använda än."
+          "description": "Projekt i forsknings- eller utvecklingsfasen, inklusive tidiga prototyper."
         }
       },
       "platforms": {
@@ -487,8 +492,8 @@
           "tagline": "Avvisar publiceringar som döljer bilder eller andra filer i sin text som base64-data."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms är forskning kring flödes- och rekommendationsalgoritmer som utbytbara tjänster i Bitsocial-klienter. En klient kan levereras med ett starkt standardval, och en användare kan byta till en annan leverantör, köra en egen eller rangordna inlägg lokalt utan att flytta sin profil, medan ett kronologiskt flöde förblir tillgängligt utan någon leverantör. Leverantörer upptäcker och rangordnar inlägg men äger aldrig identiteter, inlägg eller sociala data, så inget enskilt företag bestämmer vad alla ser. Inget är byggt ännu; repositoriet samlar forskningen och den beslutade arkitekturen.",
-          "tagline": "Flödes- och rekommendationsleverantörer på idéstadiet som användare kan byta som en inställning."
+          "description": "Bitsocial Algorithms undersöker hur du kan byta tjänst för att sortera flödet utan att flytta din profil. I ett första försök kopplas en flödesleverantör till en testversion av Seedit.",
+          "tagline": "Välj vem som bestämmer ordningen på inläggen i ditt flöde."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain är det föreslagna ekonomiska lagret för Bitsocial-appar i fas 3 av översiktsplanen: en Ethereum-L2 för .bso-namn, dricks och betalningar, gemenskapstokens och AgoraSwap. Målet är att inte kräva något förtroende utöver Ethereum självt: inga uppgraderingsnycklar, inget säkerhetsråd och ingen privilegierad operatör. Inlägg och gemenskaper förblir peer-to-peer; inget socialt hamnar on-chain. Ett konceptbevis härleder ur vanliga Ethereum-transaktioner ett .bso-namnregister som vem som helst kan räkna om. Det är varken säkerhetsgranskat eller driftsatt.",
@@ -499,8 +504,8 @@
           "tagline": "Hittar Bitsocial-communityer som ingen lista har med ännu och kontrollerar vilka av dem som lever."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum är ett planerat forum för Bitsocial-projekt och den tredje Bitsocial-klienten efter Seedit och 5chan, tänkt att samla diskussioner som i dag är utspridda över Telegram, Twitter och GitHub. Varje sektion, till exempel en för 5chan eller för .bso-namn, är en katalog som communityer tävlar om: den community som rankas först driver den med sina egna moderatorer, och en annan kan ta över den om den försvinner eller sköter den dåligt. Det finns ingen server och ingen global administratör. En tidig version läser vilken Bitsocial-community som helst, men publicering och profiler är inte byggda ännu.",
-          "tagline": "Forumklient på idéstadiet där varje sektion tillhör den community som vinner den."
+          "description": "Läs samma trådar som på Seedit och 5chan, sorterade efter ämne. I den lokala testversionen kan du utforska communities och skapa en profil som Forge är värd för. Funktionen för att publicera inlägg är fortfarande under utveckling. Den publika webbplatsen har ännu inte lanserats.",
+          "tagline": "Följ diskussioner om Bitsocial-projekt i ett traditionellt forum."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph är forskning kring en öppen crawler som bygger Bitsocials sociala graf utifrån offentliga protokolldata: författare, communityer och hur de interagerar. Innehåll på Bitsocial förblir bara nåbart så länge någon fortsätter att publicera eller seeda det, så grafen håller också reda på vad som fortfarande lever och visar nätverket som det är nu i stället för alla som någonsin har gått med. Resultaten skulle publiceras som öppna data och API:er för klienter och leverantörer av sök och flöden, med den här crawlern som en leverantör bland många. Communityer som döljer författares identitet förblir omöjliga att koppla samman. Inget är byggt ännu; repositoriet samlar forskningen och den beslutade arkitekturen.",
@@ -519,8 +524,8 @@
           "tagline": "Verifierad dricks på svar, skickad från plånbok till plånbok och kontrollerad on-chain av communityn."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat är en plan för chatt byggd på de identiteter och noder som Bitsocial redan har, så att en användare behåller en identitet och en inkorg i varje app. Den skulle börja med offentlig livechatt i communities och bredvid inlägg eller strömmar, skickad över pubsub och inte lagrad. Därefter skulle privata meddelanden följa: en-till-en, end-to-end-krypterade och lagrade som chiffertext på mottagarens profilnod tills de har lästs, vilket också skulle ge communities modmail. Om detta ska byggas nativt eller om ett befintligt nätverk som XMTP ska återanvändas är fortfarande öppet. Inget är byggt ännu; repositoriet samlar designen och forskningen.",
-          "tagline": "Livechatt och privata meddelanden på idéstadiet som fungerar i alla Bitsocial-appar."
+          "description": "I en lokal prototyp utbytte två användare på olika servrar end-to-end-krypterade meddelanden. Gränssnittet i Seedit är fortfarande under utveckling.",
+          "tagline": "Privata meddelanden mellan Bitsocial-appar, till en början i Seedit."
         },
         "bso-names": {
           "tagline": "On-chain-register för .bso-namn på Ethereum mainnet för Bitsocial-gemenskaper och -profiler.",
@@ -548,7 +553,35 @@
         },
         "peoples-archive": {
           "tagline": "Ett arkiv med böcker, forskning, musik, film, bilder och programvara som bevaras av dem som använder det.",
-          "description": "Med People's Archive kan du hitta, kontrollera och bevara filer som inte bör gå förlorade, som böcker, forskning, musik, film, bilder och programvara. Filerna kommer från signerade källor som vem som helst kan skapa och dela. Sökningen sker på din egen enhet och du laddar ner filerna via BitTorrent från dem som fortfarande har dem. I Bitsocials gemenskaper diskuterar användare olika utgåvor och delar källor. Projektet börjar med 1,39 miljoner upphovsrättsfria böcker. Utvecklingen är fortfarande i ett tidigt skede och det finns ännu varken en webbapp i drift eller något installationsprogram."
+          "description": "Sök bland 1,39 miljoner upphovsrättsfria böcker, ladda ner dem via BitTorrent och diskutera olika utgåvor i Bitsocials communities. Alfaversionen körs lokalt på Mac eller i en webbläsare. Det finns ännu ingen webbapp i drift eller något signerat installationsprogram."
+        },
+        "bitsocial-app": {
+          "tagline": "Ett decentraliserat alternativ till Twitter/X för korta inlägg och offentliga samtal.",
+          "description": "Följ andra, välj hur ditt flöde ska sorteras och behåll dina följare när du byter värdtjänst. Bitsocial utvecklas för webben, iOS och Android. Den lokala demon använder ett simulerat flöde."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Bygg en Bitsocial-app med React.",
+          "description": "Använd React-hooks för att läsa in flöden, läsa trådar, hantera konton och publicera inlägg. Prova dem i testmiljön i webbläsaren."
+        },
+        "bitsocial-stats": {
+          "tagline": "Se vilka communities på Bitsocial som är online.",
+          "description": "Jämför aktiviteten på 5chan och Seedit. Välj ett board eller en community för att se drifttid, anslutna peers och hur antalet inlägg förändras över tid."
+        },
+        "account-client": {
+          "tagline": "Använd samma Bitsocial-konto i flera appar.",
+          "description": "Med det här webbläsarbiblioteket kan appar logga in dig med samma e-postadress och lösenord. Din webbläsare dekrypterar din nyckel lokalt."
+        },
+        "bso-resolver": {
+          "tagline": "Slå upp den publika nyckeln för ett .bso-namn.",
+          "description": "Biblioteket läser Bitsocial-posten för ett namn i Ethereum-registret så att apparna kan hitta rätt profil eller community."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Prova ett annat sätt att sortera inlägg i Seedit.",
+          "description": "Den här experimentella tjänsten returnerar en sorterad lista med hänvisningar till inlägg. Seedit hämtar och kontrollerar inläggen på egen hand och tillämpar dina blockeringar."
+        },
+        "lists": {
+          "tagline": "Hjälp till att välja vilka communities som ska finnas med på listorna i 5chan och Seedit.",
+          "description": "De delade listorna anger vilka boards som kan bli aktuella för 5chan och vilka communities du prenumererar på som standard i Seedit. Föreslå en community genom att öppna en pull request."
         }
       }
     },
@@ -568,7 +601,8 @@
     "idea": "Idé",
     "filteringBy": "Filtrerar efter:",
     "removeFilter": "Ta bort filter: {{filter}}",
-    "screenshots": "Skärmbilder"
+    "screenshots": "Skärmbilder",
+    "inDevelopment": "Under utveckling"
   },
   "privacy": {
     "title": "Integritetsmeddelande",

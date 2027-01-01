@@ -33,7 +33,7 @@ const CARDS: Array<{
 ];
 
 const sourceLinkClassName =
-  "font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow";
+  "font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link-emphasis";
 
 const richTextComponents = {
   strong: <strong className="font-semibold" />,
@@ -111,7 +111,7 @@ export default function Economics() {
         </m.p>
 
         <SwipeRow
-          className="md:grid md:grid-cols-3 md:gap-4 lg:gap-5"
+          className="disclosure-row md:grid md:grid-cols-3 md:gap-x-4 lg:gap-x-5"
           itemLabels={CARDS.map(({ titleKey }) => t(titleKey))}
           label={t("economics.sectionLabel")}
         >

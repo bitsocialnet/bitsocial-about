@@ -539,7 +539,7 @@ const MobileComparisonCarousel = memo(function MobileComparisonCarousel({
                   ? "bg-blue-core text-white shadow-[0_0_12px_rgba(37,99,235,0.4)]"
                   : "glass-card text-foreground"
                 : approach.id === "bitsocial"
-                  ? "border-blue-core/30 bg-blue-core/10 text-blue-glow hover:bg-blue-core/15 hover:border-blue-glow"
+                  ? "border-blue-core/30 bg-blue-core/10 text-link-emphasis hover:bg-blue-core/15 hover:border-blue-glow"
                   : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -737,7 +737,7 @@ export default function SanctuaryCommunication() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="scroll-mt-[60vh] whitespace-nowrap font-semibold text-foreground/95 underline decoration-blue-core/35 underline-offset-4 transition-colors target:text-blue-glow target:decoration-blue-glow hover:text-blue-glow hover:decoration-blue-glow"
+                className="scroll-mt-[60vh] whitespace-nowrap font-semibold text-foreground/95 underline decoration-blue-core/35 underline-offset-4 transition-colors target:text-link-emphasis target:decoration-blue-glow hover:text-link-emphasis hover:decoration-blue-glow"
               >
                 {name}
               </a>

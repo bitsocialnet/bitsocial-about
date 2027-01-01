@@ -66,7 +66,7 @@ export default function Footer() {
       style={{ paddingBottom: "calc(3.5rem + env(safe-area-inset-bottom, 0px))" }}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+        <div className="mb-10 grid grid-cols-2 gap-x-4 gap-y-10 hyphens-auto [overflow-wrap:anywhere] sm:gap-x-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <Link
               to="/"

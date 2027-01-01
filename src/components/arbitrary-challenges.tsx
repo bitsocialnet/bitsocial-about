@@ -319,7 +319,7 @@ export default function ArbitraryChallenges() {
               antiSpamChallenge: (
                 <Link
                   to="/projects?category=anti-spam"
-                  className="font-semibold text-foreground underline decoration-blue-core/35 underline-offset-4 transition-colors hover:text-blue-glow hover:decoration-blue-glow"
+                  className="font-semibold text-foreground underline decoration-blue-core/35 underline-offset-4 transition-colors hover:text-link-emphasis hover:decoration-blue-glow"
                 />
               ),
             }}

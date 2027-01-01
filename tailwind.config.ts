@@ -18,6 +18,7 @@ export default {
         "bg-secondary": "#0c0c10",
         "blue-core": "#1a4fd0",
         "blue-glow": "#2563eb",
+        "link-emphasis": "var(--link-emphasis)",
         "silver-dark": "#2f3336",
         "silver-mid": "#9ca3af",
         "silver-bright": "#e5e7eb",

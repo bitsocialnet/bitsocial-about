@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Fitur Inti",
     "title": "Semua aplikasi berbagi jaringan yang sama.",
-    "supporting": "Setiap aplikasi punya tampilan dan cara kerjanya sendiri. Di baliknya, semuanya bisa berbagi komunitas yang sama, dan tidak ada perusahaan yang memiliki jaringannya.",
+    "supporting": "Aplikasi berbeda, komunitas tetap sama. Pilih antarmuka yang Anda suka dan tetap gunakan identitas Anda di aplikasi mana pun.",
     "items": {
       "open-source": {
         "description": "Bitsocial adalah perangkat lunak <strong>gratis dan sumber terbuka</strong>: protokol dan kliennya bersifat publik, dapat di-fork, dan terbuka terhadap kontribusi dari luar. <strong>Siapa pun dapat memeriksa kode</strong>, mengirimkan penyempurnaan, atau membuat aplikasi yang kompatibel tanpa meminta izin dari perusahaan.",
@@ -127,6 +127,11 @@
         "cta": "Baca catatan kepemilikan",
         "summary": "Anda memegang kunci pribadi untuk profil dan komunitas Anda, jadi tidak ada perusahaan yang bisa mengambilnya kembali."
       }
+    },
+    "conversation": {
+      "caption": "Percakapan yang sama di aplikasi yang berbeda.",
+      "post": "Pancake atau wafel?",
+      "reply": "Aku pilih pancake."
     }
   },
   "sanctuary": {
@@ -288,7 +293,7 @@
         },
         "concepts": {
           "label": "Konsep",
-          "description": "Aplikasi Bitsocial yang masih berupa ide, sedang dalam riset dan desain, dan belum siap digunakan."
+          "description": "Proyek yang sedang diteliti atau dikembangkan, termasuk prototipe awal."
         }
       },
       "platforms": {
@@ -487,8 +492,8 @@
           "tagline": "Menolak publikasi yang menyembunyikan gambar atau file lain di dalam teksnya sebagai data base64."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms adalah riset tentang algoritma feed dan rekomendasi sebagai layanan yang bisa diganti di berbagai klien Bitsocial. Sebuah klien bisa hadir dengan default yang kuat, dan pengguna bisa beralih ke penyedia lain, menjalankan penyedianya sendiri, atau mengurutkan postingan secara lokal tanpa memindahkan profilnya, sementara feed kronologis tetap tersedia tanpa penyedia apa pun. Penyedia menemukan dan mengurutkan postingan tetapi tidak pernah memiliki identitas, postingan, atau data sosial, sehingga tidak ada satu perusahaan pun yang memutuskan apa yang dilihat semua orang. Belum ada yang dibangun; repositori ini mengumpulkan riset dan arsitektur yang telah disepakati.",
-          "tagline": "Penyedia feed dan rekomendasi yang masih berupa ide, yang bisa diganti pengguna seperti sebuah pengaturan."
+          "description": "Bitsocial Algorithms meneliti cara beralih layanan pemeringkatan tanpa memindahkan profil Anda. Eksperimen pertama menghubungkan penyedia feed dengan versi uji coba Seedit.",
+          "tagline": "Pilih siapa yang menentukan urutan postingan di feed Anda."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain adalah lapisan ekonomi yang diusulkan untuk aplikasi Bitsocial dalam Fase 3 rencana induk: sebuah Ethereum L2 untuk menampung nama .bso, tip dan pembayaran, token komunitas, serta AgoraSwap. Rancangannya ditujukan agar tidak menambah kepercayaan apa pun di luar Ethereum itu sendiri, tanpa kunci upgrade, tanpa dewan keamanan, dan tanpa operator istimewa. Postingan dan komunitas tetap peer-to-peer; tidak ada hal sosial yang masuk ke on-chain. Sebuah proof of concept menurunkan, dari transaksi Ethereum biasa, registri nama .bso yang dapat dihitung ulang oleh siapa pun. Proof of concept ini belum diaudit maupun di-deploy.",
@@ -499,8 +504,8 @@
           "tagline": "Menemukan komunitas Bitsocial yang belum tercantum di daftar mana pun dan memeriksa mana yang aktif."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum adalah forum yang direncanakan untuk proyek-proyek Bitsocial sekaligus klien Bitsocial ketiga setelah Seedit dan 5chan, yang dimaksudkan untuk mengumpulkan diskusi yang kini tersebar di Telegram, Twitter, dan GitHub. Setiap bagian, seperti bagian untuk 5chan atau nama .bso, adalah direktori yang diperebutkan komunitas: komunitas di peringkat pertama menjalankannya dengan moderatornya sendiri, dan komunitas lain dapat mengambil alih jika komunitas itu menghilang atau menjalankannya dengan buruk. Tidak ada server dan tidak ada admin global. Build awal dapat membaca komunitas Bitsocial mana pun, tetapi fitur posting dan profil belum dibangun.",
-          "tagline": "Klien forum yang masih berupa ide, di mana setiap bagian menjadi milik komunitas mana pun yang memenangkannya."
+          "description": "Baca utas yang sama seperti di Seedit dan 5chan, dikelompokkan berdasarkan topik. Dalam pratinjau lokal, Anda bisa menjelajahi komunitas dan membuat profil yang dihosting oleh Forge. Fitur untuk membuat postingan masih dikembangkan. Situsnya belum diluncurkan untuk umum.",
+          "tagline": "Ikuti diskusi tentang proyek Bitsocial di forum tradisional."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph adalah riset tentang perayap terbuka yang membangun graf sosial Bitsocial dari data protokol publik: penulis, komunitas, dan cara mereka berinteraksi. Konten Bitsocial hanya tetap dapat dijangkau selama ada yang terus menerbitkan atau melakukan seeding atasnya, sehingga graf ini juga melacak apa yang masih aktif dan menampilkan jaringan sebagaimana adanya sekarang, bukan semua orang yang pernah bergabung. Hasilnya akan diterbitkan sebagai data terbuka dan API bagi klien serta penyedia pencarian dan feed, dengan perayap ini sebagai salah satu dari banyak penyedia. Komunitas yang menyembunyikan identitas penulis tetap tidak dapat ditautkan. Belum ada yang dibangun; repositori ini mengumpulkan riset dan arsitektur yang telah disepakati.",
@@ -519,8 +524,8 @@
           "tagline": "Tip terverifikasi pada balasan, dikirim dari dompet ke dompet dan diperiksa on-chain oleh komunitas."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat adalah rencana untuk chat yang dibangun di atas identitas dan node yang sudah dimiliki Bitsocial, sehingga pengguna tetap memakai satu identitas dan satu kotak masuk di setiap aplikasi. Tahap awalnya adalah live chat publik di dalam komunitas dan di samping postingan atau siaran langsung, yang akan dikirim lewat pubsub dan tidak disimpan. Setelah itu menyusul pesan pribadi: antara dua orang, terenkripsi end-to-end, dan disimpan sebagai ciphertext di node profil penerima sampai dibaca, yang juga akan memberi komunitas modmail. Apakah ini akan dibangun secara native atau memakai ulang jaringan yang sudah ada seperti XMTP masih menjadi pertanyaan terbuka. Belum ada yang dibangun; repositori ini mengumpulkan desain dan risetnya.",
-          "tagline": "Live chat dan pesan pribadi yang masih berupa ide, yang bekerja di semua aplikasi Bitsocial."
+          "description": "Dalam uji coba prototipe lokal, dua pengguna di host berbeda bertukar pesan dengan enkripsi ujung ke ujung. Antarmuka Seedit masih dikembangkan.",
+          "tagline": "Pesan pribadi lintas aplikasi Bitsocial, dimulai dari Seedit."
         },
         "bso-names": {
           "tagline": "Registri nama .bso on-chain di Ethereum mainnet untuk komunitas dan profil Bitsocial.",
@@ -548,7 +553,35 @@
         },
         "peoples-archive": {
           "tagline": "Arsip buku, riset, musik, film, gambar, dan perangkat lunak yang dirawat oleh para penggunanya sendiri.",
-          "description": "People's Archive adalah aplikasi untuk mencari, memeriksa, dan menyimpan berkas yang perlu dijaga agar tidak hilang, seperti buku, riset, musik, film, gambar, dan perangkat lunak. Berkas berasal dari sumber bertanda tangan digital yang bisa dibuat dan dibagikan oleh siapa saja. Pencarian berjalan di perangkat Anda sendiri. Berkas diunduh melalui BitTorrent dari orang-orang yang masih menyimpannya. Di komunitas Bitsocial, pengguna mendiskusikan berbagai edisi dan berbagi sumber. Proyek ini dimulai dengan 1,39 juta buku domain publik dan masih dalam tahap awal pengembangan. Belum tersedia aplikasi web yang dihosting maupun program instalasi."
+          "description": "Cari di antara 1,39 juta buku domain publik, unduh melalui BitTorrent, dan diskusikan berbagai edisi di komunitas Bitsocial. Versi alfa berjalan secara lokal di Mac atau di peramban. Belum tersedia aplikasi web yang dihosting atau program instalasi dengan tanda tangan digital."
+        },
+        "bitsocial-app": {
+          "tagline": "Alternatif terdesentralisasi untuk Twitter/X bagi Anda yang ingin membuat postingan singkat dan mengobrol di ruang publik.",
+          "description": "Ikuti orang lain dan pilih cara mengurutkan postingan di feed Anda. Anda tetap memiliki pengikut yang sama saat berganti host. Bitsocial untuk web, iOS, dan Android masih dikembangkan. Demo lokal menggunakan simulasi feed."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Buat aplikasi Bitsocial dengan React.",
+          "description": "Gunakan hook React untuk memuat feed, membaca utas, mengelola akun, dan menerbitkan postingan. Coba hook di playground dalam peramban."
+        },
+        "bitsocial-stats": {
+          "tagline": "Lihat komunitas Bitsocial mana saja yang sedang online.",
+          "description": "Bandingkan aktivitas di 5chan dan Seedit. Pilih board atau komunitas untuk melihat waktu aktif, peer yang terhubung, dan tren postingan."
+        },
+        "account-client": {
+          "tagline": "Gunakan satu akun Bitsocial di berbagai aplikasi.",
+          "description": "Pustaka peramban ini memungkinkan Anda masuk ke berbagai aplikasi dengan email dan kata sandi yang sama. Peramban mendekripsi kunci Anda langsung di perangkat Anda."
+        },
+        "bso-resolver": {
+          "tagline": "Cari kunci publik yang terkait dengan nama .bso.",
+          "description": "Pustaka ini membaca catatan Bitsocial untuk suatu nama dari registri Ethereum agar aplikasi bisa menemukan profil atau komunitas yang tepat."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Coba cara lain untuk mengurutkan postingan di Seedit.",
+          "description": "Layanan eksperimental ini mengembalikan daftar referensi postingan yang diurutkan berdasarkan peringkat. Seedit sendiri yang mengambil dan memeriksa postingan serta menerapkan daftar blokir Anda."
+        },
+        "lists": {
+          "tagline": "Bantu pilih komunitas yang masuk dalam daftar 5chan dan Seedit.",
+          "description": "Daftar bersama ini menentukan board yang menjadi kandidat di 5chan dan komunitas yang otomatis Anda ikuti di Seedit. Buka pull request untuk mengusulkan komunitas."
         }
       }
     },
@@ -568,7 +601,8 @@
     "idea": "Ide",
     "filteringBy": "Difilter menurut:",
     "removeFilter": "Hapus filter: {{filter}}",
-    "screenshots": "Tangkapan layar"
+    "screenshots": "Tangkapan layar",
+    "inDevelopment": "Dalam pengembangan"
   },
   "privacy": {
     "title": "Pemberitahuan Privasi",

@@ -5,11 +5,12 @@ import { Trans, useTranslation } from "react-i18next";
 import AppNetwork from "@/components/app-network";
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import ConceptFigure from "@/components/concept-figure";
+import SharedConversation from "@/components/concept-figures/shared-conversation";
 import ReadMore from "@/components/read-more";
 import SwipeRow from "@/components/swipe-row";
 import { DOCS_LINKS, STATS_LINKS, isDocsPath, isStatsPath } from "@/lib/docs-links";
 import { rememberScrollReturn } from "@/lib/scroll-return";
-import { usePrefersReducedMotion } from "@/lib/use-media-query";
+import { useMediaQuery, usePrefersReducedMotion } from "@/lib/use-media-query";
 import { triggerFeatureGlow, triggerTaglineGlow } from "@/lib/utils";
 
 type FeatureId =
@@ -101,7 +102,7 @@ const richTextComponents = {
   offline: (
     <a
       href={`${DOCS_LINKS.contentPersistence}#when-a-communitys-node-goes-offline`}
-      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow"
+      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link-emphasis"
     />
   ),
   strong: <strong className="font-semibold" />,
@@ -110,7 +111,7 @@ const richTextComponents = {
       href="https://ipfs.tech/"
       target="_blank"
       rel="noreferrer"
-      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-glow"
+      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link-emphasis"
     />
   ),
 };
@@ -225,6 +226,7 @@ function MobileFeatureCta({ feature }: MobileFeatureCtaProps) {
 export default function Features() {
   const { t } = useTranslation();
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 767.98px)");
   const features = useMemo(() => buildFeatures(t), [t]);
   const [drawnConnectorIds, setDrawnConnectorIds] = useState<Record<string, true>>({});
   const featureListRef = useRef<HTMLDivElement | null>(null);
@@ -304,7 +306,7 @@ export default function Features() {
 
   useLayoutEffect(() => {
     const featureList = featureListRef.current;
-    if (!featureList) {
+    if (isMobile || !featureList) {
       return;
     }
 
@@ -394,7 +396,7 @@ export default function Features() {
       window.removeEventListener("load", scheduleMeasure);
       window.removeEventListener("pageshow", scheduleMeasure);
     };
-  }, [connectors, features]);
+  }, [connectors, features, isMobile]);
 
   const setFeatureCardRef = (id: FeatureId) => (node: HTMLDivElement | null) => {
     featureCardRefs.current[id] = node;
@@ -443,6 +445,7 @@ export default function Features() {
         </m.p>
 
         <AppNetwork />
+        <SharedConversation />
 
         <div ref={featureListRef} className="relative mt-8 md:mt-16">
           <SwipeRow
@@ -467,7 +470,7 @@ export default function Features() {
                     onUpdate={() => {
                       scheduleConnectorMeasurementRef.current();
                     }}
-                    className={`flex h-full flex-col ${
+                    className={`swipe-card-motion flex h-full flex-col ${
                       isEven ? "md:flex-row" : "md:flex-row-reverse"
                     } md:items-center md:gap-8`}
                   >

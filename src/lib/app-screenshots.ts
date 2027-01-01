@@ -7,6 +7,36 @@ export interface AppScreenshot {
 }
 
 const APP_SCREENSHOTS: Record<string, AppScreenshot[]> = {
+  "bitsocial-app": [
+    {
+      src: "/assets/projects/bitsocial-app/thread-light.webp",
+      width: 1767,
+      height: 1122,
+      alt: "The local Bitsocial demo showing an interactive solar system beside its discussion",
+    },
+    {
+      src: "/assets/projects/bitsocial-app/mobile-dark.webp",
+      width: 848,
+      height: 1264,
+      alt: "The same demo thread on a phone in dark mode",
+    },
+  ],
+  "bitsocial-react-hooks": [
+    {
+      src: "/assets/projects/bitsocial-react-hooks/playground.jpg",
+      width: 1186,
+      height: 634,
+      alt: "The React Hooks playground showing editable code beside a community feed",
+    },
+  ],
+  "bitsocial-stats": [
+    {
+      src: "/assets/projects/bitsocial-stats/network-light.png",
+      width: 2900,
+      height: 2044,
+      alt: "The Bitsocial Stats dashboard comparing activity on 5chan and Seedit",
+    },
+  ],
   "5chan": [
     {
       src: "/assets/projects/5chan/catalog.webp",

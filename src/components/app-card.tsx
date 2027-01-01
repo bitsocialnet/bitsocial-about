@@ -31,7 +31,7 @@ export default function AppCard({ app, compact = false, preferredPlatform = null
     ? undefined
     : getPrimaryLinks(app, preferredPlatform ?? undefined).find((link) => link.kind !== "package");
   // Sits above the card-wide link so the button keeps its own destination.
-  const launchClassName = `apps-frosted-cta ${cardInlineCtaClassName} relative z-10 max-w-full !rounded-full !px-4 !py-2`;
+  const launchClassName = `apps-frosted-cta ${cardInlineCtaClassName} relative z-10 max-w-full !rounded-full !px-4 !py-2 max-[360px]:!px-2`;
 
   return (
     <article className="glass-card relative flex h-full min-w-0 items-start gap-4 p-5 transition-colors hover:border-blue-glow">
@@ -49,7 +49,7 @@ export default function AppCard({ app, compact = false, preferredPlatform = null
           <h3 className="min-w-0 break-words font-display text-xl font-semibold leading-snug">
             <Link
               to={`/projects/${app.slug}`}
-              className="touch-target inline-flex items-center text-foreground transition-colors after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:text-blue-core"
+              className="touch-target inline-flex items-center text-foreground transition-colors after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:text-link-emphasis"
             >
               {app.name}
             </Link>

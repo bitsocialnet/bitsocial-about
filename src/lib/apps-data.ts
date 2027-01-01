@@ -112,13 +112,13 @@ export interface AppData {
   author?: { name: string; url: string; type?: "Person" | "Organization" };
   links: AppLink[];
   relatedSlugs: string[];
-  featured?: boolean;
-  /** "ready": in production use; "experimental": early previews or projects in development; "idea": Concepts entries, not built yet. */
+  /** Order in the home diagram and at the top of the directory, starting at 1. */
+  featuredOrder?: number;
   status: AppStatus;
   searchTerms?: string[];
 }
 
-export const APP_STATUSES = ["ready", "experimental", "idea"] as const;
+export const APP_STATUSES = ["ready", "experimental", "development", "idea"] as const;
 
 export type AppStatus = (typeof APP_STATUSES)[number];
 
@@ -159,7 +159,7 @@ export const CATEGORIES: CategoryData[] = [
   {
     slug: "concepts",
     label: "Concepts",
-    description: "Idea-stage Bitsocial apps in research and design, not ready to use yet.",
+    description: "Projects in research or development, including early prototypes.",
     icon: "lightbulb",
   },
 ];
@@ -334,6 +334,10 @@ const APP_COPY_TRANSLATION_KEYS: Record<string, { tagline: string; description: 
     tagline: "apps.catalog.items.captcha-canvas-challenge.tagline",
     description: "apps.catalog.items.captcha-canvas-challenge.description",
   },
+  "account-client": {
+    tagline: "apps.catalog.items.account-client.tagline",
+    description: "apps.catalog.items.account-client.description",
+  },
   "voucher-challenge": {
     tagline: "apps.catalog.items.voucher-challenge.tagline",
     description: "apps.catalog.items.voucher-challenge.description",
@@ -349,6 +353,26 @@ const APP_COPY_TRANSLATION_KEYS: Record<string, { tagline: string; description: 
   "flags-challenge": {
     tagline: "apps.catalog.items.flags-challenge.tagline",
     description: "apps.catalog.items.flags-challenge.description",
+  },
+  "bitsocial-react-hooks": {
+    tagline: "apps.catalog.items.bitsocial-react-hooks.tagline",
+    description: "apps.catalog.items.bitsocial-react-hooks.description",
+  },
+  "bitsocial-stats": {
+    tagline: "apps.catalog.items.bitsocial-stats.tagline",
+    description: "apps.catalog.items.bitsocial-stats.description",
+  },
+  "bso-resolver": {
+    tagline: "apps.catalog.items.bso-resolver.tagline",
+    description: "apps.catalog.items.bso-resolver.description",
+  },
+  "bitsocial-feed-provider": {
+    tagline: "apps.catalog.items.bitsocial-feed-provider.tagline",
+    description: "apps.catalog.items.bitsocial-feed-provider.description",
+  },
+  lists: {
+    tagline: "apps.catalog.items.lists.tagline",
+    description: "apps.catalog.items.lists.description",
   },
   "bitsocial-cli": {
     tagline: "apps.catalog.items.bitsocial-cli.tagline",
@@ -453,6 +477,10 @@ const APP_COPY_TRANSLATION_KEYS: Record<string, { tagline: string; description: 
   "bitsocial-forum": {
     tagline: "apps.catalog.items.bitsocial-forum.tagline",
     description: "apps.catalog.items.bitsocial-forum.description",
+  },
+  "bitsocial-app": {
+    tagline: "apps.catalog.items.bitsocial-app.tagline",
+    description: "apps.catalog.items.bitsocial-app.description",
   },
   "bitsocial-chat": {
     tagline: "apps.catalog.items.bitsocial-chat.tagline",
@@ -609,6 +637,8 @@ export function getAppStatusLabel(status: AppStatus, t: TFunction) {
   if (status === "ready") return translateCatalogValue(t, "apps.readyToUse", "Ready to use");
   if (status === "experimental")
     return translateCatalogValue(t, "apps.experimental", "Experimental");
+  if (status === "development")
+    return translateCatalogValue(t, "apps.inDevelopment", "In development");
   return translateCatalogValue(t, "apps.idea", "Idea");
 }
 
@@ -731,7 +761,7 @@ export const APPS: AppData[] = [
       },
     ],
     relatedSlugs: ["5chan-board-manager", "seedit", "bitbones"],
-    featured: true,
+    featuredOrder: 1,
     status: "ready",
     searchTerms: ["apk", "android", "desktop", "windows", "mac", "linux", "mirror"],
   },
@@ -827,7 +857,7 @@ export const APPS: AppData[] = [
       },
     ],
     relatedSlugs: ["5chan", "bitbones"],
-    featured: true,
+    featuredOrder: 2,
     status: "experimental",
     searchTerms: ["apk", "android", "desktop", "windows", "mac", "linux", "reddit"],
   },
@@ -903,7 +933,7 @@ export const APPS: AppData[] = [
     tagline:
       "An archive of books, research, music, film, images and software, kept by the people who use it.",
     description:
-      "People's Archive is an app for finding, checking and keeping files that should not disappear: books, research, music, film, images and software. The files come in signed sources that anyone can make and share, search runs on your own device, and downloads come over BitTorrent from the people who still have them. People discuss editions and share sources in Bitsocial communities. It starts with 1.39 million public-domain books and is in early development: there is no hosted web app or installer yet.",
+      "Search 1.39 million public-domain books, download them over BitTorrent and discuss editions in Bitsocial communities. The alpha runs locally on Mac or in a browser. There’s no hosted web app or signed installer yet.",
     categories: ["apps"],
     tags: ["Archives"],
     icon: "archive",
@@ -911,6 +941,7 @@ export const APPS: AppData[] = [
     githubRepo: "bitsocialnet/peoples-archive",
     links: [],
     relatedSlugs: ["infinipedia", "wetube", "seedit"],
+    featuredOrder: 5,
     status: "experimental",
     searchTerms: ["books", "library", "papers", "music", "film", "public domain", "bittorrent"],
   },
@@ -1092,6 +1123,27 @@ export const APPS: AppData[] = [
     searchTerms: ["captcha", "verification", "images"],
   },
   {
+    slug: "account-client",
+    name: "Account Client",
+    tagline: "Use one Bitsocial account across apps.",
+    description:
+      "This browser library lets apps sign you in with the same email and password. Your browser decrypts your key locally.",
+    categories: ["identity"],
+    tags: ["Access control"],
+    icon: "at-sign",
+    githubRepo: "bitsocialnet/account-client",
+    links: [
+      {
+        label: "@bitsocial/account-client",
+        url: "https://www.npmjs.com/package/@bitsocial/account-client",
+        kind: "package",
+      },
+    ],
+    relatedSlugs: ["seedit", "bitsocial-forum", "bitsocial-react-hooks"],
+    status: "ready",
+    searchTerms: ["login", "sign in", "email", "password", "account", "BSIP-26"],
+  },
+  {
     slug: "voucher-challenge",
     name: "Voucher Challenge",
     tagline: "Invite-style voucher codes for communities that prefer controlled growth.",
@@ -1205,6 +1257,106 @@ export const APPS: AppData[] = [
       "nft",
       "naming",
     ],
+  },
+  {
+    slug: "bitsocial-react-hooks",
+    name: "Bitsocial React Hooks",
+    tagline: "Build a Bitsocial app with React.",
+    description:
+      "Use React hooks to load feeds, read threads, manage accounts and publish posts. Try the hooks in the browser playground.",
+    categories: ["tools"],
+    tags: ["Feeds", "Forums"],
+    icon: "blocks",
+    githubRepo: "bitsocialnet/bitsocial-react-hooks",
+    links: [
+      {
+        label: "Open website",
+        url: "https://hooks.bitsocial.net/",
+        kind: "launch",
+        platform: "web",
+      },
+      {
+        label: "@bitsocial/bitsocial-react-hooks",
+        url: "https://www.npmjs.com/package/@bitsocial/bitsocial-react-hooks",
+        kind: "package",
+      },
+    ],
+    relatedSlugs: ["bitbones", "account-client", "bitsocial-feed-provider"],
+    status: "ready",
+    searchTerms: ["developer", "sdk", "react", "javascript", "typescript", "hooks"],
+  },
+  {
+    slug: "bitsocial-stats",
+    name: "Bitsocial Stats",
+    tagline: "See which Bitsocial communities are online.",
+    description:
+      "Compare activity across 5chan and Seedit. Pick a board or community to see uptime, connected peers and posting trends.",
+    categories: ["tools"],
+    tags: ["Operator"],
+    icon: "trending-up",
+    githubRepo: "bitsocialnet/bitsocial-stats",
+    links: [
+      {
+        label: "Open website",
+        url: "https://stats.bitsocial.net/",
+        kind: "launch",
+        platform: "web",
+      },
+    ],
+    relatedSlugs: ["5chan", "seedit", "bitsocial-indexer"],
+    status: "ready",
+    searchTerms: ["activity", "monitor", "analytics", "network", "uptime", "peers", "status"],
+  },
+  {
+    slug: "bso-resolver",
+    name: ".bso Resolver",
+    tagline: "Look up the public key behind a .bso name.",
+    description:
+      "This library reads a name’s Bitsocial record from the Ethereum registry so apps can find the right profile or community.",
+    categories: ["tools"],
+    tags: ["Names", "On-chain"],
+    icon: "search",
+    githubRepo: "bitsocialnet/bso-resolver",
+    links: [
+      {
+        label: "@bitsocial/bso-resolver",
+        url: "https://www.npmjs.com/package/@bitsocial/bso-resolver",
+        kind: "package",
+      },
+    ],
+    relatedSlugs: ["bso-names", "bso-website-gateway", "bitsocial-react-hooks"],
+    status: "ready",
+    searchTerms: ["ethereum", "resolution", "registry", "BSIP-13", "public key"],
+  },
+  {
+    slug: "bitsocial-feed-provider",
+    name: "Bitsocial Feed Provider",
+    tagline: "Try a different way to rank posts in Seedit.",
+    description:
+      "This experimental service returns a ranked list of post references. Seedit fetches and checks the posts itself and applies your blocks.",
+    categories: ["tools"],
+    tags: ["Feeds"],
+    icon: "sliders-horizontal",
+    githubRepo: "bitsocialnet/bitsocial-feed-provider",
+    links: [],
+    relatedSlugs: ["bitsocial-algorithms", "seedit", "bitsocial-indexer"],
+    status: "experimental",
+    searchTerms: ["recommendations", "sorting", "best", "ranking", "feeds"],
+  },
+  {
+    slug: "lists",
+    name: "Bitsocial Lists",
+    tagline: "Help curate the community lists in 5chan and Seedit.",
+    description:
+      "These shared lists define candidate boards for 5chan and default subscriptions for Seedit. Suggest a community by opening a pull request.",
+    categories: ["tools"],
+    tags: ["Forums", "Imageboard"],
+    icon: "list-ordered",
+    githubRepo: "bitsocialnet/lists",
+    links: [],
+    relatedSlugs: ["5chan", "seedit", "bitsocial-discovery"],
+    status: "ready",
+    searchTerms: ["defaults", "subscriptions", "directories", "boards", "curation"],
   },
   {
     slug: "bitsocial-cli",
@@ -1759,6 +1911,7 @@ export const APPS: AppData[] = [
     githubRepo: "bitsocialnet/wetube",
     links: [{ label: "Open web app", url: "https://wetube.me", kind: "launch", platform: "web" }],
     relatedSlugs: ["seedit", "infinipedia", "modelswarm"],
+    featuredOrder: 3,
     status: "experimental",
     searchTerms: ["youtube", "video", "channels", "creators", "streaming"],
   },
@@ -1778,6 +1931,7 @@ export const APPS: AppData[] = [
       { label: "Open web app", url: "https://infinipedia.net", kind: "launch", platform: "web" },
     ],
     relatedSlugs: ["seedit", "wetube", "gitcommons"],
+    featuredOrder: 4,
     status: "experimental",
     searchTerms: ["wikipedia", "grokipedia", "encyclopedia", "wiki", "articles"],
   },
@@ -1813,41 +1967,63 @@ export const APPS: AppData[] = [
   {
     slug: "bitsocial-forum",
     name: "Bitsocial Forum",
-    tagline: "Idea-stage forum client where each section belongs to whichever community wins it.",
+    tagline: "Follow discussions about Bitsocial projects in a traditional forum.",
     description:
-      "Bitsocial Forum is a planned forum for Bitsocial projects and the third Bitsocial client after Seedit and 5chan, meant to gather discussion now split across Telegram, Twitter and GitHub. Each section, such as one for 5chan or .bso names, is a directory that communities compete for: the community ranked first runs it with its own moderators, and another can take it over if that one goes away or is run badly. There is no server and no global admin. An early build reads any Bitsocial community, but posting and profiles are not built yet.",
-    categories: ["concepts"],
+      "Read the same threads as in Seedit and 5chan, organized by topic. The local preview lets you browse communities and create a profile hosted by Forge. Posting is still in development. The public site has yet to launch.",
+    categories: ["apps"],
     tags: ["Forums"],
     icon: "message-square",
     githubRepo: "bitsocialnet/bitsocial-forum",
     links: [],
     relatedSlugs: ["seedit", "5chan", "bitsocial-discovery"],
-    status: "idea",
+    featuredOrder: 6,
+    status: "experimental",
     searchTerms: ["forum", "discourse", "sections", "directories", "discussion", "threads"],
+  },
+  {
+    slug: "bitsocial-app",
+    name: "Bitsocial",
+    tagline: "A decentralized alternative to Twitter/X for short posts and public conversations.",
+    description:
+      "Follow people, choose how to rank your feed and keep your followers when you switch hosts. Bitsocial is in development for web, iOS and Android. The local demo uses a simulated feed.",
+    categories: ["concepts"],
+    tags: ["Feeds", "Forums"],
+    icon: "message-square",
+    logoSrc: "/logo-small.png",
+    githubRepo: "bitsocialnet/bitsocial-app",
+    links: [],
+    relatedSlugs: ["seedit", "bitsocial-chat", "bitsocial-algorithms"],
+    status: "development",
+    searchTerms: [
+      "bitsocial app",
+      "twitter",
+      "x",
+      "social network",
+      "microblogging",
+      "mobile",
+      "flagship",
+    ],
   },
   {
     slug: "bitsocial-chat",
     name: "Bitsocial Chat",
-    tagline: "Idea-stage live chat and private messages that work across every Bitsocial app.",
+    tagline: "Private messages across Bitsocial apps, starting with Seedit.",
     description:
-      "Bitsocial Chat is a plan for chat built on the identities and nodes Bitsocial already has, so a user keeps one identity and one inbox in every app. It would start with public live chat in communities and beside posts or streams, sent over pubsub and not stored. Private messages would follow: one-to-one, end-to-end encrypted and held as ciphertext on the recipient's profile node until read, which would also give communities modmail. Whether to build this natively or reuse an existing network such as XMTP is still open. Nothing is built yet; the repository collects the design and the research.",
+      "A local prototype exchanged end-to-end encrypted messages between two users on separate hosts. The Seedit interface is still in development.",
     categories: ["concepts"],
     tags: ["Chat"],
     icon: "messages-square",
     githubRepo: "bitsocialnet/bitsocial-chat",
     links: [],
-    relatedSlugs: ["bitsocial-forum", "seedit", "wetube"],
-    status: "idea",
+    relatedSlugs: ["seedit", "bitsocial-app", "bitsocial-forum"],
+    status: "development",
     searchTerms: [
       "chat",
-      "live chat",
       "dm",
       "dms",
       "direct messages",
       "private messages",
-      "modmail",
       "messenger",
-      "xmtp",
       "encryption",
     ],
   },
@@ -1879,16 +2055,16 @@ export const APPS: AppData[] = [
   {
     slug: "bitsocial-algorithms",
     name: "Bitsocial Algorithms",
-    tagline: "Idea-stage feed and recommendation providers that users can switch like a setting.",
+    tagline: "Choose who ranks the posts in your feed.",
     description:
-      "Bitsocial Algorithms is research into feed and recommendation algorithms as replaceable services across Bitsocial clients. A client can ship with a strong default, and a user can switch to another provider, run their own or rank posts locally without moving their profile, while a chronological feed stays available without any provider. Providers discover and rank posts but never own identities, posts or social state, so no single company decides what everyone sees. Nothing is built yet; the repository collects the research and the accepted architecture.",
+      "Bitsocial Algorithms explores how to switch ranking services without moving your profile. A first experiment pairs a feed provider with a test version of Seedit.",
     categories: ["concepts"],
     tags: ["Feeds"],
     icon: "sliders-horizontal",
     githubRepo: "bitsocialnet/bitsocial-algorithms",
     links: [],
-    relatedSlugs: ["bitsocial-graph", "wetube", "seedit"],
-    status: "idea",
+    relatedSlugs: ["bitsocial-feed-provider", "seedit", "bitsocial-graph"],
+    status: "development",
     searchTerms: [
       "algorithm",
       "algorithms",
@@ -1975,6 +2151,17 @@ export const APPS: AppData[] = [
     ],
   },
 ];
+
+export function compareFeaturedApps(left: AppData, right: AppData) {
+  return (
+    (left.featuredOrder ?? Number.MAX_SAFE_INTEGER) -
+    (right.featuredOrder ?? Number.MAX_SAFE_INTEGER)
+  );
+}
+
+export const FEATURED_APPS = APPS.filter((app) => app.featuredOrder !== undefined).sort(
+  compareFeaturedApps,
+);
 
 export function getAppBySlug(slug: string): AppData | undefined {
   return APPS.find((app) => app.slug === slug);

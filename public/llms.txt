@@ -41,11 +41,17 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [Wordfilter Challenge](https://bitsocial.net/projects/wordfilter-challenge): Community wordfilters enforced as a posting rule instead of a display filter.
 - [Base64 Challenge](https://bitsocial.net/projects/base64-challenge): Rejects publications that hide images or other files in their text as base64 data.
 - [Captcha Canvas Challenge](https://bitsocial.net/projects/captcha-canvas-challenge): Custom image captchas for communities that want human verification.
+- [Account Client](https://bitsocial.net/projects/account-client): Use one Bitsocial account across apps.
 - [Voucher Challenge](https://bitsocial.net/projects/voucher-challenge): Invite-style voucher codes for communities that prefer controlled growth.
 - [EVM Contract Call](https://bitsocial.net/projects/evm-contract-call): Requires posters to pass an on-chain check, such as holding a token.
 - [MintPass](https://bitsocial.net/projects/mintpass): Paid, non-transferable Ethereum passes for directory voting and captcha-free posting.
 - [Flags Challenge](https://bitsocial.net/projects/flags-challenge): Verified country and board flags on posts, signed by an issuer the community trusts.
 - [Bitsocial Names](https://bitsocial.net/projects/bso-names): On-chain .bso name registry on Ethereum mainnet for Bitsocial communities and profiles.
+- [Bitsocial React Hooks](https://bitsocial.net/projects/bitsocial-react-hooks): Build a Bitsocial app with React.
+- [Bitsocial Stats](https://bitsocial.net/projects/bitsocial-stats): See which Bitsocial communities are online.
+- [.bso Resolver](https://bitsocial.net/projects/bso-resolver): Look up the public key behind a .bso name.
+- [Bitsocial Feed Provider](https://bitsocial.net/projects/bitsocial-feed-provider): Try a different way to rank posts in Seedit.
+- [Bitsocial Lists](https://bitsocial.net/projects/lists): Help curate the community lists in 5chan and Seedit.
 - [Bitsocial CLI](https://bitsocial.net/projects/bitsocial-cli): Run a Bitsocial node and manage communities from the terminal.
 - [Bitsocial Seeder](https://bitsocial.net/projects/bitsocial-seeder): Keeps Bitsocial communities fast and reachable by re-hosting their content, via Docker or npm.
 - [Pubsub Provider](https://bitsocial.net/projects/pubsub-provider): Fallback pubsub relay and routing provider for Bitsocial operators.
@@ -69,10 +75,11 @@ Use `https://bitsocial.net/` for the public product overview and `https://docs.b
 - [WeTube](https://bitsocial.net/projects/wetube): A YouTube alternative where each channel is a Bitsocial community its creator owns.
 - [Infinipedia](https://bitsocial.net/projects/infinipedia): The free encyclopedia with infinite points of view.
 - [GitCommons](https://bitsocial.net/projects/gitcommons): Open a Git project from a link, fix something and send a signed patch, all in your browser.
-- [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Idea-stage forum client where each section belongs to whichever community wins it.
-- [Bitsocial Chat](https://bitsocial.net/projects/bitsocial-chat): Idea-stage live chat and private messages that work across every Bitsocial app.
+- [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Follow discussions about Bitsocial projects in a traditional forum.
+- [Bitsocial (In development)](https://bitsocial.net/projects/bitsocial-app): Follow people, choose how to rank your feed and keep your followers when you switch hosts. Bitsocial is in development for web, iOS and Android. The local demo uses a simulated feed.
+- [Bitsocial Chat (In development)](https://bitsocial.net/projects/bitsocial-chat): A local prototype exchanged end-to-end encrypted messages between two users on separate hosts. The Seedit interface is still in development.
 - [Bitsocial Graph](https://bitsocial.net/projects/bitsocial-graph): Idea-stage open crawler that maps which authors and communities are active on Bitsocial.
-- [Bitsocial Algorithms](https://bitsocial.net/projects/bitsocial-algorithms): Idea-stage feed and recommendation providers that users can switch like a setting.
+- [Bitsocial Algorithms (In development)](https://bitsocial.net/projects/bitsocial-algorithms): Bitsocial Algorithms explores how to switch ranking services without moving your profile. A first experiment pairs a feed provider with a test version of Seedit.
 - [Bitsocial Mesh](https://bitsocial.net/projects/bitsocial-mesh): Idea-stage plan to keep Bitsocial communities running when the internet is cut off.
 - [Prediction Markets](https://bitsocial.net/projects/prediction-markets): Idea-stage research into prediction markets with a Bitsocial community around each question.
 - [Bitsocial Chain](https://bitsocial.net/projects/bitsocial-chain): Idea-stage Ethereum L2 for .bso names, tips, payments and community tokens.

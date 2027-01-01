@@ -58,11 +58,17 @@ Two interpretation notes matter:
 - [Wordfilter Challenge](https://bitsocial.net/projects/wordfilter-challenge): Community wordfilters enforced as a posting rule instead of a display filter.
 - [Base64 Challenge](https://bitsocial.net/projects/base64-challenge): Rejects publications that hide images or other files in their text as base64 data.
 - [Captcha Canvas Challenge](https://bitsocial.net/projects/captcha-canvas-challenge): Custom image captchas for communities that want human verification.
+- [Account Client](https://bitsocial.net/projects/account-client): Use one Bitsocial account across apps.
 - [Voucher Challenge](https://bitsocial.net/projects/voucher-challenge): Invite-style voucher codes for communities that prefer controlled growth.
 - [EVM Contract Call](https://bitsocial.net/projects/evm-contract-call): Requires posters to pass an on-chain check, such as holding a token.
 - [MintPass](https://bitsocial.net/projects/mintpass): Paid, non-transferable Ethereum passes for directory voting and captcha-free posting.
 - [Flags Challenge](https://bitsocial.net/projects/flags-challenge): Verified country and board flags on posts, signed by an issuer the community trusts.
 - [Bitsocial Names](https://bitsocial.net/projects/bso-names): On-chain .bso name registry on Ethereum mainnet for Bitsocial communities and profiles.
+- [Bitsocial React Hooks](https://bitsocial.net/projects/bitsocial-react-hooks): Build a Bitsocial app with React.
+- [Bitsocial Stats](https://bitsocial.net/projects/bitsocial-stats): See which Bitsocial communities are online.
+- [.bso Resolver](https://bitsocial.net/projects/bso-resolver): Look up the public key behind a .bso name.
+- [Bitsocial Feed Provider](https://bitsocial.net/projects/bitsocial-feed-provider): Try a different way to rank posts in Seedit.
+- [Bitsocial Lists](https://bitsocial.net/projects/lists): Help curate the community lists in 5chan and Seedit.
 - [Bitsocial CLI](https://bitsocial.net/projects/bitsocial-cli): Run a Bitsocial node and manage communities from the terminal.
 - [Bitsocial Seeder](https://bitsocial.net/projects/bitsocial-seeder): Keeps Bitsocial communities fast and reachable by re-hosting their content, via Docker or npm.
 - [Pubsub Provider](https://bitsocial.net/projects/pubsub-provider): Fallback pubsub relay and routing provider for Bitsocial operators.
@@ -86,10 +92,11 @@ Two interpretation notes matter:
 - [WeTube](https://bitsocial.net/projects/wetube): A YouTube alternative where each channel is a Bitsocial community its creator owns.
 - [Infinipedia](https://bitsocial.net/projects/infinipedia): The free encyclopedia with infinite points of view.
 - [GitCommons](https://bitsocial.net/projects/gitcommons): Open a Git project from a link, fix something and send a signed patch, all in your browser.
-- [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Idea-stage forum client where each section belongs to whichever community wins it.
-- [Bitsocial Chat](https://bitsocial.net/projects/bitsocial-chat): Idea-stage live chat and private messages that work across every Bitsocial app.
+- [Bitsocial Forum](https://bitsocial.net/projects/bitsocial-forum): Follow discussions about Bitsocial projects in a traditional forum.
+- [Bitsocial (In development)](https://bitsocial.net/projects/bitsocial-app): Follow people, choose how to rank your feed and keep your followers when you switch hosts. Bitsocial is in development for web, iOS and Android. The local demo uses a simulated feed.
+- [Bitsocial Chat (In development)](https://bitsocial.net/projects/bitsocial-chat): A local prototype exchanged end-to-end encrypted messages between two users on separate hosts. The Seedit interface is still in development.
 - [Bitsocial Graph](https://bitsocial.net/projects/bitsocial-graph): Idea-stage open crawler that maps which authors and communities are active on Bitsocial.
-- [Bitsocial Algorithms](https://bitsocial.net/projects/bitsocial-algorithms): Idea-stage feed and recommendation providers that users can switch like a setting.
+- [Bitsocial Algorithms (In development)](https://bitsocial.net/projects/bitsocial-algorithms): Bitsocial Algorithms explores how to switch ranking services without moving your profile. A first experiment pairs a feed provider with a test version of Seedit.
 - [Bitsocial Mesh](https://bitsocial.net/projects/bitsocial-mesh): Idea-stage plan to keep Bitsocial communities running when the internet is cut off.
 - [Prediction Markets](https://bitsocial.net/projects/prediction-markets): Idea-stage research into prediction markets with a Bitsocial community around each question.
 - [Bitsocial Chain](https://bitsocial.net/projects/bitsocial-chain): Idea-stage Ethereum L2 for .bso names, tips, payments and community tokens.
@@ -117,6 +124,8 @@ On most social networks, one company controls your account, runs the servers, an
 Founder note: What's the point of creating a company or product to make the world better, if centralized social media apps can just ban you, and then you can no longer reach your customers? — Esteban Abaroa, Bitsocial founder
 
 ### Core features
+
+Different apps, shared communities. Choose the interface you like and take your identity with you.
 
 - Open Source: Bitsocial is free and open source software: the protocol and clients are public, forkable, and open to outside contributions. Anyone can inspect the code, ship improvements, or build a compatible app without asking permission from a company.
 - Peer To Peer: Bitsocial is neither federated nor on-chain. Each community is a peer-to-peer swarm using IPFS, closer to BitTorrent than a hosted website: users seed effortlessly, nodes run on cheap hardware, and each community is fully independent and sovereign. A browser tab can join that swarm as a peer, so the web app is not a client of someone else's server.
@@ -8346,6 +8355,55 @@ npm test
 
 For development with pkc-js 0.0.194, use Node 22.23.5+ on 22.x or 24.22.3+ on 24.x.
 
+### @bitsocial/account-client
+
+Repository: bitsocialnet/account-client
+Source: https://github.com/bitsocialnet/account-client#readme
+Description: The browser client for Bitsocial accounts (BSIP-26): one email and password that open the same Bitsocial key in every app. Seedit, Bitsocial Forum, Infinipedia, ModelSwarm, GitCommons and the Forge dashboard use it.
+
+# @bitsocial/account-client
+
+The browser client for Bitsocial accounts ([BSIP-26](https://bsips.bitsocial.net/bsip-26)): one email and password that open the same Bitsocial key in every app. Seedit, Bitsocial Forum, Infinipedia, ModelSwarm, GitCommons and the Forge dashboard use it.
+
+The password never leaves the browser. Argon2id and HKDF derive a login secret and a wrapping key from it, and the service stores only the key encrypted with the latter. Nobody can reset a forgotten password, so offer people a backup of their key.
+
+## Use
+
+```sh
+yarn add @bitsocial/account-client
+```
+
+```ts
+import { accountClient, DEFAULT_ACCOUNT_SERVICE, discoverAccountService } from '@bitsocial/account-client';
+
+// `sign` returns the base64 Ed25519 public key and signature of a message, signed with the account key.
+const { signUpOnForge, logInOnForge } = accountClient('my-app', sign);
+
+const service = await discoverAccountService(new URL(DEFAULT_ACCOUNT_SERVICE).host);
+const { authKey } = await signUpOnForge({ service, email, password, accountPrivateKey, turnstileToken });
+const { privateKey } = await logInOnForge({ service, email, password });
+```
+
+- **Default service.** An account exists only at the service that created it. Apps share accounts because they all start from `DEFAULT_ACCOUNT_SERVICE`, Forge RPC. Let people choose another service, and let a build name one.
+- **Sign-up check.** When discovery returns `antispam`, solve the Turnstile challenge for its `sitekey` and pass the token. The service has to allow your app's hostname.
+- **Errors.** `getForgeAccountErrorCode(error)` returns a stable code. Show your own text for the codes you handle and a general message for the rest. Never show the service's text.
+- **Sign-up limits.** A service can refuse a newcomer with `connection_restricted` (a VPN, proxy, Tor or datacenter address), `connection_check_unavailable` (it could not check the address; try again in a few minutes) or `address_limit` (the address already made its share of accounts). An `address_limit` error has `retryAt` when the service sent one, the Unix time in seconds when the address has room again: show `new Date(error.retryAt * 1000)` if it is there, and "try again later" if not. Do not retry any of them automatically.
+- **Without a service.** An app can also let people post with a key that stays on the device. That key does not sync.
+
+## Bundling
+
+Argon2id uses 64 MiB, so it runs in a module worker that the package starts with `new Worker(new URL('./worker.js', import.meta.url))`. Vite 8 needs no configuration for it, in development or production. The page's security policy must allow `worker-src 'self'`, and the worker needs `'wasm-unsafe-eval'`. Inside another worker or in Node the package derives in place.
+
+## Develop
+
+```sh
+npm install
+npm run typecheck
+npm test
+```
+
+`test/account-vectors.json` holds the vectors from BSIP-26. A change that breaks them locks people out of their accounts.
+
 ### @bitsocial/voucher-challenge
 
 Repository: bitsocialnet/voucher-challenge
@@ -9469,6 +9527,739 @@ The other files in `audit/` are upstream's audits.
 
 MIT, as upstream. See [LICENSE](https://github.com/bitsocialnet/bso-names/blob/HEAD/LICENSE).
 
+### Bitsocial React Hooks
+
+Repository: bitsocialnet/bitsocial-react-hooks
+Source: https://github.com/bitsocialnet/bitsocial-react-hooks#readme
+Description: React hooks for communities, feeds, conversations, profiles, accounts, and publishing on the Bitsocial protocol. Bring your own interface; the hooks connect it to shared protocol state through Zustand stores.
+
+# Bitsocial React Hooks
+
+**Build your corner of the internet.**
+
+React hooks for communities, feeds, conversations, profiles, accounts, and publishing on the [Bitsocial protocol](https://bitsocial.net). Bring your own interface; the hooks connect it to shared protocol state through Zustand stores.
+
+[**Documentation**](https://hooks.bitsocial.net/) · [**Try the playground**](https://hooks.bitsocial.net/#playground) · [API & recipes](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md) · [npm](https://www.npmjs.com/package/@bitsocial/bitsocial-react-hooks)
+
+*Edit a component and see the result. The playground uses simulated content and publishes nothing.*
+
+Supports **React 16.8+**. Used by [5chan](https://github.com/bitsocialnet/5chan).
+
+## Start building
+
+Add the package to an existing React app:
+
+```bash
+yarn add @bitsocial/bitsocial-react-hooks
+```
+
+Render this component in the browser with an existing community name:
+
+```jsx
+import { useCommunity } from "@bitsocial/bitsocial-react-hooks";
+
+export default function CommunityCard({ name }) {
+  const community = useCommunity({ community: { name } });
+
+  if (!community.hasCachedData) {
+    return (
+      <p role="status">
+        {community.error?.message || "Loading community…"}
+      </p>
+    );
+  }
+
+  return (
+    <article>
+      <h1>{community.title || name}</h1>
+      <p>{community.description}</p>
+    </article>
+  );
+}
+```
+
+The package initializes a local account automatically. You can also identify a community with `{ publicKey }`, or pass both `{ name, publicKey }`. Hooks share cached data and subscriptions; use `syncState` when you need to show background refresh progress.
+
+Feeds and replies can contain removed or deleted comments: communities choose per sort whether to publish them, and the hooks do not filter them. Check `comment.removed` and `comment.deleted` before rendering a comment, whichever hook returned it.
+
+Version 0.7.0 exposes the signer as `author.publicKey` and checks the normalized spelling of author and community names. Clients can show a spelling suggestion from `error.details.normalizedName` and an `unconfirmed` status while a publish awaits recovery. See the [client migration guide](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/clients.md#migrating-to-070).
+
+The NFT avatar APIs (`useAuthorAvatar` and `setAuthorAvatarsWhitelistedTokenAddresses`) are deprecated and retained for compatibility. For profile avatars, use `suggested.avatarUrl` from the verified [BSIP-14 author community](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-14.md#finding-a-profile) at the author's signer key. Discover profiles on demand and reuse cached profiles for inline avatars; see the [migration guidance](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md#legacy-nft-avatar-apis).
+
+## Profiles, replies and media
+
+Use `useAccount()?.karmaByCommunity?.[address]` for a breakdown of votes on locally known comments. `useAuthor({ authorAddress, commentCid }).knownCommunityRoles` lists roles found in cached communities. Both depend on what this device has loaded.
+
+`useCommentMedia({ comment })` classifies the primary link and reads the thumbnail without fetching it. `useReplies` can show validated inbox replies before a page arrives. An empty nested list accepts its first replies automatically and buffers later arrivals. See the [comments reference](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md#comments-hooks) for streaming options and optimistic edit metadata.
+
+A reply stops if preparation changes its selected parent or thread. To check filtered fields such as media URLs before signing, pass [`validatePreparedComment`](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md#approve-a-prepared-comment) to `usePublishComment`.
+
+Use [`retryFailedComment`](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md#retry-a-failed-comment) from `usePublishComment` to retry a failed post or reply in place. Pass the row from the account hook and keep its original publish options. If the user cancels an unanswered challenge during a retry, offer Retry again only after the draft is saved as failed.
+
+## Built-in Ethereum wallets
+
+New accounts derive a separate Ethereum key. Existing built-in wallets keep their address so passes stay usable. **Upgrading changes the result of the private-key helper.** Use [the account-aware wallet APIs](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md#built-in-ethereum-wallets) for existing accounts. Never import a PKC signer seed into a wallet.
+
+## Private account history
+
+[Encrypted account sync](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md#encrypted-account-sync) is opt-in and needs a user-selected store. A second device recognizes pseudonymous posts through synced or imported history. Community-provided author tags are ignored.
+
+## Explore the docs
+
+Read the guides at [hooks.bitsocial.net](https://hooks.bitsocial.net/), or browse their source here:
+
+- [Quickstart](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/website/content/quickstart.md) — build your first feed.
+- [Core concepts](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/website/content/concepts.md) — communities, accounts, state, and publishing.
+- [Full API and recipes](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/reference.md) — the complete hook reference and practical examples.
+- [Mock content](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/mock-content.md) — develop a UI with sample data.
+- [AI context](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/website/content/ai.md), [llms.txt](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/llms.txt), and [llms-full.txt](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/llms-full.txt) — documentation for your coding assistant.
+
+### Run the website locally
+
+The site lives in [`website/`](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/website/README.md). To open the playground and docs in your browser:
+
+```bash
+cd website
+corepack yarn install --immutable
+corepack yarn start
+```
+
+## Contribute
+
+Use Node 22.24.0 from `.nvmrc` and the repository's pinned Yarn 4 release. The package supports Node `^22.23.5 || ^24.22.3 || >=26.15.1`. See the [0.9.0 migration guide](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/clients.md#migrating-to-090) before upgrading an existing client.
+
+```bash
+nvm install
+nvm use
+corepack yarn install
+corepack yarn build
+```
+
+Read the [contributing guide](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/CONTRIBUTING.md) before opening a pull request, then [testing and development](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/testing.md) and [verification](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/docs/agent-playbooks/verification.md) for focused checks. Keep API examples aligned with the public exports and types; after documentation changes, run `corepack yarn llms:generate`.
+
+## License
+
+[GPL-3.0-or-later](https://github.com/bitsocialnet/bitsocial-react-hooks/blob/HEAD/LICENSE).
+
+### Bitsocial Stats
+
+Repository: bitsocialnet/bitsocial-stats
+Source: https://github.com/bitsocialnet/bitsocial-stats#readme
+Description: See which communities are online and compare posting activity across 5chan and Seedit.
+
+See which communities are online and compare posting activity across 5chan and Seedit.
+
+**[Live dashboard](https://stats.bitsocial.net/)** ·
+[5chan](https://stats.bitsocial.net/5chan) ·
+[Seedit](https://stats.bitsocial.net/seedit) ·
+[Data](https://stats.bitsocial.net/downloads) ·
+[API](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/web/README.md)
+
+Select a board or community to see its uptime, peers and posts over time. The monitor checks each listed community and the services the apps depend on. You can explore the same data offline by restoring a public archive.
+
+## Restore the public dashboard
+
+Start Docker with Compose v2 and install Git and Python 3.10+. From a fresh directory, run
+
+```sh
+git clone https://github.com/bitsocialnet/bitsocial-stats.git
+cd bitsocial-stats
+python3 deploy/import_history.py
+```
+
+Open [All time](http://127.0.0.1:3302/?range=all). The importer verifies the latest ZIP against
+the [public index](https://stats.bitsocial.net/api/v1/archives), checks each file and starts a
+read-only dashboard on loopback. The first build needs internet access. After that the viewer
+uses only local data. No Cloudflare account, API key, Prometheus or Grafana is required.
+Stop it with `python3 deploy/import_history.py --stop`.
+
+### Keep an independent copy
+
+Save the [full ZIP](https://stats.bitsocial.net/downloads/all.zip), its
+[SHA-256 checksum](https://stats.bitsocial.net/downloads/SHA256SUMS) and a copy of this repository.
+For offline recovery also save the built image with
+`docker save -o viewer.tar stats-archive-web`. On a compatible machine run
+`docker load -i viewer.tar`, import with `--no-start`, then
+`docker compose -p stats-archive -f compose.archive.yaml up -d --no-build --wait`.
+
+```sh
+# Use the digest saved with your ZIP, since the full export changes daily.
+python3 deploy/import_history.py /path/to/bitsocial-stats-all.zip --sha256 YOUR_SAVED_DIGEST
+# Or add individual months from the site, then restart from the local data.
+python3 deploy/import_history.py --month 2026-11 --month 2026-12 --no-start
+python3 deploy/import_history.py --existing
+```
+
+The importer accepts multiple local ZIPs and one `--sha256` per ZIP in the same order.
+It leaves identical days alone and refuses to overwrite conflicting days. Use `--data PATH`
+for a separate copy. The default `.stats-archive/` contains hourly charts in `history/`
+and higher-resolution counts for analysis in `minutes/`. Each gzip file holds one UTC day
+named by midnight in Unix seconds. Hourly columns have 24 slots. Minute files pair
+`timestamps` in milliseconds with equal-length arrays in `series`. Missing readings are
+absent or null. The dashboard shows the last recorded hour. Live-only details such as
+peer locations and probe diagnostics are excluded. A ZIP preserves the public measurements,
+without private monitor files, raw Prometheus blocks or operator configuration.
+
+### Continue collecting
+
+Stop the viewer first. Run `python3 deploy/import_history.py --existing --live` to start
+the local IPFS node, monitor, Prometheus, web server and an hourly chart writer. This mode
+needs network access and free loopback ports 3301, 3302 and 9091. The long ranges combine
+imported history with local measurements. Recent ranges fill as this monitor collects
+data. The first new hourly entry is written after the hour closes. Keep backups of the data
+directory and Docker volumes. The local stack does not publish new ZIPs or back up to R2.
+Stop with `python3 deploy/import_history.py --live --stop` to keep the data.
+
+To fill gaps after collecting your own readings, stop the live stack, run
+`python3 deploy/import_history.py --keep-existing --no-start`, then restart with
+`python3 deploy/import_history.py --existing --live`. This imports missing files from the
+latest archive and reports any differing local files kept. Each existing day stays intact,
+including gaps within that day. Use `--data` with a new directory for an exact mirror.
+
+## What Lives Here
+
+This stack moved here with its history from the `stats/` directory of the [`bitsocial-web`](https://github.com/bitsocialnet/bitsocial-web) monorepo.
+
+```text
+web/         Public stats dashboard (Vite + React) and its read-only API server
+monitor/     Network monitor feeding Prometheus, Grafana and the dashboard
+shared/      PromQL shared by the dashboard and the Grafana dashboard generator
+grafana/     Operator dashboards, provisioning and the dashboard generator
+prometheus/  Prometheus scrape configuration
+deploy/      Production Compose file, Caddy block and the VPS deploy receiver
+compose.yaml Local Docker Compose stack
+scripts/     Local launchers, build checks and agent tooling
+```
+
+The monitor and the dashboard server are built into one Docker image ([`monitor/Dockerfile`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/monitor/Dockerfile)). Public traffic reaches the dashboard, which queries Prometheus with a fixed set of queries; Grafana runs on the VPS loopback for operators only. See [`web/README.md`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/web/README.md), [`monitor/README.md`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/monitor/README.md) and [`grafana/README.md`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/grafana/README.md) for each part.
+
+## Getting Started
+
+Use the pinned Node.js version from [`.nvmrc`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/.nvmrc), Yarn 4 via Corepack, and Docker for the full stack.
+
+```bash
+nvm install && nvm use
+corepack enable
+corepack yarn install
+corepack yarn start
+```
+
+`yarn start` brings up the local Compose stack, waits for the dashboard and serves it at `https://stats.bitsocial.localhost` through Portless (`PORTLESS=0` skips Portless). It creates `.env` from [`.env.example`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/.env.example) on first run. Ctrl+C stops the containers; their data stays in Docker volumes.
+
+## Common Commands
+
+```bash
+corepack yarn start                  # Docker stack + dashboard on a Portless URL
+corepack yarn start:stats-web        # dashboard with hot reload, API proxied to STATS_API_URL
+corepack yarn start:stats-monitor    # the monitor alone
+corepack yarn stats:up               # docker compose up --build
+corepack yarn stats:down
+corepack yarn stats:logs
+corepack yarn build:verify           # checks selected from the current diff
+corepack yarn build:stats-web        # typecheck + dashboard build
+corepack yarn build:stats-monitor    # syntax check of every monitor file
+corepack yarn build:stats-dashboards # regenerate Grafana dashboards and monitor snapshots
+corepack yarn test
+corepack yarn lint
+corepack yarn typecheck
+corepack yarn format:check
+corepack yarn deps:check-pinned
+corepack yarn deps:check-hardened
+```
+
+## Deployment
+
+Every push to `master` deploys to the VPS through [`.github/workflows/deploy-stats.yml`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/.github/workflows/deploy-stats.yml) and the forced-command receiver in [`deploy/deploy-from-github.sh`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/deploy/deploy-from-github.sh), once the `STATS_DEPLOY_ENABLED` repository variable is `true`. Host layout, required secrets, Caddy and Grafana access are in [`deploy/README.md`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/deploy/README.md).
+
+## Contributing
+
+Agent and contributor workflow rules are in [`AGENTS.md`](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/AGENTS.md). Use Conventional Commits (`corepack yarn commit` runs Commitizen).
+
+## License
+
+[AGPL-3.0](https://github.com/bitsocialnet/bitsocial-stats/blob/HEAD/LICENSE). [Logo by Bitsocial](https://github.com/bitsocialnet/assets), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+### @bitsocial/bso-resolver
+
+Repository: bitsocialnet/bso-resolver
+Source: https://github.com/bitsocialnet/bso-resolver#readme
+Description: Resolve .bso names to their bitsocial TXT records from the BSIP-13 registry.
+
+# @bitsocial/bso-resolver
+
+Resolve `.bso` names to their `bitsocial` TXT records from the [BSIP-13](https://bsips.bitsocial.net/bsip-13#resolving-bso-names) registry.
+
+The registry is [`0x85085e9074542F7608D6B54F1151448f0f54b011`](https://etherscan.io/address/0x85085e9074542F7608D6B54F1151448f0f54b011#code) on Ethereum mainnet, deployed at block `26527619`. The address is fixed in the package and cannot be configured, so `provider` must be an Ethereum mainnet RPC.
+
+## Install
+
+```bash
+npm install @bitsocial/bso-resolver
+```
+
+With pkc-js, use `@pkcprotocol/pkc-js` 0.0.175 or newer: it passes the `log` that `resolve()` and `destroy()` require, and it tests a name with `normalize()` before resolving it. pkc-js 0.0.175 and later require `normalize()` of every name resolver, so they need this package at 0.3.0 or newer. Without pkc-js, also install the logger:
+
+```bash
+npm install @pkcprotocol/pkc-logger
+```
+
+## With pkc-js
+
+If you're wiring this into [`pkc-js`](https://github.com/pkcprotocol/pkc-js), create resolver instances per provider:
+
+```ts
+import Pkc from "@pkcprotocol/pkc-js";
+import { BsoResolver } from "@bitsocial/bso-resolver";
+
+const chainProviderUrls = [
+  "https://eth.drpc.org", // see "Recommended chain providers" below
+  "https://mainnet.infura.io/v3/YOUR_KEY",
+  "wss://mainnet.infura.io/ws/v3/YOUR_KEY",
+];
+
+const resolvers = chainProviderUrls.map((url) => new BsoResolver({
+  key: `bso-${new URL(url).origin}`,
+  provider: url,
+}));
+
+const pkc = await Pkc({ nameResolvers: resolvers });
+
+// Access a resolver instance later, it should not be needed in general:
+const resolver = pkc.clients.nameResolvers["bso-https://eth.drpc.org"].resolver;
+
+// Later, when shutting down:
+await pkc.destroy(); // should cascade to resolver.destroy() for each resolver
+```
+
+## Usage
+
+`resolve()` and `destroy()` require a `log`. pkc-js passes its own; standalone, create one with [`@pkcprotocol/pkc-logger`](https://github.com/pkcprotocol/pkc-logger):
+
+```ts
+import { BsoResolver } from "@bitsocial/bso-resolver";
+import Logger from "@pkcprotocol/pkc-logger";
+
+const log = Logger({ namespace: "my-app:bso" });
+
+// Create a resolver instance
+const resolver = new BsoResolver({ key: "bso-viem", provider: "viem" });
+
+// Check if a name can be resolved
+resolver.canResolve({ name: "example.bso" }); // true
+resolver.canResolve({ name: "example.com" }); // false
+
+// Resolve a name
+const record = await resolver.resolve({ name: "example.bso", log });
+// BsoResolveResult | undefined
+
+// Resolve using a custom RPC URL
+const resolver2 = new BsoResolver({
+  key: "bso-infura",
+  provider: "https://mainnet.infura.io/v3/YOUR_KEY",
+});
+
+// Optional cancellation with AbortController
+const controller = new AbortController();
+const record2 = await resolver.resolve({
+  name: "example.bso",
+  abortSignal: controller.signal,
+  log,
+});
+
+// Optional: pin resolution to a historical block for deterministic reads
+// (must be at or after 26527619, the block the registry was deployed at, and the
+// provider must keep state for that block: see "Recommended chain providers")
+const record3 = await resolver.resolve({
+  name: "example.bso",
+  blockNumber: 26527641n,
+  log,
+});
+
+// Clean up when done
+await resolver.destroy({ log });
+await resolver2.destroy({ log });
+```
+
+## Verified reads with Helios (optional)
+
+For current `.bso` records, `HeliosBsoResolver` uses an in-process Ethereum
+light client. It runs the registry call locally with proofs from the execution
+RPC. The standard resolver and its entry points stay unchanged.
+
+```bash
+npm install @a16z/helios@0.12.2
+```
+
+```ts
+import { HeliosBsoResolver } from "@bitsocial/bso-resolver/helios";
+import Logger from "@pkcprotocol/pkc-logger";
+
+async function lookup(checkpoint: string) {
+  const log = Logger({ namespace: "my-app:bso" });
+  const resolver = new HeliosBsoResolver({
+    key: "bso-helios-mainnet",
+    provider: "https://ethereum-rpc.publicnode.com",
+    consensusRpcUrl: "https://ethereum-beacon-api.publicnode.com",
+    checkpoint,
+  });
+
+  try {
+    return await resolver.resolve({ name: "example.bso", log });
+  } finally {
+    await resolver.destroy({ log });
+  }
+}
+```
+
+**Supply a recent trusted checkpoint.** Get the 32-byte block root of the
+first slot of a finalized Ethereum mainnet epoch from an independent source
+you trust. Follow [Helios checkpoint guidance](https://github.com/a16z/helios#usage)
+and refresh the root before it ages out. The resolver checks the hex format.
+You are responsible for its authenticity and freshness. A root supplied by
+the same untrusted service would give that service control of your starting
+point. This mode uses the explicit checkpoint, with no browser storage or
+automatic checkpoint discovery.
+
+Use one resolver per execution endpoint and reuse it across lookups.
+`provider` must support execution proofs and `consensusRpcUrl` must support
+Beacon light-client requests. Both take HTTP(S) URLs. Use HTTPS for remote
+servers. The first lookup starts sync. Sync and verification add RPC calls
+and can trigger rate limits. Historical `blockNumber` reads are unsupported.
+A sync error, failed verification or a 30-second transport timeout rejects
+the lookup. There is no fallback to a plain RPC read. Use a distinct cache
+namespace and resolver key so that ordinary cached results are never used
+as verified answers.
+
+Cancellation stops the caller waiting. A shared sync or read may continue
+in WebAssembly. `destroy()` rejects pending lookups immediately and releases
+the client once its running calls settle. After a timeout, new reads fail
+while those calls drain. The next lookup can then start a fresh sync.
+
+## Recommended chain providers
+
+The following free public mainnet RPCs are the recommended defaults. Each was checked against the registry on 2026-11-30 with the live suite (`BSO_LIVE_PROVIDER=<url> npm run test:live`):
+
+| Provider | Resolve at head | Burst in one `eth_call` | Resolve with `blockNumber` |
+| --- | --- | --- | --- |
+| `https://eth.drpc.org` | yes | yes | yes |
+| `https://rpc.mevblocker.io` | yes | yes | yes |
+| `https://eth-pokt.nodies.app` | yes | yes | yes |
+| `https://ethereum.publicnode.com` | yes | yes | no |
+| `https://ethereum-rpc.publicnode.com` | yes | yes | no |
+| `https://1rpc.io/eth` | yes | yes | unreliable |
+
+A resolve with `blockNumber` needs a provider that keeps the chain state at that block. The two publicnode endpoints keep only the most recent blocks: a read about 300 blocks (one hour) behind head was refused, and the resolve threw. `https://1rpc.io/eth` answered some of those reads and refused others. Use one of the first three providers for `blockNumber` resolves.
+
+`provider: "viem"` uses the default RPC of the installed viem version, `https://ethereum.reth.rs/rpc` in viem 2.58.8. It passed the same check, including the `blockNumber` resolves.
+
+## API
+
+### `new BsoResolver({ key, provider, batch? })`
+
+Creates a resolver instance with a viem client. The client is lazily initialized on the first `resolve()` call.
+
+- **`key`** - Unique identifier for this resolver instance (e.g. `` `bso-${new URL(chainProviderUrl).origin}` `` — `origin` keeps the scheme so `https://…` and `wss://…` to the same host don't collide)
+- **`provider`** - Either `"viem"` for the default public transport, or an HTTP(S) RPC URL or a Websocket RPC URL
+- **`batch`** (optional) - Multicall batching of concurrent resolves. Defaults to `{ wait: 200, batchSize: 1024 }`. Pass `false` to disable, or an object to tune (see [Batching](https://github.com/bitsocialnet/bso-resolver#batching))
+
+```ts
+const resolver = new BsoResolver({
+  key: "bso-viem",
+  provider: "viem",
+});
+```
+
+> **Caching is not handled here.** This module is a thin network wrapper. Callers (such as `pkc-js`) are responsible for caching resolution results. Every call to `resolve()` makes a fresh RPC request.
+
+#### `resolver.resolve({ name, log, blockNumber?, abortSignal?, batch? }): Promise<BsoResolveResult | undefined>`
+
+Resolves a `.bso` name by reading its `bitsocial` TXT record from the BSIP-13 registry: the name is hashed with the `.bso` suffix kept (`node = namehash(name)`) and looked up with the registry's `text(node, "bitsocial")`. A name with any other TLD, or with no TLD, throws.
+
+The name must already be in normalized form (see [`normalize`](https://github.com/bitsocialnet/bso-resolver#resolvernormalize-name--string)). A spelling that normalization would change, such as `Example.bso`, `example.BSO` or a name with a soft hyphen, is not resolved as the normalized name: `resolve()` throws for it without a network request, and the error names the normalized spelling when there is one (`error.details.normalized`). Consumers compare names as exact strings, so answering for a second spelling would let one name verify under several. Test a name with `normalize()` before resolving it, the same way `canResolve()` tests the TLD.
+
+- **`name`** - The domain name to resolve (e.g. `"example.bso"`)
+- **`log`** - A `Logger` from `@pkcprotocol/pkc-logger`. pkc-js passes one tagged with the name being resolved. A failed resolve is logged at `trace` level. Logs and `error.details.provider` show only the provider's host, never the full URL (which often carries an API key). Throws `TypeError` if missing.
+- **`blockNumber`** (optional) - `bigint` block number to pin the text-record read to a canonical historical block. When omitted, resolves at head (`'latest'`). Useful when independent verifiers must read the same registry state deterministically. Must be `>= 26527619`, the block the registry was deployed at. An older block reads a chain state where the registry does not exist, so the resolve throws instead of returning `undefined`. The provider must also keep state for that block: some free RPCs only serve recent blocks and reject the request, which also throws (see [Recommended chain providers](https://github.com/bitsocialnet/bso-resolver#recommended-chain-providers)).
+- **`abortSignal`** (optional) - Abort signal used to cancel an in-flight resolve
+- **`batch`** (optional) - Set to `false` to send just this lookup immediately, even when other calls are batched.
+
+Returns a [`BsoResolveResult`](https://github.com/bitsocialnet/bso-resolver#return-type-bsoresolveresult), or `undefined` if not found.
+
+`undefined` specifically means the lookup completed successfully but no `bitsocial` TXT record exists for `name`: the name is unregistered, expired or in its grace period, or it is registered but has no `bitsocial` text record set. Network/RPC failures, malformed TXT records and names that are not in normalized form throw rather than return `undefined`, so callers that need to distinguish "not found" from "lookup failed" should both `try/catch` and check for `result === undefined`.
+
+TXT value format: `<ipnsPublicKey>[;key=value;other=value]` -> `{ publicKey, key, other }`
+
+##### Return type: `BsoResolveResult`
+
+```ts
+interface BsoResolveResult {
+  /** Required. The IPNS public key from the first segment of the
+   *  `bitsocial` TXT record. */
+  publicKey: string;
+  /** Custom metadata from key=value segments in the TXT record.
+   *  Reserved key: publicKey. */
+  [key: string]: string;
+}
+```
+
+> **Note:** Each `bitsocial` TXT record value points to a single identity — either a community or an author. A future revision of the format may allow both in the same record.
+
+#### `resolver.canResolve({ name }): boolean`
+
+Returns `true` if the name ends with `.bso` (case-insensitive).
+
+#### `resolver.normalize({ name }): string`
+
+Returns the one normalized spelling of a `.bso` name. `.bso` names follow [ENSIP-15](https://docs.ens.domains/ensip/15), the same normalization as ENS. Synchronous and local: no client is created and no request is made.
+
+```js
+resolver.normalize({ name: "example.bso" }); // "example.bso" (already normalized)
+resolver.normalize({ name: "Example.BSO" }); // "example.bso"
+resolver.normalize({ name: "ex\u00ADample.bso" }); // "example.bso" (the soft hyphen is dropped)
+resolver.normalize({ name: "ex\u200Dample.bso" }); // throws: the name has no normalized spelling
+```
+
+A name is valid only when `resolver.normalize({ name }) === name`. Use the return value to tell a user which spelling to use, never to rewrite a name that is already signed. The same function is exported as `normalizeBsoName({ name })` for code that has no resolver instance.
+
+#### `resolver.destroy({ log }): Promise<void>`
+
+Aborts in-flight resolves, closes the WebSocket connection (if any), and releases the viem client. Idempotent — safe to call multiple times.
+
+- **`log`** - A `Logger` from `@pkcprotocol/pkc-logger` (pkc-js passes one). A failure to close the WebSocket is logged at `error` level. Throws `TypeError` if missing.
+
+After `destroy()`, calling `resolve()` will throw, even if the resolver was never used. Shutdown does not wait for a pending WebSocket handshake. When the connection opens it is closed unless a replacement resolver for the same provider has already claimed it.
+
+## Batching
+
+Concurrent `resolve()` calls on the same resolver instance are batched into a single `Multicall3.aggregate3` `eth_call` (via viem's client-level multicall batching). Public RPC endpoints rate-limit exactly the burst pattern that name resolution produces (many small `eth_call`s in a short window), so batching reduces the possibility of RPC throttling — on a production cold start it cut 63 RPC requests down to 6 with identical results.
+
+The default is `{ wait: 200, batchSize: 1024 }`:
+
+- **`wait`** - Milliseconds to wait for more concurrent resolves before flushing the batch. Each resolve pays up to this much extra latency, which is acceptable because name resolution is a background path whose results are cached by the caller. Same semantics as viem's `batch.multicall.wait`.
+- **`batchSize`** - Maximum combined inner calldata in bytes, excluding the multicall envelope. Each registry read uses 132 bytes. The default fits seven reads and keeps requests small on public RPCs. Raise it only after checking your provider’s limits.
+
+```ts
+// Default: batch concurrent resolves within a 200ms window
+new BsoResolver({ key, provider });
+
+// Only coalesce resolves issued in the same tick (no added latency)
+new BsoResolver({ key, provider, batch: { wait: 0 } });
+
+// Disable batching: every resolve is an individual eth_call immediately
+new BsoResolver({ key, provider, batch: false });
+
+// Skip the wait just for an interactive lookup on a batched resolver
+await resolver.resolve({ name: "example.bso", log, batch: false });
+```
+
+Notes:
+
+- Resolves pinned to a `blockNumber` only batch with other resolves at the same block; resolves at different blocks are never merged.
+- Each call in the batch is independent (`allowFailure: true`) — one failing name does not poison the batch.
+- If the batched RPC call itself fails, all names in that batch fail together; callers like `pkc-js` fall back to the next provider per name, where they re-batch.
+
+## Caching
+
+This module does not cache. Every call to `resolve()` makes a fresh RPC request to the configured provider. Caching is the consumer's responsibility — `pkc-js` (the primary consumer) maintains a persistent name-resolution cache with per-call freshness control and is the right layer for that policy.
+
+## Testing
+
+Run `npm ci` and `npm run typecheck` on Node 22 or 24 LTS. The type test uses the published `@pkcprotocol/pkc-js@0.0.194` declarations. On the first run, npm needs registry access unless the tarball is already cached. The test verifies its SHA-512 checksum and extracts only declarations and the package manifest into a temporary directory. It never installs or runs the SDK.
+
+Run the full test suite with:
+
+```bash
+npm test
+```
+
+Install the Playwright browser binaries used by the browser suite with:
+
+```bash
+npm run test:browser:install
+```
+
+Run the live suite, which reads the deployed registry through public RPC endpoints, with:
+
+```bash
+npm run test:live
+```
+
+It is separate from `npm test` because it depends on the network; CI runs it as its own job.
+
+Run the browser suite on Playwright's Chromium and Firefox engines with:
+
+```bash
+npm run test:browser
+```
+
+On Linux CI or fresh machines, Playwright may also require:
+
+```bash
+npx playwright install --with-deps chromium firefox
+```
+
+## Entry Points
+
+The package publishes separate Node and browser entry points.
+
+- Browser-aware bundlers should resolve the root package import to the browser build automatically.
+- Explicit subpaths are also available:
+  - `@bitsocial/bso-resolver/browser`
+  - `@bitsocial/bso-resolver/node`
+  - `@bitsocial/bso-resolver/helios` (requires the optional `@a16z/helios` peer)
+
+## Publishing to npm
+
+Publishing is automated via `.github/workflows/publish.yml`. When `release-it` creates a GitHub release (triggered by CI on `main`), the publish workflow builds and publishes to npm with `--provenance`.
+
+### First-time setup
+
+1. Create the `@bitsocial` organization on [npmjs.com](https://www.npmjs.com)
+2. Do an initial manual publish: `npm login && npm run build && npm publish --access public`
+3. On npmjs.com, go to the package settings → Publishing access → Configure trusted publishing
+4. Add: owner=`bitsocialnet`, repo=`bso-resolver`, workflow=`publish.yml`
+
+## License
+
+GPL-2.0-only
+
+### bitsocial-feed-provider
+
+Repository: bitsocialnet/bitsocial-feed-provider
+Source: https://github.com/bitsocialnet/bitsocial-feed-provider#readme
+Description: A reference implementation of a Bitsocial feed provider, and one provider among many. It exists so that the feed-skeleton interface is tested against working code before anything is standardized. It is not "the" Bitsocial feed provider, and nothing in the protocol depends on it: clients choose a provider, or none, and any other implementation of the same interface is equally valid.
+
+# bitsocial-feed-provider
+
+A reference implementation of a Bitsocial feed provider, and one provider among many. It exists so
+that the feed-skeleton interface is tested against working code before anything is standardized.
+It is not "the" Bitsocial feed provider, and nothing in the protocol depends on it: clients choose a
+provider, or none, and any other implementation of the same interface is equally valid.
+
+What a feed provider is, what it may and may not do, and how it relates to node RPC and indexers is
+set out in [bitsocial-algorithms](https://github.com/bitsocialnet/bitsocial-algorithms), in
+`DECISION.md`. The interface this code serves is `experiments/feed-skeleton-v0.md` in that
+repository. Where the two disagree, the documents win and this code is the bug.
+
+## Why it is this small
+
+The long-term goal is feed algorithms as strong as Reddit's, Instagram's or TikTok's, including
+personalized ones and ones designed to be engaging. This provider is not that ranker. It is the
+foundation underneath: a working implementation of the contract, a provider a client can swap out,
+and a client in Seedit that loads and checks every post itself. Stronger providers, this one's
+successors or anyone else's, are meant to replace its scoring without changing the contract.
+
+A provider only orders references. The client loads every post through its own RPC or P2P path,
+checks that the community accepted it, and applies the user's own blocks after the provider's order,
+so a provider cannot insert posts or override what the user chose to block. The provider is also
+separate from the node RPC: Forge can run one next to Forge RPC as the default for its users, and a
+user can still pair any node with any provider, or turn the provider off and read `hot` or `new`.
+
+Personalized ranking will be a trade the user chooses: a provider may offer a better, more engaging
+feed in exchange for usage data such as engagement and analytics, used to train and personalize it.
+The user opts in knowingly, with one provider at a time, and can undo it. This provider collects
+none of that. Requests carry no viewer context, and its database holds only vote counts sampled from
+the indexer. Like most HTTP servers, it writes a request log to standard output, which includes
+client IP addresses.
+
+## What it does
+
+It reads top-level posts from a [bitsocial-indexer](https://github.com/bitsocialnet/bitsocial-indexer)
+API, records their vote counts over time in its own SQLite database, ranks them, and serves the
+ranking as a feed skeleton over HTTP: references to signed posts plus provider and algorithm
+identity, a cursor and coverage. It never serves post content; clients load and verify each post
+themselves.
+
+It offers one scope, `all` (every post the indexer covers), and one algorithm, `best` version 1.
+`best` adds three terms in log space: net votes, net votes gained in the last six hours, and age,
+where each day of age costs as much as doubling a post's votes. It uses no per-viewer input and no
+model. A post's age is measured from the earlier of its claimed timestamp and the time the indexer
+first saw it, so a future-dated post gains nothing.
+
+The indexer stores only the latest vote counts, so vote velocity comes from this provider's own
+samples. After a fresh start, velocity is known only for posts younger than six hours until six
+hours of samples exist; older posts rank by votes and age alone in the meantime.
+
+## Run it
+
+Node 22.19 or later, with Corepack for Yarn.
+
+```sh
+corepack yarn install
+yarn dev
+```
+
+It listens on `http://127.0.0.1:4310` and by default reads Seedit's public archive at
+`https://api.seeditarchive.org`, which indexes the same communities as Seedit's `/s/all`. The first
+ranking is ready after one sampling pass, a few seconds after start.
+
+```sh
+curl 'http://127.0.0.1:4310/v0/skeleton?scope=all&algorithm=best&limit=5'
+```
+
+Configuration is through environment variables; see `.env.example`.
+
+## Tests
+
+```sh
+yarn test
+yarn typecheck
+```
+
+## License
+
+GPL-3.0-or-later.
+
+### lists
+
+Repository: bitsocialnet/lists
+Source: https://github.com/bitsocialnet/lists#readme
+Description: Community-managed lists consumed by Bitsocial clients (5chan, Seedit).
+
+# lists
+
+Community-managed lists consumed by Bitsocial clients (5chan, Seedit).
+
+To add your community, vote for it with a [5chan Pass](https://5chan.app/#/pass) or [Seedit Gold](https://seedit.app/#/gold) on its directory page in the app. No approval is needed. You can also submit a pull request, which the developers review, or contact devs on Telegram [@bitsocialnet](https://t.me/bitsocialnet).
+
+Votes decide which community each short link opens, such as `/g/` on 5chan or `s/news` on Seedit: the one with the most votes. A directory without votes uses the lists in this repository.
+
+## Repository Layout
+
+- `5chan-directories/5chan-<code>-directory.json`: candidate boards for each 5chan directory code. A directory with votes opens its most voted board; without votes, 5chan chooses the highest-ranked board in the file. Either way, it moves to the next board when the first one is offline or does not meet the directory's requirements.
+- `5chan-directories/5chan-directories-defaults.json`: expected 5chan UX defaults and rules keyed by directory code, including directory title and feature defaults. These defaults apply to the directory, not to individual candidate boards.
+- `5chan-directories/bitsocial-seeder-communities.json`: seeder-only compatibility list for public communities that existing `bitsocial-seeder` releases should seed even though they are not 5chan directories. It can temporarily mirror communities from another official directory while old seeders only poll `5chan-directories`; remove mirrored entries once those installations have migrated to releases that consume all official directory lists. The filename intentionally does not match `5chan-<code>-directory.json`, so 5chan directory consumers ignore it.
+- `seedit-directories/seedit-<code>-directory.json`: versioned candidates, discovery tags, and baseline moderation rules for each contested Seedit short route. `/s/<code>` opens the most voted community or, without votes, the highest-rated finalized candidate, but subscriptions and post permalinks always use exact community addresses.
+- `seedit-directories/seedit-directories-defaults.json`: display metadata for Seedit's short routes, keyed by directory code.
+- `seedit-default-subscriptions.json`: the versioned list of exact communities Seedit subscribes new accounts to by default. `directoryCode` and `directoryRevision` record which finalized short-route snapshot selected an entry, when applicable; existing users review later winner or membership changes before their exact subscriptions change.
+- `seedit-directory-criteria.jsonc`: the `@bitsocial/pubsub-voting` authoring manifest for the Seedit directory contests — one contest per directory code in `seedit-directories/seedit-directories-defaults.json` above. The votes order the communities on Seedit's directory pages and choose which one `/s/<code>` opens; subscriptions and default communities keep following the published `seedit-directories` lists. Seedit releases with directory voting fetch this file at runtime and fall back to the copy they ship, which must stay byte-identical to this one. `bitsocial-seeder` does **not** read it by default: add its raw URL to `VOTES_MANIFEST_SOURCES`, after the 5chan one. As with the 5chan manifest below, editing `defaults` or a contest entry silently **forks** the contests it applies to, so **set up the seeders first**, then merge a change here. The gate is the `erc5192-min-balance` rule over the `Seedit Gold` soulbound ERC-721 (ERC-5192, permanently locked) ([`0x87e63A5115cC95c8cd9b94819140c58F5469FF35`](https://etherscan.io/address/0x87e63A5115cC95c8cd9b94819140c58F5469FF35)) on **Ethereum mainnet**. Buckets are 300 mainnet blocks (about one hour at 12 seconds a block) and a vote expires after 720 buckets (about 30 days).
+- `whitelist-challenge.json`: public keys exempted from posting challenges.
+- `5chan-search-providers.json`: indexers competing to power 5chan's `/search/`. 5chan ranks them the same way it ranks directory boards and searches with the highest-ranked reachable one, rotating to the next when an indexer cannot answer; readers can also pin one from `/search/directory`. Listing requires serving the 5chan search API (`/api/search` and `/api/posts/<cid>`) over HTTPS with CORS open to 5chan clients, since the client renders posts from the signed payload it returns. The filename intentionally does not match `5chan-<code>-directory.json`, so 5chan directory consumers ignore it.
+- `5chan-directory-criteria.jsonc`: the [`@bitsocial/pubsub-voting`](https://github.com/bitsocialnet/pubsub-voting) authoring manifest for the 5chan directory contests — one contest per directory code, deciding which candidate board wins that slot. `bitsocial-seeder` fetches this file by default and seeds every derived contest. **Generated, not hand-edited**: it is emitted by `scripts/generate-directory-manifest.ts` in the 5chan directory-voting site repo from `5chan-directories/5chan-directories-defaults.json` above, and this copy must stay byte-identical to the copy the voting client ships. Each contest's pubsub topic is `"bitsocial-votes/" + CID(dag-cbor(criteria))` where `criteria = { ...defaults, ...entry }`, so editing any value here silently **forks** that contest — voters and seeders land on different topics with no error on either side. Change it only by re-running the generator, and roll it out in this order: **upgrade and redeploy the seeders first**, then merge the regenerated file here together with the client redeploy. A seeder running an older `@bitsocial/pubsub-voting` than the manifest's rules recuses from the new criteria and leaves those contests unseeded; flipping this file first therefore strands every contest until the seeders catch up. The current gate is the `erc5192-min-balance` rule over the `5chan Pass` soulbound ERC-721 (ERC-5192, permanently locked) ([`0x4BA3284235410C21cb61132f60d3c1d617355eeF`](https://etherscan.io/address/0x4BA3284235410C21cb61132f60d3c1d617355eeF)) on **Ethereum mainnet** — the rule reads `balanceOf` *and* asserts `supportsInterface(0xb45a3c0e)` at the same pinned block, so a gate contract that does not declare its tokens locked admits nobody. Buckets are 300 mainnet blocks (about one hour at 12 seconds a block) and a vote expires after 720 buckets (about 30 days).
+
+>### What is this?
+These lists provide default discovery for Bitsocial clients. Seedit's short routes are mutable recommendations, while account subscriptions and permanent post links remain pinned to exact addresses. New Seedit accounts subscribe to exact default communities, and existing users review later changes unless they explicitly enabled automatic switching for a route. Any user can still connect directly to communities outside these lists.
+
+## Requirements to have your community included
+
+These apply to the lists in this repository.
+
+- 99% uptime: your community must be online 24/7 to appear by default in our clients.
+- non-random topic: communitys about specific topics are preferred, such as technology, movies, anime, business, etc.
+- unique topic: please check if your community's topic is already taken in our list.
+- no self-promotion, unless in partnership: please contact the @bitsocialnet org devs for partnership inquiries.
+
+>### Isn't this list supposed to be decentralized? Why are there requirements to have my community included?
+This list is not mandatory on Bitsocial itself, which is fully decentralized: nobody can stop a Bitsocial user from connecting P2P to your community, if they know its address.
+
+However, the developer of each Bitsocial client effectively holds veto power over these lists and over whether votes count, since both have to be implemented in the code of the client. If you don't like how a Bitsocial client dev implements this list, you are always free to create your own Bitsocial client, even using your own list.
+
+Our web and desktop clients (Seedit, 5chan) don't use blacklists. You can use our clients to connect to any specific community by using its address, whether it's included in this default list or not.
+
+## License
+
+GPL-3.0-or-later — see [LICENSE](https://github.com/bitsocialnet/lists/blob/HEAD/LICENSE).
+
 ### bitsocial-cli: A Bitsocial Node with WebSocket and Command Line Interface
 
 Repository: bitsocialnet/bitsocial-cli
@@ -10521,7 +11312,7 @@ FLAGS
       --json               Print each entry as one JSON object ({ seq, time, level, namespace, msg, tags }), for
                            filtering with jq
       --level=<option>...  Show only entries of this level. Can be given more than once
-
+                           <options: log|error|trace>
       --logPath=<value>    Specify the directory containing log files
       --since=<value>      Show logs since timestamp (ISO 8601, e.g. 2026-01-02T13:23:37Z) or relative time (e.g. 30s,
                            42m, 2h, 1d)
@@ -16825,7 +17616,7 @@ FLAGS
       --[no-]color       Color human-readable output (automatic on terminals)
       --json             Print one JSON object per line
       --level=<option>   Show only entries at this level
-
+                         <options: log|error|trace>
       --logPath=<value>  Specify the directory containing log files
       --since=<value>    Include entries since an ISO timestamp or relative time such as 30s, 5m, 2h or 1d
       --stderr           Only standard error and logger entries
@@ -18130,6 +18921,58 @@ Agents working in this repo follow [AGENTS.md](https://github.com/bitsocialnet/b
 ## License
 
 GPL-3.0-or-later. See [LICENSE](https://github.com/bitsocialnet/bitsocial-forum/blob/HEAD/LICENSE).
+
+### Bitsocial (In development)
+
+Repository: bitsocialnet/bitsocial-app
+Source: https://github.com/bitsocialnet/bitsocial-app#readme
+Description: In development for web, iOS and Android.
+
+**A decentralized Twitter/X alternative**
+
+In development for web, iOS and Android.
+
+[Try the demo](https://github.com/bitsocialnet/bitsocial-app#try-the-demo) ·
+[Roadmap](https://github.com/bitsocialnet/bitsocial-app/blob/HEAD/PLAN.md#8-milestones) ·
+[Mobile tests](https://github.com/bitsocialnet/bitsocial-app/blob/HEAD/docs/research/spike-results.md) ·
+[Vision](https://docs.bitsocial.net/flagship-bitsocial-app/)
+
+Bitsocial is an open-source app for short posts and public conversations. We’re building it so you can move your profile from a hosting service to your own computer without asking anyone to follow you again.
+
+## How it will work
+
+- **Keep your profile.** Your device signs your posts. People follow an address that stays yours when you change hosts.
+- **Choose your feed.** Read posts in chronological order or choose who ranks your recommendations.
+- **Set reply rules.** Try a new spam filter under your posts while everyone else keeps theirs.
+- **Share communities.** Reply from Bitsocial to a thread someone started in [Seedit](https://seedit.app/) or [5chan](https://5chan.app/).
+
+The [build plan](https://github.com/bitsocialnet/bitsocial-app/blob/HEAD/PLAN.md#5-feature-to-protocol-map) explains how profiles, replies and follows use the [Bitsocial protocol](https://bitsocial.net/).
+
+## Try the demo
+
+The thread above comes from the [Mini Apps demo](https://github.com/bitsocialnet/bitsocial-app/blob/HEAD/mini-apps-demo/README.md). It has five interactive posts in a simulated feed. Everything you post stays on your device.
+
+With Node.js 24 or newer and Yarn 4 via Corepack, run these commands from the repository root.
+
+```sh
+cd mini-apps-demo
+yarn install --immutable
+yarn build
+```
+
+Open `dist/index.html` inside the demo folder. It works offline.
+
+**Test a claim.** Ken says he got a circular orbit with both sliders at 1×. Open **Orbit Lab**, try his settings and see for yourself. Choose **Share result** to draft a reply.
+
+**Make Moon Hop.** Choose **Remix Cloud Hop**, rename the game, lower gravity to 70% and switch the sky to **Moonlight**. Preview your version, then post it. The new post credits the original and shows what changed.
+
+## Can a phone publish directly?
+
+In the [mobile experiment](https://github.com/bitsocialnet/bitsocial-app/blob/HEAD/spike/README.md), an iPhone and an Android emulator each loaded a community, published a post and sent a reply without an RPC provider. They used HTTP routers to find peers. Testing with a real profile remains on the [checklist](https://github.com/bitsocialnet/bitsocial-app/blob/HEAD/docs/research/spike-results.md#still-to-run).
+
+## License
+
+[GPL-3.0-or-later](https://github.com/bitsocialnet/bitsocial-app/blob/HEAD/LICENSE). The planet illustration, animation and social preview adapt [artwork by Bitsocial](https://github.com/bitsocialnet/assets) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ### Bitsocial Chat
 

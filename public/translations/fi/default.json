@@ -94,7 +94,7 @@
   "features": {
     "sectionLabel": "Ydintoiminnot",
     "title": "Kaikki sovellukset jakavat saman verkon.",
-    "supporting": "Jokainen sovellus näyttää omanlaiseltaan ja toimii omalla tavallaan. Pohjalla niillä voi olla samat yhteisöt, eikä mikään yritys omista verkkoa.",
+    "supporting": "Eri sovellukset, samat yhteisöt. Valitse mieleisesi käyttöliittymä ja ota identiteettisi mukaan.",
     "items": {
       "open-source": {
         "description": "Bitsocial on <strong>ilmainen ja avoimen lähdekoodin</strong> ohjelmisto: protokolla ja asiakasohjelmat ovat julkisia, kenen tahansa haarautettavissa ja avoimia ulkopuolisten kehitystyölle. <strong>Kuka tahansa voi tarkistaa koodin</strong>, tehdä parannuksia tai rakentaa yhteensopivan sovelluksen ilman minkään yrityksen lupaa.",
@@ -127,6 +127,11 @@
         "cta": "Lue omistajuushuomiot",
         "summary": "Profiilisi ja yhteisösi yksityiset avaimet ovat sinulla, joten mikään yritys ei voi ottaa niitä takaisin."
       }
+    },
+    "conversation": {
+      "caption": "Sama keskustelu. Eri sovellukset.",
+      "post": "Lettuja vai vohveleita?",
+      "reply": "Mulle lettuja."
     }
   },
   "sanctuary": {
@@ -288,7 +293,7 @@
         },
         "concepts": {
           "label": "Konseptit",
-          "description": "Ideavaiheen Bitsocial-sovellukset, joita tutkitaan ja suunnitellaan ja jotka eivät ole vielä käyttövalmiita."
+          "description": "Tutkimus- tai kehitysvaiheessa olevia hankkeita, myös varhaisia prototyyppejä."
         }
       },
       "platforms": {
@@ -487,8 +492,8 @@
           "tagline": "Hylkää julkaisut, jotka piilottavat tekstiinsä kuvia tai muita tiedostoja base64-datana."
         },
         "bitsocial-algorithms": {
-          "description": "Bitsocial Algorithms on tutkimusta syöte- ja suosittelualgoritmeista vaihdettavina palveluina eri Bitsocial-asiakasohjelmissa. Asiakasohjelma voi tulla vahvalla oletuksella, ja käyttäjä voi vaihtaa toiseen palveluntarjoajaan, ajaa omaansa tai järjestää julkaisut paikallisesti siirtämättä profiiliaan, samalla kun kronologinen syöte säilyy saatavilla ilman yhtään palveluntarjoajaa. Palveluntarjoajat löytävät ja järjestävät julkaisuja mutta eivät koskaan omista identiteettejä, julkaisuja tai sosiaalisia tietoja, joten mikään yksittäinen yritys ei päätä, mitä kaikki näkevät. Mitään ei ole vielä rakennettu; repositorio kokoaa tutkimuksen ja hyväksytyn arkkitehtuurin.",
-          "tagline": "Ideavaiheen syöte- ja suosittelupalveluntarjoajat, joita käyttäjät voivat vaihtaa kuin asetusta."
+          "description": "Bitsocial Algorithms tutkii, miten syötteen järjestämisestä vastaavaa palvelua voi vaihtaa siirtämättä profiilia. Ensimmäisessä kokeilussa syötteen tarjoaja yhdistetään Seeditin testiversioon.",
+          "tagline": "Valitse, kuka määrää syötteesi julkaisujen järjestyksen."
         },
         "bitsocial-chain": {
           "description": "Bitsocial Chain on yleissuunnitelman vaiheessa 3 ehdotettu taloudellinen kerros Bitsocial-sovelluksille: Ethereum-L2, jonka on määrä isännöidä .bso-nimiä, tippaamista ja maksuja, yhteisötokeneita sekä AgoraSwapia. Sen ei ole tarkoitus vaatia luottamusta mihinkään muuhun kuin Ethereumiin itseensä: ei päivitysavaimia, ei turvallisuusneuvostoa eikä etuoikeutettua operaattoria. Julkaisut ja yhteisöt pysyvät peer-to-peer-pohjaisina; mitään sosiaalista ei viedä ketjuun. Konseptitodiste johtaa tavallisista Ethereum-transaktioista .bso-nimirekisterin, jonka kuka tahansa voi laskea uudelleen. Sitä ei ole auditoitu eikä otettu käyttöön.",
@@ -499,8 +504,8 @@
           "tagline": "Löytää Bitsocial-yhteisöjä, joita mikään lista ei vielä sisällä, ja tarkistaa, mitkä niistä ovat elossa."
         },
         "bitsocial-forum": {
-          "description": "Bitsocial Forum on suunniteltu foorumi Bitsocial-projekteille ja kolmas Bitsocial-asiakasohjelma Seeditin ja 5chanin jälkeen. Sen on tarkoitus koota yhteen keskustelu, joka on nyt hajallaan Telegramissa, Twitterissä ja GitHubissa. Jokainen osio, esimerkiksi 5chanille tai .bso-nimille tarkoitettu, on hakemisto, josta yhteisöt kilpailevat: ensimmäiseksi sijoittunut yhteisö pyörittää sitä omilla moderaattoreillaan, ja toinen yhteisö voi ottaa sen haltuunsa, jos edellinen katoaa tai hoitaa sitä huonosti. Palvelinta ei ole, eikä yleistä ylläpitäjää. Varhainen versio lukee mitä tahansa Bitsocial-yhteisöä, mutta julkaisemista ja profiileja ei ole vielä rakennettu.",
-          "tagline": "Ideavaiheen foorumiasiakasohjelma, jossa jokainen osio kuuluu sille yhteisölle, joka sen voittaa."
+          "description": "Lue samoja keskusteluketjuja kuin Seeditissä ja 5chanissa aiheittain järjestettyinä. Paikallisessa esikatseluversiossa voit selata yhteisöjä ja luoda Forgen ylläpitämän profiilin. Julkaisutoimintoa kehitetään vielä. Julkista sivustoa ei ole vielä avattu.",
+          "tagline": "Seuraa Bitsocial-projekteista käytävää keskustelua perinteisellä foorumilla."
         },
         "bitsocial-graph": {
           "description": "Bitsocial Graph on tutkimusta avoimesta indeksointirobotista, joka rakentaa Bitsocialin sosiaalisen graafin julkisesta protokolladatasta: kirjoittajat, yhteisöt ja niiden väliset vuorovaikutukset. Bitsocial-sisältö pysyy saatavilla vain niin kauan kuin joku jatkaa sen julkaisemista tai seedaamista, joten graafi seuraa myös sitä, mikä on yhä elossa, ja näyttää verkon sellaisena kuin se on nyt eikä kaikkia, jotka ovat joskus liittyneet. Tulokset julkaistaisiin avoimena datana ja API-rajapintoina asiakasohjelmille sekä haku- ja syötepalveluntarjoajille, ja tämä indeksointirobotti olisi yksi palveluntarjoaja monien joukossa. Yhteisöt, jotka piilottavat kirjoittajien henkilöllisyyden, pysyvät linkittämättöminä. Mitään ei ole vielä rakennettu; repositorio kokoaa tutkimuksen ja hyväksytyn arkkitehtuurin.",
@@ -519,8 +524,8 @@
           "tagline": "Vahvistettuja tippejä vastauksissa: lähetetään lompakosta lompakkoon, ja yhteisö tarkistaa ne on-chain."
         },
         "bitsocial-chat": {
-          "description": "Bitsocial Chat on suunnitelma chatista, joka rakentuu Bitsocialin jo olemassa olevien identiteettien ja solmujen varaan, jotta käyttäjällä on jokaisessa sovelluksessa yksi identiteetti ja yksi postilaatikko. Se alkaisi julkisella live-chatilla yhteisöissä sekä julkaisujen tai striimien rinnalla, ja sitä välitettäisiin pubsubin kautta tallentamatta. Sen jälkeen tulisivat yksityisviestit: kahdenkeskiset, päästä päähän salatut ja vastaanottajan profiilisolmuun salatekstinä tallennetut, kunnes ne luetaan, mikä antaisi yhteisöille myös modmailin. On edelleen avoinna, rakennetaanko tämä natiivisti vai käytetäänkö uudelleen olemassa olevaa verkkoa, kuten XMTP:tä. Mitään ei ole vielä rakennettu; repositorio kokoaa suunnitelman ja tutkimuksen.",
-          "tagline": "Ideavaiheen live-chat ja yksityisviestit, jotka toimivat jokaisessa Bitsocial-sovelluksessa."
+          "description": "Paikallisessa prototyypissä kaksi eri palvelimilla olevaa käyttäjää vaihtoi päästä päähän salattuja viestejä. Seeditin käyttöliittymää kehitetään vielä.",
+          "tagline": "Yksityisviestejä Bitsocial-sovellusten välillä, aluksi Seeditissä."
         },
         "bso-names": {
           "tagline": "Lohkoketjupohjainen .bso-nimirekisteri Ethereum-pääverkossa Bitsocial-yhteisöille ja -profiileille.",
@@ -548,7 +553,35 @@
         },
         "peoples-archive": {
           "tagline": "Kirjojen, tutkimusten, musiikin, elokuvien, kuvien ja ohjelmistojen arkisto, jota sen käyttäjät itse ylläpitävät.",
-          "description": "People's Archive on sovellus, jolla voit etsiä, tarkistaa ja säilyttää tiedostoja, joiden ei pitäisi kadota. Niitä ovat esimerkiksi kirjat, tutkimukset, musiikki, elokuvat, kuvat ja ohjelmistot. Tiedostot tulevat allekirjoitetuista lähteistä, joita kuka tahansa voi luoda ja jakaa. Haku toimii omalla laitteellasi, ja lataat tiedostot BitTorrentin kautta ihmisiltä, joilla ne ovat vielä tallessa. Bitsocial-yhteisöissä keskustellaan eri painoksista ja jaetaan lähteitä. Hanke käynnistyy 1,39 miljoonalla tekijänoikeuksista vapaalla kirjalla. Kehitys on alkuvaiheessa, eikä saatavilla ole vielä valmiiksi ylläpidettyä verkkosovellusta tai asennusohjelmaa."
+          "description": "Hae 1,39 miljoonan tekijänoikeuksista vapaan kirjan joukosta, lataa kirjoja BitTorrentin kautta ja keskustele eri painoksista Bitsocialin yhteisöissä. Alfaversio toimii paikallisesti Macilla tai selaimessa. Palvelimella ylläpidettävää verkkosovellusta tai allekirjoitettua asennusohjelmaa ei ole vielä saatavilla."
+        },
+        "bitsocial-app": {
+          "tagline": "Hajautettu vaihtoehto Twitter/X-palvelulle lyhyitä julkaisuja ja julkisia keskusteluja varten.",
+          "description": "Seuraa muita, valitse syötteesi lajittelutapa ja pidä seuraajasi, kun vaihdat palveluntarjoajaa. Bitsocialia kehitetään verkkoon sekä iOS- ja Android-laitteille. Paikallinen demo käyttää simuloitua syötettä."
+        },
+        "bitsocial-react-hooks": {
+          "tagline": "Luo Bitsocial-sovellus Reactilla.",
+          "description": "React-hookeilla voit ladata syötteitä, lukea keskusteluketjuja, hallita tilejä ja julkaista viestejä. Kokeile niitä selaimen testiympäristössä."
+        },
+        "bitsocial-stats": {
+          "tagline": "Katso, mitkä Bitsocial-yhteisöt ovat verkossa.",
+          "description": "Vertaa 5chanin ja Seeditin aktiivisuutta. Valitse lauta tai yhteisö, niin näet sen käyttöajan, yhteydessä olevat vertaiset ja julkaisumäärien kehityksen."
+        },
+        "account-client": {
+          "tagline": "Käytä samaa Bitsocial-tiliä eri sovelluksissa.",
+          "description": "Tämän selainkirjaston avulla voit kirjautua eri sovelluksiin samalla sähköpostiosoitteella ja salasanalla. Selain purkaa avaimesi salauksen paikallisesti."
+        },
+        "bso-resolver": {
+          "tagline": "Hae .bso-nimeen liitetty julkinen avain.",
+          "description": "Kirjasto lukee nimen Bitsocial-tietueen Ethereum-rekisteristä, jotta sovellukset löytävät oikean profiilin tai yhteisön."
+        },
+        "bitsocial-feed-provider": {
+          "tagline": "Kokeile toista tapaa järjestää julkaisut Seeditissä.",
+          "description": "Tämä kokeellinen palvelu palauttaa järjestetyn luettelon julkaisuviitteistä. Seedit hakee ja tarkistaa julkaisut itse ja ottaa estosi huomioon."
+        },
+        "lists": {
+          "tagline": "Auta valitsemaan yhteisöjä 5chanin ja Seeditin listoille.",
+          "description": "Nämä yhteiset listat määrittävät, mitä lautoja ehdotetaan 5chaniin ja mitkä yhteisöt tilataan oletuksena Seeditissä. Ehdota yhteisöä tekemällä pull request."
         }
       }
     },
@@ -568,7 +601,8 @@
     "idea": "Idea",
     "filteringBy": "Suodatus:",
     "removeFilter": "Poista suodatin: {{filter}}",
-    "screenshots": "Kuvakaappaukset"
+    "screenshots": "Kuvakaappaukset",
+    "inDevelopment": "Kehitteillä"
   },
   "privacy": {
     "title": "Tietosuojailmoitus",
