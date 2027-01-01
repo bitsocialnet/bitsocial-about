@@ -131,6 +131,55 @@ test("related cards sit in one sideways row on a phone and can be stepped throug
   }).toPass();
 });
 
+test.describe("mobile card rows with entrance animations", () => {
+  test.use({
+    hasTouch: true,
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "no-preference",
+  });
+
+  for (const lang of ["en", "ar"]) {
+    test(`swipe rows scroll only sideways and dot taps keep the page still (${lang})`, async ({
+      page,
+    }) => {
+      await page.goto(`/?lang=${lang}`);
+      await expect(page.locator(".topbar-nojs")).toHaveCount(0);
+      await expect.poll(() => page.evaluate(() => history.scrollRestoration)).toBe("auto");
+      await page.evaluate(() => document.fonts.ready);
+
+      // Measure before the offscreen cards enter view and finish their reveal.
+      const rows = page.locator(".swipe-row");
+      await expect(rows).toHaveCount(7);
+      for (const row of await rows.all()) {
+        expect(await row.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(
+          1,
+        );
+      }
+
+      for (const id of ["problem", "core-features", "live-apps"]) {
+        const row = page.locator(`[aria-labelledby="${id}-title"] .swipe-row`);
+        // Leave the top of the card above the viewport, with its dots in reach.
+        const scrollY = await row.evaluate((el) => {
+          window.scrollBy({ top: el.getBoundingClientRect().bottom - 320, behavior: "instant" });
+          return window.scrollY;
+        });
+        const lastDot = row.locator("..").locator("button[aria-current]").last();
+        await lastDot.tap();
+        await expect(lastDot).toHaveAttribute("aria-current", "true");
+        await expect
+          .poll(() =>
+            row.evaluate((el) => {
+              const card = el.lastElementChild!.getBoundingClientRect();
+              return Math.abs(card.left + card.width / 2 - window.innerWidth / 2);
+            }),
+          )
+          .toBeLessThanOrEqual(1);
+        expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
+      }
+    });
+  }
+});
+
 test("the live apps arrows reach the last app and stop there", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?lang=en#live-apps");

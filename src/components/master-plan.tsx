@@ -7,7 +7,7 @@ import ConceptFigure, { type ConceptFigureId } from "@/components/concept-figure
 import CardInlineCta, { prominentCtaClassName } from "@/components/card-inline-cta";
 import EasterEggOverlay from "@/components/easter-egg-overlay";
 import { CHAIN_SITE_URL, DOCS_LINKS, HOOKS_SITE_URL } from "@/lib/docs-links";
-import { replaceUrlHash } from "@/lib/home-section-nav";
+import { centerSwipeItem, replaceUrlHash } from "@/lib/home-section-nav";
 import SwipeRow from "@/components/swipe-row";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
@@ -358,7 +358,7 @@ function PhaseStep({
         id={item.id}
         variants={{ hidden: { x: isEven ? 40 : -40 }, shown: { x: 0 } }}
         transition={revealTransition(0.5)}
-        className={`nojs-target-highlight relative w-full max-w-lg scroll-mt-[99px] rounded-3xl bg-background md:mt-[calc(var(--plan-middle)-3.75rem)] md:scroll-mt-[103px] ${
+        className={`swipe-card-motion nojs-target-highlight relative w-full max-w-lg scroll-mt-[99px] rounded-3xl bg-background md:mt-[calc(var(--plan-middle)-3.75rem)] md:scroll-mt-[103px] ${
           isEven ? "md:order-3 md:justify-self-start" : "md:order-1 md:justify-self-end"
         }`}
       >
@@ -443,11 +443,7 @@ function PhaseTimeline({
 
       // On phones the phases sit in a sideways row, so bring the linked one into it.
       const row = card?.closest<HTMLElement>(".swipe-row");
-      if (!card || !row) return;
-      const cardBounds = card.getBoundingClientRect();
-      const rowBounds = row.getBoundingClientRect();
-      row.scrollLeft +=
-        cardBounds.left + cardBounds.width / 2 - (rowBounds.left + rowBounds.width / 2);
+      if (card && row) centerSwipeItem(row, card);
     };
 
     openLinkedPhase();

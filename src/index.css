@@ -450,6 +450,7 @@
       margin-inline: calc(0px - var(--space-page-inline));
       padding: 0.5rem var(--swipe-peek);
       overflow-x: auto;
+      overflow-y: hidden;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
@@ -459,6 +460,13 @@
       width: calc(100vw - 2 * var(--swipe-peek));
       flex-shrink: 0;
       scroll-snap-align: center;
+    }
+
+    /* Motion sets inline transforms before hydration, including on offscreen cards.
+       Keep the whole strip level so those offsets never create a second scroll axis. */
+    .swipe-row > li,
+    .swipe-row > li > .swipe-card-motion {
+      transform: none !important;
     }
   }
 
@@ -470,6 +478,7 @@
       gap: var(--swipe-gap);
       padding-block: 0.5rem;
       overflow-x: auto;
+      overflow-y: hidden;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;

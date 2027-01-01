@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { centerSwipeItem } from "@/lib/home-section-nav";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 
@@ -13,10 +14,6 @@ interface SwipeRowProps {
   label: string;
   /** Keep the row scrollable on wide screens too, with arrow buttons for mouse users. */
   wide?: boolean;
-}
-
-function getItems(row: HTMLElement | null) {
-  return row ? Array.from(row.children) : [];
 }
 
 /**
@@ -41,17 +38,14 @@ export default function SwipeRow({
     const row = rowRef.current;
     if (!row) return;
 
-    const bounds = row.getBoundingClientRect();
-    const center = bounds.left + bounds.width / 2;
-    const distances = getItems(row).map((item) => {
-      const { left, width } = item.getBoundingClientRect();
-      return Math.abs(left + width / 2 - center);
-    });
-    const active = distances.indexOf(Math.min(...distances));
     // scrollLeft counts down from zero in right-to-left languages.
     const scrolled = Math.abs(row.scrollLeft);
+    // On phones, the first and last cards are both centered at the scroll limits.
+    const extent = row.scrollWidth - row.clientWidth;
+    const last = itemLabels.length - 1;
+    const active = extent > 0 ? Math.min(last, Math.round((scrolled / extent) * last)) : 0;
     const atStart = scrolled < 8;
-    const atEnd = scrolled > row.scrollWidth - row.clientWidth - 8;
+    const atEnd = scrolled > extent - 8;
     setVisible((current) =>
       current.active === active && current.atStart === atStart && current.atEnd === atEnd
         ? current
@@ -62,11 +56,9 @@ export default function SwipeRow({
   const behavior = prefersReducedMotion ? "auto" : "smooth";
 
   const showItem = (index: number) => {
-    getItems(rowRef.current)[index]?.scrollIntoView({
-      behavior,
-      block: "nearest",
-      inline: "center",
-    });
+    const row = rowRef.current;
+    const item = row?.children[index];
+    if (row && item) centerSwipeItem(row, item, behavior);
   };
 
   const showPage = (direction: -1 | 1) => {

@@ -35,6 +35,18 @@ export function scrollToHomeSectionHash(hash: string) {
   });
 }
 
+// scrollIntoView would also move the page when part of the card is offscreen.
+export function centerSwipeItem(
+  row: HTMLElement,
+  item: Element,
+  behavior: ScrollBehavior = "auto",
+) {
+  const bounds = row.getBoundingClientRect();
+  const card = item.getBoundingClientRect();
+  const left = card.left + card.width / 2 - (bounds.left + bounds.width / 2);
+  row.scrollBy({ left, behavior });
+}
+
 /**
  * Points the address bar at `hash` without a router navigation. In-page links write the hash with
  * raw `history` calls the router never sees, so the router's `location.hash` can still equal a
