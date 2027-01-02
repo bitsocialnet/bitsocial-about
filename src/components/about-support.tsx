@@ -17,6 +17,7 @@ function DonationDetails() {
       await navigator.clipboard.writeText(DONATION_SAFE_ADDRESS);
       setCopied(true);
     } catch {
+      setCopied(false);
       // Clipboard access can be blocked; select the address so it can be copied by hand.
       if (addressRef.current) window.getSelection()?.selectAllChildren(addressRef.current);
     }
@@ -35,7 +36,11 @@ function DonationDetails() {
         {DONATION_SAFE_ADDRESS}
       </code>
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={copyAddress} className={cn(cardInlineCtaClassName, "gap-2")}>
+        <button
+          type="button"
+          onClick={copyAddress}
+          className={cn(cardInlineCtaClassName, "gap-2 [html:not([data-js])_&]:hidden")}
+        >
           <CopyIcon aria-hidden="true" className="h-4 w-4" />
           <span aria-live="polite">
             {t(copied ? "about.support.addressCopied" : "about.support.copyAddress")}
