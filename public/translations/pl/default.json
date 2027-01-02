@@ -785,7 +785,11 @@
       "title": "Wesprzyj Bitsocial",
       "body": "Darowizny najpierw pokrywają koszty serwerów i domen, a reszta finansuje pracę zespołu głównego nad Bitsocialem.",
       "donate": "Przekaż darowiznę",
-      "comingSoon": "Link do darowizn już wkrótce"
+      "donateNetwork": "Wysyłaj ETH tylko w sieci głównej Ethereum. ETH wysłane w innej sieci może przepaść.",
+      "donateSafe": "Tom i Rinse12 wspólnie kontrolują ten Safe, więc żaden z nich nie może wydawać z niego środków samodzielnie.",
+      "copyAddress": "Kopiuj adres",
+      "addressCopied": "Adres skopiowany",
+      "viewSafe": "Zobacz Safe"
     },
     "thanks": {
       "title": "Dziękujemy także",

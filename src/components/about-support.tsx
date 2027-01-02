@@ -1,14 +1,66 @@
-import { Heart } from "lucide-react";
+import { useRef, useState } from "react";
+import { Check, Copy, ExternalLink, Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { highlightedCtaClassName } from "@/components/card-inline-cta";
+import { cardInlineCtaClassName, highlightedCtaClassName } from "@/components/card-inline-cta";
 import { aboutSectionTitleClassName } from "@/components/about-section-header";
-import { DONATION_URL } from "@/lib/donation";
+import { DONATION_SAFE_ADDRESS, DONATION_SAFE_URL } from "@/lib/donation";
 import { cn } from "@/lib/utils";
+
+function DonationDetails() {
+  const { t } = useTranslation();
+  const addressRef = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+  const CopyIcon = copied ? Check : Copy;
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(DONATION_SAFE_ADDRESS);
+      setCopied(true);
+    } catch {
+      // Clipboard access can be blocked; select the address so it can be copied by hand.
+      if (addressRef.current) window.getSelection()?.selectAllChildren(addressRef.current);
+    }
+  }
+
+  return (
+    <>
+      <p className="text-pretty font-semibold text-foreground">
+        {t("about.support.donateNetwork")}
+      </p>
+      <code
+        ref={addressRef}
+        dir="ltr"
+        className="max-w-full select-all rounded-2xl border border-border/60 bg-background/70 px-4 py-3 font-mono text-[0.9375rem] leading-normal text-foreground [overflow-wrap:anywhere]"
+      >
+        {DONATION_SAFE_ADDRESS}
+      </code>
+      <div className="flex flex-wrap gap-3">
+        <button type="button" onClick={copyAddress} className={cn(cardInlineCtaClassName, "gap-2")}>
+          <CopyIcon aria-hidden="true" className="h-4 w-4" />
+          <span aria-live="polite">
+            {t(copied ? "about.support.addressCopied" : "about.support.copyAddress")}
+          </span>
+        </button>
+        <a
+          href={DONATION_SAFE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(cardInlineCtaClassName, "gap-2")}
+        >
+          <ExternalLink aria-hidden="true" className="h-4 w-4" />
+          {t("about.support.viewSafe")}
+        </a>
+      </div>
+      <p className="text-pretty text-sm leading-normal text-muted-foreground">
+        {t("about.support.donateSafe")}
+      </p>
+    </>
+  );
+}
 
 export default function AboutSupport() {
   const { t } = useTranslation();
-  const buttonClassName = cn(highlightedCtaClassName, "gap-2.5 px-7");
-  const icon = <Heart aria-hidden="true" className="h-4 w-4" />;
+  const [open, setOpen] = useState(false);
 
   return (
     <section
@@ -23,36 +75,25 @@ export default function AboutSupport() {
           </h2>
           <p className="route-lede text-pretty text-muted-foreground">{t("about.support.body")}</p>
         </div>
-        <div className="flex flex-col items-start gap-2">
-          {DONATION_URL ? (
-            <a
-              href={DONATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClassName}
-            >
-              {icon}
-              {t("about.support.donate")}
-            </a>
-          ) : (
-            <>
-              <button
-                type="button"
-                disabled
-                aria-describedby="about-donate-note"
-                className={cn(
-                  buttonClassName,
-                  "cursor-not-allowed opacity-60 hover:border-blue-core/30 hover:bg-blue-core/[0.08] hover:shadow-none dark:hover:border-blue-core/45 dark:hover:bg-blue-core/[0.18]",
-                )}
-              >
-                {icon}
-                {t("about.support.donate")}
-              </button>
-              <p id="about-donate-note" className="text-sm leading-normal text-muted-foreground">
-                {t("about.support.comingSoon")}
-              </p>
-            </>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="about-donation-details"
+          onClick={() => setOpen((current) => !current)}
+          className={cn(highlightedCtaClassName, "gap-2.5 px-7 [html:not([data-js])_&]:hidden")}
+        >
+          <Heart aria-hidden="true" className="h-4 w-4" />
+          {t("about.support.donate")}
+        </button>
+        <div
+          id="about-donation-details"
+          // Without JavaScript the button cannot open this, so the address stays visible.
+          className={cn(
+            "flex basis-full flex-col items-start gap-4 border-t border-border/60 pt-7",
+            !open && "[html[data-js]_&]:hidden",
           )}
+        >
+          <DonationDetails />
         </div>
       </div>
     </section>

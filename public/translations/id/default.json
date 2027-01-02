@@ -761,7 +761,11 @@
       "title": "Dukung Bitsocial",
       "body": "Donasi pertama-tama membayar server dan domain, dan sisanya mendanai kerja tim inti di Bitsocial.",
       "donate": "Donasi",
-      "comingSoon": "Tautan donasi segera hadir"
+      "donateNetwork": "Kirim ETH hanya di mainnet Ethereum. ETH yang dikirim di jaringan lain bisa hilang.",
+      "donateSafe": "Tom dan Rinse12 mengendalikan Safe ini bersama-sama, jadi tidak ada yang bisa membelanjakan isinya sendirian.",
+      "copyAddress": "Salin alamat",
+      "addressCopied": "Alamat disalin",
+      "viewSafe": "Lihat Safe"
     },
     "thanks": {
       "title": "Terima kasih juga kepada",

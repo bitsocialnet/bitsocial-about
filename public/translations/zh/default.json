@@ -761,7 +761,11 @@
       "title": "支持 Bitsocial",
       "body": "捐款首先用于支付服务器和域名费用，其余部分用于资助核心团队在 Bitsocial 上的工作。",
       "donate": "捐款",
-      "comingSoon": "捐款链接即将上线"
+      "donateNetwork": "请仅通过以太坊主网发送 ETH。通过其他网络发送的 ETH 可能会丢失。",
+      "donateSafe": "Tom 和 Rinse12 共同控制这个 Safe，任何一方都无法单独动用其中的资金。",
+      "copyAddress": "复制地址",
+      "addressCopied": "地址已复制",
+      "viewSafe": "查看 Safe"
     },
     "thanks": {
       "title": "同样感谢",

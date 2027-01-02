@@ -761,7 +761,11 @@
       "title": "Ủng hộ Bitsocial",
       "body": "Tiền quyên góp trước hết dùng để trả cho máy chủ và tên miền, phần còn lại tài trợ cho công việc của nhóm cốt lõi trên Bitsocial.",
       "donate": "Quyên góp",
-      "comingSoon": "Liên kết quyên góp sắp ra mắt"
+      "donateNetwork": "Chỉ gửi ETH trên mạng chính Ethereum. ETH gửi trên mạng khác có thể bị mất.",
+      "donateSafe": "Tom và Rinse12 cùng kiểm soát Safe này, nên không ai có thể tự mình chi tiêu từ đó.",
+      "copyAddress": "Sao chép địa chỉ",
+      "addressCopied": "Đã sao chép địa chỉ",
+      "viewSafe": "Xem Safe"
     },
     "thanks": {
       "title": "Xin cảm ơn cả",

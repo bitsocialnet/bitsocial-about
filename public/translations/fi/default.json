@@ -769,7 +769,11 @@
       "title": "Tue Bitsocialia",
       "body": "Lahjoitukset maksavat ensin palvelimet ja verkkotunnukset, ja loput rahoittavat ydintiimin työtä Bitsocialin parissa.",
       "donate": "Lahjoita",
-      "comingSoon": "Lahjoituslinkki tulossa pian"
+      "donateNetwork": "Lähetä ETH:ta vain Ethereumin pääverkossa. Toisessa verkossa lähetetty ETH voi kadota.",
+      "donateSafe": "Tom ja Rinse12 hallitsevat tätä Safea yhdessä, joten kumpikaan ei voi käyttää sen varoja yksin.",
+      "copyAddress": "Kopioi osoite",
+      "addressCopied": "Osoite kopioitu",
+      "viewSafe": "Näytä Safe"
     },
     "thanks": {
       "title": "Kiitos myös",

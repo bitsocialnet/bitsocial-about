@@ -769,7 +769,11 @@
       "title": "Steun Bitsocial",
       "body": "Donaties betalen eerst de servers en domeinen, en de rest financiert het werk van het kernteam aan Bitsocial.",
       "donate": "Doneren",
-      "comingSoon": "Donatielink volgt binnenkort"
+      "donateNetwork": "Stuur ETH alleen via het hoofdnetwerk van Ethereum. ETH die via een ander netwerk wordt verstuurd, kan verloren gaan.",
+      "donateSafe": "Tom en Rinse12 beheren deze Safe samen, dus geen van beiden kan er alleen geld uit besteden.",
+      "copyAddress": "Adres kopiëren",
+      "addressCopied": "Adres gekopieerd",
+      "viewSafe": "Safe bekijken"
     },
     "thanks": {
       "title": "Ook dank aan",

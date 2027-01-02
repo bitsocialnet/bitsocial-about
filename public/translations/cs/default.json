@@ -778,7 +778,11 @@
       "title": "Podpořte Bitsocial",
       "body": "Dary nejprve pokryjí servery a domény, zbytek financuje práci jádrového týmu na Bitsocialu.",
       "donate": "Přispět",
-      "comingSoon": "Odkaz pro dary již brzy"
+      "donateNetwork": "Posílejte ETH pouze na hlavní síti Ethereum. ETH odeslané na jiné síti může být ztraceno.",
+      "donateSafe": "Tom a Rinse12 spravují tento Safe společně, takže z něj nikdo z nich nemůže utrácet sám.",
+      "copyAddress": "Kopírovat adresu",
+      "addressCopied": "Adresa zkopírována",
+      "viewSafe": "Zobrazit Safe"
     },
     "thanks": {
       "title": "Děkujeme také",

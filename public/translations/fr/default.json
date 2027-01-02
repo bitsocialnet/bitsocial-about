@@ -777,7 +777,11 @@
       "title": "Soutenir Bitsocial",
       "body": "Les dons paient d'abord les serveurs et les noms de domaine, et le reste finance le travail de l'équipe principale sur Bitsocial.",
       "donate": "Faire un don",
-      "comingSoon": "Lien de don bientôt disponible"
+      "donateNetwork": "Envoyez des ETH uniquement sur le réseau principal Ethereum. Les ETH envoyés sur un autre réseau peuvent être perdus.",
+      "donateSafe": "Tom et Rinse12 contrôlent ce Safe ensemble : aucun des deux ne peut en dépenser les fonds seul.",
+      "copyAddress": "Copier l'adresse",
+      "addressCopied": "Adresse copiée",
+      "viewSafe": "Voir le Safe"
     },
     "thanks": {
       "title": "Merci aussi à",
