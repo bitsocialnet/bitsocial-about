@@ -761,7 +761,11 @@
       "title": "Bitsocial を支援する",
       "body": "寄付はまずサーバーとドメインの費用に充てられ、残りはコアチームによる Bitsocial の開発資金になります。",
       "donate": "寄付する",
-      "comingSoon": "寄付リンクは近日公開予定"
+      "donateNetwork": "ETH は必ず Ethereum メインネットで送ってください。別のネットワークで送った ETH は失われる可能性があります。",
+      "donateSafe": "この Safe は Tom と Rinse12 が共同で管理しており、どちらも単独では資金を使えません。",
+      "copyAddress": "アドレスをコピー",
+      "addressCopied": "アドレスをコピーしました",
+      "viewSafe": "Safe を見る"
     },
     "thanks": {
       "title": "こちらの皆さんにも感謝します",

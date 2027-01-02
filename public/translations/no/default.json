@@ -769,7 +769,11 @@
       "title": "Støtt Bitsocial",
       "body": "Donasjoner betaler først for servere og domener, og resten finansierer kjerneteamets arbeid med Bitsocial.",
       "donate": "Doner",
-      "comingSoon": "Donasjonslenke kommer snart"
+      "donateNetwork": "Send ETH bare på Ethereums hovednett. ETH sendt på et annet nettverk kan gå tapt.",
+      "donateSafe": "Tom og Rinse12 kontrollerer denne Safe-en sammen, så ingen av dem kan bruke av den alene.",
+      "copyAddress": "Kopier adresse",
+      "addressCopied": "Adresse kopiert",
+      "viewSafe": "Se Safe-en"
     },
     "thanks": {
       "title": "Takk også til",

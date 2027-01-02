@@ -769,7 +769,11 @@
       "title": "Mbështet Bitsocial",
       "body": "Dhurimet mbulojnë fillimisht serverët dhe domenet, dhe pjesa tjetër financon punën e ekipit qendror në Bitsocial.",
       "donate": "Dhuro",
-      "comingSoon": "Lidhja për donacione vjen së shpejti"
+      "donateNetwork": "Dërgo ETH vetëm në rrjetin kryesor të Ethereum. ETH e dërguar në një rrjet tjetër mund të humbasë.",
+      "donateSafe": "Tom dhe Rinse12 e kontrollojnë së bashku këtë Safe, ndaj asnjëri nuk mund të shpenzojë prej tij i vetëm.",
+      "copyAddress": "Kopjo adresën",
+      "addressCopied": "Adresa u kopjua",
+      "viewSafe": "Shiko Safe-in"
     },
     "thanks": {
       "title": "Faleminderit edhe",

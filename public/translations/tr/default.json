@@ -769,7 +769,11 @@
       "title": "Bitsocial'ı destekleyin",
       "body": "Bağışlar önce sunucu ve alan adı masraflarını karşılar, kalanı ise çekirdek ekibin Bitsocial üzerindeki çalışmalarını finanse eder.",
       "donate": "Bağış yap",
-      "comingSoon": "Bağış bağlantısı yakında"
+      "donateNetwork": "ETH'yi yalnızca Ethereum ana ağında gönderin. Başka bir ağda gönderilen ETH kaybolabilir.",
+      "donateSafe": "Bu Safe'i Tom ve Rinse12 birlikte kontrol eder, bu yüzden ikisi de tek başına harcama yapamaz.",
+      "copyAddress": "Adresi kopyala",
+      "addressCopied": "Adres kopyalandı",
+      "viewSafe": "Safe'i görüntüle"
     },
     "thanks": {
       "title": "Ayrıca teşekkürler",

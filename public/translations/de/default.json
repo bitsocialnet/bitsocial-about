@@ -769,7 +769,11 @@
       "title": "Bitsocial unterstützen",
       "body": "Spenden decken zuerst Server und Domains, der Rest finanziert die Arbeit des Kernteams an Bitsocial.",
       "donate": "Spenden",
-      "comingSoon": "Spendenlink folgt in Kürze"
+      "donateNetwork": "Sende ETH nur über das Ethereum-Mainnet. Über ein anderes Netzwerk gesendete ETH können verloren gehen.",
+      "donateSafe": "Tom und Rinse12 kontrollieren diesen Safe gemeinsam, keiner von beiden kann allein darüber verfügen.",
+      "copyAddress": "Adresse kopieren",
+      "addressCopied": "Adresse kopiert",
+      "viewSafe": "Safe ansehen"
     },
     "thanks": {
       "title": "Danke auch an",

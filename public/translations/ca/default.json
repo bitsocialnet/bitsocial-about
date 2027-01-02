@@ -777,7 +777,11 @@
       "title": "Dona suport a Bitsocial",
       "body": "Els donatius paguen primer els servidors i els dominis, i la resta finança la feina de l'equip central a Bitsocial.",
       "donate": "Fes una donació",
-      "comingSoon": "Enllaç de donació aviat disponible"
+      "donateNetwork": "Envia ETH només a la xarxa principal d'Ethereum. L'ETH enviat per una altra xarxa es pot perdre.",
+      "donateSafe": "Tom i Rinse12 controlen aquest Safe conjuntament, de manera que cap dels dos pot gastar-ne els fons tot sol.",
+      "copyAddress": "Copia l'adreça",
+      "addressCopied": "Adreça copiada",
+      "viewSafe": "Mostra el Safe"
     },
     "thanks": {
       "title": "Gràcies també a",

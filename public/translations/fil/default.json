@@ -769,7 +769,11 @@
       "title": "Suportahan ang Bitsocial",
       "body": "Unang napupunta ang mga donasyon sa mga server at domain, at ang matitira ay pumopondo sa trabaho ng pangunahing koponan sa Bitsocial.",
       "donate": "Mag-donate",
-      "comingSoon": "Malapit na ang link para sa donasyon"
+      "donateNetwork": "Magpadala ng ETH sa Ethereum mainnet lamang. Maaaring mawala ang ETH na ipinadala sa ibang network.",
+      "donateSafe": "Magkasamang kontrolado nina Tom at Rinse12 ang Safe na ito, kaya walang makakagastos mula rito nang mag-isa.",
+      "copyAddress": "Kopyahin ang address",
+      "addressCopied": "Nakopya ang address",
+      "viewSafe": "Tingnan ang Safe"
     },
     "thanks": {
       "title": "Salamat din sa",

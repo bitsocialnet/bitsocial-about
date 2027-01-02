@@ -761,7 +761,11 @@
       "title": "Bitsocial 후원하기",
       "body": "후원금은 먼저 서버와 도메인 비용에 쓰이고, 나머지는 핵심 팀의 Bitsocial 작업에 쓰입니다.",
       "donate": "후원하기",
-      "comingSoon": "후원 링크 준비 중"
+      "donateNetwork": "ETH는 Ethereum 메인넷으로만 보내세요. 다른 네트워크로 보낸 ETH는 잃어버릴 수 있습니다.",
+      "donateSafe": "이 Safe는 Tom과 Rinse12가 공동으로 관리하므로 어느 한 사람이 혼자 자금을 쓸 수 없습니다.",
+      "copyAddress": "주소 복사",
+      "addressCopied": "주소 복사됨",
+      "viewSafe": "Safe 보기"
     },
     "thanks": {
       "title": "함께해 주신 분들께도 감사드립니다",

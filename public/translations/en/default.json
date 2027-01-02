@@ -930,7 +930,11 @@
       "title": "Support Bitsocial",
       "body": "Donations pay for servers and domains first, and the rest funds the core team's work on Bitsocial.",
       "donate": "Donate",
-      "comingSoon": "Donation link coming soon"
+      "donateNetwork": "Send ETH on Ethereum mainnet only. ETH sent on another network may be lost.",
+      "donateSafe": "Tom and Rinse12 control this Safe together, so neither can spend from it alone.",
+      "copyAddress": "Copy address",
+      "addressCopied": "Address copied",
+      "viewSafe": "View the Safe"
     },
     "thanks": {
       "title": "Thank you also to",
